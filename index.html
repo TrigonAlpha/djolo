@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJOLO — Bases de l'algorithmique</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,sans-serif;background:#fff;color:#111;line-height:1.6;overflow-x:hidden}
+
+/* ---------- Header ---------- */
+header{border-bottom:1px solid #e5e5e5;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;animation:slideDown .5s cubic-bezier(.2,.8,.2,1) both}
+.brand{font-weight:700;letter-spacing:.15em;color:#111;text-decoration:none;transition:transform .25s}
+.brand:hover{transform:scale(1.04)}
+nav a{margin-left:20px;color:#555;text-decoration:none;font-size:14px;display:inline-block;transition:color .2s,transform .2s}
+nav a:hover{color:#111;transform:translateY(-1px)}
+
+main{max-width:900px;margin:0 auto;padding:40px 24px}
+h1{font-size:2.2rem;margin-bottom:16px;line-height:1.2}
+.lead{color:#555;margin-bottom:32px;font-size:1.05rem}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;padding:12px 24px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .25s}
+.btn:hover{background:#333;transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(0)}
+
+/* ---------- Cards ---------- */
+.card{display:block;border:1px solid #e5e5e5;border-radius:14px;padding:24px;margin-bottom:16px;color:inherit;text-decoration:none;background:#fff;animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 55ms);transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{border-color:#111;transform:translateY(-3px);box-shadow:0 12px 30px -18px rgba(0,0,0,.25)}
+.card h3{margin-bottom:8px;font-size:1.1rem}
+.card p{color:#555;margin-bottom:0;font-size:14px}
+
+/* ---------- Sidebar ---------- */
+.sidebar{border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin-bottom:24px}
+.sidebar h4{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:12px}
+.sidebar a{display:block;padding:8px 12px;color:#555;text-decoration:none;font-size:14px;border-radius:8px;animation:slideIn .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 25ms);transition:background .2s,color .2s,padding-left .2s}
+.sidebar a:hover{background:#f5f5f5;padding-left:16px}
+.sidebar a.active{background:#111;color:#fff}
+.sidebar a.active:hover{padding-left:12px}
+
+/* ---------- Content ---------- */
+.content h2{margin:32px 0 12px;font-size:1.3rem}
+.content p{margin-bottom:14px;color:#444}
+.content ul,.content ol{margin:14px 0 14px 24px;color:#444}
+.content li{margin-bottom:6px}
+code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:ui-monospace,monospace}
+pre{background:#111;color:#f5f5f5;padding:16px;border-radius:8px;overflow-x:auto;margin:16px 0;position:relative}
+pre code{background:transparent;color:inherit;padding:0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#333;color:#f5f5f5;border:1px solid #444;padding:4px 12px;border-radius:999px;font-size:11px;cursor:pointer;transition:background .2s,transform .15s}
+.copy-btn:hover{background:#444;transform:scale(1.05)}
+.copy-btn:active{transform:scale(.97)}
+
+/* ---------- Schéma anatomique ---------- */
+.schema{border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;margin:20px 0 24px;background:#fff;box-shadow:0 6px 24px -16px rgba(0,0,0,.18)}
+.schema-head{background:#111;color:#fff;padding:11px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:500;display:flex;align-items:center;gap:9px}
+.schema-head::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85}
+.schema-table{width:100%;border-collapse:collapse}
+.schema-table td{padding:7px 18px;vertical-align:middle;font-size:13.5px;line-height:1.5}
+.schema-table td.schema-code{font-family:ui-monospace,SFMono-Regular,monospace;color:#111;white-space:pre;border-right:1px dashed #f0f0f0;width:60%}
+.schema-table td.schema-label{color:#888;font-size:11.5px;font-style:italic;font-family:system-ui,sans-serif;white-space:nowrap}
+.schema-table tr + tr td{border-top:1px dashed #f5f5f5}
+.schema-table .indent-1{padding-left:34px}
+.schema-table .indent-2{padding-left:50px}
+.tok-kw{color:#7c3aed;font-weight:600}
+.tok-fn{color:#0369a1}
+
+/* ---------- Exercice & details ---------- */
+.exo{border-left:3px solid #111;background:#fafafa;padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;animation:fadeUp .35s cubic-bezier(.2,.8,.2,1) both}
+.exo h4{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:8px}
+details{border:1px solid #e5e5e5;border-radius:8px;margin:12px 0 24px;padding:12px 16px;background:#fff;transition:border-color .25s,box-shadow .25s}
+details:hover{border-color:#ccc;box-shadow:0 4px 14px -10px rgba(0,0,0,.15)}
+details[open]{border-color:#111}
+details[open] > *:not(summary){animation:fadeUp .3s cubic-bezier(.2,.8,.2,1) both}
+summary{cursor:pointer;font-weight:500;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #ccc;border-radius:50%;font-size:13px;line-height:1;color:#888;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+details[open] summary::before{transform:rotate(45deg);background:#111;color:#fff;border-color:#111}
+summary:hover{color:#111}
+summary:hover::before{border-color:#111;color:#111}
+
+/* ---------- Navigation chapitres ---------- */
+.nav-row{display:flex;justify-content:space-between;margin-top:32px;gap:12px}
+.nav-row a{padding:10px 20px;border:1px solid #111;border-radius:999px;text-decoration:none;color:#111;font-size:14px;transition:background .2s,transform .15s}
+.nav-row a:hover{background:#f5f5f5;transform:translateY(-1px)}
+.back{display:inline-block;margin-bottom:24px;color:#555;text-decoration:none;font-size:14px;transition:color .2s,transform .2s}
+.back:hover{color:#111;transform:translateX(-2px)}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.view{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* ---------- Responsive ---------- */
+@media(min-width:860px){
+  .reader{display:grid;grid-template-columns:220px 1fr;gap:32px}
+  .reader .sidebar{margin-bottom:0;position:sticky;top:24px;align-self:start}
+}
+@media(max-width:600px){
+  .schema-table,.schema-table tbody,.schema-table tr,.schema-table td{display:block;width:auto}
+  .schema-table tr{padding:6px 0;border-top:1px dashed #f0f0f0}
+  .schema-table tr:first-child{border-top:none}
+  .schema-table tr + tr td{border-top:none}
+  .schema-table td{padding:4px 14px;font-size:12.5px}
+  .schema-table td.schema-code{border-right:none}
+  .schema-table td.schema-label{padding-top:0;padding-bottom:8px;font-size:11px;white-space:normal}
+  .schema-table .indent-1{padding-left:24px}
+  .schema-table .indent-2{padding-left:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#/" class="brand">D J O L O</a>
+  <nav>
+    <a href="#/">Accueil</a>
+    <a href="#/cours">Cours</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<script>
+const COURSE = {
+  title: "Bases de l'algorithmique",
+  description: "Apprenez à raisonner avant de coder : variables, conditions, boucles, fonctions et tableaux, expliqués simplement avec des exercices corrigés.",
+  chapters: [
+    {
+      title: "Introduction",
+      content: `
+<h2>Qu'est-ce qu'un algorithme ?</h2>
+<p>Un <strong>algorithme</strong> est une suite d'instructions précises et ordonnées qui permet de résoudre un problème. C'est une recette : on part de données, on applique des étapes, on obtient un résultat.</p>
+<p>Exemple du quotidien : une recette de cuisine, un itinéraire, une procédure de retrait d'argent. Tous suivent la même logique : des étapes, dans un ordre précis, jusqu'à un résultat.</p>
+
+<h2>Pourquoi apprendre l'algorithmique ?</h2>
+<p>Avant d'écrire du code dans un langage (JavaScript, Python, PHP...), il faut savoir <strong>penser</strong>. L'algorithmique est cette discipline. Le langage n'est qu'un moyen de traduire notre pensée pour la machine.</p>
+<p>Un bon développeur raisonne d'abord en algorithme. Il écrit ensuite le code.</p>
+
+<h2>Anatomie d'un algorithme</h2>
+<p>Un algorithme se lit toujours de haut en bas, comme une recette. Il est composé de <strong>cinq parties</strong>. Voici le schéma complet, à garder en tête pour tous les exercices du cours :</p>
+
+<div class="schema">
+  <div class="schema-head">Structure d'un algorithme</div>
+  <table class="schema-table">
+    <tbody>
+      <tr>
+        <td class="schema-code"><span class="tok-kw">Algorithme</span> Maximum</td>
+        <td class="schema-label">1. Nom de l'algorithme</td>
+      </tr>
+      <tr>
+        <td class="schema-code"><span class="tok-kw">Variables</span> a, b : Entier</td>
+        <td class="schema-label">2. Déclaration des variables</td>
+      </tr>
+      <tr>
+        <td class="schema-code"><span class="tok-kw">Début</span></td>
+        <td class="schema-label">3. Début du corps</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-1"><span class="tok-fn">Lire</span>(a)</td>
+        <td class="schema-label">4. Instructions</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-1"><span class="tok-fn">Lire</span>(b)</td>
+        <td class="schema-label"></td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-1"><span class="tok-kw">Si</span> a &gt; b <span class="tok-kw">Alors</span></td>
+        <td class="schema-label">↳ Condition</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-2"><span class="tok-fn">Ecrire</span>(a)</td>
+        <td class="schema-label">↳ Si vrai : afficher a</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-1"><span class="tok-kw">Sinon</span></td>
+        <td class="schema-label">↳ Sinon...</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-2"><span class="tok-fn">Ecrire</span>(b)</td>
+        <td class="schema-label">↳ Si faux : afficher b</td>
+      </tr>
+      <tr>
+        <td class="schema-code indent-1"><span class="tok-kw">FinSi</span></td>
+        <td class="schema-label">↳ Fin de la condition</td>
+      </tr>
+      <tr>
+        <td class="schema-code"><span class="tok-kw">Fin</span></td>
+        <td class="schema-label">5. Fin de l'algorithme</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Les <strong>cinq parties</strong> à retenir par cœur :</p>
+<ol>
+  <li><strong>Le nom</strong> — en un mot, ce que fait l'algorithme (Maximum, Marche, Saluer...).</li>
+  <li><strong>Les variables</strong> — ce qu'on va stocker pendant l'exécution, avec leur type (Entier, Réel, Chaîne, Booléen).</li>
+  <li><strong>Début</strong> — marque l'entrée dans le corps de l'algorithme.</li>
+  <li><strong>Les instructions</strong> — les étapes à exécuter : lire, calculer, tester, afficher. Elles peuvent être regroupées en blocs (<code>Si...FinSi</code>, <code>TantQue...FinTantQue</code>, <code>Pour...FinPour</code>).</li>
+  <li><strong>Fin</strong> — marque la sortie de l'algorithme.</li>
+</ol>
+
+<p>L'<strong>indentation</strong> (les espaces en début de ligne) n'est pas obligatoire pour l'ordinateur, mais elle est essentielle pour l'humain : elle montre quelles instructions sont <em>à l'intérieur</em> d'une condition ou d'une boucle.</p>
+
+<h2>Exemple 1 — Le plus grand de deux nombres</h2>
+<p>Voici l'algorithme Maximum du schéma ci-dessus, écrit en entier :</p>
+
+[CODE]
+Algorithme Maximum
+Variables a, b : Entier
+Début
+  Lire(a)
+  Lire(b)
+  Si a > b Alors
+    Ecrire(a)
+  Sinon
+    Ecrire(b)
+  FinSi
+Fin
+[/CODE]
+
+<p>On lit deux nombres, on compare, on affiche le plus grand. C'est la base de tout algorithme.</p>
+
+<h2>Exemple 2 — Awa au marché de Treichville</h2>
+<p>Awa est commerçante au marché de Treichville, à Abidjan. Elle vend des mangues à <strong>200 FCFA l'unité</strong>. Un client arrive et en achète une certaine quantité. <strong>Règle d'Awa</strong> : si le total dépasse 2 000 FCFA, elle accorde une remise de 10 % à son client. Elle veut un algorithme qui affiche le prix à payer.</p>
+
+[CODE]
+Algorithme Marche
+Variables quantite, total : Entier
+Début
+  Ecrire("Combien de mangues ? ")
+  Lire(quantite)
+  total <- quantite * 200
+  Si total > 2000 Alors
+    total <- total - (total * 10 / 100)
+  FinSi
+  Ecrire("Prix à payer : ", total, " FCFA")
+Fin
+[/CODE]
+
+<p>Déroulons l'algorithme avec deux clients différents :</p>
+
+<p><strong>Client 1 — achète 5 mangues</strong></p>
+<ul>
+  <li>quantite = 5</li>
+  <li>total = 5 × 200 = 1 000</li>
+  <li>1 000 &gt; 2 000 ? <strong>Non</strong> → pas de remise</li>
+  <li>Affichage : <code>Prix à payer : 1000 FCFA</code></li>
+</ul>
+
+<p><strong>Client 2 — achète 15 mangues</strong></p>
+<ul>
+  <li>quantite = 15</li>
+  <li>total = 15 × 200 = 3 000</li>
+  <li>3 000 &gt; 2 000 ? <strong>Oui</strong> → remise de 300 FCFA</li>
+  <li>total = 3 000 − 300 = 2 700</li>
+  <li>Affichage : <code>Prix à payer : 2700 FCFA</code></li>
+</ul>
+
+<p>La condition <code>Si total &gt; 2000 Alors</code> permet à l'algorithme de s'adapter au client : sans elle, Awa appliquerait la remise à tout le monde (ou à personne). C'est là toute la force d'un algorithme : <strong>le même code, des résultats différents selon les données</strong>.</p>
+
+<h2>Exercice</h2>
+<div class="exo">
+  <h4>À vous de jouer</h4>
+  <p>Au village, un chef partage <strong>30 noix de cola</strong> entre les enfants de sa concession. Écrire un algorithme qui lit le nombre d'enfants, calcule combien de noix chacun reçoit, et affiche le reste s'il y en a.</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  <p>On utilise la <strong>division entière</strong> pour le partage et le <strong>modulo</strong> pour le reste. Exemple : avec 7 enfants, chacun reçoit 4 noix et il reste 2 noix (car 30 = 7 × 4 + 2).</p>
+  [CODE]
+Algorithme Cola
+Variables enfants, chacun, reste : Entier
+Début
+  Ecrire("Nombre d'enfants : ")
+  Lire(enfants)
+  chacun <- 30 / enfants
+  reste <- 30 % enfants
+  Ecrire("Chaque enfant reçoit : ", chacun, " noix")
+  Ecrire("Reste : ", reste, " noix")
+Fin
+  [/CODE]
+</details>
+
+<p>Vous savez maintenant lire et écrire un algorithme. Dans les chapitres suivants, nous allons entrer dans le détail de chaque brique : les variables, les conditions, les boucles, les fonctions et les tableaux.</p>
+`
+    },
+    {
+      title: "Variables et affectation",
+      content: `
+<h2>Qu'est-ce qu'une variable ?</h2>
+<p>Une <strong>variable</strong> est une zone de mémoire nommée qui contient une valeur. On peut la lire, la modifier, la remplacer.</p>
+<p>Exemple : <code>age &lt;- 20</code> signifie "la variable age reçoit la valeur 20".</p>
+
+<h2>Déclarer une variable</h2>
+<p>Déclarer, c'est annoncer le nom et le type de la variable :</p>
+
+[CODE]
+Variables age : Entier
+         prenom : Chaîne
+         moyenne : Réel
+[/CODE]
+
+<ul>
+  <li><strong>Entier</strong> : 0, 42, -7</li>
+  <li><strong>Réel</strong> : 3.14, -0.5</li>
+  <li><strong>Chaîne</strong> : "Bonjour"</li>
+  <li><strong>Booléen</strong> : Vrai ou Faux</li>
+</ul>
+
+<h2>Affecter une valeur</h2>
+<p>L'affectation se note avec une flèche <code>&lt;-</code> :</p>
+
+[CODE]
+Variables a, b : Entier
+Début
+  a <- 5
+  b <- 10
+  a <- a + b
+  Ecrire(a)
+Fin
+[/CODE]
+
+<p>Ici, <code>a</code> finit par valoir 15 : on a lu l'ancienne valeur de a (5), ajouté b (10), et rangé le résultat dans a.</p>
+
+<h2>Le piège de l'échange</h2>
+<p>Comment échanger les valeurs de deux variables ? On ne peut pas faire <code>a &lt;- b</code> puis <code>b &lt;- a</code> : la valeur de a serait perdue. Il faut une variable temporaire :</p>
+
+[CODE]
+Variables a, b, temp : Entier
+Début
+  temp <- a
+  a <- b
+  b <- temp
+Fin
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrire un algorithme qui lit deux entiers et affiche leur somme et leur différence.</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Algorithme Calculs
+Variables a, b : Entier
+Début
+  Lire(a, b)
+  Ecrire("Somme : ", a + b)
+  Ecrire("Différence : ", a - b)
+Fin
+  [/CODE]
+</details>
+`
+    },
+    {
+      title: "Conditions",
+      content: `
+<h2>La structure Si... Alors... Sinon</h2>
+<p>Une condition permet d'exécuter un bloc seulement si un test est vrai :</p>
+
+[CODE]
+Si condition Alors
+  instructions
+Sinon
+  autres instructions
+FinSi
+[/CODE]
+
+<h2>Exemple</h2>
+<p>Vérifier si une personne est majeure :</p>
+
+[CODE]
+Variables age : Entier
+Début
+  Lire(age)
+  Si age >= 18 Alors
+    Ecrire("Majeur")
+  Sinon
+    Ecrire("Mineur")
+  FinSi
+Fin
+[/CODE]
+
+<h2>Les opérateurs de comparaison</h2>
+<ul>
+  <li><code>=</code> : égal</li>
+  <li><code>&lt;&gt;</code> : différent</li>
+  <li><code>&lt;</code>, <code>&lt;=</code> : inférieur, inférieur ou égal</li>
+  <li><code>&gt;</code>, <code>&gt;=</code> : supérieur, supérieur ou égal</li>
+</ul>
+
+<h2>Les opérateurs logiques</h2>
+<ul>
+  <li><code>ET</code> : les deux conditions doivent être vraies</li>
+  <li><code>OU</code> : au moins une condition doit être vraie</li>
+  <li><code>NON</code> : inverse une condition</li>
+</ul>
+
+<p>Exemple : <code>age &gt;= 18 ET age &lt;= 65</code> est vrai pour une personne adulte en âge de travailler.</p>
+
+<h2>Plusieurs cas avec SinonSi</h2>
+<p>Pour classer une note :</p>
+
+[CODE]
+Si note >= 16 Alors
+  Ecrire("Excellent")
+SinonSi note >= 12 Alors
+  Ecrire("Bien")
+SinonSi note >= 10 Alors
+  Ecrire("Passable")
+Sinon
+  Ecrire("Insuffisant")
+FinSi
+[/CODE]
+
+<p>L'ordre des tests compte : on commence toujours par le cas le plus exigeant.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrire un algorithme qui lit un nombre et affiche "Pair" s'il est pair, "Impair" sinon. Indice : utiliser <code>%</code> (modulo).</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Variables n : Entier
+Début
+  Lire(n)
+  Si n % 2 = 0 Alors
+    Ecrire("Pair")
+  Sinon
+    Ecrire("Impair")
+  FinSi
+Fin
+  [/CODE]
+</details>
+`
+    },
+    {
+      title: "Boucles",
+      content: `
+<h2>La boucle TantQue</h2>
+<p>Une boucle répète des instructions tant qu'une condition est vraie :</p>
+
+[CODE]
+TantQue condition Faire
+  instructions
+FinTantQue
+[/CODE]
+
+<p>La condition est testée <strong>avant</strong> chaque tour. Si elle est fausse au départ, le bloc n'est jamais exécuté.</p>
+
+<h2>Exemple : afficher 1 à 5</h2>
+
+[CODE]
+Variables i : Entier
+Début
+  i <- 1
+  TantQue i <= 5 Faire
+    Ecrire(i)
+    i <- i + 1
+  FinTantQue
+Fin
+[/CODE]
+
+<p>Deux éléments indispensables : la <strong>condition d'arrêt</strong> (<code>i &lt;= 5</code>) et l'<strong>évolution</strong> de i (<code>i &lt;- i + 1</code>). Sans évolution, la boucle est infinie.</p>
+
+<h2>La boucle Pour</h2>
+<p>Quand on connaît le nombre de tours à l'avance, <code>Pour</code> est plus lisible :</p>
+
+[CODE]
+Variables i, somme : Entier
+Début
+  somme <- 0
+  Pour i De 1 A 10 Faire
+    somme <- somme + i
+  FinPour
+  Ecrire(somme)
+Fin
+[/CODE]
+
+<p>Cet algorithme calcule la somme des entiers de 1 à 10 : résultat 55.</p>
+
+<h2>La boucle Répéter... Jusqu'à</h2>
+<p>La condition est testée <strong>après</strong> le bloc. Le corps s'exécute donc au moins une fois. Utile pour les saisies :</p>
+
+[CODE]
+Répéter
+  Ecrire("Entrez un nombre positif : ")
+  Lire(n)
+Jusqu'à n >= 0
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrire un algorithme qui calcule la somme des entiers de 1 à n (n lu au clavier).</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Variables i, n, somme : Entier
+Début
+  Lire(n)
+  somme <- 0
+  Pour i De 1 A n Faire
+    somme <- somme + i
+  FinPour
+  Ecrire(somme)
+Fin
+  [/CODE]
+</details>
+`
+    },
+    {
+      title: "Fonctions",
+      content: `
+<h2>Qu'est-ce qu'une fonction ?</h2>
+<p>Une <strong>fonction</strong> regroupe des instructions sous un nom. Elle peut recevoir des paramètres et renvoyer un résultat. Elle évite la répétition et clarifie le code.</p>
+
+<h2>Exemple</h2>
+
+[CODE]
+Fonction Additionner(a : Entier, b : Entier) : Entier
+Début
+  Retourner a + b
+Fin
+[/CODE]
+
+<p>Pour l'utiliser :</p>
+
+[CODE]
+Début
+  résultat <- Additionner(3, 5)
+  Ecrire(résultat)
+Fin
+[/CODE]
+
+<p>La fonction reçoit 3 et 5, calcule la somme et renvoie 8.</p>
+
+<h2>Fonction ou procédure ?</h2>
+<ul>
+  <li>Une <strong>fonction</strong> renvoie une valeur.</li>
+  <li>Une <strong>procédure</strong> ne renvoie rien : elle produit un effet (afficher, modifier).</li>
+</ul>
+
+<h2>Exemple : fonction carré</h2>
+
+[CODE]
+Fonction Carre(x : Entier) : Entier
+Début
+  Retourner x * x
+Fin
+[/CODE]
+
+<p>Appel : <code>Carre(5)</code> renvoie 25.</p>
+
+<h2>Pourquoi utiliser des fonctions ?</h2>
+<ul>
+  <li><strong>Réutilisation</strong> : on écrit une fois, on appelle mille fois.</li>
+  <li><strong>Lisibilité</strong> : un nom bien choisi remplace un long bloc.</li>
+  <li><strong>Maintenance</strong> : corriger une fonction corrige tous ses appels.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrire une fonction <code>EstPair(n)</code> qui renvoie Vrai si n est pair, Faux sinon.</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Fonction EstPair(n : Entier) : Booléen
+Début
+  Retourner (n % 2 = 0)
+Fin
+  [/CODE]
+</details>
+`
+    },
+    {
+      title: "Tableaux",
+      content: `
+<h2>Qu'est-ce qu'un tableau ?</h2>
+<p>Un <strong>tableau</strong> est une collection de valeurs de même type, rangées sous un seul nom. On accède à chaque valeur par sa position, appelée <strong>indice</strong>.</p>
+<p>Un tableau est très utile dès qu'on manipule plusieurs valeurs liées : les notes d'un élève, les prix d'un panier, les âges d'une classe.</p>
+
+<h2>Déclarer un tableau</h2>
+<p>On précise la taille entre crochets :</p>
+
+[CODE]
+Variables notes : Tableau[1..5] de Réel
+Début
+  notes[1] <- 12.5
+  notes[2] <- 15.0
+  Ecrire(notes[1])
+Fin
+[/CODE]
+
+<p>Ici, <code>notes</code> peut contenir 5 valeurs, accessibles par les indices 1 à 5.</p>
+
+<h2>Parcourir un tableau</h2>
+<p>La boucle <code>Pour</code> est l'outil naturel pour visiter chaque case :</p>
+
+[CODE]
+Variables i : Entier
+Début
+  Pour i De 1 A 5 Faire
+    Ecrire(notes[i])
+  FinPour
+Fin
+[/CODE]
+
+<h2>Exemple : trouver le maximum</h2>
+<p>On part de la première valeur comme candidat, puis on compare chacune des autres :</p>
+
+[CODE]
+Variables i, max : Réel
+Début
+  max <- notes[1]
+  Pour i De 2 A 5 Faire
+    Si notes[i] > max Alors
+      max <- notes[i]
+    FinSi
+  FinPour
+  Ecrire(max)
+Fin
+[/CODE]
+
+<h2>Exemple : calculer la somme</h2>
+
+[CODE]
+Variables i, somme : Réel
+Début
+  somme <- 0
+  Pour i De 1 A 5 Faire
+    somme <- somme + notes[i]
+  FinPour
+  Ecrire(somme)
+Fin
+[/CODE]
+
+<p>Remarque : la somme démarre à <code>0</code>, car c'est l'élément neutre de l'addition. Pour un produit, on démarrerait à <code>1</code>.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrire un algorithme qui lit 5 entiers dans un tableau, puis affiche leur somme et leur moyenne.</p>
+</div>
+
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Variables t : Tableau[1..5] de Entier
+         i, somme : Entier
+Début
+  Pour i De 1 A 5 Faire
+    Lire(t[i])
+  FinPour
+  somme <- 0
+  Pour i De 1 A 5 Faire
+    somme <- somme + t[i]
+  FinPour
+  Ecrire("Somme : ", somme)
+  Ecrire("Moyenne : ", somme / 5)
+Fin
+  [/CODE]
+</details>
+`
+    },
+    {
+      title: "Exercices progressifs",
+      content: `
+<p>Dix exercices, du plus simple au plus complexe, pour mettre en pratique <strong>toutes</strong> les notions du cours : conditions, boucles, fonctions et tableaux. Chaque exercice indique les notions utilisées.</p>
+
+<h2>Exercice 1 — Pair ou impair</h2>
+<div class="exo">
+  <h4>Notion : condition simple</h4>
+  <p>Lire un entier <code>n</code> et afficher « Pair » s'il est pair, « Impair » sinon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Variables n : Entier
+Début
+  Lire(n)
+  Si n % 2 = 0 Alors
+    Ecrire("Pair")
+  Sinon
+    Ecrire("Impair")
+  FinSi
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 2 — Maximum de deux nombres</h2>
+<div class="exo">
+  <h4>Notions : conditions, comparaisons</h4>
+  <p>Lire deux entiers <code>a</code> et <code>b</code>. Afficher le plus grand, ou « Égaux » s'ils sont identiques.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>On traite les trois cas possibles : a plus grand, b plus grand, ou égaux.</p>
+  [CODE]
+Variables a, b : Entier
+Début
+  Lire(a, b)
+  Si a > b Alors
+    Ecrire(a)
+  SinonSi b > a Alors
+    Ecrire(b)
+  Sinon
+    Ecrire("Égaux")
+  FinSi
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 3 — Somme de 1 à N</h2>
+<div class="exo">
+  <h4>Notions : boucle Pour, accumulation</h4>
+  <p>Lire un entier positif <code>n</code>. Calculer et afficher la somme 1 + 2 + ... + n.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>On initialise la somme à 0, puis on ajoute chaque entier dans la boucle.</p>
+  [CODE]
+Variables i, n, somme : Entier
+Début
+  Lire(n)
+  somme <- 0
+  Pour i De 1 A n Faire
+    somme <- somme + i
+  FinPour
+  Ecrire(somme)
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 4 — Table de multiplication</h2>
+<div class="exo">
+  <h4>Notions : boucle Pour, affichage formaté</h4>
+  <p>Lire un entier <code>n</code>. Afficher sa table de multiplication de 1 à 10.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Variables i, n : Entier
+Début
+  Lire(n)
+  Pour i De 1 A 10 Faire
+    Ecrire(n, " x ", i, " = ", n * i)
+  FinPour
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 5 — Compter les chiffres</h2>
+<div class="exo">
+  <h4>Notions : boucle TantQue, division entière, compteur</h4>
+  <p>Lire un entier positif <code>n</code>. Compter et afficher le nombre de chiffres qu'il contient. Exemple : 2024 → 4 chiffres.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Attention au cas <code>n = 0</code> : la boucle ne s'exécuterait jamais. On traite ce cas à part. La division <code>n / 10</code> est une division entière (partie entière).</p>
+  [CODE]
+Variables n, compteur : Entier
+Début
+  Lire(n)
+  Si n = 0 Alors
+    Ecrire(1)
+  Sinon
+    compteur <- 0
+    TantQue n > 0 Faire
+      n <- n / 10      // division entière
+      compteur <- compteur + 1
+    FinTantQue
+    Ecrire(compteur)
+  FinSi
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 6 — Factorielle</h2>
+<div class="exo">
+  <h4>Notions : fonction, boucle Pour, retour</h4>
+  <p>Écrire une fonction <code>Factorielle(n)</code> qui renvoie <code>n! = 1 × 2 × ... × n</code>. Par convention, <code>0! = 1</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>On initialise à 1 (pas 0), sinon tout serait nul. Pour <code>n = 0</code>, la boucle ne s'exécute pas et on renvoie bien 1.</p>
+  [CODE]
+Fonction Factorielle(n : Entier) : Entier
+Variables i, fact : Entier
+Début
+  fact <- 1
+  Pour i De 2 A n Faire
+    fact <- fact * i
+  FinPour
+  Retourner fact
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 7 — Nombre premier</h2>
+<div class="exo">
+  <h4>Notions : fonction, boucle TantQue, retour anticipé</h4>
+  <p>Écrire une fonction <code>EstPremier(n)</code> qui renvoie Vrai si <code>n</code> est premier, Faux sinon. Rappel : un nombre premier n'est divisible que par 1 et par lui-même.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>On s'arrête à <code>i * i &lt;= n</code> : au-delà, tout diviseur aurait déjà été trouvé sous forme de quotient plus petit. On gagne beaucoup de temps.</p>
+  [CODE]
+Fonction EstPremier(n : Entier) : Booléen
+Variables i : Entier
+Début
+  Si n < 2 Alors
+    Retourner Faux
+  FinSi
+  i <- 2
+  TantQue i * i <= n Faire
+    Si n % i = 0 Alors
+      Retourner Faux
+    FinSi
+    i <- i + 1
+  FinTantQue
+  Retourner Vrai
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 8 — Suite de Fibonacci</h2>
+<div class="exo">
+  <h4>Notions : boucle Pour, variables multiples, échange</h4>
+  <p>Lire <code>n</code>. Afficher les <code>n</code> premiers termes de la suite de Fibonacci : 0, 1, 1, 2, 3, 5, 8, ... où chaque terme est la somme des deux précédents.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>À chaque tour, on affiche <code>a</code>, puis on décale : <code>a</code> devient <code>b</code>, et <code>b</code> devient <code>a + b</code> (stocké d'abord dans <code>c</code>).</p>
+  [CODE]
+Variables i, n, a, b, c : Entier
+Début
+  Lire(n)
+  a <- 0
+  b <- 1
+  Pour i De 1 A n Faire
+    Ecrire(a)
+    c <- a + b
+    a <- b
+    b <- c
+  FinPour
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 9 — Tri à bulles d'un tableau</h2>
+<div class="exo">
+  <h4>Notions : tableau, double boucle, échange, condition</h4>
+  <p>Lire un tableau de 8 entiers, puis le trier par ordre croissant et l'afficher.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le tri à bulles compare les éléments voisins et les échange s'ils sont dans le mauvais ordre. La borne <code>8 - i</code> évite de recomparer les éléments déjà triés en fin de tableau.</p>
+  [CODE]
+Variables t : Tableau[1..8] de Entier
+         i, j, temp : Entier
+Début
+  Pour i De 1 A 8 Faire
+    Lire(t[i])
+  FinPour
+
+  Pour i De 1 A 7 Faire
+    Pour j De 1 A 8 - i Faire
+      Si t[j] > t[j + 1] Alors
+        temp <- t[j]
+        t[j] <- t[j + 1]
+        t[j + 1] <- temp
+      FinSi
+    FinPour
+  FinPour
+
+  Pour i De 1 A 8 Faire
+    Ecrire(t[i])
+  FinPour
+Fin
+  [/CODE]
+</details>
+
+<h2>Exercice 10 — Recherche dichotomique</h2>
+<div class="exo">
+  <h4>Notions : fonction, tableau trié, boucle TantQue, retour anticipé</h4>
+  <p>Écrire une fonction <code>Recherche(t, n, valeur)</code> qui cherche <code>valeur</code> dans un tableau <code>t</code> <strong>trié</strong> de taille <code>n</code> et renvoie sa position, ou <code>-1</code> si elle est absente. Utiliser la méthode dichotomique (couper en deux à chaque étape).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>La dichotomie est bien plus rapide que la recherche linéaire : sur 1 000 000 d'éléments, elle ne fait qu'une vingtaine de comparaisons.</p>
+  [CODE]
+Fonction Recherche(t : Tableau[1..100] de Entier,
+                   n : Entier,
+                   valeur : Entier) : Entier
+Variables debut, fin, milieu : Entier
+Début
+  debut <- 1
+  fin <- n
+  TantQue debut <= fin Faire
+    milieu <- (debut + fin) / 2    // division entière
+    Si t[milieu] = valeur Alors
+      Retourner milieu
+    SinonSi t[milieu] < valeur Alors
+      debut <- milieu + 1
+    Sinon
+      fin <- milieu - 1
+    FinSi
+  FinTantQue
+  Retourner -1
+Fin
+  [/CODE]
+</details>
+
+<h2>Bravo !</h2>
+<p>Vous avez parcouru les bases de l'algorithmique : variables, conditions, boucles, fonctions et tableaux. Ces concepts se retrouvent dans tous les langages de programmation. La suite logique : appliquer tout cela en JavaScript, PHP ou Python.</p>
+`
+    }
+  ]
+};
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(m, code) {
+    var cleaned = code.replace(/^\n+/, "").replace(/\s+$/, "");
+    return '<pre><button class="copy-btn" type="button">Copier</button><code>' + esc(cleaned) + '</code></pre>';
+  });
+}
+
+function viewHome() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/cours/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join('');
+
+  return '<div class="view">' +
+    '<h1>Apprendre à coder,<br>chapitre par chapitre.</h1>' +
+    '<p class="lead">DJOLO est une bibliothèque pédagogique en ligne. Ici, on commence par les bases de l\'algorithmique : la logique avant le code.</p>' +
+    '<a href="#/cours" class="btn">Commencer le cours</a>' +
+    '<div style="margin-top:60px;">' +
+      '<h2 style="font-size:1.4rem;margin-bottom:20px;">Contenu du cours</h2>' +
+      cards +
+    '</div>' +
+  '</div>';
+}
+
+function viewCourse() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/cours/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join('');
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Accueil</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/cours/' + i + '" style="--i:' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join('');
+
+  var prev = index > 0
+    ? '<a href="#/cours/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/cours/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/cours" class="back">← Sommaire du cours</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+  var parts = hash.split("/").filter(Boolean);
+
+  if (parts[0] === "cours" && parts[1] !== undefined) {
+    var idx = parseInt(parts[1], 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  } else if (parts[0] === "cours") {
+    app.innerHTML = viewCourse();
+  } else {
+    app.innerHTML = viewHome();
+  }
+
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  attachCopy();
+}
+
+function attachCopy() {
+  var btns = document.querySelectorAll(".copy-btn");
+  for (var i = 0; i < btns.length; i++) {
+    (function(btn) {
+      btn.addEventListener("click", function() {
+        var code = btn.parentElement.querySelector("code").textContent;
+        var done = function() {
+          btn.textContent = "Copié ✓";
+          setTimeout(function() { btn.textContent = "Copier"; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function() {
+            fallbackCopy(code, done);
+          });
+        } else {
+          fallbackCopy(code, done);
+        }
+      });
+    })(btns[i]);
+  }
+}
+
+function fallbackCopy(text, done) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
