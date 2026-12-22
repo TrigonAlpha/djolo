@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de données — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+    <h4>Cours</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Bases de données",
+  description: "Les fondements des bases de données relationnelles : modèle relationnel, clés, contraintes, normalisation, transactions, index, et introduction au NoSQL.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction aux bases de données",
+      content: `
+<h2>Qu'est-ce qu'une base de données ?</h2>
+<p>Une <strong>base de données</strong> (BD) est un ensemble organisé d'informations, stocké de façon persistante et structurée, conçu pour être consulté, mis à jour et partagé efficacement par plusieurs utilisateurs ou applications.</p>
+<p>On la retrouve partout : une banque stocke les comptes des clients, un réseau social stocke les profils et les messages, un hôpital stocke les dossiers médicaux. Sans base de données, aucune application réelle ne pourrait fonctionner.</p>
+
+<h2>Pourquoi ne pas utiliser un simple fichier texte ?</h2>
+<p>Un fichier texte (CSV, JSON, TXT) suffit pour de très petits volumes. Mais il pose des problèmes dès qu'on grandit :</p>
+<ul>
+  <li><strong>Lenteur</strong> : parcourir un fichier de 10 millions de lignes à chaque requête est très lent.</li>
+  <li><strong>Pas de concurrence</strong> : deux utilisateurs ne peuvent pas écrire en même temps sans casser le fichier.</li>
+  <li><strong>Pas d'intégrité</strong> : rien n'empêche d'écrire un âge négatif ou un email invalide.</li>
+  <li><strong>Pas de recherche efficace</strong> : trouver une ligne précise impose de tout lire.</li>
+  <li><strong>Pas de relations</strong> : relier deux fichiers (un client et ses commandes) demande du code manuel.</li>
+  <li><strong>Pas de sécurité</strong> : rien n'empêche un utilisateur de lire ou modifier n'importe quoi.</li>
+</ul>
+<p>Une base de données résout tous ces problèmes grâce à un <strong>logiciel spécialisé</strong> : le SGBD.</p>
+
+<h2>Le SGBD</h2>
+<p>Le <strong>SGBD</strong> (Système de Gestion de Bases de Données) est le logiciel qui gère la base. C'est lui qui stocke les données, répond aux requêtes, gère les accès simultanés, assure la sécurité et la persistance.</p>
+<p>Les principaux SGBD relationnels :</p>
+<ul>
+  <li><strong>MySQL</strong> / <strong>MariaDB</strong> — libre, très répandu sur le web.</li>
+  <li><strong>PostgreSQL</strong> — libre, très puissant, très respectueux du standard SQL.</li>
+  <li><strong>SQLite</strong> — embarqué dans les applications (navigateurs, mobiles).</li>
+  <li><strong>SQL Server</strong> — Microsoft, très utilisé en entreprise.</li>
+  <li><strong>Oracle Database</strong> — haut de gamme, très utilisé dans les grandes entreprises.</li>
+</ul>
+
+<h2>Les grandes familles de bases de données</h2>
+<div class="schema">
+  <div class="schema-head">Types de bases de données</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Relationnelle</span></td><td class="schema-label">Tables + SQL · MySQL, PostgreSQL…</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Documentaire</span></td><td class="schema-label">Documents JSON · MongoDB</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Clé-valeur</span></td><td class="schema-label">Associations clé→valeur · Redis</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Colonnaire</span></td><td class="schema-label">Données par colonne · Cassandra</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Graphe</span></td><td class="schema-label">Nœuds et relations · Neo4j</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Ce cours se concentre sur les <strong>bases de données relationnelles</strong>, qui restent la référence pour la grande majorité des applications.</p>
+
+<h2>Le vocabulaire de base</h2>
+<ul>
+  <li><strong>Table</strong> (ou relation) : un ensemble de lignes. Exemple : <code>etudiants</code>.</li>
+  <li><strong>Ligne</strong> (ou tuple, ou enregistrement) : un élément de la table. Exemple : un étudiant précis.</li>
+  <li><strong>Colonne</strong> (ou attribut, ou champ) : une propriété de la table. Exemple : <code>nom</code>.</li>
+  <li><strong>Valeur</strong> : le contenu d'une cellule à l'intersection d'une ligne et d'une colonne.</li>
+</ul>
+
+<h2>Exemple de table</h2>
+[CODE]
+Table : etudiants
++----+--------+-----+-------------+
+| id | nom    | age | filiere     |
++----+--------+-----+-------------+
+| 1  | Awa    | 22  | Informatique|
+| 2  | Kofi   | 24  | Gestion     |
+| 3  | Ama    | 21  | Informatique|
++----+--------+-----+-------------+
+[/CODE]
+<p>La table contient <strong>3 lignes</strong> et <strong>4 colonnes</strong>. Chaque ligne est unique grâce à la colonne <code>id</code>.</p>
+
+<h2>À quoi sert une base de données dans une application ?</h2>
+<p>Une application web (site de e-commerce, réseau social, messagerie) fonctionne toujours en trois couches :</p>
+<ol>
+  <li><strong>Le front-end</strong> — ce que voit l'utilisateur (HTML, CSS, JavaScript).</li>
+  <li><strong>Le back-end</strong> — la logique serveur (PHP, Node.js, Python…).</li>
+  <li><strong>La base de données</strong> — le stockage persistant (MySQL, PostgreSQL…).</li>
+</ol>
+<p>Le back-end envoie des requêtes (SQL) à la base, récupère les résultats, et les renvoie au front-end.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une bibliothèque, listez les tables nécessaires pour gérer les livres, les membres et les emprunts. Pour chaque table, indiquez ses colonnes principales.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Trois tables suffisent :</p>
+  [CODE]
+livres (id, titre, auteur, isbn, disponible)
+membres (id, nom, email)
+emprunts (id, livre_id, membre_id, date_emprunt, date_retour)
+  [/CODE]
+  <p>La table <code>emprunts</code> fait le lien entre un livre et un membre. C'est une <strong>table d'association</strong> (nous verrons ce concept plus loin).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une pharmacie, identifiez trois tables et leurs colonnes principales.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+medicaments (id, nom, prix, stock, date_peremption)
+clients (id, nom, telephone)
+ventes (id, medicament_id, client_id, quantite, date_vente)
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — LE MODÈLE RELATIONNEL
+       ============================================================ */
+    {
+      title: "Le modèle relationnel",
+      content: `
+<h2>Le modèle relationnel</h2>
+<p>Inventé par <strong>Edgar F. Codd</strong> en 1970 (chercheur chez IBM), le <strong>modèle relationnel</strong> représente les données sous forme de <strong>tables</strong>. C'est aujourd'hui le modèle le plus utilisé au monde.</p>
+<p>Le mot « relationnel » ne vient pas des « relations entre tables » (ce qui est un abus de langage courant), mais du mot mathématique « relation » qui désigne un ensemble de tuples.</p>
+
+<h2>Les règles du modèle relationnel</h2>
+<ol>
+  <li><strong>Une table porte un nom unique</strong> dans la base.</li>
+  <li><strong>Chaque colonne porte un nom unique</strong> dans la table.</li>
+  <li><strong>Chaque cellule contient une seule valeur atomique</strong> (pas de liste).</li>
+  <li><strong>L'ordre des lignes n'a pas d'importance</strong> : une table est un ensemble, pas une liste ordonnée.</li>
+  <li><strong>L'ordre des colonnes n'a pas d'importance</strong> : on accède aux colonnes par leur nom.</li>
+  <li><strong>Deux lignes ne peuvent pas être identiques</strong> : chaque ligne est unique grâce à sa clé primaire.</li>
+</ol>
+
+<h2>Exemple concret</h2>
+<p>Une école a besoin de trois tables :</p>
+[CODE]
+etudiants
++----+--------+--------+
+| id | nom    | prénom |
++----+--------+--------+
+| 1  | Diallo | Awa    |
+| 2  | Traoré | Kofi   |
++----+--------+--------+
+
+cours
++----+---------+----------------+
+| id | titre   | volume_horaire |
++----+---------+----------------+
+| 1  | Maths   | 30             |
+| 2  | Anglais | 20             |
++----+---------+----------------+
+
+inscriptions
++-------------+----------+
+| etudiant_id | cours_id |
++-------------+----------+
+| 1           | 1        |
+| 1           | 2        |
+| 2           | 1        |
++-------------+----------+
+[/CODE]
+<p>La table <code>inscriptions</code> relie un étudiant à un cours. C'est la traduction d'une relation <strong>plusieurs-à-plusieurs</strong>.</p>
+
+<h2>Pourquoi des tables séparées ?</h2>
+<p>On aurait pu tout mettre dans une seule table :</p>
+[CODE]
+etudiants_cours (id_etudiant, nom, cours1, cours2, cours3)
+[/CODE]
+<p>Mais cette approche pose trois problèmes :</p>
+<ul>
+  <li><strong>Nombre de cours variable</strong> : si un étudiant suit 5 cours, on fait quoi ?</li>
+  <li><strong>Redondance</strong> : le nom de l'étudiant est répété sur chaque ligne.</li>
+  <li><strong>Recherche difficile</strong> : « quels étudiants suivent Maths ? » demande de chercher dans 3 colonnes.</li>
+</ul>
+<p>La séparation en tables élimine ces problèmes. C'est le principe de la <strong>normalisation</strong> (voir chapitre 8).</p>
+
+<h2>Les types de relations entre tables</h2>
+<p>Dans le modèle relationnel, deux tables peuvent être liées de trois façons :</p>
+
+<h3>1. Un-à-un (1:1)</h3>
+<p>Chaque ligne de A correspond à une seule ligne de B, et inversement.</p>
+[CODE]
+personne (id, nom)
+passeport (id, numero, personne_id)
+[/CODE]
+<p>La clé étrangère <code>personne_id</code> est <code>UNIQUE</code> : un passeport ne peut appartenir qu'à une seule personne.</p>
+
+<h3>2. Un-à-plusieurs (1:N)</h3>
+<p>Une ligne de A correspond à plusieurs lignes de B, mais une ligne de B correspond à une seule ligne de A.</p>
+[CODE]
+client (id, nom)
+commande (id, date, client_id)
+[/CODE]
+<p>Un client a plusieurs commandes ; une commande appartient à un seul client. C'est le cas <strong>le plus fréquent</strong>.</p>
+
+<h3>3. Plusieurs-à-plusieurs (N:N)</h3>
+<p>Plusieurs lignes de A correspondent à plusieurs lignes de B.</p>
+[CODE]
+etudiant (id, nom)
+cours (id, titre)
+inscription (etudiant_id, cours_id)
+[/CODE]
+<p>La relation N:N nécessite une <strong>table d'association</strong> contenant les deux clés étrangères.</p>
+
+<h2>Schéma d'une base relationnelle</h2>
+<p>On représente souvent une base sous forme de schéma :</p>
+[CODE]
+client (id, nom, prénom, email)
+   │
+   │ 1:N
+   ▼
+commande (id, date, total, client_id)
+   │
+   │ N:N
+   ▼
+produit (id, nom, prix)
+   │
+   └─── via ────► contient (commande_id, produit_id, quantite)
+[/CODE]
+
+<h2>Le rôle de l'utilisateur</h2>
+<p>Un SGBD relationnel propose trois niveaux d'utilisateurs :</p>
+<ul>
+  <li><strong>L'administrateur (DBA)</strong> — crée la base, gère les droits, optimise les performances.</li>
+  <li><strong>Le développeur</strong> — écrit les requêtes SQL pour l'application.</li>
+  <li><strong>L'utilisateur final</strong> — utilise l'application, sans jamais écrire de SQL.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une école, identifiez les relations entre les tables <code>etudiant</code>, <code>professeur</code>, <code>cours</code>. Précisez si chaque relation est 1:1, 1:N ou N:N.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Étudiant ↔ Cours</strong> : N:N (un étudiant suit plusieurs cours, un cours a plusieurs étudiants) → table d'association <code>inscription</code>.</li>
+    <li><strong>Professeur ↔ Cours</strong> : 1:N (un professeur enseigne plusieurs cours, un cours a un seul professeur) → clé étrangère <code>professeur_id</code> dans <code>cours</code>.</li>
+    <li><strong>Étudiant ↔ Professeur</strong> : pas de relation directe, ils passent par le cours.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — TYPES DE DONNÉES
+       ============================================================ */
+    {
+      title: "Types de données",
+      content: `
+<h2>Pourquoi choisir le bon type ?</h2>
+<p>Chaque colonne a un <strong>type de données</strong> qui définit ce qu'elle peut contenir. Bien choisir son type permet :</p>
+<ul>
+  <li><strong>D'économiser de l'espace</strong> : un entier prend 4 octets, un texte long en prend beaucoup plus.</li>
+  <li><strong>D'accélérer les requêtes</strong> : comparer deux entiers est plus rapide que comparer deux textes.</li>
+  <li><strong>De garantir la cohérence</strong> : une date ne peut pas contenir « bonjour ».</li>
+  <li><strong>D'éviter les erreurs d'arrondi</strong> : un prix en <code>DECIMAL</code> ne perd pas de centimes.</li>
+</ul>
+
+<h2>Les types numériques</h2>
+<div class="schema">
+  <div class="schema-head">Nombres entiers</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">TINYINT</span></td><td class="schema-label">1 octet · −128 à 127</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">SMALLINT</span></td><td class="schema-label">2 octets · −32 768 à 32 767</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">INT</span></td><td class="schema-label">4 octets · ±2 milliards</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">BIGINT</span></td><td class="schema-label">8 octets · ±9 × 10¹⁸</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Pour un compteur d'âge ou un stock, <code>INT</code> suffit. Pour un identifiant de milliards de lignes, <code>BIGINT</code>. Pour un booléen (0/1), <code>TINYINT(1)</code>.</p>
+
+<div class="schema">
+  <div class="schema-head">Nombres décimaux</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DECIMAL(p,s)</span></td><td class="schema-label">Exact · p chiffres dont s décimales</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">FLOAT</span></td><td class="schema-label">Approximatif · 4 octets</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DOUBLE</span></td><td class="schema-label">Approximatif · 8 octets</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Règle d'or</strong> : pour l'argent, <strong>toujours</strong> <code>DECIMAL</code>. Les types flottants introduisent des erreurs d'arrondi : <code>0.1 + 0.2</code> ne donne pas exactement <code>0.3</code>.</p>
+
+[CODE]
+prix  DECIMAL(10, 2)   -- jusqu'à 99 999 999,99
+note  DECIMAL(4, 2)    -- jusqu'à 99,99
+taux  DECIMAL(5, 4)    -- jusqu'à 9,9999
+[/CODE]
+
+<h2>Les types texte</h2>
+<div class="schema">
+  <div class="schema-head">Chaînes de caractères</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">CHAR(n)</span></td><td class="schema-label">Longueur fixe, complété par espaces</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">VARCHAR(n)</span></td><td class="schema-label">Longueur variable, jusqu'à n</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TEXT</span></td><td class="schema-label">Texte long · jusqu'à 65 535 car.</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MEDIUMTEXT</span></td><td class="schema-label">Texte très long · 16 millions</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">LONGTEXT</span></td><td class="schema-label">Texte gigantesque · 4 milliards</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li><strong>CHAR(n)</strong> : uniquement pour les longueurs <strong>fixes</strong> (code postal, code pays, initiales).</li>
+  <li><strong>VARCHAR(n)</strong> : pour tout le reste (noms, titres, emails, URL).</li>
+  <li><strong>TEXT</strong> : pour les contenus longs (articles, descriptions, commentaires).</li>
+</ul>
+
+[CODE]
+code_postal  CHAR(5)
+pays         CHAR(2)
+nom          VARCHAR(100)
+email        VARCHAR(190)
+description  TEXT
+[/CODE]
+
+<p><strong>Pourquoi VARCHAR(190) pour les emails ?</strong> Avec l'encodage <code>utf8mb4</code> (4 octets par caractère), une colonne <code>VARCHAR(255)</code> dépasse la limite d'index de MySQL (767 octets). 190 × 4 = 760, ce qui rentre. C'est une pratique courante.</p>
+
+<h2>Les types date et heure</h2>
+<div class="schema">
+  <div class="schema-head">Dates</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DATE</span></td><td class="schema-label">'2024-05-12'</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DATETIME</span></td><td class="schema-label">'2024-05-12 14:30:00'</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TIMESTAMP</span></td><td class="schema-label">Comme DATETIME, mais en UTC</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TIME</span></td><td class="schema-label">'14:30:00'</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">YEAR</span></td><td class="schema-label">'2024'</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>DATETIME vs TIMESTAMP</strong> : <code>DATETIME</code> stocke la date telle quelle (utile pour une date de naissance). <code>TIMESTAMP</code> la stocke en UTC et la convertit selon le fuseau horaire du serveur (utile pour <code>created_at</code>, <code>updated_at</code>).</p>
+
+<h2>Les types booléens</h2>
+<p>MySQL n'a pas de type <code>BOOL</code> natif : on utilise <code>TINYINT(1)</code> avec 0 et 1. Le mot-clé <code>BOOLEAN</code> est accepté et converti automatiquement.</p>
+[CODE]
+actif     TINYINT(1) NOT NULL DEFAULT 1
+publie    BOOLEAN    NOT NULL DEFAULT FALSE
+[/CODE]
+
+<h2>Les types énumérés</h2>
+<p>Un <code>ENUM</code> restreint les valeurs à une liste fixe :</p>
+[CODE]
+statut ENUM('brouillon', 'publié', 'archivé') NOT NULL DEFAULT 'brouillon'
+[/CODE]
+<p>Pratique pour une petite liste fermée (statut, genre, catégorie). À éviter pour une liste qui évolue souvent : ajouter une valeur demande <code>ALTER TABLE</code>.</p>
+
+<h2>Les types binaires et JSON</h2>
+<ul>
+  <li><strong>BLOB</strong> : données binaires (images, fichiers PDF).</li>
+  <li><strong>JSON</strong> : document JSON, interrogeable avec des fonctions SQL dédiées.</li>
+</ul>
+<p>Le type <code>JSON</code> est utile pour des données semi-structurées, mais attention : il ne remplace pas une bonne modélisation relationnelle.</p>
+
+<h2>NULL : la valeur absente</h2>
+<p><code>NULL</code> signifie « pas de valeur connue ». Ce n'est ni 0, ni une chaîne vide. Une colonne <code>NULL</code> n'a pas de valeur du tout.</p>
+[CODE]
+telephone  VARCHAR(20) NULL       -- peut ne pas être renseigné
+email      VARCHAR(190) NOT NULL  -- obligatoire
+[/CODE]
+
+<p>Trois règles avec <code>NULL</code> :</p>
+<ul>
+  <li><code>NULL = NULL</code> renvoie <code>NULL</code> (pas <code>TRUE</code>). On utilise <code>IS NULL</code> pour tester.</li>
+  <li>Les fonctions d'agrégation (<code>SUM</code>, <code>AVG</code>) ignorent les <code>NULL</code>.</li>
+  <li>Un <code>UNIQUE</code> accepte plusieurs <code>NULL</code> (rare, mais c'est le cas par défaut).</li>
+</ul>
+
+<h2>Exemple complet</h2>
+[CODE]
+CREATE TABLE produits (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  reference     CHAR(10)      NOT NULL UNIQUE,
+  nom           VARCHAR(200)  NOT NULL,
+  description   TEXT          NULL,
+  prix          DECIMAL(10,2) NOT NULL CHECK (prix >= 0),
+  stock         SMALLINT      NOT NULL DEFAULT 0,
+  disponible    BOOLEAN       NOT NULL DEFAULT TRUE,
+  date_ajout    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  statut        ENUM('brouillon','publié','archivé') DEFAULT 'brouillon'
+);
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque information, choisissez le type SQL le plus adapté :</p>
+  <ul>
+    <li>Le numéro de téléphone d'un client</li>
+    <li>Le prix d'un article</li>
+    <li>La date de naissance d'une personne</li>
+    <li>Le contenu d'un article de blog</li>
+    <li>Le stock d'un produit</li>
+    <li>Le statut d'une commande (en attente, expédiée, livrée)</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Téléphone : <code>VARCHAR(20)</code> — ce n'est pas un nombre (commence par +, contient des espaces).</li>
+    <li>Prix : <code>DECIMAL(10, 2)</code> — exact, indispensable pour l'argent.</li>
+    <li>Date de naissance : <code>DATE</code> — pas d'heure.</li>
+    <li>Contenu d'article : <code>TEXT</code> — longueur variable non bornée.</li>
+    <li>Stock : <code>INT</code> — un entier suffit.</li>
+    <li>Statut : <code>ENUM('en_attente', 'expediee', 'livree')</code> ou <code>VARCHAR(20)</code>.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — CLÉS ET CONTRAINTES
+       ============================================================ */
+    {
+      title: "Clés et contraintes",
+      content: `
+<h2>Les contraintes d'intégrité</h2>
+<p>Une <strong>contrainte</strong> est une règle imposée aux données par le SGBD. Elle garantit la <strong>cohérence</strong> de la base : même si le code applicatif a un bug, la base refuse les données invalides.</p>
+<p>C'est l'une des grandes forces des bases relationnelles : la <strong>qualité des données</strong> est assurée par la base elle-même.</p>
+
+<h2>1. PRIMARY KEY — clé primaire</h2>
+<p>La <strong>clé primaire</strong> identifie chaque ligne de façon unique. Elle est :</p>
+<ul>
+  <li><strong>Obligatoire</strong> : toute table doit en avoir une (sauf cas particuliers).</li>
+  <li><strong>Unique</strong> : deux lignes ne peuvent pas avoir la même valeur.</li>
+  <li><strong>Non nulle</strong> : <code>NOT NULL</code> implicite.</li>
+  <li><strong>Stable</strong> : on ne la modifie pas (l'id ne change jamais).</li>
+</ul>
+
+[CODE]
+CREATE TABLE etudiants (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL
+);
+[/CODE]
+
+<h3>Clé primaire composite</h3>
+<p>Parfois aucune colonne seule n'est unique. On combine alors plusieurs colonnes :</p>
+[CODE]
+CREATE TABLE inscriptions (
+  etudiant_id INT NOT NULL,
+  cours_id    INT NOT NULL,
+  date_inscription DATE,
+  PRIMARY KEY (etudiant_id, cours_id)
+);
+[/CODE]
+<p>La paire <code>(etudiant_id, cours_id)</code> est unique : un étudiant ne peut s'inscrire qu'une fois au même cours.</p>
+
+<h2>2. NOT NULL</h2>
+<p>La colonne ne peut pas être vide. Utiliser pour les informations indispensables : nom d'un client, prix d'un produit, date d'une commande.</p>
+[CODE]
+nom VARCHAR(100) NOT NULL
+[/CODE]
+
+<h2>3. UNIQUE</h2>
+<p>Les valeurs doivent être différentes. Utile pour les identifiants métier : email, numéro de sécurité sociale, référence produit.</p>
+[CODE]
+email    VARCHAR(190) UNIQUE
+reference CHAR(10)   UNIQUE
+[/CODE]
+
+<p>Différence avec <code>PRIMARY KEY</code> : <code>UNIQUE</code> accepte <code>NULL</code> (plusieurs <code>NULL</code>), <code>PRIMARY KEY</code> non. Une table peut avoir plusieurs <code>UNIQUE</code>, mais une seule <code>PRIMARY KEY</code>.</p>
+
+<h2>4. DEFAULT</h2>
+<p>Valeur utilisée si aucune n'est fournie à l'insertion.</p>
+[CODE]
+stock   INT NOT NULL DEFAULT 0
+actif   BOOLEAN NOT NULL DEFAULT TRUE
+cree_le DATETIME DEFAULT CURRENT_TIMESTAMP
+[/CODE]
+
+<h2>5. CHECK</h2>
+<p>Condition que la valeur doit respecter.</p>
+[CODE]
+prix    DECIMAL(10, 2) NOT NULL CHECK (prix >= 0)
+age     INT CHECK (age BETWEEN 0 AND 150)
+note    DECIMAL(4, 2) CHECK (note >= 0 AND note <= 20)
+[/CODE]
+
+<p>Attention : <code>CHECK</code> n'est pas supporté avant MySQL 8.0 (il était ignoré silencieusement). Dans les versions récentes, il fonctionne.</p>
+
+<h2>6. FOREIGN KEY — clé étrangère</h2>
+<p>La <strong>clé étrangère</strong> relie une table à une autre. Elle pointe vers la clé primaire d'une autre table, ce qui garantit l'<strong>intégrité référentielle</strong> : on ne peut pas référencer une ligne qui n'existe pas.</p>
+
+[CODE]
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  client_id INT NOT NULL,
+  total     DECIMAL(10, 2) NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+[/CODE]
+
+<p>Ici, <code>client_id</code> doit correspondre à un <code>id</code> existant dans la table <code>clients</code>. Si vous essayez d'insérer une commande pour un client 999 qui n'existe pas, la base refuse.</p>
+
+<h2>Les actions référentielles</h2>
+<p>Que se passe-t-il quand on <strong>supprime</strong> ou <strong>modifie</strong> le parent ? Quatre comportements possibles :</p>
+
+<div class="schema">
+  <div class="schema-head">Actions en cas de suppression du parent</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">RESTRICT</span></td><td class="schema-label">Interdit la suppression (défaut)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CASCADE</span></td><td class="schema-label">Supprime aussi les enfants</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">SET NULL</span></td><td class="schema-label">Met la clé étrangère à NULL</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">NO ACTION</span></td><td class="schema-label">Vérifie en fin de requête</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  client_id INT,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+    ON DELETE CASCADE
+);
+[/CODE]
+
+<p>Avec <code>ON DELETE CASCADE</code>, supprimer un client supprime toutes ses commandes. À utiliser avec <strong>précaution</strong> : c'est irréversible.</p>
+<p>Avec <code>ON DELETE SET NULL</code>, les commandes du client supprimé restent en base, mais avec <code>client_id = NULL</code> (il faut que la colonne autorise <code>NULL</code>).</p>
+
+<h2>Exemple complet</h2>
+[CODE]
+CREATE TABLE clients (
+  id     INT AUTO_INCREMENT PRIMARY KEY,
+  nom    VARCHAR(100) NOT NULL,
+  email  VARCHAR(190) NOT NULL UNIQUE
+);
+
+CREATE TABLE commandes (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  date       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  total      DECIMAL(10, 2) NOT NULL CHECK (total >= 0),
+  statut     ENUM('en_attente', 'expediee', 'livree')
+             NOT NULL DEFAULT 'en_attente',
+  client_id  INT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+    ON DELETE RESTRICT
+);
+[/CODE]
+
+<p>Ce schéma garantit :</p>
+<ul>
+  <li>Chaque client a un id unique.</li>
+  <li>L'email est unique (pas deux clients avec le même email).</li>
+  <li>Le total d'une commande n'est jamais négatif.</li>
+  <li>Le statut est toujours l'une des trois valeurs autorisées.</li>
+  <li>On ne peut pas créer une commande pour un client inexistant.</li>
+  <li>On ne peut pas supprimer un client qui a encore des commandes.</li>
+</ul>
+
+<h2>Que se passe-t-il en cas de violation ?</h2>
+<p>Quand une contrainte est violée, le SGBD rejette la requête avec un message d'erreur. Exemple :</p>
+[CODE]
+INSERT INTO commandes (client_id, total)
+VALUES (999, 1000);
+-- ERREUR 1452: Cannot add or update a child row:
+-- a foreign key constraint fails
+[/CODE]
+<p>Le code applicatif doit gérer ces erreurs (message à l'utilisateur, rollback...).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Créez une table <code>articles</code> avec : un id auto-incrémenté, un titre obligatoire, un slug unique, un contenu obligatoire, une date de publication par défaut maintenant, un statut "brouillon" ou "publié" par défaut à "brouillon", et un auteur (clé étrangère vers <code>utilisateurs(id)</code>).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE TABLE articles (
+  id                INT AUTO_INCREMENT PRIMARY KEY,
+  titre             VARCHAR(200) NOT NULL,
+  slug              VARCHAR(200) NOT NULL UNIQUE,
+  contenu           TEXT NOT NULL,
+  date_publication  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  statut            ENUM('brouillon', 'publié')
+                    NOT NULL DEFAULT 'brouillon',
+  auteur_id         INT NOT NULL,
+  FOREIGN KEY (auteur_id) REFERENCES utilisateurs(id)
+);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans la table <code>produits</code>, ajoutez une contrainte qui empêche un prix négatif, et une contrainte qui garantit que le stock ne peut pas être négatif.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE TABLE produits (
+  id     INT AUTO_INCREMENT PRIMARY KEY,
+  nom    VARCHAR(200) NOT NULL,
+  prix   DECIMAL(10, 2) NOT NULL CHECK (prix >= 0),
+  stock  INT NOT NULL DEFAULT 0 CHECK (stock >= 0)
+);
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — RELATIONS ENTRE TABLES
+       ============================================================ */
+    {
+      title: "Relations entre tables",
+      content: `
+<h2>Pourquoi des relations ?</h2>
+<p>Dans une base relationnelle, les données sont <strong>réparties</strong> dans plusieurs tables pour éviter la redondance. Les <strong>relations</strong> permettent de relier ces tables entre elles, et les <strong>jointures</strong> permettent de les réunir à nouveau lors des requêtes.</p>
+
+<h2>Les trois types de relations</h2>
+
+<h3>1. Relation un-à-un (1:1)</h3>
+<p>Une ligne de la table A correspond à <strong>exactement une</strong> ligne de la table B, et inversement.</p>
+[CODE]
+personne (id, nom, prénom)
+passeport (id, numero, date_expiration, personne_id)
+[/CODE]
+<p>La clé étrangère <code>personne_id</code> dans <code>passeport</code> est <code>UNIQUE</code> : un passeport ne peut appartenir qu'à une seule personne.</p>
+[CODE]
+CREATE TABLE passeport (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  numero          VARCHAR(20) NOT NULL UNIQUE,
+  date_expiration DATE NOT NULL,
+  personne_id     INT NOT NULL UNIQUE,
+  FOREIGN KEY (personne_id) REFERENCES personne(id)
+);
+[/CODE]
+<p><strong>Cas d'usage</strong> : informations confidentielles ou volumineuses qu'on sépare de la table principale.</p>
+
+<h3>2. Relation un-à-plusieurs (1:N)</h3>
+<p>Une ligne de A correspond à <strong>plusieurs</strong> lignes de B, mais une ligne de B correspond à <strong>une seule</strong> ligne de A. C'est le cas <strong>le plus courant</strong>.</p>
+[CODE]
+client (id, nom)
+commande (id, date, total, client_id)
+[/CODE]
+<p>Un client a plusieurs commandes ; une commande appartient à un seul client.</p>
+[CODE]
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  date      DATETIME NOT NULL,
+  total     DECIMAL(10, 2) NOT NULL,
+  client_id INT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+[/CODE]
+
+<h3>3. Relation plusieurs-à-plusieurs (N:N)</h3>
+<p>Plusieurs lignes de A correspondent à plusieurs lignes de B, et inversement.</p>
+[CODE]
+etudiant (id, nom)
+cours    (id, titre)
+inscription (etudiant_id, cours_id)
+[/CODE]
+<p>Un étudiant suit plusieurs cours ; un cours accueille plusieurs étudiants.</p>
+<p>Cette relation nécessite une <strong>table d'association</strong> (parfois appelée table de jonction).</p>
+[CODE]
+CREATE TABLE inscriptions (
+  etudiant_id INT NOT NULL,
+  cours_id    INT NOT NULL,
+  date_inscription DATE,
+  PRIMARY KEY (etudiant_id, cours_id),
+  FOREIGN KEY (etudiant_id) REFERENCES etudiants(id),
+  FOREIGN KEY (cours_id)    REFERENCES cours(id)
+);
+[/CODE>
+
+<p>La <strong>clé primaire composite</strong> <code>(etudiant_id, cours_id)</code> empêche un étudiant de s'inscrire deux fois au même cours.</p>
+
+<h2>Exemple complet — panier d'achat</h2>
+<p>Un site de e-commerce a besoin de trois relations :</p>
+[CODE]
+CLIENT (id, nom, email)
+     │
+     │ 1:N
+     ▼
+COMMANDE (id, date, total, client_id)
+     │
+     │ 1:N
+     ▼
+LIGNE_COMMANDE (id, commande_id, produit_id, quantite, prix)
+     │
+     │ N:1
+     ▼
+PRODUIT (id, nom, prix, stock)
+[/CODE]
+
+<p>En SQL :</p>
+[CODE]
+CREATE TABLE clients (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(100) NOT NULL,
+  email VARCHAR(190) UNIQUE
+);
+
+CREATE TABLE produits (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(200) NOT NULL,
+  prix  DECIMAL(10, 2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  date      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  total     DECIMAL(10, 2) NOT NULL,
+  client_id INT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+
+CREATE TABLE lignes_commande (
+  commande_id  INT NOT NULL,
+  produit_id   INT NOT NULL,
+  quantite     INT NOT NULL DEFAULT 1,
+  prix_unitaire DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (commande_id, produit_id),
+  FOREIGN KEY (commande_id) REFERENCES commandes(id)
+    ON DELETE CASCADE,
+  FOREIGN KEY (produit_id)  REFERENCES produits(id)
+);
+[/CODE]
+
+<p>Notez que <code>lignes_commande</code> porte le <code>prix_unitaire</code> : le prix du produit au moment de la commande (il peut changer plus tard, mais la commande garde le prix historique).</p>
+
+<h2>Visualiser les relations</h2>
+<p>On représente souvent un schéma relationnel avec des flèches :</p>
+[CODE]
+clients.id ◄──── commandes.client_id
+commandes.id ◄──── lignes_commande.commande_id
+produits.id ◄──── lignes_commande.produit_id
+[/CODE]
+<p>Chaque flèche part de la clé primaire et pointe vers la clé étrangère qui la référence.</p>
+
+<h2>Quelques erreurs courantes</h2>
+<ul>
+  <li><strong>Oublier la clé étrangère</strong> : la base contient des références vers des lignes inexistantes (orphelins).</li>
+  <li><strong>Utiliser une table d'association pour un 1:N</strong> : au lieu d'une clé étrangère, on crée une table intermédiaire inutile.</li>
+  <li><strong>Mettre une clé étrangère du mauvais côté</strong> dans un 1:N : la table « plusieurs » doit porter la clé étrangère, pas la table « un ».</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un lycée gère des professeurs et des classes. Un professeur enseigne dans plusieurs classes ; une classe a un professeur principal. Quelle est la relation ? Écrivez les tables.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>C'est une relation <strong>1:N</strong> : un professeur enseigne dans plusieurs classes, une classe a un seul professeur principal.</p>
+  [CODE]
+CREATE TABLE professeurs (
+  id  INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE classes (
+  id             INT AUTO_INCREMENT PRIMARY KEY,
+  nom            VARCHAR(50) NOT NULL,
+  professeur_id  INT NOT NULL,
+  FOREIGN KEY (professeur_id) REFERENCES professeurs(id)
+);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un auteur écrit plusieurs livres ; un livre peut avoir plusieurs auteurs (coauteurs). Quelle est la relation ? Écrivez les tables.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>C'est une relation <strong>N:N</strong> : plusieurs auteurs pour plusieurs livres.</p>
+  [CODE]
+CREATE TABLE auteurs (
+  id  INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE livres (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  titre VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE a_ecrit (
+  auteur_id INT NOT NULL,
+  livre_id  INT NOT NULL,
+  PRIMARY KEY (auteur_id, livre_id),
+  FOREIGN KEY (auteur_id) REFERENCES auteurs(id),
+  FOREIGN KEY (livre_id)  REFERENCES livres(id)
+);
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — LANGAGE SQL : DDL
+       ============================================================ */
+    {
+      title: "Le langage SQL — DDL",
+      content: `
+<h2>SQL en bref</h2>
+<p><strong>SQL</strong> (Structured Query Language) est le langage standard pour interroger et manipuler les bases de données relationnelles. Il se divise en plusieurs familles :</p>
+
+<div class="schema">
+  <div class="schema-head">Familles de commandes SQL</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DDL</span></td><td class="schema-label">Définition des structures · CREATE, ALTER, DROP</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DML</span></td><td class="schema-label">Manipulation des données · SELECT, INSERT, UPDATE, DELETE</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DCL</span></td><td class="schema-label">Gestion des droits · GRANT, REVOKE</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TCL</span></td><td class="schema-label">Transactions · COMMIT, ROLLBACK</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>CREATE DATABASE</h2>
+<p>Créer une base de données :</p>
+[CODE]
+CREATE DATABASE bibliotheque
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+[/CODE]
+<p><code>utf8mb4</code> gère tous les caractères Unicode (y compris les emojis). C'est le choix recommandé pour toute nouvelle base.</p>
+
+<p>Sélectionner la base :</p>
+[CODE]
+USE bibliotheque;
+[/CODE]
+
+<h2>CREATE TABLE</h2>
+<p>Créer une table :</p>
+[CODE]
+CREATE TABLE etudiants (
+  id       INT AUTO_INCREMENT PRIMARY KEY,
+  nom      VARCHAR(100) NOT NULL,
+  prénom   VARCHAR(100) NOT NULL,
+  email    VARCHAR(190) UNIQUE,
+  date_naissance DATE
+);
+[/CODE]
+
+<p>Chaque ligne déclare une colonne : son nom, son type, et éventuellement ses contraintes.</p>
+
+<h2>ALTER TABLE</h2>
+<p>Modifier une table existante :</p>
+
+<p><strong>Ajouter une colonne :</strong></p>
+[CODE]
+ALTER TABLE etudiants ADD COLUMN telephone VARCHAR(20);
+[/CODE]
+
+<p><strong>Modifier une colonne :</strong></p>
+[CODE]
+ALTER TABLE etudiants MODIFY COLUMN nom VARCHAR(200) NOT NULL;
+[/CODE]
+
+<p><strong>Renommer une colonne :</strong></p>
+[CODE]
+ALTER TABLE etudiants RENAME COLUMN prenom TO prenom_usuel;
+[/CODE]
+
+<p><strong>Supprimer une colonne :</strong></p>
+[CODE]
+ALTER TABLE etudiants DROP COLUMN telephone;
+[/CODE]
+
+<p><strong>Renommer une table :</strong></p>
+[CODE]
+ALTER TABLE etudiants RENAME TO apprenants;
+[/CODE]
+
+<h2>DROP TABLE</h2>
+<p>Supprimer une table (et toutes ses données) :</p>
+[CODE]
+DROP TABLE etudiants;
+DROP TABLE IF EXISTS etudiants;
+[/CODE]
+<p><code>IF EXISTS</code> évite une erreur si la table n'existe pas. Cette opération est <strong>irréversible</strong>.</p>
+
+<h2>TRUNCATE TABLE</h2>
+<p>Vider une table sans la supprimer :</p>
+[CODE]
+TRUNCATE TABLE etudiants;
+[/CODE]
+<p>Différence avec <code>DELETE FROM etudiants;</code> : <code>TRUNCATE</code> est plus rapide, mais impossible à annuler (pas de rollback) et réinitialise l'auto-incrémentation.</p>
+
+<h2>Les index</h2>
+<p>Un <strong>index</strong> est une structure qui accélère les recherches sur une colonne, au prix d'un peu d'espace disque et d'un léger ralentissement des écritures.</p>
+
+[CODE]
+CREATE INDEX idx_nom ON etudiants(nom);
+CREATE UNIQUE INDEX idx_email ON etudiants(email);
+DROP INDEX idx_nom ON etudiants;
+[/CODE]
+
+<p>Règles pratiques :</p>
+<ul>
+  <li>Un index sur une colonne <strong>souvent recherchée</strong> (WHERE, JOIN, ORDER BY).</li>
+  <li>Un index sur les <strong>clés étrangères</strong> (accélère les jointures).</li>
+  <li>Ne pas indexer toutes les colonnes : chaque index ralentit les INSERT/UPDATE.</li>
+  <li>La clé primaire est <strong>automatiquement indexée</strong>.</li>
+</ul>
+
+<h2>Voir la structure d'une table</h2>
+[CODE]
+DESCRIBE etudiants;
+SHOW COLUMNS FROM etudiants;
+SHOW CREATE TABLE etudiants;
+[/CODE]
+
+<h2>Lister les tables et les bases</h2>
+[CODE]
+SHOW DATABASES;
+SHOW TABLES;
+[/CODE]
+
+<h2>Un script d'installation complet</h2>
+<p>Il est courant d'écrire un fichier SQL qui crée toute la base. Exemple :</p>
+[CODE]
+DROP DATABASE IF EXISTS bibliotheque;
+CREATE DATABASE bibliotheque
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE bibliotheque;
+
+CREATE TABLE livres (
+  id      INT AUTO_INCREMENT PRIMARY KEY,
+  titre   VARCHAR(200) NOT NULL,
+  auteur  VARCHAR(120) NOT NULL,
+  isbn    VARCHAR(13) UNIQUE
+);
+
+CREATE TABLE membres (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(100) NOT NULL,
+  email VARCHAR(190) UNIQUE
+);
+
+CREATE TABLE emprunts (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  livre_id      INT NOT NULL,
+  membre_id     INT NOT NULL,
+  date_emprunt  DATE NOT NULL,
+  date_retour   DATE,
+  FOREIGN KEY (livre_id)  REFERENCES livres(id),
+  FOREIGN KEY (membre_id) REFERENCES membres(id)
+);
+[/CODE]
+
+<p>Ce script est <strong>rejouable</strong> : on peut le lancer plusieurs fois sans erreur (grâce au <code>DROP ... IF EXISTS</code>).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez un script SQL qui crée une base <code>gestion_scolaire</code> avec trois tables : <code>etudiants</code>, <code>cours</code> et <code>inscriptions</code> (relation N:N entre les deux).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE DATABASE gestion_scolaire
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE gestion_scolaire;
+
+CREATE TABLE etudiants (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(100) NOT NULL,
+  email VARCHAR(190) UNIQUE
+);
+
+CREATE TABLE cours (
+  id     INT AUTO_INCREMENT PRIMARY KEY,
+  titre  VARCHAR(200) NOT NULL,
+  heures INT NOT NULL
+);
+
+CREATE TABLE inscriptions (
+  etudiant_id INT NOT NULL,
+  cours_id    INT NOT NULL,
+  date_inscription DATE NOT NULL,
+  PRIMARY KEY (etudiant_id, cours_id),
+  FOREIGN KEY (etudiant_id) REFERENCES etudiants(id),
+  FOREIGN KEY (cours_id)    REFERENCES cours(id)
+);
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — NORMALISATION
+       ============================================================ */
+    {
+      title: "Normalisation",
+      content: `
+<h2>Qu'est-ce que la normalisation ?</h2>
+<p>La <strong>normalisation</strong> est un ensemble de règles pour organiser les données afin d'éviter les redondances et les anomalies. Elle a été introduite par Edgar Codd en même temps que le modèle relationnel.</p>
+
+<h2>Les trois anomalies</h2>
+<p>Une mauvaise conception de base de données crée trois types de problèmes :</p>
+
+<h3>1. Anomalie d'insertion</h3>
+<p>Impossible d'insérer une information sans en insérer une autre.</p>
+[CODE]
+commande (id_commande, client_nom, client_email, produit, prix)
+[/CODE]
+<p>Pour créer un nouveau client, il faut nécessairement lui créer une commande. Impossible d'avoir un client sans commande.</p>
+
+<h3>2. Anomalie de mise à jour</h3>
+<p>Modifier une information oblige à la modifier à plusieurs endroits.</p>
+<p>Si le client change d'email, il faut modifier <strong>toutes</strong> ses commandes. Un oubli crée une incohérence.</p>
+
+<h3>3. Anomalie de suppression</h3>
+<p>Supprimer une ligne fait perdre d'autres informations.</p>
+<p>Si on supprime la dernière commande d'un client, on perd aussi les informations du client (nom, email).</p>
+
+<h2>Les formes normales</h2>
+
+<h3>1NF — Première forme normale</h3>
+<p><strong>Règle</strong> : chaque cellule contient <strong>une seule valeur atomique</strong>. Pas de liste, pas de valeur multiple.</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+ETUDIANT (id, nom, cours_suivis)
+(1, "Awa", "Maths, Français, Anglais")   ← plusieurs valeurs
+[/CODE]
+
+<p><strong>Correction :</strong> créer une table séparée.</p>
+[CODE]
+ETUDIANT (id, nom)
+SUIT (id_etudiant, cours)
+[/CODE]
+
+<h3>2NF — Deuxième forme normale</h3>
+<p><strong>Règle</strong> : la table est en 1NF et <strong>chaque attribut non-clé dépend de toute la clé primaire</strong>, pas seulement d'une partie.</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+INSCRIPTION (id_etudiant, id_cours, nom_etudiant, note)
+            ↑ clé composite
+            nom_etudiant dépend seulement de id_etudiant
+            ↑ dépendance partielle
+[/CODE]
+
+<p><strong>Correction :</strong> séparer les informations qui dépendent d'une partie de la clé.</p>
+[CODE]
+ETUDIANT (id_etudiant, nom_etudiant)
+INSCRIPTION (id_etudiant, id_cours, note)
+[/CODE]
+
+<h3>3NF — Troisième forme normale</h3>
+<p><strong>Règle</strong> : la table est en 2NF et <strong>aucun attribut non-clé ne dépend d'un autre attribut non-clé</strong> (pas de dépendance transitive).</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+COMMANDE (id_commande, id_client, nom_client, email_client)
+                          ↑ dépend de id_client, pas de id_commande
+                          ↑ dépendance transitive
+[/CODE]
+
+<p><strong>Correction :</strong> isoler les informations du client.</p>
+[CODE]
+CLIENT (id_client, nom_client, email_client)
+COMMANDE (id_commande, id_client)
+[/CODE]
+
+<h2>Règle pratique</h2>
+<p>Une question à se poser : <em>« Cette information appartient-elle vraiment à cette table, ou à une autre ? »</em></p>
+<p>Le nom du client n'appartient pas à <code>COMMANDE</code> : il est déjà dans <code>CLIENT</code>. Le recopier viole la 3NF.</p>
+
+<h2>Exemple de normalisation complète</h2>
+<p><strong>Table initiale (non normalisée) :</strong></p>
+[CODE]
+COMMANDE (id, date, client_nom, client_email,
+          produit1, quantite1, prix1,
+          produit2, quantite2, prix2,
+          produit3, quantite3, prix3)
+[/CODE]
+
+<p><strong>Problèmes :</strong></p>
+<ul>
+  <li>Produits en colonnes → viole 1NF (plusieurs valeurs par ligne).</li>
+  <li><code>client_nom, client_email</code> dépendent du client, pas de la commande → viole 3NF.</li>
+  <li>Nombre de produits fixé à 3 → impossible d'en avoir 4 ou 5.</li>
+</ul>
+
+<p><strong>Après normalisation :</strong></p>
+[CODE]
+CLIENT (id_client, nom, email)
+COMMANDE (id_commande, date, id_client)
+LIGNE_COMMANDE (id_commande, id_produit, quantite, prix_unitaire)
+PRODUIT (id_produit, nom, prix_actuel)
+[/CODE]
+
+<p>Chaque information n'existe qu'à un seul endroit. Les anomalies disparaissent.</p>
+
+<h2>Faut-il toujours normaliser ?</h2>
+<p>En théorie, oui. En pratique :</p>
+<ul>
+  <li><strong>OLTP</strong> (applications transactionnelles) : la 3NF est la référence. On normalise.</li>
+  <li><strong>OLAP</strong> (entrepôts de données, analyse) : on <strong>dénormalise</strong> volontairement pour accélérer les lectures (schéma en étoile).</li>
+</ul>
+
+<h2>Résumé</h2>
+<ul>
+  <li><strong>1NF</strong> : une valeur atomique par cellule → jamais de liste dans une colonne.</li>
+  <li><strong>2NF</strong> : chaque attribut dépend de <strong>toute</strong> la clé primaire.</li>
+  <li><strong>3NF</strong> : aucune information recopiée d'une autre table.</li>
+  <li>Un bon MCD produit presque toujours un MLD en 3NF.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Soit la table <code>etudiants(id, nom, cours1, cours2, cours3)</code>. Expliquez ce qui viole la normalisation et proposez une structure normalisée.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Violation 1NF</strong> : les colonnes cours1, cours2, cours3 stockent plusieurs valeurs sur la même ligne.</p>
+  <p><strong>Violation 2NF (si on ajoutait des notes)</strong> : la note dépend du couple (étudiant, cours), pas de l'étudiant seul.</p>
+  <p><strong>Solution normalisée :</strong></p>
+  [CODE]
+etudiants (id, nom)
+cours (id, titre)
+inscriptions (id_etudiant, id_cours, note)
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>La table <code>produits(id, nom, categorie_nom, categorie_description)</code> viole-t-elle une forme normale ? Si oui, laquelle ? Corrigez.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Violation 3NF</strong> : <code>categorie_description</code> dépend de <code>categorie_nom</code>, pas de <code>id</code>. C'est une dépendance transitive.</p>
+  <p><strong>Correction :</strong></p>
+  [CODE]
+categories (id, nom, description)
+produits (id, nom, categorie_id)
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — TRANSACTIONS & ACID
+       ============================================================ */
+    {
+      title: "Transactions et propriétés ACID",
+      content: `
+<h2>Qu'est-ce qu'une transaction ?</h2>
+<p>Une <strong>transaction</strong> est un ensemble d'opérations SQL qui doivent être exécutées <strong>comme un tout</strong> : soit toutes réussissent, soit aucune n'a d'effet. C'est le mécanisme qui garantit la cohérence de la base.</p>
+
+<p>Exemple classique : un virement bancaire. Débiter le compte A et créditer le compte B doivent se faire ensemble. Si l'un échoue, l'autre doit être annulé.</p>
+
+<h2>COMMIT et ROLLBACK</h2>
+[CODE]
+START TRANSACTION;
+
+UPDATE comptes SET solde = solde - 100 WHERE id = 1;
+UPDATE comptes SET solde = solde + 100 WHERE id = 2;
+
+COMMIT;
+[/CODE]
+
+<ul>
+  <li><code>START TRANSACTION</code> : commence une transaction.</li>
+  <li><code>COMMIT</code> : valide toutes les opérations.</li>
+  <li><code>ROLLBACK</code> : annule toutes les opérations depuis le début de la transaction.</li>
+</ul>
+
+<p>Si une erreur survient pendant la transaction, on peut faire un rollback :</p>
+[CODE]
+START TRANSACTION;
+
+UPDATE comptes SET solde = solde - 100 WHERE id = 1;
+-- Erreur : compte 2 introuvable
+UPDATE comptes SET solde = solde + 100 WHERE id = 999;
+
+-- On annule tout
+ROLLBACK;
+[/CODE]
+
+<h2>Les propriétés ACID</h2>
+<p>Toute transaction respecte quatre propriétés appelées <strong>ACID</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Propriétés ACID</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">A</span> — Atomicité</td><td class="schema-label">Tout ou rien</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">C</span> — Cohérence</td><td class="schema-label">Les contraintes sont toujours respectées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">I</span> — Isolation</td><td class="schema-label">Les transactions concurrentes ne se voient pas</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">D</span> — Durabilité</td><td class="schema-label">Une fois validée, la donnée est persistante</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Atomicité</h3>
+<p>Une transaction s'exécute entièrement ou pas du tout. Si une opération échoue, toutes les précédentes sont annulées.</p>
+
+<h3>Cohérence</h3>
+<p>Avant et après la transaction, la base respecte toutes les contraintes (clés, NOT NULL, CHECK...).</p>
+
+<h3>Isolation</h3>
+<p>Deux transactions simultanées ne doivent pas interférer. Le résultat final est comme si elles s'étaient exécutées l'une après l'autre.</p>
+
+<h3>Durabilité</h3>
+<p>Une fois <code>COMMIT</code> effectué, les données sont écrites sur disque. Même en cas de coupure de courant, elles survivent.</p>
+
+<h2>Niveaux d'isolation</h2>
+<p>L'isolation parfaite est coûteuse en performance. On choisit donc un <strong>niveau d'isolation</strong> :</p>
+<ul>
+  <li><strong>READ UNCOMMITTED</strong> : peut lire des données non validées (le plus permissif).</li>
+  <li><strong>READ COMMITTED</strong> : ne lit que des données validées (défaut PostgreSQL).</li>
+  <li><strong>REPEATABLE READ</strong> : les données lues ne changent pas pendant la transaction (défaut MySQL).</li>
+  <li><strong>SERIALIZABLE</strong> : équivalent à une exécution séquentielle (le plus strict).</li>
+</ul>
+
+<h2>Exemple concret — panier d'achat</h2>
+[CODE]
+START TRANSACTION;
+
+-- 1. Vérifier le stock
+SELECT stock FROM produits WHERE id = 42 FOR UPDATE;
+-- résultat : 5
+
+-- 2. Décrémenter le stock
+UPDATE produits SET stock = stock - 1 WHERE id = 42;
+
+-- 3. Créer la commande
+INSERT INTO commandes (client_id, total) VALUES (7, 1500);
+
+-- 4. Créer la ligne
+INSERT INTO lignes_commande (commande_id, produit_id, quantite, prix)
+VALUES (LAST_INSERT_ID(), 42, 1, 1500);
+
+COMMIT;
+[/CODE]
+
+<p>Si l'une des étapes échoue (stock insuffisant, erreur réseau...), le <code>ROLLBACK</code> annule tout. La base reste cohérente.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une transaction qui transfère 5000 FCFA du compte 1 au compte 3. Que faut-il vérifier avant de débiter ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Il faut vérifier que le compte 1 a au moins 5000 FCFA avant de débiter.</p>
+  [CODE]
+START TRANSACTION;
+
+UPDATE comptes
+  SET solde = solde - 5000
+  WHERE id = 1 AND solde >= 5000;
+
+-- Vérifier que la mise à jour a réussi
+-- (si aucune ligne affectée, rollback)
+
+UPDATE comptes
+  SET solde = solde + 5000
+  WHERE id = 3;
+
+COMMIT;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — INDEX ET PERFORMANCE
+       ============================================================ */
+    {
+      title: "Index et performance",
+      content: `
+<h2>Qu'est-ce qu'un index ?</h2>
+<p>Un <strong>index</strong> est une structure de données qui accélère la recherche des lignes dans une table. Sans index, le SGBD doit parcourir toute la table pour trouver une ligne (comme chercher un mot sans sommaire dans un livre).</p>
+
+<h2>Analogie : le sommaire d'un livre</h2>
+<p>Pour trouver le mot « base » dans un livre de 500 pages :</p>
+<ul>
+  <li><strong>Sans sommaire</strong> : parcourir chaque page. C'est un <em>full scan</em>.</li>
+  <li><strong>Avec sommaire</strong> : aller directement à la page. C'est un <em>index lookup</em>.</li>
+</ul>
+<p>Un index fonctionne exactement pareil : il maintient une liste triée des valeurs avec la position de chaque ligne.</p>
+
+<h2>Créer un index</h2>
+[CODE]
+CREATE INDEX idx_nom ON etudiants(nom);
+CREATE UNIQUE INDEX idx_email ON etudiants(email);
+[/CODE]
+
+<p>La clé primaire est <strong>automatiquement indexée</strong>. On n'a pas besoin de créer un index dessus.</p>
+
+<h2>Quand créer un index ?</h2>
+<ul>
+  <li>Colonne <strong>souvent utilisée dans WHERE</strong> : <code>WHERE email = ...</code>.</li>
+  <li>Colonne <strong>souvent utilisée dans JOIN</strong> : <code>JOIN commandes ON client_id = ...</code>.</li>
+  <li>Colonne <strong>souvent utilisée dans ORDER BY</strong> : <code>ORDER BY date DESC</code>.</li>
+  <li>Colonne <strong>souvent utilisée dans GROUP BY</strong>.</li>
+  <li><strong>Clés étrangères</strong> : un index sur la clé étrangère accélère les jointures.</li>
+</ul>
+
+<h2>Quand ne PAS créer d'index ?</h2>
+<ul>
+  <li>Colonnes <strong>rarement recherchées</strong> : l'index ne servirait à rien.</li>
+  <li>Colonnes à <strong>faible cardinalité</strong> (peu de valeurs distinctes) : ex. « sexe » (M/F). L'index est inefficace.</li>
+  <li><strong>Petites tables</strong> : moins de 1000 lignes, l'index n'apporte rien.</li>
+  <li>Colonnes <strong>beaucoup modifiées</strong> : chaque modification met à jour l'index, ce qui ralentit.</li>
+</ul>
+
+<h2>Le coût d'un index</h2>
+<p>Un index n'est pas gratuit :</p>
+<ul>
+  <li><strong>Espace disque</strong> : un index peut représenter 10 à 30 % de la taille de la table.</li>
+  <li><strong>INSERT/UPDATE/DELETE</strong> : chaque écriture met à jour tous les index de la table.</li>
+  <li><strong>Maintenance</strong> : il faut parfois reconstruire l'index (<code>REINDEX</code>).</li>
+</ul>
+<p>Règle : <strong>indexer ce qui est lu, pas ce qui est écrit</strong>. Un site de blog avec beaucoup de lectures profite des index. Un journal de logs en écriture pure n'en a pas besoin.</p>
+
+<h2>EXPLAIN — voir si l'index est utilisé</h2>
+[CODE]
+EXPLAIN SELECT * FROM etudiants WHERE email = 'awa@example.com';
+[/CODE]
+<p>La commande <code>EXPLAIN</code> montre comment le SGBD compte exécuter la requête. Si tu vois « ALL » dans la colonne <code>type</code>, c'est un <strong>full scan</strong> : l'index n'est pas utilisé (ou n'existe pas). Si tu vois « ref » ou « const », l'index est utilisé.</p>
+
+<h2>Les types d'index</h2>
+<ul>
+  <li><strong>B-tree</strong> : l'index par défaut, adapté aux comparaisons (=, &lt;, &gt;, BETWEEN).</li>
+  <li><strong>Hash</strong> : pour les égalités uniquement, très rapide sur les grands volumes.</li>
+  <li><strong>Full-text</strong> : pour la recherche dans du texte (LIKE, MATCH AGAINST).</li>
+  <li><strong>Composite</strong> : sur plusieurs colonnes (<code>CREATE INDEX idx ON t(a, b)</code>).</li>
+</ul>
+
+<h2>Les index composites</h2>
+[CODE]
+CREATE INDEX idx_client_date ON commandes(client_id, date);
+[/CODE]
+<p>Cet index accélère les requêtes qui filtrent sur <code>client_id</code> <strong>et/ou</strong> <code>date</code>. L'ordre des colonnes compte : <code>(client_id, date)</code> accélère <code>WHERE client_id = ? AND date > ?</code>, mais pas <code>WHERE date > ?</code> seul.</p>
+
+<h2>Exemple : accélérer une recherche</h2>
+[CODE]
+-- Table de 1 million de lignes
+-- Requête sans index : 800 ms
+SELECT * FROM commandes WHERE client_id = 42;
+
+-- Ajout d'un index
+CREATE INDEX idx_client ON commandes(client_id);
+
+-- Même requête avec index : 2 ms
+SELECT * FROM commandes WHERE client_id = 42;
+[/CODE]
+<p>Un facteur de 400× sur une simple requête ! C'est pour cela que les index sont cruciaux.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une table <code>commandes</code> contient 500 000 lignes. Les requêtes fréquentes sont : (1) <code>WHERE client_id = ?</code>, (2) <code>ORDER BY date DESC</code>, (3) <code>WHERE statut = 'en_attente'</code> (statut a 3 valeurs : en_attente, expediee, livree). Quels index créer ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Index sur client_id</strong> : oui, très utile pour les jointures et recherches par client.</li>
+    <li><strong>Index sur date</strong> : oui, pour accélérer ORDER BY date et les filtres par période.</li>
+    <li><strong>Index sur statut</strong> : non, car faible cardinalité (3 valeurs). Un index ne fait pas de différence significative, et il ralentit les écritures.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — INTRODUCTION AU NOSQL
+       ============================================================ */
+    {
+      title: "Introduction au NoSQL",
+      content: `
+<h2>Qu'est-ce que NoSQL ?</h2>
+<p><strong>NoSQL</strong> signifie « <em>Not Only SQL</em> » (pas seulement SQL). C'est une famille de bases de données qui ne suivent pas le modèle relationnel classique. Elles sont apparues dans les années 2000 pour répondre à des besoins que les bases relationnelles géraient mal.</p>
+
+<h2>Pourquoi NoSQL ?</h2>
+<p>Les bases relationnelles ont des limites sur certains cas :</p>
+<ul>
+  <li><strong>Volume</strong> : plusieurs milliards de lignes. Le relationnel devient lent.</li>
+  <li><strong>Schéma rigide</strong> : ajouter une colonne sur 100 millions de lignes est coûteux.</li>
+  <li><strong>Distribution</strong> : répartir une base relationnelle sur plusieurs serveurs est complexe.</li>
+  <li><strong>Diversité</strong> : stocker des documents, des images, des graphes dans un même système.</li>
+</ul>
+<p>NoSQL répond à ces besoins en sacrifiant une partie de la rigueur (schéma fixe, transactions ACID complètes) au profit de la flexibilité et du passage à l'échelle.</p>
+
+<h2>Les grandes familles NoSQL</h2>
+
+<h3>1. Documentaires (ex. MongoDB)</h3>
+<p>Stockent des documents JSON/BSON. Chaque document peut avoir une structure différente des autres.</p>
+[CODE]
+{
+  "_id": "abc123",
+  "nom": "Awa",
+  "email": "awa@example.com",
+  "commandes": [
+    { "produit": "Cahier", "prix": 1500, "date": "2024-05-12" },
+    { "produit": "Stylo", "prix": 500, "date": "2024-05-15" }
+  ]
+}
+[/CODE]
+<p>Pratique pour les données imbriquées (un client avec ses commandes).</p>
+
+<h3>2. Clé-valeur (ex. Redis)</h3>
+<p>Stockent des associations clé → valeur. Très rapides (tout en mémoire), utilisées pour le cache, les sessions, les compteurs.</p>
+[CODE]
+SET session:abc123 "utilisateur=Awa"
+GET session:abc123
+→ "utilisateur=Awa"
+[/CODE]
+
+<h3>3. Colonnaires (ex. Cassandra)</h3>
+<p>Stockent les données par colonne plutôt que par ligne. Optimisées pour les très grands volumes en lecture.</p>
+<p>Utilisées par Facebook, Netflix pour stocker les historiques.</p>
+
+<h3>4. Graphe (ex. Neo4j)</h3>
+<p>Stockent des nœuds et des relations. Adaptées aux réseaux sociaux, aux systèmes de recommandation, aux graphes de connaissances.</p>
+[CODE]
+(Awa) ---[AMIE_DE]---> (Kofi)
+(Awa) ---[A_ACHETE]--> (Livre)
+(Kofi) ---[HABITE_A]--> (Abidjan)
+[/CODE]
+
+<h2>Comparaison avec le relationnel</h2>
+<div class="schema">
+  <div class="schema-head">Relationnel vs NoSQL</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Schéma fixe</td><td class="schema-label">Relationnel · schéma flexible en NoSQL</td></tr>
+      <tr><td class="schema-code">Transactions ACID</td><td class="schema-label">Complètes en relationnel · variables en NoSQL</td></tr>
+      <tr><td class="schema-code">Passage à l'échelle</td><td class="schema-label">Vertical (serveur plus puissant) · horizontal (plus de serveurs)</td></tr>
+      <tr><td class="schema-code">Requêtes</td><td class="schema-label">SQL standardisé · langage spécifique à chaque produit</td></tr>
+      <tr><td class="schema-code">Cohérence</td><td class="schema-label">Forte en relationnel · éventuelle en NoSQL</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Quand utiliser NoSQL ?</h2>
+<ul>
+  <li><strong>Volume très important</strong> : milliards de lignes, big data.</li>
+  <li><strong>Données semi-structurées</strong> : documents JSON, logs, données évolutives.</li>
+  <li><strong>Cache / sessions</strong> : Redis pour les sessions utilisateur.</li>
+  <li><strong>Graphes</strong> : réseaux sociaux, recommandations.</li>
+  <li><strong>Applications temps réel</strong> : chat, jeux en ligne.</li>
+</ul>
+
+<h2>Quand rester sur le relationnel ?</h2>
+<ul>
+  <li><strong>Applications métier classiques</strong> : gestion commerciale, comptabilité, banque.</li>
+  <li><strong>Besoins de transactions ACID fortes</strong> : paiement, virement, réservation.</li>
+  <li><strong>Données structurées avec beaucoup de relations</strong>.</li>
+  <li><strong>Reporting et analyse</strong>.</li>
+</ul>
+<p>Dans 90 % des cas, une base relationnelle reste le bon choix. NoSQL est complémentaire, pas un remplacement.</p>
+
+<h2>Et SQL dans tout ça ?</h2>
+<p>Certaines bases NoSQL proposent aujourd'hui un langage proche de SQL (MongoDB avec <em>MQL</em>, Cassandra avec <em>CQL</em>). D'autres bases « <strong>NewSQL</strong> » combinent le meilleur des deux mondes : modèle relationnel + scalabilité horizontale (ex. CockroachDB, Google Spanner).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque cas, choisissez la meilleure famille de base de données (relationnelle, documentaire, clé-valeur, graphe) et justifiez :</p>
+  <ul>
+    <li>Une banque qui gère 10 000 comptes et 500 transactions par jour.</li>
+    <li>Un réseau social avec 100 millions d'utilisateurs et leurs amitiés.</li>
+    <li>Un site de e-commerce qui stocke les sessions utilisateur pendant 30 minutes.</li>
+    <li>Une application qui gère un catalogue de produits aux attributs très variables (électronique, vêtements, livres...).</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Banque</strong> : relationnel (PostgreSQL, MySQL). Volume modeste, besoins ACID forts, cohérence critique.</li>
+    <li><strong>Réseau social — amitiés</strong> : graphe (Neo4j). Les requêtes « amis d'amis » sont naturelles en graphe.</li>
+    <li><strong>Sessions utilisateur</strong> : clé-valeur (Redis). Rapide, en mémoire, expire automatiquement.</li>
+    <li><strong>Catalogue à attributs variables</strong> : documentaire (MongoDB). Chaque produit a sa propre structure (une montre n'a pas les mêmes attributs qu'un livre).</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 11 — BONNES PRATIQUES
+       ============================================================ */
+    {
+      title: "Bonnes pratiques de modélisation",
+      content: `
+<h2>Les règles d'or</h2>
+
+<h3>1. Nommer clairement</h3>
+<ul>
+  <li>Tables au <strong>pluriel ou singulier</strong>, mais cohérent : <code>client</code> ou <code>clients</code>, pas les deux.</li>
+  <li>Colonnes en <strong>snake_case</strong> : <code>date_creation</code>, <code>nom_client</code>.</li>
+  <li>Éviter les <strong>mots réservés</strong> SQL : <code>order</code>, <code>select</code>, <code>table</code>. Renommer ou entourer de backticks.</li>
+  <li>Éviter les <strong>abbréviations obscures</strong> : <code>utilisateur</code> plutôt que <code>usr</code>.</li>
+</ul>
+
+<h3>2. Toujours une clé primaire</h3>
+<p>Chaque table doit avoir une clé primaire. Choisir un <strong>id auto-incrémenté</strong> plutôt qu'une clé métier (email, numéro de sécu), qui peut changer.</p>
+
+<h3>3. Respecter les contraintes</h3>
+<p>Utiliser <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>FOREIGN KEY</code> systématiquement. La base est le dernier rempart contre les données invalides.</p>
+
+<h3>4. Ne pas dupliquer les données</h3>
+<p>Une information n'existe qu'à un seul endroit. Le nom du client est dans <code>clients</code>, pas dans <code>commandes</code>.</p>
+
+<h3>5. Penser aux index</h3>
+<p>Indexer les colonnes souvent recherchées, mais pas toutes. Un index coûte de l'espace et du temps d'écriture.</p>
+
+<h3>6. Documenter</h3>
+<p>Ajouter des commentaires dans le schéma et dans le code SQL.</p>
+[CODE]
+-- Table des commandes clients
+-- Une commande appartient à un seul client
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  date      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  total     DECIMAL(10, 2) NOT NULL CHECK (total >= 0),
+  client_id INT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+[/CODE]
+
+<h2>Anti-patterns à éviter</h2>
+
+<h3>1. Tout mettre dans une seule table</h3>
+<p>Une seule table « universelle » avec beaucoup de colonnes NULL. Difficile à maintenir, lente, incohérente.</p>
+
+<h3>2. Utiliser des chaînes pour tout</h3>
+<p>Stocker un prix dans un <code>VARCHAR</code> empêche les calculs et les comparaisons correctes. Choisir le bon type.</p>
+
+<h3>3. Ne pas avoir de clé étrangère</h3>
+<p>« Je gère les relations dans mon code ». Mauvaise idée : sans clé étrangère, la base contient des orphelins et des incohérences.</p>
+
+<h3>4. Stocker des listes dans une colonne</h3>
+<p><code>tags = "rouge, bleu, vert"</code> viole la 1NF. Difficile de rechercher, trier, compter.</p>
+
+<h3>5. Utiliser NULL partout</h3>
+<p>Trop de NULL rend les requêtes imprévisibles et la modélisation confuse. Si une colonne est toujours NULL, elle n'a rien à faire là.</p>
+
+<h2>Checklist avant de livrer une base</h2>
+<ol>
+  <li>Toutes les tables ont une clé primaire.</li>
+  <li>Toutes les clés étrangères sont déclarées.</li>
+  <li>Les colonnes ont le bon type (pas de VARCHAR(255) par défaut).</li>
+  <li>Les contraintes NOT NULL, UNIQUE, CHECK sont posées.</li>
+  <li>Les index existent sur les colonnes de recherche.</li>
+  <li>Aucune donnée n'est dupliquée entre tables.</li>
+  <li>Les noms sont cohérents et compréhensibles.</li>
+  <li>Les scripts de création sont rejouables (<code>DROP IF EXISTS</code>).</li>
+  <li>Les transactions sont utilisées pour les opérations multi-étapes.</li>
+  <li>Les données sensibles (mots de passe, cartes) sont chiffrées.</li>
+</ol>
+
+<h2>Sécurité — les bases</h2>
+<ul>
+  <li><strong>Jamais de mot de passe en clair</strong> : utiliser <code>password_hash()</code> ou équivalent.</li>
+  <li><strong>Pas de compte administrateur pour l'application</strong> : créer un utilisateur avec les droits minimaux.</li>
+  <li><strong>Requêtes préparées</strong> : se protéger contre les injections SQL.</li>
+  <li><strong>Sauvegardes régulières</strong> : au moins une par jour.</li>
+  <li><strong>Chiffrer les données sensibles</strong> : numéros de carte, données médicales.</li>
+</ul>
+
+<h2>Conclusion du cours</h2>
+<p>Vous connaissez maintenant les fondements d'une base de données relationnelle :</p>
+<ul>
+  <li>Le <strong>modèle relationnel</strong> : tables, lignes, colonnes.</li>
+  <li>Les <strong>types de données</strong> : entiers, décimaux, chaînes, dates.</li>
+  <li>Les <strong>clés et contraintes</strong> : PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK.</li>
+  <li>Les <strong>relations</strong> : 1:1, 1:N, N:N.</li>
+  <li>Le <strong>DDL</strong> : CREATE, ALTER, DROP.</li>
+  <li>La <strong>normalisation</strong> : 1NF, 2NF, 3NF.</li>
+  <li>Les <strong>transactions</strong> et les propriétés ACID.</li>
+  <li>Les <strong>index</strong> et la performance.</li>
+  <li>Une introduction au <strong>NoSQL</strong>.</li>
+</ul>
+<p>La suite logique : le cours <strong>SQL</strong> pour maîtriser les requêtes (SELECT, INSERT, UPDATE, DELETE, jointures, agrégats), et le cours <strong>MERISE</strong> pour concevoir des bases à partir de zéro.</p>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("bd");
+  render();
+});
+</script>
+</body>
+</html>

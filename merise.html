@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERISE — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+    <h4>Cours</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "MERISE",
+  description: "La méthode française de modélisation des systèmes d'information : dictionnaire de données, règles de gestion, MCD, MCT, MLD, MPD et normalisation.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à MERISE",
+      content: `
+<h2>Qu'est-ce que MERISE ?</h2>
+<p><strong>MERISE</strong> (Méthode d'Étude et de Réalisation Informatique pour les Systèmes d'Entreprise) est une méthode française d'analyse et de conception des systèmes d'information. Développée dans les années 1970, elle reste très enseignée en Afrique francophone.</p>
+<p>MERISE n'est pas un langage : c'est une <strong>démarche</strong>. Elle propose des modèles pour représenter un système avant de le construire, afin d'éviter les erreurs coûteuses.</p>
+
+<h2>Les deux volets de MERISE</h2>
+<p>Un système d'information a deux dimensions complémentaires :</p>
+<ul>
+  <li><strong>Les données</strong> — ce que le système stocke (clients, produits, commandes...).</li>
+  <li><strong>Les traitements</strong> — ce que le système fait (enregistrer une commande, calculer une facture...).</li>
+</ul>
+<p>MERISE modélise chacun de ces volets à trois niveaux.</p>
+
+<h2>Les trois niveaux</h2>
+<ol>
+  <li><strong>Conceptuel</strong> — le monde des idées. Indépendant de toute technique. Modèles : <strong>MCD</strong> et <strong>MCT</strong>.</li>
+  <li><strong>Logique</strong> — la représentation en tables ou en flux organisés. Modèles : <strong>MLD</strong> et <strong>MLT</strong>.</li>
+  <li><strong>Physique</strong> — la traduction pour un SGBD précis (MySQL, PostgreSQL...). Modèles : <strong>MPD</strong> et <strong>MOT</strong>.</li>
+</ol>
+
+<div class="schema">
+  <div class="schema-head">Les 6 modèles MERISE</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">MCD</span> — Modèle Conceptuel de Données</td><td class="schema-label">Niveau conceptuel · données</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MCT</span> — Modèle Conceptuel de Traitement</td><td class="schema-label">Niveau conceptuel · traitements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MLD</span> — Modèle Logique de Données</td><td class="schema-label">Niveau logique · données</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MLT</span> — Modèle Logique de Traitement</td><td class="schema-label">Niveau logique · traitements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MPD</span> — Modèle Physique de Données</td><td class="schema-label">Niveau physique · données</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MOT</span> — Modèle Organisationnel de Traitement</td><td class="schema-label">Niveau physique · traitements</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La démarche complète</h2>
+<p>Dans la pratique, on enchaîne les étapes dans cet ordre :</p>
+<ol>
+  <li><strong>Recueillir les besoins</strong> — entretiens avec les utilisateurs, documents existants.</li>
+  <li><strong>Rédiger le dictionnaire de données</strong> — la liste des informations à stocker.</li>
+  <li><strong>Rédiger les règles de gestion</strong> — les règles métier qui régissent les données.</li>
+  <li><strong>Construire le MCD</strong> — les entités, associations, cardinalités.</li>
+  <li><strong>Construire le MCT</strong> — les événements et les opérations.</li>
+  <li><strong>Passer au MLD</strong> — traduire le MCD en tables.</li>
+  <li><strong>Passer au MPD</strong> — traduire le MLD en SQL pour un SGBD.</li>
+</ol>
+
+<h2>Pourquoi utiliser MERISE ?</h2>
+<ul>
+  <li><strong>Structurer la réflexion</strong> : on modélise avant de coder.</li>
+  <li><strong>Communiquer</strong> : un schéma se lit facilement, même par un non-technicien.</li>
+  <li><strong>Éviter les erreurs</strong> : les problèmes de conception se voient sur le papier, pas en production.</li>
+  <li><strong>Documenter</strong> : le schéma devient une référence pour toute l'équipe.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un lycée veut gérer ses étudiants, ses professeurs et ses cours. Quelles sont les <strong>données</strong> à stocker (dictionnaire) et quels sont les <strong>traitements</strong> à effectuer ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Données</strong> : étudiants (id, nom, prénom, date de naissance), professeurs (id, nom, matière), cours (id, titre, volume horaire), inscriptions (étudiant + cours).</p>
+  <p><strong>Traitements</strong> : inscrire un étudiant à un cours, saisir une note, calculer la moyenne d'un étudiant, éditer un bulletin.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — DICTIONNAIRE & RÈGLES DE GESTION
+       ============================================================ */
+    {
+      title: "Dictionnaire de données et règles de gestion",
+      content: `
+<h2>Le dictionnaire de données</h2>
+<p>Le <strong>dictionnaire de données</strong> est la <strong>liste exhaustive</strong> de toutes les informations que le système doit stocker. C'est le point de départ de toute modélisation. On y recense chaque propriété avec son nom, son type, sa taille et une description.</p>
+
+<h2>Exemple : bibliothèque</h2>
+<div class="schema">
+  <div class="schema-head">Dictionnaire de données — bibliothèque</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">id_livre</td><td class="schema-label">Entier · identifiant du livre</td></tr>
+      <tr><td class="schema-code">titre_livre</td><td class="schema-label">Chaîne (200) · titre du livre</td></tr>
+      <tr><td class="schema-code">auteur_livre</td><td class="schema-label">Chaîne (100) · nom de l'auteur</td></tr>
+      <tr><td class="schema-code">isbn_livre</td><td class="schema-label">Chaîne (13) · numéro ISBN</td></tr>
+      <tr><td class="schema-code">id_membre</td><td class="schema-label">Entier · identifiant du membre</td></tr>
+      <tr><td class="schema-code">nom_membre</td><td class="schema-label">Chaîne (100) · nom du membre</td></tr>
+      <tr><td class="schema-code">email_membre</td><td class="schema-label">Chaîne (190) · email du membre</td></tr>
+      <tr><td class="schema-code">date_emprunt</td><td class="schema-label">Date · date de l'emprunt</td></tr>
+      <tr><td class="schema-code">date_retour</td><td class="schema-label">Date · date de retour prévue</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le dictionnaire ne contient <strong>que des propriétés élémentaires</strong> : on ne met pas « adresse complète », mais « rue », « ville », « code postal ».</p>
+
+<h2>Les règles de gestion</h2>
+<p>Les <strong>règles de gestion</strong> (RG) sont les règles métier qui régissent les données. Elles s'expriment en français, sous forme de phrases numérotées. Elles serviront à déterminer les cardinalités.</p>
+
+<p>Exemple pour une bibliothèque :</p>
+<ul>
+  <li><strong>RG1</strong> — Un membre peut emprunter plusieurs livres.</li>
+  <li><strong>RG2</strong> — Un livre peut être emprunté par plusieurs membres, mais pas en même temps.</li>
+  <li><strong>RG3</strong> — Un emprunt concerne exactement un livre et exactement un membre.</li>
+  <li><strong>RG4</strong> — Un membre ne peut pas emprunter plus de 5 livres simultanément.</li>
+  <li><strong>RG5</strong> — Un emprunt a une date de début et une date de retour prévue.</li>
+</ul>
+
+<h2>À quoi servent les règles de gestion ?</h2>
+<p>Chaque règle se traduit par une <strong>cardinalité</strong> ou une <strong>contrainte</strong> dans le MCD :</p>
+<ul>
+  <li>« Un membre peut emprunter plusieurs livres » → cardinalité <code>(0,n)</code> côté membre.</li>
+  <li>« Un emprunt concerne exactement un livre » → cardinalité <code>(1,1)</code> côté livre.</li>
+  <li>« Pas plus de 5 livres simultanément » → contrainte applicative (vérifiée par le programme).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une pharmacie, rédigez le dictionnaire de données et 4 règles de gestion concernant les médicaments, les clients et les ventes.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Dictionnaire</strong> : id_medicament, nom_medicament, prix_medicament, stock_medicament, id_client, nom_client, telephone_client, date_vente, quantite_vendue.</p>
+  <p><strong>Règles</strong> :</p>
+  <ul>
+    <li>RG1 — Un client peut acheter plusieurs médicaments.</li>
+    <li>RG2 — Une vente concerne exactement un client.</li>
+    <li>RG3 — Une vente porte sur exactement un médicament et une quantité.</li>
+    <li>RG4 — Le stock d'un médicament ne peut pas devenir négatif.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — MCD : ENTITÉS, ATTRIBUTS, IDENTIFIANTS
+       ============================================================ */
+    {
+      title: "Le MCD : entités, attributs, identifiants",
+      content: `
+<h2>Rappel : le MCD</h2>
+<p>Le <strong>Modèle Conceptuel de Données</strong> représente les données du domaine <strong>sans aucune considération technique</strong>. Il est composé de deux éléments de base : les <strong>entités</strong> et les <strong>associations</strong>.</p>
+
+<h2>L'entité</h2>
+<p>Une <strong>entité</strong> est un objet du monde réel que l'on veut décrire. Elle est représentée par un <strong>rectangle</strong> avec son nom en majuscules. Chaque entité regroupe des occurrences (les lignes) qui partagent la même structure.</p>
+
+<p>Exemples d'entités : ÉTUDIANT, CLIENT, LIVRE, COMMANDE, PRODUIT, MÉDECIN, VOITURE...</p>
+
+<h2>Les attributs</h2>
+<p>Un <strong>attribut</strong> (ou propriété) est une information portée par l'entité. Il est <strong>élémentaire</strong> (non décomposable) et <strong>monovalué</strong> (une seule valeur par occurrence).</p>
+
+<p>Exemple : l'entité ÉTUDIANT possède les attributs :</p>
+[CODE]
+ÉTUDIANT
+  id_etudiant
+  nom
+  prénom
+  date_naissance
+  email
+[/CODE]
+
+<h2>Les types d'attributs</h2>
+<ul>
+  <li><strong>Attribut simple</strong> : une seule valeur atomique. Exemple : <code>nom</code>.</li>
+  <li><strong>Attribut composé</strong> : décomposable en plusieurs sous-attributs. Exemple : <code>adresse</code> = (rue, ville, code postal). En MERISE, on préfère <strong>décomposer</strong> en attributs simples.</li>
+  <li><strong>Attribut dérivé</strong> : calculable à partir d'autres attributs. Exemple : <code>âge</code> = calculé depuis <code>date_naissance</code>. On le note entre parenthèses ou avec un astérisque.</li>
+  <li><strong>Attribut multivalué</strong> : plusieurs valeurs pour une occurrence. Exemple : un étudiant a plusieurs numéros de téléphone. En MERISE, on l'évite : il vaut mieux créer une entité séparée.</li>
+</ul>
+
+<h2>L'identifiant</h2>
+<p>Chaque entité doit posséder un <strong>identifiant</strong> : un attribut (ou un ensemble d'attributs) qui identifie chaque occurrence de façon <strong>unique</strong>. C'est la future clé primaire.</p>
+
+<p>On distingue :</p>
+<ul>
+  <li><strong>Identifiant absolu</strong> : existe dans le monde réel (numéro de sécurité sociale, ISBN, matricule).</li>
+  <li><strong>Identifiant relatif</strong> : artificiel, créé pour l'occasion (id auto-incrémenté). Souvent préféré car plus stable.</li>
+  <li><strong>Identifiant simple</strong> : un seul attribut (ex. <code>id_etudiant</code>).</li>
+  <li><strong>Identifiant composite</strong> : plusieurs attributs ensemble (ex. dans INSCRIPTION : <code>id_etudiant + id_cours</code>).</li>
+</ul>
+
+<p>Dans le MCD, l'identifiant se note <strong>souligné</strong> :</p>
+[CODE]
+ÉTUDIANT
+  id_etudiant (souligné)
+  nom
+  prénom
+  email
+[/CODE]
+
+<h2>Exemple complet : une école</h2>
+[CODE]
+ÉTUDIANT
+  id_etudiant (identifiant)
+  nom
+  prénom
+  date_naissance
+
+PROFESSEUR
+  id_professeur (identifiant)
+  nom
+  prénom
+  matière
+
+COURS
+  id_cours (identifiant)
+  titre
+  volume_horaire
+[/CODE]
+
+<p>Trois entités, chacune avec son identifiant et ses attributs. À ce stade, on n'a pas encore relié les entités entre elles — c'est le rôle des associations (chapitre suivant).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une boutique en ligne, listez trois entités et leurs attributs avec leur identifiant.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CLIENT
+  id_client (identifiant)
+  nom
+  prénom
+  email
+
+PRODUIT
+  id_produit (identifiant)
+  nom
+  prix
+  stock
+
+COMMANDE
+  id_commande (identifiant)
+  date_commande
+  total
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — MCD : ASSOCIATIONS ET CARDINALITÉS
+       ============================================================ */
+    {
+      title: "Le MCD : associations et cardinalités",
+      content: `
+<h2>Qu'est-ce qu'une association ?</h2>
+<p>Une <strong>association</strong> relie deux ou plusieurs entités. Elle est représentée par un <strong>ovale</strong> contenant un verbe à l'infinitif (ex. « passer », « suivre », « appartenir »).</p>
+
+<h2>Les types d'associations</h2>
+<ul>
+  <li><strong>Association binaire</strong> : relie 2 entités (le cas le plus fréquent).</li>
+  <li><strong>Association n-aire</strong> : relie 3 entités ou plus (rare, souvent décomposable).</li>
+  <li><strong>Association réflexive</strong> : relie une entité à elle-même (ex. « un employé est le responsable d'autres employés »).</li>
+</ul>
+
+<h2>La cardinalité</h2>
+<p>La <strong>cardinalité</strong> indique combien de fois une occurrence d'une entité participe à l'association. Elle se note <code>min,max</code> à côté de chaque entité reliée. C'est <strong>l'élément clé</strong> du MCD.</p>
+
+<div class="schema">
+  <div class="schema-head">Les 4 cardinalités de base</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">(0,1)</td><td class="schema-label">Zéro ou une fois : facultatif, unique</td></tr>
+      <tr><td class="schema-code">(1,1)</td><td class="schema-label">Exactement une fois : obligatoire, unique</td></tr>
+      <tr><td class="schema-code">(0,n)</td><td class="schema-label">Zéro, une ou plusieurs fois : facultatif, multiple</td></tr>
+      <tr><td class="schema-code">(1,n)</td><td class="schema-label">Une ou plusieurs fois : obligatoire, multiple</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Règle de lecture</strong> : la cardinalité se lit <em>« combien de fois une occurrence de l'entité participe à l'association »</em>. Une même association porte deux cardinalités, une de chaque côté.</p>
+
+<h2>Les trois grandes familles</h2>
+
+<h3>1. Association un-à-un (1:1)</h3>
+<p>Une occurrence de A correspond à <strong>une seule</strong> occurrence de B, et inversement.</p>
+[CODE]
+PERSONNE (0,1) --- <possède> --- (1,1) PASSEPORT
+[/CODE]
+<p>Lecture : une personne possède 0 ou 1 passeport ; un passeport est possédé par exactement 1 personne.</p>
+
+<h3>2. Association un-à-plusieurs (1:N)</h3>
+<p>Une occurrence de A correspond à <strong>plusieurs</strong> occurrences de B, mais une occurrence de B ne correspond qu'à <strong>une seule</strong> A. C'est le cas le plus fréquent.</p>
+[CODE]
+CLIENT (0,n) --- <passe> --- (1,1) COMMANDE
+[/CODE]
+<p>Lecture : un client peut passer 0 ou plusieurs commandes ; une commande est passée par exactement un client.</p>
+
+<h3>3. Association plusieurs-à-plusieurs (N:N)</h3>
+<p>Plusieurs occurrences de A correspondent à plusieurs occurrences de B, et inversement.</p>
+[CODE]
+ÉTUDIANT (0,n) --- <suit> --- (0,n) COURS
+[/CODE]
+<p>Lecture : un étudiant suit 0 ou plusieurs cours ; un cours est suivi par 0 ou plusieurs étudiants.</p>
+
+<h2>Comment déterminer la cardinalité ?</h2>
+<p>On reprend les règles de gestion et on pose la question dans les deux sens :</p>
+<ol>
+  <li>« Combien de B pour un A ? » → cardinalité côté B.</li>
+  <li>« Combien de A pour un B ? » → cardinalité côté A.</li>
+</ol>
+<p>Le « plusieurs » se note <code>n</code>. Le « au moins zéro » ou « au moins un » détermine le minimum.</p>
+
+<h2>Association porteuse d'attributs</h2>
+<p>Une association peut porter des attributs propres, qui n'appartiennent ni à A ni à B.</p>
+[CODE]
+ÉTUDIANT (0,n) --- <suit> --- (0,n) COURS
+                      │
+                  date_inscription
+                  note_finale
+[/CODE]
+<p>Ici, <code>date_inscription</code> et <code>note_finale</code> concernent le couple (étudiant, cours), pas l'étudiant seul ni le cours seul. Ils deviennent des attributs de l'association.</p>
+
+<h2>Association réflexive</h2>
+<p>Une entité peut être reliée à elle-même.</p>
+[CODE]
+EMPLOYE (0,n) --- <encadre> --- (0,1) EMPLOYE
+[/CODE]
+<p>Lecture : un employé encadre 0 ou plusieurs employés ; un employé est encadré par 0 ou 1 employé (son responsable).</p>
+
+<h2>Exemple complet : gestion de commandes</h2>
+[CODE]
+CLIENT (0,n) --- <passe> --- (1,1) COMMANDE
+COMMANDE (0,n) --- <contient> --- (1,n) PRODUIT
+                                │
+                            quantite
+                            prix_unitaire
+[/CODE]
+<ul>
+  <li>Un client passe 0 à plusieurs commandes ; une commande appartient à 1 client.</li>
+  <li>Une commande contient 1 à plusieurs produits ; un produit apparaît dans 0 à plusieurs commandes.</li>
+  <li>Les attributs <code>quantite</code> et <code>prix_unitaire</code> appartiennent à l'association CONTIENT.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un auteur écrit plusieurs livres, mais chaque livre a un seul auteur. Écrivez l'association avec ses cardinalités.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+AUTEUR (0,n) --- <écrit> --- (1,1) LIVRE
+  [/CODE]
+  <p>Un auteur peut écrire 0 ou plusieurs livres ; un livre est écrit par exactement un auteur.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un médecin consulte plusieurs patients, mais chaque patient est suivi par un seul médecin traitant. Écrivez l'association.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+MEDECIN (0,n) --- <suit> --- (1,1) PATIENT
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — MCD AVANCÉ : SPÉCIALISATION, CONTRAINTES
+       ============================================================ */
+    {
+      title: "Le MCD avancé : spécialisation et contraintes",
+      content: `
+<h2>La spécialisation (héritage)</h2>
+<p>Parfois, une entité générale se décline en plusieurs sous-catégories qui partagent ses attributs et en ajoutent d'autres. MERISE utilise la <strong>spécialisation</strong> pour représenter cela.</p>
+
+<p>Exemple : une entité <strong>PERSONNE</strong> peut être spécialisée en <strong>ÉTUDIANT</strong> et <strong>PROFESSEUR</strong>. Tous deux ont un nom et un prénom, mais l'étudiant a une date d'inscription, le professeur a une matière.</p>
+
+<div class="schema">
+  <div class="schema-head">Représentation de la spécialisation</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">PERSONNE</td><td class="schema-label">Entité mère (attributs communs)</td></tr>
+      <tr><td class="schema-code indent-1">↳ ÉTUDIANT</td><td class="schema-label">Hérite de PERSONNE + date_inscription</td></tr>
+      <tr><td class="schema-code indent-1">↳ PROFESSEUR</td><td class="schema-label">Hérite de PERSONNE + matière</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Totalité et partition</h2>
+<p>On précise deux propriétés de la spécialisation :</p>
+<ul>
+  <li><strong>Totalité (T)</strong> : toute occurrence de l'entité mère est dans une sous-entité. Ex. : toute PERSONNE est soit ÉTUDIANT soit PROFESSEUR.</li>
+  <li><strong>Partition (P)</strong> : une occurrence ne peut être que dans une seule sous-entité à la fois. Ex. : une PERSONNE ne peut pas être à la fois ÉTUDIANT et PROFESSEUR.</li>
+</ul>
+<p>On note les codes <code>(T,P)</code>, <code>(T,NP)</code>, <code>(NT,P)</code>, <code>(NT,NP)</code> :</p>
+<ul>
+  <li><strong>T</strong> = total (toutes les occurrences sont concernées) · <strong>NT</strong> = non total.</li>
+  <li><strong>P</strong> = partition (une seule sous-entité) · <strong>NP</strong> = non partition (peut appartenir à plusieurs).</li>
+</ul>
+
+<h2>Les contraintes d'intégrité</h2>
+<p>Une <strong>contrainte d'intégrité</strong> est une règle que les données doivent respecter. Certaines se traduisent directement dans le MCD :</p>
+
+<h3>Contrainte d'exclusion (X)</h3>
+<p>Deux associations sont mutuellement exclusives.</p>
+[CODE]
+ÉTUDIANT (0,n) --- <suis> --- (0,1) COURS
+EMPLOYÉ  (0,n) --- <enseigne> --- (0,1) COURS
+       [X] : une personne ne peut pas être à la fois
+             étudiant et enseignant dans le même cours
+[/CODE]
+
+<h3>Contrainte d'inclusion</h3>
+<p>Si une occurrence participe à une association, elle doit aussi participer à une autre.</p>
+[CODE]
+Si une commande a un paiement, elle doit avoir une ligne de commande.
+[/CODE]
+
+<h3>Contrainte de cardinalité</h3>
+<p>Une borne supplémentaire, ex. : « un client ne peut pas avoir plus de 5 commandes en cours ». Ce type de contrainte est en général vérifié par le programme (applicatif), pas par le schéma.
+
+<h2>Les attributs dérivés</h2>
+<p>Un attribut peut être <strong>calculé</strong> à partir d'autres :</p>
+[CODE]
+COMMANDE
+  id_commande (identifiant)
+  date_commande
+  total*        (dérivé : somme des lignes)
+[/CODE]
+<p>Le total est calculé, pas stocké. En MCD, on le note avec un astérisque pour indiquer qu'il ne fait pas partie des données de base.</p>
+
+<h2>Récapitulatif — vocabulaire du MCD</h2>
+<ul>
+  <li><strong>Entité</strong> : un objet du monde réel (rectangle).</li>
+  <li><strong>Attribut</strong> : une propriété de l'entité (texte dans le rectangle).</li>
+  <li><strong>Identifiant</strong> : attribut unique, souligné.</li>
+  <li><strong>Association</strong> : lien entre entités (ovale).</li>
+  <li><strong>Cardinalité</strong> : 0,1 / 1,1 / 0,n / 1,n.</li>
+  <li><strong>Spécialisation</strong> : héritage (entité mère + sous-entités).</li>
+  <li><strong>Contrainte</strong> : règle supplémentaire (exclusion, inclusion, cardinalité).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Modélisez une spécialisation : une entité <strong>VÉHICULE</strong> peut être une <strong>VOITURE</strong> ou un <strong>CAMION</strong>. Quels attributs sont communs ? Quels attributs sont spécifiques ? Précisez T/P.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Communs</strong> (dans VÉHICULE) : immatriculation, marque, année.</p>
+  <p><strong>VOITURE</strong> : nombre_portes, type_carburant.</p>
+  <p><strong>CAMION</strong> : tonnage_max, nombre_essieux.</p>
+  <p>La spécialisation est <strong>totale</strong> (tout véhicule est soit voiture soit camion) et <strong>partionnée</strong> (un véhicule ne peut pas être les deux) : <code>(T,P)</code>.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — LE MCT
+       ============================================================ */
+    {
+      title: "Le MCT : Modèle Conceptuel de Traitement",
+      content: `
+<h2>Qu'est-ce que le MCT ?</h2>
+<p>Le MCD décrit <strong>ce que le système stocke</strong>. Le <strong>MCT</strong> (Modèle Conceptuel de Traitement) décrit <strong>ce que le système fait</strong> : les événements qui déclenchent des opérations, les conditions à vérifier, les résultats produits.</p>
+<p>Comme le MCD, le MCT est au niveau <strong>conceptuel</strong> : il ne parle ni de langage, ni de serveur, ni de base de données.</p>
+
+<h2>Les 4 éléments du MCT</h2>
+<div class="schema">
+  <div class="schema-head">Composants d'un traitement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Événement</span></td><td class="schema-label">Ce qui déclenche le traitement</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Condition</span></td><td class="schema-label">Ce qui doit être vrai pour exécuter</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Opération</span></td><td class="schema-label">Ce que le système fait</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Résultat</span></td><td class="schema-label">Ce que le système produit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. L'événement</h2>
+<p>Un <strong>événement</strong> est une action qui déclenche un traitement. Il peut être :</p>
+<ul>
+  <li><strong>Externe</strong> : vient de l'utilisateur (clic, saisie, demande).</li>
+  <li><strong>Temporel</strong> : lié au temps (date d'échéance atteinte, minuit, fin de mois).</li>
+</ul>
+
+<p>Exemples : « Un client passe une commande », « La date de retour d'un livre est dépassée », « Un nouvel étudiant s'inscrit ».</p>
+
+<h2>2. La condition (synchronisation)</h2>
+<p>Une <strong>condition</strong> est un test à effectuer <strong>avant</strong> d'exécuter l'opération. Si la condition est fausse, l'opération n'a pas lieu (ou une autre opération se déclenche).</p>
+<p>Exemples : « Le client est connu », « Le livre est disponible », « Le stock est suffisant », « La note est comprise entre 0 et 20 ».</p>
+
+<h2>3. L'opération</h2>
+<p>Une <strong>opération</strong> est l'action réalisée par le système. Elle peut :</p>
+<ul>
+  <li>Créer une occurrence (ajouter une commande, un emprunt...).</li>
+  <li>Modifier une occurrence (mettre à jour le stock, changer un statut...).</li>
+  <li>Supprimer une occurrence (annuler une commande...).</li>
+  <li>Calculer et afficher (éditer une facture, afficher un bulletin...).</li>
+</ul>
+
+<h2>4. Le résultat</h2>
+<p>Le <strong>résultat</strong> est ce qui sort du traitement : un document imprimé, un message affiché, un état de la base modifié.</p>
+
+<h2>Exemple complet — Bibliothèque</h2>
+<p>Règle de gestion : « Un membre peut emprunter un livre s'il est à jour de ses cotisations et si le livre est disponible. »</p>
+
+[CODE]
+Événement    : "Un membre demande à emprunter un livre"
+Condition    : "Membre à jour ET livre disponible"
+Opération    : "Enregistrer l'emprunt"
+Résultat     : "Livre marqué comme emprunté,
+                date de retour calculée (+15 jours)"
+[/CODE]
+
+<p>Si la condition est fausse :</p>
+[CODE]
+Événement    : "Un membre demande à emprunter un livre"
+Condition    : "Membre NON à jour OU livre indisponible"
+Opération    : "Refuser l'emprunt"
+Résultat     : "Message d'erreur : motif du refus"
+[/CODE]
+
+<h2>Exemple complet — Gestion de commande</h2>
+[CODE]
+Événement    : "Un client valide son panier"
+Condition    : "Stock suffisant pour tous les produits"
+Opération    : "Créer une commande + décrémenter les stocks"
+Résultat     : "Commande enregistrée + email de confirmation"
+
+Événement    : "Un client valide son panier"
+Condition    : "Stock insuffisant"
+Opération    : "Aucune création de commande"
+Résultat     : "Message : produit X en rupture"
+[/CODE]
+
+<h2>Les synchronisations</h2>
+<p>Une <strong>synchronisation</strong> est une condition qui déclenche l'opération quand elle est remplie. En MCT, on peut avoir plusieurs événements qui doivent se produire <strong>ensemble</strong> pour déclencher une opération : c'est une synchronisation.</p>
+
+<p>Exemple : « Un paiement est reçu ET la commande existe » → alors l'opération « Valider la commande » se déclenche.</p>
+
+<h2>Chronologie des opérations</h2>
+<p>Un MCT peut aussi préciser l'<strong>ordre</strong> des opérations. Par exemple, dans l'inscription d'un étudiant :</p>
+<ol>
+  <li>Vérifier les informations (condition).</li>
+  <li>Créer l'étudiant en base.</li>
+  <li>Créer l'inscription au cours.</li>
+  <li>Envoyer un email de confirmation.</li>
+</ol>
+
+<h2>À quoi sert le MCT ?</h2>
+<ul>
+  <li>Il <strong>complète le MCD</strong> : ensemble, ils décrivent le système complet.</li>
+  <li>Il permet de <strong>vérifier la cohérence</strong> entre les règles de gestion et les données.</li>
+  <li>Il guide <strong>l'écriture du code</strong> : chaque opération deviendra une fonction.</li>
+  <li>Il facilite la <strong>communication</strong> avec les utilisateurs (ils valident les traitements).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une pharmacie, écrivez le MCT de la vente d'un médicament : identifiez l'événement, la condition, l'opération et le résultat.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Événement  : "Un client achète un médicament"
+Condition  : "Stock du médicament > 0 ET client a assez d'argent"
+Opération  : "Enregistrer la vente + décrémenter le stock"
+Résultat   : "Facture imprimée + stock mis à jour"
+
+Si la condition est fausse :
+Opération  : "Refuser la vente"
+Résultat   : "Message : rupture de stock ou solde insuffisant"
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un hôtel gère ses réservations. Écrivez le MCT de la réservation d'une chambre : événement, condition, opération, résultat.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Événement  : "Un client demande une réservation"
+Condition  : "Chambre disponible à la date demandée"
+Opération  : "Créer la réservation + marquer la chambre occupée"
+Résultat   : "Confirmation envoyée + prix calculé"
+
+Si la condition est fausse :
+Opération  : "Refuser la réservation"
+Résultat   : "Message : aucune chambre disponible"
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — LE MLD
+       ============================================================ */
+    {
+      title: "Le MLD : du MCD aux tables",
+      content: `
+<h2>Qu'est-ce que le MLD ?</h2>
+<p>Le <strong>MLD</strong> (Modèle Logique de Données) traduit le MCD en <strong>tables</strong> prêtes à être implémentées dans un SGBD relationnel. C'est une représentation <strong>technique</strong> mais encore <strong>indépendante du SGBD</strong>.</p>
+
+<h2>Les 5 règles de passage</h2>
+<div class="schema">
+  <div class="schema-head">Règles du passage MCD → MLD</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">R1</span> — Entité → Table</td><td class="schema-label">Chaque entité devient une table avec tous ses attributs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">R2</span> — 1:1 → Clé étrangère</td><td class="schema-label">L'identifiant de l'une devient clé étrangère dans l'autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">R3</span> — 1:N → Clé étrangère</td><td class="schema-label">L'identifiant du côté « 1 » devient clé étrangère du côté « n »</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">R4</span> — N:N → Table d'association</td><td class="schema-label">On crée une nouvelle table qui contient les deux clés étrangères</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">R5</span> — Association porteuse → attributs de la clé</td><td class="schema-label">Ses attributs vont avec la clé étrangère (ou dans la table d'association)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Règle 1 — Entité → Table</h2>
+<p>Chaque entité du MCD devient une table. L'identifiant de l'entité devient la <strong>clé primaire</strong> de la table. Tous les attributs deviennent des colonnes.</p>
+
+[CODE]
+ÉTUDIANT
+  id_etudiant
+  nom
+  prénom
+  email
+
+devient :
+
+ÉTUDIANT (id_etudiant, nom, prénom, email)
+              ↑ clé primaire
+[/CODE]
+
+<h2>Règle 2 — Association 1:1</h2>
+<p>Une association un-à-un donne une clé étrangère dans l'une des deux tables. En pratique, on la met du côté <strong>obligatoire</strong> (celui dont la cardinalité minimale est 1).</p>
+
+<p>MCD :</p>
+[CODE]
+PERSONNE (0,1) --- <possède> --- (1,1) PASSEPORT
+[/CODE]
+
+<p>MLD :</p>
+[CODE]
+PERSONNE (id_personne, nom, prénom)
+PASSEPORT (id_passeport, numéro, date_expiration, id_personne)
+                                                   ↑ clé étrangère
+[/CODE]
+
+<p>La clé étrangère est du côté <strong>PASSEPORT</strong> car sa cardinalité est (1,1) : un passeport doit être rattaché à une personne.</p>
+
+<h2>Règle 3 — Association 1:N</h2>
+<p>L'identifiant du côté « 1 » devient <strong>clé étrangère</strong> dans la table du côté « n ».</p>
+
+<p>MCD :</p>
+[CODE]
+CLIENT (0,n) --- <passe> --- (1,1) COMMANDE
+[/CODE]
+
+<p>MLD :</p>
+[CODE]
+CLIENT (id_client, nom, prénom)
+COMMANDE (id_commande, date, total, id_client)
+                               ↑ clé étrangère
+[/CODE]
+
+<p>Pourquoi du côté COMMANDE ? Parce que la cardinalité de COMMANDE est (1,1) : chaque commande est passée par un seul client. L'id_client dans COMMANDE identifie ce client unique.</p>
+
+<h2>Règle 4 — Association N:N</h2>
+<p>Une association plusieurs-à-plusieurs doit être traduite en une <strong>table d'association</strong> qui contient les clés étrangères des deux entités. La clé primaire est la <strong>paire</strong> des deux clés étrangères.</p>
+
+<p>MCD :</p>
+[CODE]
+ÉTUDIANT (0,n) --- <suit> --- (0,n) COURS
+[/CODE]
+
+<p>MLD :</p>
+[CODE]
+ÉTUDIANT (id_etudiant, nom, prénom)
+COURS (id_cours, titre, volume_horaire)
+SUIT (id_etudiant, id_cours)
+          ↑ clé primaire composite (id_etudiant + id_cours)
+[/CODE]
+
+<p>Si l'association N:N porte des attributs (association porteuse), ils vont dans la table d'association :</p>
+
+[CODE]
+SUIT (id_etudiant, id_cours, date_inscription, note_finale)
+[/CODE]
+
+<h2>Règle 5 — Association réflexive</h2>
+<p>Une association réflexive 1:N donne une clé étrangère <strong>dans la même table</strong>.</p>
+
+<p>MCD :</p>
+[CODE]
+EMPLOYE (0,n) --- <encadre> --- (0,1) EMPLOYE
+[/CODE]
+
+<p>MLD :</p>
+[CODE]
+EMPLOYE (id_employe, nom, prénom, id_responsable)
+                              ↑ clé étrangère vers EMPLOYE.id_employe
+[/CODE]
+
+<h2>Cas de l'héritage (spécialisation)</h2>
+<p>Pour traduire une spécialisation, il y a <strong>trois stratégies</strong> :</p>
+
+<h3>Stratégie 1 — Table par sous-entité (recommandée)</h3>
+<p>Chaque sous-entité devient une table. La clé primaire de la mère est copiée comme clé primaire ET clé étrangère.</p>
+
+[CODE]
+PERSONNE (id_personne, nom, prénom)
+ÉTUDIANT (id_personne, date_inscription)
+            ↑ clé primaire + clé étrangère vers PERSONNE
+PROFESSEUR (id_personne, matière)
+            ↑ clé primaire + clé étrangère vers PERSONNE
+[/CODE]
+
+<h3>Stratégie 2 — Table unique</h3>
+<p>On met tout dans une seule table avec un attribut discriminant.</p>
+
+[CODE]
+PERSONNE (id_personne, nom, prénom, type,
+          date_inscription, matière)
+          type = "étudiant" ou "professeur"
+[/CODE]
+
+<p>Simple mais moins propre : les attributs spécifiques deviennent NULL selon le type.</p>
+
+<h3>Stratégie 3 — Table par sous-entité sans la mère</h3>
+<p>On ne garde que les sous-entités, chacune avec tous les attributs (communs + spécifiques). Utile seulement si la mère n'est jamais utilisée seule.</p>
+
+[CODE]
+ÉTUDIANT (id_etudiant, nom, prénom, date_inscription)
+PROFESSEUR (id_professeur, nom, prénom, matière)
+[/CODE]
+
+<p><strong>Recommandation</strong> : dans la pratique, on utilise la <strong>stratégie 1</strong> (table par sous-entité), qui respecte la normalisation.</p>
+
+<h2>Exemple complet — MCD vers MLD</h2>
+<p>MCD :</p>
+[CODE]
+CLIENT (0,n) --- <passe> --- (1,1) COMMANDE
+COMMANDE (0,n) --- <contient> --- (1,n) PRODUIT
+                                │
+                            quantite, prix_unitaire
+[/CODE]
+
+<p>MLD :</p>
+[CODE]
+CLIENT (id_client, nom, prénom, email)
+COMMANDE (id_commande, date_commande, total, id_client)
+PRODUIT (id_produit, nom, prix, stock)
+CONTIENT (id_commande, id_produit, quantite, prix_unitaire)
+          ↑ clé primaire composite
+[/CODE]
+
+<p>Détail :</p>
+<ul>
+  <li>CLIENT → table CLIENT (règle 1)</li>
+  <li>COMMANDE → table COMMANDE (règle 1)</li>
+  <li>PRODUIT → table PRODUIT (règle 1)</li>
+  <li>PASSE (1:N) → clé étrangère id_client dans COMMANDE (règle 3)</li>
+  <li>CONTIENT (N:N porteuse) → table CONTIENT avec id_commande, id_produit, quantite, prix_unitaire (règles 4 + 5)</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Traduisez en MLD : CLIENT (0,n) — PASSE — (1,1) COMMANDE, puis COMMANDE (0,n) — CONTIENT — (1,n) PRODUIT.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CLIENT (id_client, nom)
+COMMANDE (id_commande, date, total, id_client)
+PRODUIT (id_produit, nom, prix)
+CONTIENT (id_commande, id_produit, quantite)
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Traduisez en MLD : ÉTUDIANT (0,n) — SUIT — (0,n) COURS, avec l'attribut date_inscription sur l'association.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+ÉTUDIANT (id_etudiant, nom, prénom)
+COURS (id_cours, titre)
+SUIT (id_etudiant, id_cours, date_inscription)
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — LE MPD
+       ============================================================ */
+    {
+      title: "Le MPD : traduction en SQL",
+      content: `
+<h2>Qu'est-ce que le MPD ?</h2>
+<p>Le <strong>MPD</strong> (Modèle Physique de Données) traduit le MLD en <strong>SQL</strong> pour un SGBD précis (MySQL, PostgreSQL, SQLite...). C'est la dernière étape avant l'implémentation.</p>
+
+<h2>Du MLD au MPD</h2>
+<p>Chaque table du MLD devient une commande <code>CREATE TABLE</code>. Chaque colonne reçoit un <strong>type SQL</strong> précis. Les clés étrangères deviennent des <code>FOREIGN KEY</code>.</p>
+
+<h2>Correspondance des types</h2>
+<div class="schema">
+  <div class="schema-head">Types MERISE → SQL</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Entier</td><td class="schema-label">INT, BIGINT</td></tr>
+      <tr><td class="schema-code">Réel</td><td class="schema-label">FLOAT, DECIMAL(p,s)</td></tr>
+      <tr><td class="schema-code">Chaîne (n)</td><td class="schema-label">VARCHAR(n), CHAR(n)</td></tr>
+      <tr><td class="schema-code">Texte</td><td class="schema-label">TEXT</td></tr>
+      <tr><td class="schema-code">Date</td><td class="schema-label">DATE</td></tr>
+      <tr><td class="schema-code">DateHeure</td><td class="schema-label">DATETIME, TIMESTAMP</td></tr>
+      <tr><td class="schema-code">Booléen</td><td class="schema-label">BOOLEAN, TINYINT(1)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple complet : gestion de commandes</h2>
+
+<p><strong>MLD de départ :</strong></p>
+[CODE]
+CLIENT (id_client, nom, prénom, email)
+COMMANDE (id_commande, date_commande, total, id_client)
+PRODUIT (id_produit, nom, prix, stock)
+CONTIENT (id_commande, id_produit, quantite, prix_unitaire)
+[/CODE]
+
+<p><strong>MPD (SQL MySQL) :</strong></p>
+
+[CODE]
+CREATE TABLE CLIENT (
+  id_client   INT AUTO_INCREMENT PRIMARY KEY,
+  nom         VARCHAR(100) NOT NULL,
+  prénom      VARCHAR(100) NOT NULL,
+  email       VARCHAR(190) UNIQUE
+);
+
+CREATE TABLE PRODUIT (
+  id_produit  INT AUTO_INCREMENT PRIMARY KEY,
+  nom         VARCHAR(200) NOT NULL,
+  prix        DECIMAL(10, 2) NOT NULL CHECK (prix >= 0),
+  stock       INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE COMMANDE (
+  id_commande   INT AUTO_INCREMENT PRIMARY KEY,
+  date_commande DATETIME DEFAULT CURRENT_TIMESTAMP,
+  total         DECIMAL(10, 2) NOT NULL,
+  id_client     INT NOT NULL,
+  FOREIGN KEY (id_client) REFERENCES CLIENT(id_client)
+);
+
+CREATE TABLE CONTIENT (
+  id_commande   INT NOT NULL,
+  id_produit    INT NOT NULL,
+  quantite      INT NOT NULL DEFAULT 1,
+  prix_unitaire DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (id_commande, id_produit),
+  FOREIGN KEY (id_commande) REFERENCES COMMANDE(id_commande)
+    ON DELETE CASCADE,
+  FOREIGN KEY (id_produit)  REFERENCES PRODUIT(id_produit)
+);
+[/CODE]
+
+<p>Points importants :</p>
+<ul>
+  <li><strong>AUTO_INCREMENT</strong> : chaque clé primaire s'incrémente automatiquement.</li>
+  <li><strong>NOT NULL</strong> : les colonnes obligatoires (les attributs marqués obligatoires dans le MCD).</li>
+  <li><strong>UNIQUE</strong> : pour les attributs qui doivent être uniques (ex. email).</li>
+  <li><strong>FOREIGN KEY</strong> : pour les clés étrangères issues des associations.</li>
+  <li><strong>PRIMARY KEY (a, b)</strong> : clé primaire composite pour les tables d'association.</li>
+  <li><strong>ON DELETE CASCADE</strong> : supprime les lignes dépendantes (à utiliser avec précaution).</li>
+</ul>
+
+<h2>Le MPD doit respecter les contraintes du MLD</h2>
+<p>Chaque information du MLD doit se retrouver dans le MPD :</p>
+<ul>
+  <li>Une clé primaire → <code>PRIMARY KEY</code>.</li>
+  <li>Une clé étrangère → <code>FOREIGN KEY</code>.</li>
+  <li>Un attribut obligatoire → <code>NOT NULL</code>.</li>
+  <li>Un attribut unique → <code>UNIQUE</code>.</li>
+</ul>
+
+<h2>Les actions référentielles</h2>
+<p>Quand une ligne parente est supprimée, plusieurs comportements sont possibles :</p>
+<ul>
+  <li><code>ON DELETE RESTRICT</code> — interdit la suppression (défaut).</li>
+  <li><code>ON DELETE CASCADE</code> — supprime les enfants.</li>
+  <li><code>ON DELETE SET NULL</code> — met la clé étrangère à NULL.</li>
+</ul>
+
+<h2>Exemple : spécialisation en MPD</h2>
+<p>MLD :</p>
+[CODE]
+PERSONNE (id_personne, nom, prénom)
+ÉTUDIANT (id_personne, date_inscription)
+PROFESSEUR (id_personne, matière)
+[/CODE]
+
+<p>MPD :</p>
+[CODE]
+CREATE TABLE PERSONNE (
+  id_personne INT AUTO_INCREMENT PRIMARY KEY,
+  nom         VARCHAR(100) NOT NULL,
+  prénom      VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE ETUDIANT (
+  id_personne      INT PRIMARY KEY,
+  date_inscription DATE NOT NULL,
+  FOREIGN KEY (id_personne) REFERENCES PERSONNE(id_personne)
+    ON DELETE CASCADE
+);
+
+CREATE TABLE PROFESSEUR (
+  id_personne INT PRIMARY KEY,
+  matière     VARCHAR(100) NOT NULL,
+  FOREIGN KEY (id_personne) REFERENCES PERSONNE(id_personne)
+    ON DELETE CASCADE
+);
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez le MPD SQL des tables CLIENT, COMMANDE et PRODUIT avec les clés étrangères.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE TABLE CLIENT (
+  id_client INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL,
+  email VARCHAR(190) UNIQUE
+);
+
+CREATE TABLE PRODUIT (
+  id_produit INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(200) NOT NULL,
+  prix DECIMAL(10, 2) NOT NULL
+);
+
+CREATE TABLE COMMANDE (
+  id_commande INT AUTO_INCREMENT PRIMARY KEY,
+  date_commande DATETIME DEFAULT CURRENT_TIMESTAMP,
+  total DECIMAL(10, 2) NOT NULL,
+  id_client INT NOT NULL,
+  FOREIGN KEY (id_client) REFERENCES CLIENT(id_client)
+);
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — NORMALISATION
+       ============================================================ */
+    {
+      title: "Normalisation",
+      content: `
+<h2>Pourquoi normaliser ?</h2>
+<p>La <strong>normalisation</strong> est un ensemble de règles pour organiser les données afin d'éviter :</p>
+<ul>
+  <li><strong>Les redondances</strong> : la même information stockée plusieurs fois.</li>
+  <li><strong>Les anomalies de mise à jour</strong> : modifier une information oblige à modifier plusieurs endroits.</li>
+  <li><strong>Les anomalies de suppression</strong> : supprimer une ligne fait perdre d'autres informations.</li>
+</ul>
+
+<h2>Les 3 formes normales</h2>
+<div class="schema">
+  <div class="schema-head">Les formes normales</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1NF</span></td><td class="schema-label">Une valeur atomique par cellule</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2NF</span></td><td class="schema-label">Dépendance complète à la clé primaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3NF</span></td><td class="schema-label">Aucune dépendance transitive</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1NF — Première forme normale</h2>
+<p>Chaque cellule ne doit contenir qu'<strong>une seule valeur atomique</strong>. Pas de listes, pas de valeurs multiples.</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+ETUDIANT (id, nom, cours_suivis)
+  (1, "Awa", "Maths, Français, Anglais")
+                            ↑ plusieurs valeurs
+[/CODE]
+
+<p><strong>Correction :</strong> créer une table séparée pour les cours.</p>
+[CODE]
+ETUDIANT (id, nom)
+SUIT (id_etudiant, cours)
+[/CODE]
+
+<h2>2NF — Deuxième forme normale</h2>
+<p>La table est en 1NF et <strong>chaque attribut non-clé dépend de toute la clé primaire</strong> (pas seulement d'une partie).</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+INSCRIPTION (id_etudiant, id_cours, nom_etudiant, note)
+                    ↑ clé composite
+                    nom_etudiant dépend seulement de id_etudiant
+                    ↑ dépendance partielle → viole 2NF
+[/CODE]
+
+<p><strong>Correction :</strong> séparer les informations qui dépendent d'une partie de la clé.</p>
+[CODE]
+ETUDIANT (id_etudiant, nom_etudiant)
+INSCRIPTION (id_etudiant, id_cours, note)
+[/CODE]
+
+<h2>3NF — Troisième forme normale</h2>
+<p>La table est en 2NF et <strong>aucun attribut non-clé ne dépend d'un autre attribut non-clé</strong> (pas de dépendance transitive).</p>
+
+<p><strong>Violation :</strong></p>
+[CODE]
+COMMANDE (id_commande, id_client, nom_client, email_client)
+                                 ↑ dépend de id_client, pas de id_commande
+                                 ↑ dépendance transitive → viole 3NF
+[/CODE]
+
+<p><strong>Correction :</strong> isoler les informations du client.</p>
+[CODE]
+CLIENT (id_client, nom_client, email_client)
+COMMANDE (id_commande, id_client)
+[/CODE]
+
+<h2>Règle pratique</h2>
+<p>Une bonne question à se poser : <em>« Cette information appartient-elle vraiment à cette table, ou à une autre ? »</em></p>
+<p>Le nom du client n'appartient pas à COMMANDE : il est déjà dans CLIENT. Le recopier viole la 3NF.</p>
+
+<h2>Exemple : normaliser une commande</h2>
+<p><strong>Table initiale (non normalisée) :</strong></p>
+[CODE]
+COMMANDE (id, date, client_nom, client_email, produit1, quantite1,
+          produit2, quantite2, produit3, quantite3)
+[/CODE>
+
+<p><strong>Problèmes :</strong></p>
+<ul>
+  <li>Produits en colonnes → viole 1NF (plusieurs valeurs par ligne).</li>
+  <li>client_nom, client_email dépendent du client, pas de la commande → viole 3NF.</li>
+</ul>
+
+<p><strong>Table normalisée :</strong></p>
+[CODE]
+CLIENT (id_client, nom, email)
+COMMANDE (id_commande, date, id_client)
+LIGNE_COMMANDE (id_commande, id_produit, quantite, prix)
+PRODUIT (id_produit, nom)
+[/CODE]
+
+<h2>À retenir</h2>
+<ul>
+  <li><strong>1NF</strong> : une valeur par cellule → jamais de liste dans une colonne.</li>
+  <li><strong>2NF</strong> : chaque attribut dépend de toute la clé primaire.</li>
+  <li><strong>3NF</strong> : aucune info recopiée d'une autre table.</li>
+  <li>En pratique, un bon MCD produit presque toujours un MLD normalisé (2NF, 3NF) sans effort.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Soit la table <code>etudiants(id, nom, cours1, cours2, cours3)</code>. Expliquez ce qui viole la normalisation et proposez une structure normalisée.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Violation 1NF</strong> : les colonnes cours1, cours2, cours3 stockent plusieurs valeurs sur la même ligne.</p>
+  <p><strong>Solution normalisée :</strong></p>
+  [CODE]
+etudiants (id, nom)
+cours (id, titre)
+inscriptions (id_etudiant, id_cours)
+  [/CODE]
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("merise");
+  render();
+});
+</script>
+</body>
+</html>

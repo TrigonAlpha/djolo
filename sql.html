@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+    <h4>Cours</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "SQL",
+  description: "Le langage des bases de données : du SELECT aux jointures, des sous-requêtes aux transactions, en passant par les fonctions, les vues et la sécurité.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à SQL",
+      content: `
+<h2>Qu'est-ce que SQL ?</h2>
+<p><strong>SQL</strong> (Structured Query Language) est le langage standard pour interroger et manipuler les bases de données relationnelles. Il a été normalisé (ISO/IEC 9075) et quasiment tous les SGBD l'utilisent, avec quelques variantes.</p>
+<p>Un point important : SQL est un langage <strong>déclaratif</strong>. On dit <em>ce qu'on veut</em>, pas <em>comment l'obtenir</em>. C'est le SGBD qui choisit la meilleure stratégie d'exécution.</p>
+
+<h2>Les grandes familles de commandes</h2>
+<div class="schema">
+  <div class="schema-head">Les familles de SQL</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DDL</span></td><td class="schema-label">Définir la structure · CREATE, ALTER, DROP</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DML</span></td><td class="schema-label">Manipuler les données · SELECT, INSERT, UPDATE, DELETE</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DCL</span></td><td class="schema-label">Gérer les droits · GRANT, REVOKE</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TCL</span></td><td class="schema-label">Gérer les transactions · COMMIT, ROLLBACK</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>DDL — Définition des données</h2>
+<p>On crée, modifie ou supprime des objets (bases, tables, index, vues).</p>
+[CODE]
+-- Créer une base
+CREATE DATABASE bibliotheque
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+-- Sélectionner la base
+USE bibliotheque;
+
+-- Créer une table
+CREATE TABLE etudiants (
+  id       INT AUTO_INCREMENT PRIMARY KEY,
+  nom      VARCHAR(100) NOT NULL,
+  prénom   VARCHAR(100) NOT NULL,
+  email    VARCHAR(190) UNIQUE,
+  age      INT,
+  cree_le  DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+[/CODE]
+
+<h2>DML — Manipulation des données</h2>
+<p>On lit, insère, met à jour ou supprime des lignes.</p>
+[CODE]
+-- Lire
+SELECT nom, prénom FROM etudiants;
+
+-- Insérer
+INSERT INTO etudiants (nom, prénom, age)
+VALUES ('Diallo', 'Awa', 22);
+
+-- Mettre à jour
+UPDATE etudiants SET age = 23 WHERE id = 1;
+
+-- Supprimer
+DELETE FROM etudiants WHERE id = 5;
+[/CODE]
+
+<h2>DCL — Gestion des droits</h2>
+<p>On accorde ou retire des permissions aux utilisateurs.</p>
+[CODE]
+-- Créer un utilisateur
+CREATE USER 'app'@'localhost' IDENTIFIED BY 'motdepasse';
+
+-- Accorder un droit
+GRANT SELECT, INSERT ON bibliotheque.* TO 'app'@'localhost';
+
+-- Retirer un droit
+REVOKE INSERT ON bibliotheque.* FROM 'app'@'localhost';
+[/CODE]
+
+<h2>TCL — Transactions</h2>
+<p>On valide ou annule des opérations groupées.</p>
+[CODE]
+START TRANSACTION;
+UPDATE comptes SET solde = solde - 100 WHERE id = 1;
+UPDATE comptes SET solde = solde + 100 WHERE id = 2;
+COMMIT;
+[/CODE]
+
+<h2>Conventions d'écriture</h2>
+<ul>
+  <li><strong>Mots-clés en majuscules</strong> : <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>.</li>
+  <li><strong>Noms en minuscules</strong> : <code>etudiants</code>, <code>nom</code>.</li>
+  <li><strong>Point-virgule</strong> à la fin de chaque requête.</li>
+  <li><strong>Commentaires</strong> : <code>-- commentaire</code> (une ligne) ou <code>/* ... */</code> (plusieurs lignes).</li>
+  <li><strong>Chaînes de caractères</strong> entre apostrophes : <code>'Awa'</code>.</li>
+</ul>
+
+<h2>Ordre logique des clauses</h2>
+<p>Une requête <code>SELECT</code> complète s'écrit dans cet ordre :</p>
+[CODE]
+SELECT   colonnes
+FROM     table
+WHERE    conditions
+GROUP BY colonnes
+HAVING   conditions sur les groupes
+ORDER BY colonnes
+LIMIT    n;
+[/CODE]
+<p>Attention : cet ordre est l'<strong>ordre d'écriture</strong>. L'<strong>ordre d'exécution</strong> par le SGBD est différent (on y reviendra).</p>
+
+<h2>Exemple de table pour toute la suite</h2>
+<p>Nous utiliserons ces tables dans les chapitres suivants :</p>
+[CODE]
+etudiants
++----+--------+--------+------------------+-----+
+| id | nom    | prénom | email            | age |
++----+--------+--------+------------------+-----+
+| 1  | Diallo | Awa    | awa@ex.com       | 22  |
+| 2  | Traoré | Kofi   | kofi@ex.com      | 24  |
+| 3  | Mensah | Ama    | ama@ex.com       | 21  |
+| 4  | Sow    | Ibra   | ibra@ex.com      | 19  |
++----+--------+--------+------------------+-----+
+
+cours
++----+---------+--------+
+| id | titre   | heures |
++----+---------+--------+
+| 1  | Maths   | 30     |
+| 2  | Anglais | 20     |
+| 3  | Info    | 40     |
++----+---------+--------+
+
+inscriptions
++-------------+----------+
+| etudiant_id | cours_id |
++-------------+----------+
+| 1           | 1        |
+| 1           | 3        |
+| 2           | 1        |
+| 3           | 2        |
++-------------+----------+
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une requête qui affiche les colonnes <code>nom</code> et <code>email</code> de la table <code>utilisateurs</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT nom, email FROM utilisateurs;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez la commande DDL qui crée la table <code>produits</code> avec : id (auto-incrémenté, clé primaire), nom (obligatoire, 200 caractères), prix (décimal, obligatoire), stock (entier, défaut 0).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE TABLE produits (
+  id    INT AUTO_INCREMENT PRIMARY KEY,
+  nom   VARCHAR(200) NOT NULL,
+  prix  DECIMAL(10, 2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0
+);
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — SELECT LES BASES
+       ============================================================ */
+    {
+      title: "SELECT : les bases",
+      content: `
+<h2>La requête fondamentale</h2>
+<p><code>SELECT</code> est la commande la plus importante de SQL. Elle lit les données d'une table et renvoie un résultat sous forme de lignes et de colonnes.</p>
+
+[CODE]
+SELECT * FROM etudiants;
+[/CODE]
+
+<p>L'étoile <code>*</code> signifie « toutes les colonnes ». <strong>Attention</strong> : en production, éviter <code>SELECT *</code>. Il transfère toutes les colonnes, ce qui coûte cher en bande passante et en mémoire.</p>
+
+<h2>Sélectionner des colonnes précises</h2>
+[CODE]
+SELECT nom, prénom FROM etudiants;
+[/CODE]
+
+<p>On ne reçoit que les deux colonnes demandées, dans l'ordre spécifié.</p>
+
+<h2>Renommer avec AS (alias)</h2>
+<p>L'attribut <code>AS</code> renomme une colonne dans le résultat. C'est très utile pour la lisibilité ou pour les calculs.</p>
+[CODE]
+SELECT
+  nom    AS nom_famille,
+  prénom AS prenom_usuel,
+  age    AS annees
+FROM etudiants;
+[/CODE]
+
+<p>Le mot <code>AS</code> est optionnel : <code>nom nom_famille</code> fonctionne, mais l'écriture avec <code>AS</code> est plus claire.</p>
+
+<h2>Éliminer les doublons avec DISTINCT</h2>
+<p>Par défaut, <code>SELECT</code> renvoie toutes les lignes. <code>DISTINCT</code> supprime les doublons.</p>
+
+[CODE]
+-- Toutes les filières (avec doublons)
+SELECT filiere FROM etudiants;
+
+-- Filières uniques
+SELECT DISTINCT filiere FROM etudiants;
+[/CODE]
+
+<p><code>DISTINCT</code> s'applique à <strong>toutes</strong> les colonnes du SELECT :</p>
+[CODE]
+SELECT DISTINCT filiere, age FROM etudiants;
+-- renvoie les couples (filière, âge) uniques
+[/CODE]
+
+<h2>Les calculs dans le SELECT</h2>
+<p>On peut faire des opérations sur les colonnes :</p>
+[CODE]
+SELECT
+  nom,
+  prix,
+  quantite,
+  prix * quantite AS total
+FROM lignes_commande;
+[/CODE]
+
+<p>Résultat : une colonne <code>total</code> calculée pour chaque ligne. Les calculs ne modifient pas les données : ils sont évalués lors de la lecture.</p>
+
+<h2>Les opérateurs arithmétiques</h2>
+<ul>
+  <li><code>+</code> : addition</li>
+  <li><code>-</code> : soustraction</li>
+  <li><code>*</code> : multiplication</li>
+  <li><code>/</code> : division</li>
+  <li><code>%</code> : modulo (reste de division)</li>
+</ul>
+
+[CODE]
+SELECT nom, age, age + 10 AS age_dans_10_ans FROM etudiants;
+[/CODE]
+
+<h2>Les constantes dans le SELECT</h2>
+<p>On peut afficher des valeurs fixes à côté des colonnes :</p>
+[CODE]
+SELECT
+  nom,
+  'étudiant' AS role,
+  2024       AS annee_courante
+FROM etudiants;
+[/CODE]
+
+<h2>Concaténer des chaînes</h2>
+<p>La fonction <code>CONCAT</code> assemble plusieurs chaînes :</p>
+[CODE]
+SELECT CONCAT(nom, ' ', prénom) AS nom_complet FROM etudiants;
+[/CODE]
+
+<p>Résultat : <code>Diallo Awa</code>, <code>Traoré Kofi</code>, etc.</p>
+
+<h2>Limiter les résultats avec LIMIT</h2>
+<p><code>LIMIT</code> renvoie seulement les n premières lignes :</p>
+[CODE]
+SELECT * FROM etudiants LIMIT 3;
+[/CODE]
+
+<p>Avec un décalage (<code>OFFSET</code>) pour la pagination :</p>
+[CODE]
+SELECT * FROM etudiants LIMIT 3 OFFSET 0;  -- page 1
+SELECT * FROM etudiants LIMIT 3 OFFSET 3;  -- page 2
+SELECT * FROM etudiants LIMIT 3 OFFSET 6;  -- page 3
+[/CODE]
+
+<h2>Exemple complet</h2>
+<p>Un site de e-commerce veut afficher les 10 produits les plus chers :</p>
+[CODE]
+SELECT
+  nom,
+  prix,
+  CONCAT(nom, ' - ', prix, ' FCFA') AS affichage
+FROM produits
+ORDER BY prix DESC
+LIMIT 10;
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une table <code>produits(id, nom, prix, stock)</code>, écrivez une requête qui affiche le nom, le prix, et une colonne <code>valeur_stock</code> = prix × stock.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  nom,
+  prix,
+  stock,
+  prix * stock AS valeur_stock
+FROM produits;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une requête qui affiche toutes les filières distinctes de la table <code>etudiants</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT DISTINCT filiere FROM etudiants;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une requête qui affiche les 5 premiers étudiants triés par âge croissant.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT * FROM etudiants
+ORDER BY age ASC
+LIMIT 5;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — WHERE
+       ============================================================ */
+    {
+      title: "WHERE : filtrer les données",
+      content: `
+<h2>La clause WHERE</h2>
+<p><code>WHERE</code> permet de <strong>filtrer</strong> les lignes : seules celles qui satisfont la condition sont renvoyées.</p>
+
+[CODE]
+SELECT * FROM etudiants WHERE age >= 18;
+[/CODE]
+
+<p>Le SGBD parcourt chaque ligne, évalue la condition, et ne conserve que celles où la condition est vraie.</p>
+
+<h2>Les opérateurs de comparaison</h2>
+<div class="schema">
+  <div class="schema-head">Opérateurs de comparaison</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">=</td><td class="schema-label">Égal</td></tr>
+      <tr><td class="schema-code">&lt;&gt; ou !=</td><td class="schema-label">Différent</td></tr>
+      <tr><td class="schema-code">&lt;</td><td class="schema-label">Inférieur</td></tr>
+      <tr><td class="schema-code">&lt;=</td><td class="schema-label">Inférieur ou égal</td></tr>
+      <tr><td class="schema-code">&gt;</td><td class="schema-label">Supérieur</td></tr>
+      <tr><td class="schema-code">&gt;=</td><td class="schema-label">Supérieur ou égal</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+SELECT * FROM etudiants WHERE age = 22;
+SELECT * FROM etudiants WHERE age <> 22;
+SELECT * FROM etudiants WHERE age > 20;
+SELECT * FROM etudiants WHERE filiere = 'Informatique';
+[/CODE]
+
+<p><strong>Attention aux chaînes</strong> : elles sont sensibles à la casse dans certains SGBD (PostgreSQL) et insensibles dans d'autres (MySQL par défaut). Comparez avec les guillemets simples, pas doubles.</p>
+
+<h2>ET / OU / NON</h2>
+<p>Pour combiner plusieurs conditions :</p>
+
+[CODE]
+-- ET : les deux conditions doivent être vraies
+SELECT * FROM etudiants
+WHERE age >= 18 AND filiere = 'Informatique';
+
+-- OU : au moins une condition doit être vraie
+SELECT * FROM etudiants
+WHERE filiere = 'Informatique' OR filiere = 'Gestion';
+
+-- NON : inverse une condition
+SELECT * FROM etudiants
+WHERE NOT (filiere = 'Informatique');
+[/CODE]
+
+<h2>BETWEEN : entre deux valeurs</h2>
+<p>Raccourci pour « compris entre deux bornes » (bornes incluses).</p>
+
+[CODE]
+SELECT * FROM etudiants
+WHERE age BETWEEN 18 AND 25;
+-- équivalent à :
+-- WHERE age >= 18 AND age <= 25
+[/CODE]
+
+<p>Très pratique pour les dates :</p>
+[CODE]
+SELECT * FROM commandes
+WHERE date BETWEEN '2024-01-01' AND '2024-12-31';
+[/CODE]
+
+<h2>IN : dans une liste de valeurs</h2>
+<p>Raccourci pour « égal à l'une des valeurs ».</p>
+
+[CODE]
+SELECT * FROM etudiants
+WHERE filiere IN ('Informatique', 'Gestion', 'Droit');
+
+-- équivalent à :
+-- WHERE filiere = 'Informatique'
+--    OR filiere = 'Gestion'
+--    OR filiere = 'Droit'
+[/CODE]
+
+<p>Avec <code>NOT IN</code> :</p>
+[CODE]
+SELECT * FROM etudiants
+WHERE filiere NOT IN ('Informatique', 'Gestion');
+[/CODE]
+
+<p><strong>Attention</strong> : <code>NOT IN</code> avec une sous-requête qui retourne <code>NULL</code> peut donner un résultat vide. Voir le chapitre sur les sous-requêtes.</p>
+
+<h2>LIKE : motifs de texte</h2>
+<p><code>LIKE</code> cherche des chaînes correspondant à un <strong>motif</strong>. Deux jokers :</p>
+<ul>
+  <li><code>%</code> : n'importe quelle suite de caractères (y compris vide).</li>
+  <li><code>_</code> : un seul caractère.</li>
+</ul>
+
+[CODE]
+-- Commence par A
+SELECT * FROM etudiants WHERE nom LIKE 'A%';
+
+-- Se termine par o
+SELECT * FROM etudiants WHERE nom LIKE '%o';
+
+-- Contient "wa"
+SELECT * FROM etudiants WHERE nom LIKE '%wa%';
+
+-- Deuxième lettre = a
+SELECT * FROM etudiants WHERE nom LIKE '_a%';
+
+-- Exactement 4 caractères
+SELECT * FROM etudiants WHERE nom LIKE '____';
+[/CODE]
+
+<p><strong>Attention</strong> : <code>LIKE</code> est <strong>sensible à la casse</strong> dans PostgreSQL, insensible dans MySQL par défaut. Pour un LIKE insensible, utiliser <code>LOWER()</code> ou <code>ILIKE</code> (PostgreSQL).</p>
+
+[CODE]
+-- Insensible à la casse (MySQL)
+SELECT * FROM etudiants WHERE LOWER(nom) LIKE 'a%';
+
+-- PostgreSQL uniquement
+SELECT * FROM etudiants WHERE nom ILIKE 'a%';
+[/CODE]
+
+<h2>IS NULL / IS NOT NULL</h2>
+<p><code>NULL</code> représente une valeur absente. <strong>On ne peut pas le comparer avec <code>=</code></strong> : <code>col = NULL</code> renvoie toujours <code>NULL</code> (donc ni vrai ni faux).</p>
+
+[CODE]
+-- NE FONCTIONNE PAS
+SELECT * FROM etudiants WHERE email = NULL;
+
+-- CORRECT
+SELECT * FROM etudiants WHERE email IS NULL;
+SELECT * FROM etudiants WHERE email IS NOT NULL;
+[/CODE]
+
+<h2>L'ordre logique d'exécution</h2>
+<p>Dans une requête, l'ordre d'exécution par le SGBD est :</p>
+<ol>
+  <li><code>FROM</code> — choisir la table</li>
+  <li><code>WHERE</code> — filtrer les lignes</li>
+  <li><code>SELECT</code> — projeter les colonnes</li>
+</ol>
+<p>Cet ordre explique pourquoi on ne peut pas utiliser un alias de <code>SELECT</code> dans <code>WHERE</code> :</p>
+[CODE]
+-- ERREUR : total n'existe pas encore au moment du WHERE
+SELECT prix * quantite AS total FROM lignes
+WHERE total > 1000;
+
+-- CORRECT : réécrire l'expression
+SELECT prix * quantite AS total FROM lignes
+WHERE prix * quantite > 1000;
+[/CODE]
+
+<h2>Exemple complet</h2>
+<p>Rechercher les étudiants adultes de la filière Informatique dont le nom commence par "D" :</p>
+[CODE]
+SELECT nom, prénom, age
+FROM etudiants
+WHERE age >= 18
+  AND filiere = 'Informatique'
+  AND nom LIKE 'D%'
+ORDER BY age DESC;
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une table <code>produits(id, nom, prix, categorie)</code>, affichez les produits de la catégorie 'livres' dont le prix est entre 5000 et 20000, triés par prix croissant.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT nom, prix
+FROM produits
+WHERE categorie = 'livres'
+  AND prix BETWEEN 5000 AND 20000
+ORDER BY prix ASC;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une requête qui affiche tous les étudiants dont l'email n'est pas renseigné (NULL).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT nom, prénom
+FROM etudiants
+WHERE email IS NULL;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les clients dont le nom contient "Diallo" (peu importe la casse).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT * FROM clients
+WHERE LOWER(nom) LIKE '%diallo%';
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les commandes passées en 2024 et dont le montant dépasse 50 000 FCFA.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT *
+FROM commandes
+WHERE date_commande BETWEEN '2024-01-01' AND '2024-12-31'
+  AND total > 50000;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — ORDER BY ET LIMIT
+       ============================================================ */
+    {
+      title: "ORDER BY et LIMIT",
+      content: `
+<h2>Trier avec ORDER BY</h2>
+<p>Par défaut, SQL ne garantit aucun ordre pour les résultats. Pour trier, on utilise <code>ORDER BY</code>.</p>
+
+[CODE]
+SELECT * FROM etudiants ORDER BY nom;
+[/CODE]
+
+<p>Par défaut, le tri est <strong>croissant</strong> (ASC). On peut forcer l'ordre décroissant :</p>
+[CODE]
+SELECT * FROM etudiants ORDER BY age DESC;
+[/CODE]
+
+<h2>Trier sur plusieurs colonnes</h2>
+<p>On peut trier par plusieurs critères, séparés par des virgules. Chaque colonne a son propre ordre :</p>
+
+[CODE]
+SELECT * FROM etudiants
+ORDER BY filiere ASC, nom ASC;
+[/CODE]
+
+<p>Le premier critère domine : on trie d'abord par filière, puis à l'intérieur de chaque filière par nom.</p>
+
+[CODE]
+SELECT * FROM commandes
+ORDER BY date_commande DESC, total DESC;
+[/CODE]
+
+<p>Ici : d'abord les commandes les plus récentes, puis (pour les mêmes dates) les plus chères.</p>
+
+<h2>Trier par alias</h2>
+<p>On peut utiliser un alias du <code>SELECT</code> dans l'<code>ORDER BY</code> :</p>
+
+[CODE]
+SELECT nom, prix * quantite AS total
+FROM lignes_commande
+ORDER BY total DESC;
+[/CODE]
+
+<p>Pourquoi ça marche ? Parce que <code>ORDER BY</code> s'exécute <strong>après</strong> le <code>SELECT</code>, contrairement au <code>WHERE</code>.</p>
+
+<h2>Trier par position</h2>
+<p>On peut aussi trier par numéro de colonne (moins lisible, à éviter) :</p>
+
+[CODE]
+SELECT nom, age FROM etudiants
+ORDER BY 2 DESC;   -- trie sur la 2e colonne (age)
+[/CODE]
+
+<h2>LIMIT : limiter le nombre de lignes</h2>
+<p><code>LIMIT</code> limite le nombre de lignes retournées :</p>
+
+[CODE]
+SELECT * FROM etudiants LIMIT 5;
+[/CODE]
+
+<p>Avec <code>OFFSET</code> pour la pagination :</p>
+
+[CODE]
+SELECT * FROM etudiants ORDER BY id LIMIT 10 OFFSET 0;   -- page 1
+SELECT * FROM etudiants ORDER BY id LIMIT 10 OFFSET 10;  -- page 2
+SELECT * FROM etudiants ORDER BY id LIMIT 10 OFFSET 20;  -- page 3
+[/CODE]
+
+<p><strong>Attention</strong> : sans <code>ORDER BY</code>, <code>LIMIT</code> est imprévisible. L'ordre des lignes d'une table n'est pas garanti. Toujours combiner <code>LIMIT</code> avec <code>ORDER BY</code> :</p>
+
+[CODE]
+-- Correct
+SELECT * FROM etudiants ORDER BY id LIMIT 10;
+
+-- Dangereux : l'ordre peut changer à chaque requête
+SELECT * FROM etudiants LIMIT 10;
+[/CODE]
+
+<h2>Les nombres qui limitent</h2>
+<p>Sur de très grandes tables, on ne peut pas faire <code>ORDER BY</code> sur toute la table. <code>LIMIT</code> permet au SGBD de s'arrêter dès qu'il a trouvé les n premières lignes :</p>
+
+[CODE]
+-- Table de 10 millions de lignes
+-- Requête rapide : le SGBD s'arrête après 10 lignes triées
+SELECT * FROM gros_log ORDER BY date DESC LIMIT 10;
+[/CODE]
+
+<h2>Paginer proprement</h2>
+<p>Sur un site web, la pagination combine <code>LIMIT</code> et <code>OFFSET</code> :</p>
+
+[CODE]
+-- Page 2, 20 résultats par page
+SELECT * FROM produits
+ORDER BY id
+LIMIT 20 OFFSET 20;
+[/CODE]
+
+<p>Attention à la performance : <code>OFFSET</code> grand (page 1000) est lent car le SGBD doit parcourir toutes les lignes précédentes. Pour des très grands ensembles, on préfère la pagination par curseur (keyset pagination).</p>
+
+<h2>Exemple complet</h2>
+<p>Top 5 des produits les plus chers dans la catégorie 'informatique' :</p>
+
+[CODE]
+SELECT nom, prix
+FROM produits
+WHERE categorie = 'informatique'
+ORDER BY prix DESC
+LIMIT 5;
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les 10 dernières commandes triées par date décroissante, avec leur total.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT id, date_commande, total
+FROM commandes
+ORDER BY date_commande DESC
+LIMIT 10;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les étudiants triés par filière (ordre alphabétique), puis par âge (décroissant).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT nom, filiere, age
+FROM etudiants
+ORDER BY filiere ASC, age DESC;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Implémentez la page 3 d'une pagination de 15 produits par page (tri par id).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT * FROM produits
+ORDER BY id
+LIMIT 15 OFFSET 30;
+  [/CODE]
+  <p>Page 1 : OFFSET 0 ; page 2 : OFFSET 15 ; page 3 : OFFSET 30.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — FONCTIONS D'AGRÉGATION
+       ============================================================ */
+    {
+      title: "Fonctions d'agrégation",
+      content: `
+<h2>Qu'est-ce qu'une fonction d'agrégation ?</h2>
+<p>Une <strong>fonction d'agrégation</strong> regroupe plusieurs lignes et renvoie une seule valeur : le nombre de lignes, la somme des valeurs, la moyenne, etc.</p>
+
+<h2>Les 5 fonctions principales</h2>
+<div class="schema">
+  <div class="schema-head">Fonctions d'agrégation standard</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">COUNT</span></td><td class="schema-label">Nombre de lignes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">SUM</span></td><td class="schema-label">Somme des valeurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">AVG</span></td><td class="schema-label">Moyenne</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MIN</span></td><td class="schema-label">Valeur minimum</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MAX</span></td><td class="schema-label">Valeur maximum</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>COUNT : compter les lignes</h2>
+<p>Trois usages à connaître :</p>
+
+[CODE]
+-- Compter toutes les lignes (y compris les NULL)
+SELECT COUNT(*) FROM etudiants;
+
+-- Compter les valeurs non NULL d'une colonne
+SELECT COUNT(email) FROM etudiants;
+
+-- Compter les valeurs distinctes
+SELECT COUNT(DISTINCT filiere) FROM etudiants;
+[/CODE]
+
+<p><strong>Différence importante</strong> : <code>COUNT(*)</code> compte toutes les lignes, même celles où toutes les colonnes sont <code>NULL</code>. <code>COUNT(colonne)</code> ne compte que les lignes où <code>colonne</code> n'est pas <code>NULL</code>.</p>
+
+<h2>SUM : somme</h2>
+
+[CODE]
+SELECT SUM(prix) AS total_prix FROM produits;
+SELECT SUM(quantite) AS stock_total FROM produits;
+[/CODE]
+
+<p>Les valeurs <code>NULL</code> sont ignorées. Si toutes les valeurs sont <code>NULL</code>, <code>SUM</code> renvoie <code>NULL</code>.</p>
+
+<h2>AVG : moyenne</h2>
+
+[CODE]
+SELECT AVG(age) AS age_moyen FROM etudiants;
+[/CODE]
+
+<p><strong>Attention</strong> : <code>AVG</code> ignore les <code>NULL</code>. Si vous avez 3 lignes à 20, 30, NULL, la moyenne sera (20+30)/2 = 25, pas (20+30+0)/3 = 16,67.</p>
+
+<h2>MIN et MAX</h2>
+
+[CODE]
+SELECT
+  MIN(prix) AS prix_min,
+  MAX(prix) AS prix_max
+FROM produits;
+[/CODE]
+
+<p>Fonctionne sur les nombres, les dates et les chaînes (ordre alphabétique) :</p>
+
+[CODE]
+SELECT
+  MIN(date_commande) AS premiere_commande,
+  MAX(date_commande) AS derniere_commande
+FROM commandes;
+[/CODE]
+
+<h2>Combiner plusieurs agrégats</h2>
+
+[CODE]
+SELECT
+  COUNT(*)        AS nombre_produits,
+  SUM(stock)      AS stock_total,
+  AVG(prix)       AS prix_moyen,
+  MIN(prix)       AS prix_min,
+  MAX(prix)       AS prix_max
+FROM produits;
+[/CODE]
+
+<p>Une seule requête, cinq résultats, une seule ligne.</p>
+
+<h2>Agrégats + WHERE</h2>
+<p>On peut filtrer <strong>avant</strong> de faire l'agrégat :</p>
+
+[CODE]
+SELECT AVG(prix) AS prix_moyen_informatique
+FROM produits
+WHERE categorie = 'informatique';
+[/CODE]
+
+<p>Le <code>WHERE</code> s'exécute d'abord : seuls les produits 'informatique' participent au calcul.</p>
+
+<h2>Le piège : mélanger colonnes et agrégats</h2>
+<p>Cette requête est <strong>invalide</strong> dans la plupart des SGBD :</p>
+
+[CODE]
+-- ERREUR : nom n'est pas agrégé
+SELECT nom, COUNT(*) FROM etudiants;
+[/CODE]
+
+<p>Pourquoi ? Le SGBD ne sait pas quelle valeur de <code>nom</code> afficher, puisqu'il n'y a qu'une ligne de résultat. Il faut soit :</p>
+<ul>
+  <li>Retirer <code>nom</code> du SELECT.</li>
+  <li>Ajouter <code>nom</code> dans un <code>GROUP BY</code> (voir chapitre suivant).</li>
+</ul>
+
+<h2>Les agrégats avec DISTINCT</h2>
+
+[CODE]
+SELECT COUNT(DISTINCT client_id) AS nombre_clients
+FROM commandes;
+[/CODE]
+
+<p>Compte combien de clients différents ont passé au moins une commande.</p>
+
+<h2>Exemple complet</h2>
+<p>Statistiques d'un site e-commerce :</p>
+
+[CODE]
+SELECT
+  COUNT(*)                AS nombre_commandes,
+  SUM(total)              AS chiffre_affaires,
+  AVG(total)              AS panier_moyen,
+  MIN(total)              AS plus_petite_commande,
+  MAX(total)              AS plus_grosse_commande
+FROM commandes
+WHERE date_commande BETWEEN '2024-01-01' AND '2024-12-31';
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une table <code>ventes(id, produit, quantite, prix)</code>, écrivez une requête qui affiche le nombre total de ventes, la quantité totale vendue, et le chiffre d'affaires total.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  COUNT(*)              AS nombre_ventes,
+  SUM(quantite)         AS quantite_totale,
+  SUM(quantite * prix)  AS chiffre_affaires
+FROM ventes;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une requête qui affiche l'âge moyen des étudiants de la filière 'Informatique'.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT AVG(age) AS age_moyen
+FROM etudiants
+WHERE filiere = 'Informatique';
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Combien y a-t-il de clients différents dans la table <code>commandes</code> ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT COUNT(DISTINCT client_id) AS nombre_clients
+FROM commandes;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — GROUP BY ET HAVING
+       ============================================================ */
+    {
+      title: "GROUP BY et HAVING",
+      content: `
+<h2>Pourquoi GROUP BY ?</h2>
+<p><code>GROUP BY</code> regroupe les lignes qui ont la même valeur sur une ou plusieurs colonnes, puis applique les agrégats <strong>à chaque groupe</strong>. C'est ce qui permet de faire des statistiques par catégorie.</p>
+
+<h2>Un premier exemple</h2>
+[CODE]
+-- Sans GROUP BY : un seul résultat global
+SELECT COUNT(*) FROM etudiants;
+-- → 100
+
+-- Avec GROUP BY : un résultat par filière
+SELECT filiere, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere;
+-- → Informatique : 40
+-- → Gestion      : 30
+-- → Droit        : 30
+[/CODE]
+
+<p>Le SGBD regroupe d'abord les lignes par filière, puis compte combien il y en a dans chaque groupe.</p>
+
+<h2>GROUP BY sur plusieurs colonnes</h2>
+<p>On peut grouper sur plusieurs colonnes, séparées par virgules :</p>
+
+[CODE]
+SELECT filiere, age, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere, age;
+[/CODE]
+
+<p>Résultat : une ligne par couple (filière, âge) distinct.</p>
+
+<h2>La règle d'or de GROUP BY</h2>
+<p><strong>Toute colonne du SELECT doit soit être dans le GROUP BY, soit être agrégée.</strong></p>
+
+[CODE]
+-- INVALIDE : nom n'est ni groupé ni agrégé
+SELECT nom, filiere, COUNT(*)
+FROM etudiants
+GROUP BY filiere;
+
+-- VALIDE : nom retiré
+SELECT filiere, COUNT(*)
+FROM etudiants
+GROUP BY filiere;
+
+-- VALIDE : nom ajouté au GROUP BY
+SELECT nom, filiere, COUNT(*)
+FROM etudiants
+GROUP BY nom, filiere;
+[/CODE]
+
+<p>Certains SGBD (MySQL avec <code>ONLY_FULL_GROUP_BY</code> désactivé) acceptent l'invalide, mais le résultat est imprévisible. Ne vous y fiez pas.</p>
+
+<h2>HAVING : filtrer les groupes</h2>
+<p><code>WHERE</code> filtre les <strong>lignes</strong> avant le regroupement. <code>HAVING</code> filtre les <strong>groupes</strong> après le regroupement.</p>
+
+[CODE]
+-- Étudiants par filière
+SELECT filiere, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere;
+
+-- Filières avec plus de 30 étudiants
+SELECT filiere, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere
+HAVING COUNT(*) > 30;
+[/CODE]
+
+<p><strong>Différence clé</strong> : <code>WHERE</code> ne peut pas contenir d'agrégats. <code>HAVING</code> le peut.</p>
+
+[CODE]
+-- INVALIDE : SUM() dans WHERE
+SELECT filiere, SUM(total)
+FROM commandes
+WHERE SUM(total) > 1000
+GROUP BY filiere;
+
+-- VALIDE : SUM() dans HAVING
+SELECT filiere, SUM(total)
+FROM commandes
+GROUP BY filiere
+HAVING SUM(total) > 1000;
+[/CODE]
+
+<h2>WHERE et HAVING dans la même requête</h2>
+<p>On peut (et on doit souvent) combiner les deux :</p>
+
+[CODE]
+SELECT client_id, COUNT(*) AS nb_commandes, SUM(total) AS ca
+FROM commandes
+WHERE date_commande >= '2024-01-01'   -- seulement commandes 2024
+GROUP BY client_id
+HAVING SUM(total) > 100000            -- clients avec CA > 100 000
+ORDER BY ca DESC;
+[/CODE]
+
+<p>Ordre d'exécution :</p>
+<ol>
+  <li><code>WHERE</code> filtre les lignes (commandes 2024).</li>
+  <li><code>GROUP BY</code> regroupe par client.</li>
+  <li><code>HAVING</code> filtre les groupes (CA > 100 000).</li>
+  <li><code>ORDER BY</code> trie les groupes restants.</li>
+</ol>
+
+<h2>GROUP BY avec NULL</h2>
+<p>Une valeur <code>NULL</code> forme son propre groupe. Exemple :</p>
+
+[CODE]
+SELECT filiere, COUNT(*)
+FROM etudiants
+GROUP BY filiere;
+-- → Informatique : 40
+-- → Gestion      : 30
+-- → NULL         : 5     ← étudiants sans filière
+[/CODE]
+
+<h2>Les agrégats avec alias dans HAVING</h2>
+<p>La plupart des SGBD n'acceptent pas un alias de SELECT dans HAVING :</p>
+
+[CODE]
+-- PostgreSQL : OK (extension)
+SELECT filiere, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere
+HAVING nombre > 30;
+
+-- Standard SQL : réécrire l'agrégat
+SELECT filiere, COUNT(*) AS nombre
+FROM etudiants
+GROUP BY filiere
+HAVING COUNT(*) > 30;
+[/CODE]
+
+<p>Pour la portabilité, réécrire toujours l'agrégat dans HAVING.</p>
+
+<h2>Exemple complet</h2>
+<p>Statistiques par client sur 2024 :</p>
+
+[CODE]
+SELECT
+  c.id,
+  c.nom,
+  COUNT(cmd.id)  AS nb_commandes,
+  SUM(cmd.total) AS total_depense,
+  AVG(cmd.total) AS panier_moyen
+FROM clients c
+LEFT JOIN commandes cmd ON cmd.client_id = c.id
+  AND cmd.date_commande BETWEEN '2024-01-01' AND '2024-12-31'
+GROUP BY c.id, c.nom
+HAVING COUNT(cmd.id) >= 3
+ORDER BY total_depense DESC
+LIMIT 20;
+[/CODE]
+
+<p>Les 20 meilleurs clients (au moins 3 commandes en 2024), triés par montant dépensé.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une table <code>ventes(id, produit, quantite, prix)</code>, affichez pour chaque produit le nombre de ventes et le chiffre d'affaires, uniquement pour les produits avec un CA > 50 000 FCFA, triés par CA décroissant.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  produit,
+  COUNT(*)             AS nb_ventes,
+  SUM(quantite * prix) AS chiffre_affaires
+FROM ventes
+GROUP BY produit
+HAVING SUM(quantite * prix) > 50000
+ORDER BY chiffre_affaires DESC;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque filière, affichez le nombre d'étudiants et l'âge moyen. Ne gardez que les filières avec au moins 5 étudiants.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  filiere,
+  COUNT(*) AS nb_etudiants,
+  AVG(age) AS age_moyen
+FROM etudiants
+GROUP BY filiere
+HAVING COUNT(*) >= 5;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quels sont les 5 produits les plus vendus (en quantité) en 2024 ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  produit,
+  SUM(quantite) AS quantite_totale
+FROM ventes
+WHERE date_vente BETWEEN '2024-01-01' AND '2024-12-31'
+GROUP BY produit
+ORDER BY quantite_totale DESC
+LIMIT 5;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — LES JOINTURES
+       ============================================================ */
+    {
+      title: "Les jointures",
+      content: `
+<h2>Pourquoi les jointures ?</h2>
+<p>Dans une base relationnelle, les données sont <strong>réparties</strong> dans plusieurs tables pour éviter la redondance. Pour réunir ces données dans une même requête, on utilise les <strong>jointures</strong> (<code>JOIN</code>).</p>
+
+<p>Exemple : la table <code>etudiants</code> contient le nom des étudiants, la table <code>inscriptions</code> contient les cours suivis. Pour afficher « nom de l'étudiant + cours suivi », il faut joindre les deux tables.</p>
+
+<h2>INNER JOIN : jointure interne</h2>
+<p>Renvoie uniquement les lignes qui ont une correspondance dans les <strong>deux tables</strong>.</p>
+
+[CODE]
+SELECT e.nom, i.cours_id
+FROM etudiants e
+INNER JOIN inscriptions i ON i.etudiant_id = e.id;
+[/CODE]
+
+<p>Décomposition :</p>
+<ul>
+  <li><code>FROM etudiants e</code> : table de départ, avec alias <code>e</code>.</li>
+  <li><code>INNER JOIN inscriptions i</code> : table à joindre, alias <code>i</code>.</li>
+  <li><code>ON i.etudiant_id = e.id</code> : condition de jointure.</li>
+</ul>
+
+<p>Résultat : un étudiant qui n'a aucune inscription n'apparaît pas.</p>
+
+<h2>LEFT JOIN : jointure externe gauche</h2>
+<p>Renvoie <strong>toutes</strong> les lignes de la table de gauche, même celles qui n'ont <strong>aucune correspondance</strong> dans la table de droite. Les colonnes de droite sont alors <code>NULL</code>.</p>
+
+[CODE]
+SELECT e.nom, i.cours_id
+FROM etudiants e
+LEFT JOIN inscriptions i ON i.etudiant_id = e.id;
+[/CODE]
+
+<p>Résultat : tous les étudiants, avec le cours s'ils en ont un, sinon <code>NULL</code>.</p>
+
+<h2>Cas d'usage typique du LEFT JOIN</h2>
+<p>Trouver les étudiants qui <strong>n'ont aucune inscription</strong> :</p>
+
+[CODE]
+SELECT e.nom
+FROM etudiants e
+LEFT JOIN inscriptions i ON i.etudiant_id = e.id
+WHERE i.id IS NULL;
+[/CODE]
+
+<p>Explication : le LEFT JOIN met <code>i.id</code> à <code>NULL</code> pour les étudiants sans inscription. Le <code>WHERE i.id IS NULL</code> les filtre.</p>
+
+<h2>RIGHT JOIN</h2>
+<p>Miroir du LEFT JOIN : renvoie toutes les lignes de la table de <strong>droite</strong>, même sans correspondance à gauche.</p>
+
+[CODE]
+SELECT e.nom, i.cours_id
+FROM etudiants e
+RIGHT JOIN inscriptions i ON i.etudiant_id = e.id;
+[/CODE]
+
+<p>En pratique, on préfère inverser l'ordre des tables et utiliser <code>LEFT JOIN</code>, plus lisible.</p>
+
+<h2>FULL OUTER JOIN</h2>
+<p>Renvoie toutes les lignes des deux tables, avec <code>NULL</code> là où il n'y a pas de correspondance.</p>
+
+[CODE]
+SELECT e.nom, i.cours_id
+FROM etudiants e
+FULL OUTER JOIN inscriptions i ON i.etudiant_id = e.id;
+[/CODE]
+
+<p>Supporté par PostgreSQL, SQL Server, Oracle. <strong>Pas par MySQL</strong> (on émule avec UNION de LEFT et RIGHT).</p>
+
+<h2>CROSS JOIN : produit cartésien</h2>
+<p>Combine <strong>chaque ligne</strong> de la table de gauche avec <strong>chaque ligne</strong> de la table de droite. Résultat : nombre_gauche × nombre_droite lignes.</p>
+
+[CODE]
+SELECT e.nom, c.titre
+FROM etudiants e
+CROSS JOIN cours c;
+[/CODE]
+
+<p>Avec 100 étudiants et 10 cours : 1000 lignes. Attention aux performances sur de grandes tables.</p>
+
+<h2>Jointure sur plusieurs tables</h2>
+<p>On peut chaîner les jointures :</p>
+
+[CODE]
+SELECT
+  e.nom,
+  c.titre AS cours,
+  p.nom  AS professeur
+FROM etudiants e
+INNER JOIN inscriptions i ON i.etudiant_id = e.id
+INNER JOIN cours c        ON c.id = i.cours_id
+INNER JOIN professeurs p  ON p.id = c.professeur_id;
+[/CODE]
+
+<p>Chaque jointure ajoute une table, reliée à la précédente par sa clé étrangère.</p>
+
+<h2>Auto-jointure</h2>
+<p>Une table peut être jointe à elle-même. Utile quand une ligne référence une autre ligne de la même table (relation hiérarchique).</p>
+
+<p>Exemple : chaque employé a un responsable (lui aussi employé).</p>
+
+[CODE]
+SELECT
+  e.nom    AS employe,
+  r.nom    AS responsable
+FROM employes e
+LEFT JOIN employes r ON r.id = e.responsable_id;
+[/CODE]
+
+<p>Il faut deux alias (e et r) pour la même table.</p>
+
+<h2>Jointure avec condition supplémentaire</h2>
+<p>On peut ajouter des conditions dans le <code>ON</code> ou dans un <code>WHERE</code>.</p>
+
+[CODE]
+-- Jointure limitée aux commandes de 2024
+SELECT c.nom, cmd.total
+FROM clients c
+LEFT JOIN commandes cmd
+  ON cmd.client_id = c.id
+ AND cmd.date_commande BETWEEN '2024-01-01' AND '2024-12-31';
+[/CODE]
+
+<p><strong>Différence entre ON et WHERE</strong> :</p>
+<ul>
+  <li>Condition dans <code>ON</code> : filtre <strong>avant</strong> la jointure. Le LEFT JOIN garde tous les clients (avec NULL pour les commandes non 2024).</li>
+  <li>Condition dans <code>WHERE</code> : filtre <strong>après</strong> la jointure. Les clients sans commande 2024 seront exclus.</li>
+</ul>
+
+[CODE]
+-- Version qui EXCLUT les clients sans commande 2024
+SELECT c.nom, cmd.total
+FROM clients c
+LEFT JOIN commandes cmd ON cmd.client_id = c.id
+WHERE cmd.date_commande BETWEEN '2024-01-01' AND '2024-12-31';
+[/CODE]
+
+<h2>Le piège du produit cartésien</h2>
+<p>Oublier la clause <code>ON</code> produit un produit cartésien involontaire :</p>
+
+[CODE]
+-- ERREUR : produit cartésien
+SELECT e.nom, c.titre
+FROM etudiants e
+INNER JOIN cours c;   -- pas de ON !
+
+-- Résultat : 100 × 10 = 1000 lignes
+[/CODE]
+
+<p>Toujours vérifier la clause <code>ON</code> avant d'exécuter une jointure.</p>
+
+<h2>Ancienne syntaxe (à éviter)</h2>
+<p>On rencontre encore des jointures écrites avec une virgule et un <code>WHERE</code> :</p>
+
+[CODE]
+SELECT e.nom, i.cours_id
+FROM etudiants e, inscriptions i
+WHERE e.id = i.etudiant_id;
+[/CODE]
+
+<p>Ça fonctionne, mais c'est moins lisible et plus propice aux erreurs (produit cartésien oublié). Préférez <code>JOIN ... ON</code>.</p>
+
+<h2>Exemple complet</h2>
+<p>Afficher tous les clients avec leur nombre de commandes et leur CA total, y compris ceux sans commande :</p>
+
+[CODE]
+SELECT
+  c.id,
+  c.nom,
+  COUNT(cmd.id)                    AS nb_commandes,
+  COALESCE(SUM(cmd.total), 0)      AS ca_total
+FROM clients c
+LEFT JOIN commandes cmd ON cmd.client_id = c.id
+GROUP BY c.id, c.nom
+ORDER BY ca_total DESC;
+[/CODE]
+
+<p><code>COALESCE</code> remplace les <code>NULL</code> (pour les clients sans commande) par 0.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque étudiant, affichez son nom et la liste des cours qu'il suit (titre du cours). Les étudiants sans cours doivent apparaître avec un titre NULL.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT e.nom, c.titre
+FROM etudiants e
+LEFT JOIN inscriptions i ON i.etudiant_id = e.id
+LEFT JOIN cours c        ON c.id = i.cours_id;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez le nombre d'étudiants inscrits par cours. Les cours sans étudiant doivent apparaître avec 0.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  c.titre,
+  COUNT(i.etudiant_id) AS nb_etudiants
+FROM cours c
+LEFT JOIN inscriptions i ON i.cours_id = c.id
+GROUP BY c.id, c.titre
+ORDER BY nb_etudiants DESC;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Trouvez les clients qui n'ont jamais passé de commande.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT c.nom
+FROM clients c
+LEFT JOIN commandes cmd ON cmd.client_id = c.id
+WHERE cmd.id IS NULL;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez toutes les commandes avec le nom du client et la liste des produits commandés (table <code>lignes_commande</code> + <code>produits</code>).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  cmd.id      AS commande,
+  c.nom       AS client,
+  p.nom       AS produit,
+  lc.quantite
+FROM commandes cmd
+INNER JOIN clients c           ON c.id = cmd.client_id
+INNER JOIN lignes_commande lc  ON lc.commande_id = cmd.id
+INNER JOIN produits p         ON p.id = lc.produit_id
+ORDER BY cmd.id;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — SOUS-REQUÊTES
+       ============================================================ */
+    {
+      title: "Sous-requêtes",
+      content: `
+<h2>Qu'est-ce qu'une sous-requête ?</h2>
+<p>Une <strong>sous-requête</strong> (ou requête imbriquée) est une requête SQL à l'intérieur d'une autre requête. Le résultat de la sous-requête est utilisé par la requête principale.</p>
+
+<h2>Sous-requête scalaire</h2>
+<p>Renvoie une seule valeur, utilisable avec <code>=</code>, <code>&lt;</code>, etc.</p>
+
+[CODE]
+-- Trouver les étudiants plus âgés que la moyenne
+SELECT nom, age
+FROM etudiants
+WHERE age > (SELECT AVG(age) FROM etudiants);
+[/CODE]
+
+<p>La sous-requête <code>(SELECT AVG(age) FROM etudiants)</code> calcule une seule valeur : la moyenne. La requête principale compare chaque âge à cette valeur.</p>
+
+<h2>Sous-requête avec IN</h2>
+<p>Renvoie une liste de valeurs, utilisée avec <code>IN</code>.</p>
+
+[CODE]
+-- Étudiants qui suivent le cours "Info" (id = 3)
+SELECT nom
+FROM etudiants
+WHERE id IN (
+  SELECT etudiant_id FROM inscriptions WHERE cours_id = 3
+);
+[/CODE]
+
+<p>La sous-requête renvoie <code>[1, 2, 5]</code> (les ids des étudiants inscrits au cours 3). La requête principale filtre les étudiants dont l'id est dans cette liste.</p>
+
+<h2>Sous-requête avec EXISTS</h2>
+<p><code>EXISTS</code> teste l'existence d'au moins une ligne dans la sous-requête. C'est souvent plus rapide que <code>IN</code> sur de grands ensembles.</p>
+
+[CODE]
+-- Clients qui ont au moins une commande
+SELECT c.nom
+FROM clients c
+WHERE EXISTS (
+  SELECT 1 FROM commandes cmd WHERE cmd.client_id = c.id
+);
+[/CODE]
+
+<p><code>EXISTS</code> s'arrête dès qu'il trouve une ligne. <code>NOT EXISTS</code> :</p>
+
+[CODE]
+-- Clients qui n'ont AUCUNE commande
+SELECT c.nom
+FROM clients c
+WHERE NOT EXISTS (
+  SELECT 1 FROM commandes cmd WHERE cmd.client_id = c.id
+);
+[/CODE]
+
+<h2>Sous-requête corrélée</h2>
+<p>Une sous-requête <strong>corrélée</strong> dépend de la ligne courante de la requête principale. Elle est exécutée pour chaque ligne.</p>
+
+[CODE]
+-- Pour chaque client, le montant de sa plus grosse commande
+SELECT
+  c.nom,
+  (SELECT MAX(total)
+   FROM commandes cmd
+   WHERE cmd.client_id = c.id) AS plus_grosse_commande
+FROM clients c;
+[/CODE]
+
+<p>La sous-requête utilise <code>c.id</code>, qui vient de la requête principale. Pour chaque client, elle calcule sa plus grosse commande.</p>
+
+<h2>Sous-requête dans FROM (table dérivée)</h2>
+<p>Une sous-requête peut servir de table temporaire dans un <code>FROM</code> :</p>
+
+[CODE]
+-- Statistiques par client, triées
+SELECT *
+FROM (
+  SELECT client_id, COUNT(*) AS nb, SUM(total) AS ca
+  FROM commandes
+  GROUP BY client_id
+) AS stats
+ORDER BY ca DESC;
+[/CODE]
+
+<p>La sous-requête <code>stats</code> produit une table temporaire qui est ensuite triée.</p>
+
+<h2>Sous-requête dans HAVING</h2>
+
+[CODE]
+-- Clients dont le CA dépasse la moyenne globale
+SELECT client_id, SUM(total) AS ca
+FROM commandes
+GROUP BY client_id
+HAVING SUM(total) > (
+  SELECT AVG(total) FROM commandes
+);
+[/CODE]
+
+<h2>Comparaisons avec ALL et ANY</h2>
+<p>On peut comparer une valeur à toutes (<code>ALL</code>) ou au moins une (<code>ANY</code>) valeur d'une sous-requête :</p>
+
+[CODE]
+-- Étudiants dont l'âge est supérieur à TOUS les âges des 'Terminale'
+SELECT nom FROM etudiants
+WHERE age > ALL (
+  SELECT age FROM etudiants WHERE niveau = 'Terminale'
+);
+
+-- Étudiants dont l'âge est supérieur à AU MOINS UN âge des 'Terminale'
+SELECT nom FROM etudiants
+WHERE age > ANY (
+  SELECT age FROM etudiants WHERE niveau = 'Terminale'
+);
+[/CODE]
+
+<h2>Le piège de NOT IN avec NULL</h2>
+<p>Attention : <code>NOT IN</code> avec une sous-requête qui contient <code>NULL</code> renvoie toujours <strong>vide</strong>.</p>
+
+[CODE]
+-- Si la sous-requête renvoie (1, 2, NULL)
+SELECT * FROM etudiants
+WHERE id NOT IN (1, 2, NULL);
+-- → 0 ligne ! (car "x <> NULL" est NULL, pas TRUE)
+[/CODE]
+
+<p>Solution : utiliser <code>NOT EXISTS</code> ou filtrer les <code>NULL</code> :</p>
+
+[CODE]
+SELECT * FROM etudiants e
+WHERE NOT EXISTS (
+  SELECT 1 FROM inscriptions i WHERE i.etudiant_id = e.id
+);
+
+-- ou
+SELECT * FROM etudiants
+WHERE id NOT IN (
+  SELECT etudiant_id FROM inscriptions WHERE etudiant_id IS NOT NULL
+);
+[/CODE]
+
+<h2>CTE : Common Table Expression (WITH)</h2>
+<p>Une <strong>CTE</strong> est une sous-requête nommée, définie avec <code>WITH</code>. Elle améliore la lisibilité.</p>
+
+[CODE]
+WITH stats_clients AS (
+  SELECT
+    client_id,
+    COUNT(*)  AS nb_commandes,
+    SUM(total) AS ca
+  FROM commandes
+  GROUP BY client_id
+)
+SELECT
+  c.nom,
+  s.nb_commandes,
+  s.ca
+FROM clients c
+INNER JOIN stats_clients s ON s.client_id = c.id
+WHERE s.ca > 100000
+ORDER BY s.ca DESC;
+[/CODE]
+
+<p>Supporté par PostgreSQL, MySQL 8+, SQL Server, Oracle. Très utile pour les requêtes complexes.</p>
+
+<h2>Exemple complet</h2>
+<p>Trouver les étudiants qui suivent exactement le même nombre de cours que la moyenne :</p>
+
+[CODE]
+WITH nb_cours AS (
+  SELECT etudiant_id, COUNT(*) AS nb
+  FROM inscriptions
+  GROUP BY etudiant_id
+)
+SELECT e.nom, n.nb
+FROM etudiants e
+INNER JOIN nb_cours n ON n.etudiant_id = e.id
+WHERE n.nb = (SELECT AVG(nb) FROM nb_cours);
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les étudiants dont l'âge est supérieur à la moyenne des étudiants de leur filière.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT e.nom, e.age, e.filiere
+FROM etudiants e
+WHERE e.age > (
+  SELECT AVG(e2.age)
+  FROM etudiants e2
+  WHERE e2.filiere = e.filiere
+);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Trouvez les produits qui n'ont jamais été commandés.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT p.nom
+FROM produits p
+WHERE NOT EXISTS (
+  SELECT 1 FROM lignes_commande lc WHERE lc.produit_id = p.id
+);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque cours, affichez le nombre d'étudiants inscrits. Utilisez une sous-requête dans le SELECT.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  c.titre,
+  (SELECT COUNT(*)
+   FROM inscriptions i
+   WHERE i.cours_id = c.id) AS nb_etudiants
+FROM cours c;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — INSERT
+       ============================================================ */
+    {
+      title: "INSERT : ajouter des données",
+      content: `
+<h2>La commande INSERT</h2>
+<p><code>INSERT</code> ajoute une ou plusieurs lignes dans une table. C'est la commande d'écriture de base.</p>
+
+<h2>Syntaxe avec liste de colonnes</h2>
+[CODE]
+INSERT INTO etudiants (nom, prénom, age)
+VALUES ('Diallo', 'Awa', 22);
+[/CODE]
+
+<p>La liste des colonnes est <strong>explicite</strong> : on indique quelles colonnes reçoivent quelles valeurs. Les colonnes non citées reçoivent leur valeur par défaut (ou <code>NULL</code>).</p>
+
+<h2>Syntaxe sans liste de colonnes</h2>
+<p>Si on n'écrit pas la liste des colonnes, il faut fournir une valeur pour <strong>toutes</strong> les colonnes, dans l'ordre de la table :</p>
+
+[CODE]
+INSERT INTO etudiants
+VALUES (NULL, 'Diallo', 'Awa', 'awa@ex.com', 22);
+[/CODE]
+
+<p><strong>À éviter</strong> : cette forme casse dès qu'on ajoute une colonne à la table. Préférez toujours la liste explicite.</p>
+
+<h2>Insérer plusieurs lignes</h2>
+<p>On peut insérer plusieurs lignes en une seule requête :</p>
+
+[CODE]
+INSERT INTO etudiants (nom, prénom, age)
+VALUES
+  ('Traoré', 'Kofi', 24),
+  ('Mensah', 'Ama', 21),
+  ('Sow', 'Ibra', 19);
+[/CODE]
+
+<p>Une seule requête, trois insertions : bien plus rapide que trois requêtes séparées.</p>
+
+<h2>INSERT avec des valeurs par défaut</h2>
+<p>Si une colonne a une valeur <code>DEFAULT</code>, on peut l'omettre :</p>
+
+[CODE]
+-- La colonne stock a DEFAULT 0
+INSERT INTO produits (nom, prix)
+VALUES ('Cahier', 1500);
+-- stock prend 0 automatiquement
+[/CODE]
+
+<p>Pour forcer la valeur par défaut explicitement :</p>
+[CODE]
+INSERT INTO produits (nom, prix, stock)
+VALUES ('Cahier', 1500, DEFAULT);
+[/CODE]
+
+<h2>INSERT avec des valeurs NULL</h2>
+[CODE]
+INSERT INTO etudiants (nom, prénom, email)
+VALUES ('Diallo', 'Awa', NULL);
+[/CODE]
+<p>La colonne <code>email</code> reçoit <code>NULL</code>. Autorisé seulement si la colonne accepte <code>NULL</code>.</p>
+
+<h2>Récupérer l'identifiant généré</h2>
+<p>Après un <code>INSERT</code> avec <code>AUTO_INCREMENT</code>, on peut récupérer l'id :</p>
+
+[CODE]
+INSERT INTO etudiants (nom, prénom) VALUES ('Diallo', 'Awa');
+SELECT LAST_INSERT_ID();
+-- → 5
+[/CODE]
+
+<p>En PHP avec PDO :</p>
+[CODE]
+$pdo->lastInsertId();
+[/CODE]
+
+<h2>INSERT ... SELECT</h2>
+<p>Copier des lignes d'une table vers une autre :</p>
+
+[CODE]
+INSERT INTO etudiants_archive (nom, prénom, age)
+SELECT nom, prénom, age
+FROM etudiants
+WHERE age < 18;
+[/CODE]
+
+<p>Toutes les lignes correspondant au <code>WHERE</code> de la requête <code>SELECT</code> sont insérées.</p>
+
+<h2>ON DUPLICATE KEY UPDATE (MySQL)</h2>
+<p>Si la clé primaire ou unique existe déjà, on met à jour au lieu d'insérer :</p>
+
+[CODE]
+INSERT INTO produits (reference, nom, prix)
+VALUES ('REF001', 'Cahier', 1500)
+ON DUPLICATE KEY UPDATE
+  nom = VALUES(nom),
+  prix = VALUES(prix);
+[/CODE]
+
+<p>Si <code>REF001</code> existe déjà, la ligne est mise à jour. Sinon, elle est insérée.</p>
+
+<p>PostgreSQL utilise <code>ON CONFLICT</code> :</p>
+[CODE]
+INSERT INTO produits (reference, nom, prix)
+VALUES ('REF001', 'Cahier', 1500)
+ON CONFLICT (reference)
+DO UPDATE SET
+  nom = EXCLUDED.nom,
+  prix = EXCLUDED.prix;
+[/CODE]
+
+<h2>Les erreurs courantes</h2>
+<p>Un <code>INSERT</code> peut échouer pour plusieurs raisons :</p>
+<ul>
+  <li><strong>Clé primaire en double</strong> : un id qui existe déjà.</li>
+  <li><strong>Contrainte UNIQUE violée</strong> : un email déjà utilisé.</li>
+  <li><strong>NOT NULL non respecté</strong> : une colonne obligatoire n'est pas renseignée.</li>
+  <li><strong>Clé étrangère invalide</strong> : l'id référencé n'existe pas dans la table parente.</li>
+  <li><strong>CHECK violé</strong> : valeur hors limites (prix négatif, âge > 150...).</li>
+</ul>
+
+<p>Exemple de message d'erreur :</p>
+[CODE]
+INSERT INTO etudiants (id, nom) VALUES (1, 'Dupont');
+-- ERROR 1062: Duplicate entry '1' for key 'PRIMARY'
+[/CODE]
+
+<h2>INSERT avec une transaction</h2>
+<p>Pour insérer plusieurs lignes liées, utiliser une transaction :</p>
+
+[CODE]
+START TRANSACTION;
+
+INSERT INTO commandes (client_id, total)
+VALUES (7, 5000);
+
+INSERT INTO lignes_commande (commande_id, produit_id, quantite, prix)
+VALUES (LAST_INSERT_ID(), 42, 2, 2500);
+
+COMMIT;
+[/CODE]
+
+<p>Si la deuxième insertion échoue, le <code>ROLLBACK</code> annule la première. La base reste cohérente.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Insérez trois nouveaux étudiants dans la table <code>etudiants</code> en une seule requête.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+INSERT INTO etudiants (nom, prénom, age)
+VALUES
+  ('Koné', 'Fatou', 20),
+  ('Bamba', 'Ismaël', 23),
+  ('Cissé', 'Aïcha', 22);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Créez une table <code>etudiants_archives</code> (même structure que <code>etudiants</code>) et copiez-y tous les étudiants dont l'âge est inférieur à 18 ans.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- Créer la table (structure identique)
+CREATE TABLE etudiants_archives LIKE etudiants;
+
+-- Copier les données
+INSERT INTO etudiants_archives
+SELECT * FROM etudiants WHERE age < 18;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Insérez un produit. S'il existe déjà (même référence), mettez à jour son prix.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- MySQL
+INSERT INTO produits (reference, nom, prix)
+VALUES ('REF001', 'Cahier', 1500)
+ON DUPLICATE KEY UPDATE prix = 1500;
+
+-- PostgreSQL
+INSERT INTO produits (reference, nom, prix)
+VALUES ('REF001', 'Cahier', 1500)
+ON CONFLICT (reference) DO UPDATE SET prix = 1500;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — UPDATE
+       ============================================================ */
+    {
+      title: "UPDATE : modifier des données",
+      content: `
+<h2>La commande UPDATE</h2>
+<p><code>UPDATE</code> modifie des lignes existantes. C'est une commande <strong>puissante</strong> et <strong>dangereuse</strong> si on oublie la clause <code>WHERE</code>.</p>
+
+<h2>Syntaxe de base</h2>
+[CODE]
+UPDATE etudiants
+SET age = 23
+WHERE id = 1;
+[/CODE]
+
+<p>Cette requête modifie l'âge de l'étudiant d'id 1 à 23.</p>
+
+<h2>Modifier plusieurs colonnes</h2>
+[CODE]
+UPDATE etudiants
+SET
+  age   = 23,
+  email = 'awa.diallo@example.com',
+  filiere = 'Informatique'
+WHERE id = 1;
+[/CODE]
+
+<p>Les colonnes sont séparées par des virgules. Chaque colonne reçoit sa nouvelle valeur.</p>
+
+<h2>Le danger du UPDATE sans WHERE</h2>
+[CODE]
+-- ATTENTION : modifie TOUTES les lignes !
+UPDATE produits SET prix = 0;
+[/CODE]
+
+<p>Toutes les lignes de la table sont mises à jour. C'est rarement ce qu'on veut.</p>
+
+<p><strong>Bonnes pratiques</strong> :</p>
+<ul>
+  <li>Écrire le <code>WHERE</code> <strong>en premier</strong>, avant de rédiger le <code>SET</code>.</li>
+  <li><strong>Tester</strong> avec un <code>SELECT</code> d'abord pour voir les lignes concernées.</li>
+  <li>Travailler dans une <strong>transaction</strong> pour pouvoir annuler.</li>
+</ul>
+
+[CODE]
+-- Étape 1 : vérifier
+SELECT id, nom, prix FROM produits WHERE categorie = 'livres';
+
+-- Étape 2 : modifier
+UPDATE produits SET prix = prix * 1.1 WHERE categorie = 'livres';
+[/CODE]
+
+<h2>UPDATE avec calcul</h2>
+<p>On peut utiliser la valeur actuelle dans la nouvelle valeur :</p>
+
+[CODE]
+-- Augmenter tous les prix de 10 %
+UPDATE produits SET prix = prix * 1.1;
+
+-- Augmenter le stock de 5 unités pour un produit
+UPDATE produits SET stock = stock + 5 WHERE id = 42;
+
+-- Décrémenter après une vente
+UPDATE produits SET stock = stock - 1 WHERE id = 42 AND stock >= 1;
+[/CODE]
+
+<p>Le <code>AND stock >= 1</code> empêche le stock de devenir négatif. Si le stock est 0, la requête ne modifie rien.</p>
+
+<h2>UPDATE avec condition sur plusieurs colonnes</h2>
+[CODE]
+UPDATE produits
+SET actif = FALSE
+WHERE stock = 0 AND date_peremption < CURDATE();
+[/CODE]
+
+<p>Les produits périmés et en rupture de stock sont désactivés.</p>
+
+<h2>UPDATE avec CASE (mise à jour conditionnelle)</h2>
+<p>On peut modifier différentes valeurs selon la ligne :</p>
+
+[CODE]
+UPDATE etudiants
+SET mention = CASE
+  WHEN age < 18 THEN 'mineur'
+  WHEN age BETWEEN 18 AND 25 THEN 'jeune'
+  ELSE 'adulte'
+END;
+[/CODE]
+
+<p>Chaque ligne reçoit la mention correspondant à son âge, en une seule requête.</p>
+
+<h2>UPDATE avec jointure</h2>
+<p>On peut mettre à jour une table en se basant sur les données d'une autre :</p>
+
+[CODE]
+-- MySQL
+UPDATE produits p
+INNER JOIN categories c ON c.id = p.categorie_id
+SET p.prix = p.prix * 1.2
+WHERE c.nom = 'informatique';
+[/CODE]
+
+[CODE]
+-- PostgreSQL (syntaxe standard)
+UPDATE produits
+SET prix = prix * 1.2
+WHERE categorie_id IN (
+  SELECT id FROM categories WHERE nom = 'informatique'
+);
+[/CODE]
+
+<h2>UPDATE avec sous-requête</h2>
+[CODE]
+UPDATE etudiants
+SET bourse = 50000
+WHERE age < 20
+  AND id IN (
+    SELECT etudiant_id FROM inscriptions WHERE cours_id = 3
+  );
+[/CODE]
+
+<p>Les étudiants de moins de 20 ans inscrits au cours 3 reçoivent une bourse.</p>
+
+<h2>Vérifier le nombre de lignes modifiées</h2>
+<p>La plupart des clients SQL affichent le nombre de lignes affectées. En PHP avec PDO :</p>
+
+[CODE]
+$requete = $pdo->prepare("UPDATE produits SET prix = ? WHERE id = ?");
+$requete->execute([2000, 5]);
+
+echo $requete->rowCount();
+// → 1 si une ligne a été modifiée
+// → 0 si la ligne n'existait pas ou si le prix était déjà 2000
+[/CODE]
+
+<p><strong>Attention</strong> : <code>rowCount()</code> renvoie 0 si la nouvelle valeur est identique à l'ancienne. Ce n'est pas une erreur.</p>
+
+<h2>Remettre une colonne à NULL</h2>
+[CODE]
+UPDATE clients SET telephone = NULL WHERE id = 7;
+[/CODE]
+
+<h2>Exemple complet</h2>
+<p>Augmenter les prix de 5 % pour les produits en stock, et désactiver les produits sans stock :</p>
+
+[CODE]
+-- Étape 1 : vérifier
+SELECT id, nom, prix, stock FROM produits;
+
+-- Étape 2 : augmenter
+UPDATE produits
+SET prix = prix * 1.05
+WHERE stock > 0;
+
+-- Étape 3 : désactiver
+UPDATE produits
+SET actif = FALSE
+WHERE stock = 0;
+
+-- Étape 4 : vérifier
+SELECT id, nom, prix, stock, actif FROM produits;
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Augmentez de 10 % le prix de tous les produits de la catégorie 'livres'. Précédez d'un SELECT de vérification.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- Vérification
+SELECT id, nom, prix FROM produits WHERE categorie = 'livres';
+
+-- Mise à jour
+UPDATE produits
+SET prix = prix * 1.1
+WHERE categorie = 'livres';
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Désactivez tous les comptes créés il y a plus de 2 ans et jamais connectés.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- Vérification
+SELECT id, email FROM comptes
+WHERE derniere_connexion IS NULL
+  AND date_creation < DATE_SUB(CURDATE(), INTERVAL 2 YEAR);
+
+-- Mise à jour
+UPDATE comptes
+SET actif = FALSE
+WHERE derniere_connexion IS NULL
+  AND date_creation < DATE_SUB(CURDATE(), INTERVAL 2 YEAR);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour chaque produit en rupture (stock = 0), mettez à jour son prix à 0 et son statut 'indisponible'.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+UPDATE produits
+SET prix = 0, statut = 'indisponible'
+WHERE stock = 0;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 11 — DELETE
+       ============================================================ */
+    {
+      title: "DELETE : supprimer des données",
+      content: `
+<h2>La commande DELETE</h2>
+<p><code>DELETE</code> supprime des lignes d'une table. Comme <code>UPDATE</code>, elle exige une extrême prudence : une erreur est souvent <strong>irréversible</strong>.</p>
+
+<h2>Syntaxe de base</h2>
+[CODE]
+DELETE FROM etudiants WHERE id = 5;
+[/CODE]
+
+<p>Seule la ligne avec <code>id = 5</code> est supprimée.</p>
+
+<h2>Supprimer plusieurs lignes</h2>
+[CODE]
+DELETE FROM etudiants WHERE age < 18;
+DELETE FROM produits WHERE stock = 0 AND actif = FALSE;
+DELETE FROM commandes WHERE date_commande < '2020-01-01';
+[/CODE]
+
+<h2>Le danger du DELETE sans WHERE</h2>
+[CODE]
+-- ATTENTION : vide TOUTE la table !
+DELETE FROM etudiants;
+[/CODE]
+
+<p>La table existe toujours, mais elle est vide. C'est très différent de <code>DROP TABLE</code> (qui supprime la table elle-même).</p>
+
+<h2>DELETE, TRUNCATE, DROP : les différences</h2>
+<div class="schema">
+  <div class="schema-head">Suppression : trois commandes, trois comportements</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DELETE</span> FROM table WHERE ...</td><td class="schema-label">Supprime des lignes. Réversible en transaction.</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TRUNCATE</span> TABLE table</td><td class="schema-label">Vide la table. Rapide. Irréversible.</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DROP</span> TABLE table</td><td class="schema-label">Détruit la table et ses données.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul>
+  <li><code>DELETE</code> : ligne par ligne, déclenche les triggers éventuels, peut être annulé par <code>ROLLBACK</code>.</li>
+  <li><code>TRUNCATE</code> : opération globale, très rapide, non annulable, réinitialise <code>AUTO_INCREMENT</code>.</li>
+  <li><code>DROP</code> : supprime la structure. La table n'existe plus.</li>
+</ul>
+
+<h2>DELETE avec sous-requête</h2>
+[CODE]
+-- Supprimer les étudiants qui ne sont inscrits à aucun cours
+DELETE FROM etudiants
+WHERE id NOT IN (
+  SELECT etudiant_id FROM inscriptions
+);
+[/CODE]
+
+<p><strong>Attention</strong> : avec <code>NOT IN</code>, le problème des <code>NULL</code> peut survenir. Préférer <code>NOT EXISTS</code> :</p>
+
+[CODE]
+DELETE FROM etudiants e
+WHERE NOT EXISTS (
+  SELECT 1 FROM inscriptions i WHERE i.etudiant_id = e.id
+);
+[/CODE]
+
+<h2>DELETE avec jointure</h2>
+<p>On peut supprimer des lignes d'une table en se basant sur une autre :</p>
+
+[CODE]
+-- MySQL
+DELETE commandes
+FROM commandes
+INNER JOIN clients c ON c.id = commandes.client_id
+WHERE c.actif = FALSE;
+[/CODE]
+
+<p>Supprime toutes les commandes des clients inactifs.</p>
+
+<h2>Les clés étrangères et la suppression</h2>
+<p>Si une table enfant référence une ligne parente, la suppression est <strong>bloquée par défaut</strong>. Trois comportements :</p>
+
+[CODE]
+ON DELETE RESTRICT  -- interdit la suppression (défaut)
+ON DELETE CASCADE   -- supprime aussi les enfants
+ON DELETE SET NULL  -- met la clé étrangère à NULL
+[/CODE]
+
+[CODE]
+CREATE TABLE commandes (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  client_id INT,
+  FOREIGN KEY (client_id) REFERENCES clients(id)
+    ON DELETE CASCADE
+);
+[/CODE]
+
+<p>Avec <code>CASCADE</code>, supprimer un client supprime toutes ses commandes. À utiliser avec précaution.</p>
+
+<h2>Tester avant de supprimer</h2>
+<p>La <strong>bonne pratique</strong> : écrire d'abord un <code>SELECT</code> avec exactement la même condition.</p>
+
+[CODE]
+-- Étape 1 : voir ce qui sera supprimé
+SELECT * FROM produits WHERE stock = 0 AND actif = FALSE;
+
+-- Étape 2 : supprimer
+DELETE FROM produits WHERE stock = 0 AND actif = FALSE;
+[/CODE]
+
+<h2>La suppression logique</h2>
+<p>Dans les applications réelles, on préfère souvent ne pas supprimer physiquement. On ajoute une colonne <code>supprime</code> et on filtre :</p>
+
+[CODE]
+-- Suppression logique
+UPDATE etudiants SET supprime = 1 WHERE id = 5;
+
+-- Requêtes normales : filtrer
+SELECT * FROM etudiants WHERE supprime = 0;
+[/CODE]
+
+<p>Avantages :</p>
+<ul>
+  <li>Historique conservé (audit, statistiques).</li>
+  <li>Restauration facile (remettre <code>supprime = 0</code>).</li>
+  <li>Pas de problème de clés étrangères.</li>
+</ul>
+<p>Inconvénient : la table grossit indéfiniment.</p>
+
+<h2>DELETE dans une transaction</h2>
+[CODE]
+START TRANSACTION;
+
+DELETE FROM inscriptions WHERE etudiant_id = 5;
+DELETE FROM etudiants WHERE id = 5;
+
+-- Vérification
+SELECT * FROM etudiants WHERE id = 5;
+
+-- Si tout est bon
+COMMIT;
+-- Sinon
+-- ROLLBACK;
+[/CODE]
+
+<h2>Exemple complet</h2>
+<p>Nettoyer les comptes inactifs depuis plus de 2 ans :</p>
+
+[CODE]
+-- Vérification
+SELECT id, email, derniere_connexion
+FROM comptes
+WHERE actif = FALSE
+  AND derniere_connexion < DATE_SUB(CURDATE(), INTERVAL 2 YEAR);
+
+-- Suppression
+DELETE FROM comptes
+WHERE actif = FALSE
+  AND derniere_connexion < DATE_SUB(CURDATE(), INTERVAL 2 YEAR);
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Supprimez tous les produits dont le stock est 0 et qui n'ont jamais été commandés.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- Vérification
+SELECT p.id, p.nom
+FROM produits p
+WHERE p.stock = 0
+  AND NOT EXISTS (
+    SELECT 1 FROM lignes_commande lc WHERE lc.produit_id = p.id
+  );
+
+-- Suppression
+DELETE FROM produits
+WHERE stock = 0
+  AND NOT EXISTS (
+    SELECT 1 FROM lignes_commande lc WHERE lc.produit_id = produits.id
+  );
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Supprimez toutes les inscriptions de l'année scolaire précédente. Précédez d'un SELECT.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+-- Vérification
+SELECT * FROM inscriptions
+WHERE annee_scolaire = '2023-2024';
+
+-- Suppression
+DELETE FROM inscriptions
+WHERE annee_scolaire = '2023-2024';
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Videz complètement la table <code>logs</code> (table de journaux) qui contient 10 millions de lignes.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+TRUNCATE TABLE logs;
+  [/CODE]
+  <p><code>TRUNCATE</code> est bien plus rapide que <code>DELETE FROM logs;</code> sur une grande table. Mais il n'est pas annulable.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 12 — FONCTIONS SQL UTILES
+       ============================================================ */
+    {
+      title: "Fonctions SQL utiles",
+      content: `
+<h2>Les fonctions en SQL</h2>
+<p>SQL propose des centaines de fonctions natives pour manipuler les chaînes, les dates, les nombres. Voici les plus utilisées au quotidien.</p>
+
+<h2>Fonctions de chaîne de caractères</h2>
+
+<h3>CONCAT — concaténer</h3>
+[CODE]
+SELECT CONCAT(nom, ' ', prénom) AS nom_complet FROM etudiants;
+[/CODE]
+<p>Note : dans MySQL, <code>CONCAT</code> renvoie <code>NULL</code> si un argument est <code>NULL</code>. Utiliser <code>CONCAT_WS</code> (avec séparateur) qui ignore les <code>NULL</code> :</p>
+[CODE]
+SELECT CONCAT_WS(' ', nom, prénom) FROM etudiants;
+[/CODE]
+
+<h3>LENGTH et CHAR_LENGTH</h3>
+[CODE]
+SELECT nom, LENGTH(nom) AS octets, CHAR_LENGTH(nom) AS caracteres
+FROM etudiants;
+[/CODE]
+<p><code>LENGTH</code> renvoie le nombre d'octets (1 é = 2 octets en UTF-8). <code>CHAR_LENGTH</code> renvoie le nombre de caractères (1 é = 1 caractère).</p>
+
+<h3>UPPER et LOWER</h3>
+[CODE]
+SELECT UPPER(nom), LOWER(email) FROM etudiants;
+[/CODE]
+
+<h3>TRIM, LTRIM, RTRIM</h3>
+[CODE]
+SELECT TRIM('  Awa  ');    -- 'Awa'
+SELECT LTRIM('  Awa');     -- 'Awa'
+SELECT RTRIM('Awa  ');     -- 'Awa'
+[/CODE]
+<p>Utile pour nettoyer les saisies utilisateur.</p>
+
+<h3>SUBSTRING</h3>
+[CODE]
+SELECT SUBSTRING('Bonjour', 1, 3);    -- 'Bon'
+SELECT SUBSTRING('Bonjour', 4);       -- 'jour'
+SELECT SUBSTRING(email, 1, 10) FROM etudiants;
+[/CODE]
+
+<h3>REPLACE</h3>
+[CODE]
+SELECT REPLACE('Bonjour le monde', 'monde', 'DJOLO');
+-- 'Bonjour le DJOLO'
+[/CODE]
+
+<h3>INSTR ou POSITION</h3>
+[CODE]
+SELECT INSTR('Bonjour', 'jour');      -- 4
+SELECT INSTR('Bonjour', 'xyz');       -- 0 (non trouvé)
+[/CODE]
+
+<h3>LEFT et RIGHT</h3>
+[CODE]
+SELECT LEFT('Bonjour', 3);     -- 'Bon'
+SELECT RIGHT('Bonjour', 3);    -- 'our'
+[/CODE]
+
+<h3>LPAD et RPAD</h3>
+[CODE]
+SELECT LPAD('42', 6, '0');     -- '000042'
+SELECT RPAD('42', 6, '.');     -- '42....'
+[/CODE]
+
+<h2>Fonctions de date</h2>
+
+<h3>Les dates actuelles</h3>
+[CODE]
+SELECT NOW();       -- 2024-05-12 14:30:00
+SELECT CURDATE();   -- 2024-05-12
+SELECT CURTIME();   -- 14:30:00
+SELECT UNIX_TIMESTAMP();  -- timestamp actuel
+[/CODE]
+
+<h3>Extraire des composantes</h3>
+[CODE]
+SELECT
+  YEAR(date_commande)   AS annee,
+  MONTH(date_commande)  AS mois,
+  DAY(date_commande)    AS jour,
+  HOUR(date_commande)   AS heure
+FROM commandes;
+[/CODE]
+
+<h3>DATE_FORMAT — formater une date</h3>
+[CODE]
+SELECT DATE_FORMAT(date_commande, '%d/%m/%Y') AS date_fr
+FROM commandes;
+-- '12/05/2024'
+
+SELECT DATE_FORMAT(date_commande, '%W %d %M %Y') AS date_longue;
+-- 'Sunday 12 May 2024'
+[/CODE]
+<p>Codes courants : <code>%d</code> jour, <code>%m</code> mois, <code>%Y</code> année 4 chiffres, <code>%H</code> heure, <code>%i</code> minutes, <code>%s</code> secondes, <code>%W</code> jour de la semaine, <code>%M</code> mois en lettres.</p>
+
+<h3>Calculs de dates</h3>
+[CODE]
+SELECT DATE_ADD('2024-05-12', INTERVAL 10 DAY);
+-- 2024-05-22
+
+SELECT DATE_SUB(CURDATE(), INTERVAL 1 MONTH);
+-- un mois avant aujourd'hui
+
+SELECT DATEDIFF('2024-05-12', '2024-05-01');
+-- 11 jours de différence
+
+SELECT TIMESTAMPDIFF(YEAR, date_naissance, CURDATE()) AS age
+FROM personnes;
+[/CODE]
+
+<h3>Comparer des dates</h3>
+[CODE]
+SELECT * FROM commandes
+WHERE date_commande >= CURDATE() - INTERVAL 30 DAY;
+-- Commandes des 30 derniers jours
+
+SELECT * FROM commandes
+WHERE YEAR(date_commande) = YEAR(CURDATE());
+-- Commandes de l'année en cours
+[/CODE]
+
+<h2>Fonctions conditionnelles</h2>
+
+<h3>CASE WHEN — le if/else de SQL</h3>
+[CODE]
+SELECT
+  nom,
+  age,
+  CASE
+    WHEN age < 18 THEN 'Mineur'
+    WHEN age < 25 THEN 'Jeune'
+    WHEN age < 40 THEN 'Adulte'
+    ELSE 'Senior'
+  END AS categorie
+FROM etudiants;
+[/CODE]
+
+<p><code>CASE</code> évalue les conditions dans l'ordre et renvoie la première qui est vraie.</p>
+
+<h3>IF (MySQL)</h3>
+[CODE]
+SELECT nom, IF(age >= 18, 'Majeur', 'Mineur') AS statut
+FROM etudiants;
+[/CODE]
+<p>Syntaxe MySQL spécifique. <code>CASE</code> est plus portable.</p>
+
+<h3>IFNULL et COALESCE</h3>
+<p>Remplacent les <code>NULL</code> par une valeur par défaut :</p>
+
+[CODE]
+SELECT nom, IFNULL(email, 'non renseigné') AS email FROM etudiants;
+
+-- COALESCE accepte plusieurs valeurs (renvoie la première non NULL)
+SELECT nom, COALESCE(telephone, portable, email, 'aucun contact')
+FROM clients;
+[/CODE]
+
+<p><code>COALESCE</code> est plus puissant : il gère plusieurs colonnes de repli.</p>
+
+<h3>NULLIF</h3>
+<p>Renvoie <code>NULL</code> si les deux arguments sont égaux, sinon le premier :</p>
+
+[CODE]
+SELECT NULLIF(prix, 0);   -- si prix = 0, renvoie NULL
+[/CODE]
+<p>Utile pour éviter les divisions par zéro :</p>
+[CODE]
+SELECT total / NULLIF(quantite, 0) AS prix_unitaire
+FROM commandes;
+[/CODE]
+<p>Si <code>quantite</code> vaut 0, <code>NULLIF</code> renvoie <code>NULL</code>, et la division renvoie <code>NULL</code> au lieu d'une erreur.</p>
+
+<h2>Fonctions mathématiques</h2>
+[CODE]
+SELECT ROUND(3.14159, 2);       -- 3.14
+SELECT CEIL(3.2);               -- 4
+SELECT FLOOR(3.8);              -- 3
+SELECT ABS(-5);                 -- 5
+SELECT MOD(17, 5);              -- 2
+SELECT POWER(2, 10);            -- 1024
+SELECT SQRT(16);                -- 4
+[/CODE]
+
+<h2>Exemple complet</h2>
+<p>Rapport des commandes avec mise en forme :</p>
+
+[CODE]
+SELECT
+  id,
+  DATE_FORMAT(date_commande, '%d/%m/%Y')  AS date_fr,
+  CONCAT(ROUND(total, 0), ' FCFA')        AS montant,
+  CASE
+    WHEN total > 100000 THEN 'VIP'
+    WHEN total > 50000  THEN 'Standard'
+    ELSE 'Petit'
+  END AS categorie,
+  COALESCE(DATEDIFF(CURDATE(), date_commande), 0) AS jours_ecoules
+FROM commandes
+ORDER BY date_commande DESC;
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les étudiants avec leur nom en majuscules, leur âge, et une colonne <code>categorie</code> : 'Mineur' si < 18, 'Jeune' si < 25, 'Adulte' sinon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  UPPER(nom) AS nom_majuscule,
+  age,
+  CASE
+    WHEN age < 18 THEN 'Mineur'
+    WHEN age < 25 THEN 'Jeune'
+    ELSE 'Adulte'
+  END AS categorie
+FROM etudiants;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez les commandes passées ces 30 derniers jours, formatées en jj/mm/aaaa.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  id,
+  DATE_FORMAT(date_commande, '%d/%m/%Y') AS date_fr,
+  total
+FROM commandes
+WHERE date_commande >= CURDATE() - INTERVAL 30 DAY;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Affichez le nom complet de chaque étudiant (nom + espace + prénom) et la longueur du nom complet.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+SELECT
+  CONCAT(nom, ' ', prénom) AS nom_complet,
+  CHAR_LENGTH(CONCAT(nom, ' ', prénom)) AS longueur
+FROM etudiants;
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 13 — VUES ET INDEX
+       ============================================================ */
+    {
+      title: "Vues et index",
+      content: `
+<h2>Qu'est-ce qu'une vue ?</h2>
+<p>Une <strong>vue</strong> (view) est une <strong>requête SQL enregistrée</strong> sous un nom. On la consulte comme une table normale, mais elle ne stocke pas de données : elle est recalculée à chaque interrogation.</p>
+
+<h2>Créer une vue</h2>
+[CODE]
+CREATE VIEW etudiants_adultes AS
+SELECT id, nom, prénom, age
+FROM etudiants
+WHERE age >= 18;
+[/CODE]
+
+<p>Ensuite, on l'utilise comme une table :</p>
+[CODE]
+SELECT * FROM etudiants_adultes;
+SELECT nom FROM etudiants_adultes WHERE age > 30;
+[/CODE]
+
+<h2>Pourquoi utiliser des vues ?</h2>
+<ul>
+  <li><strong>Simplifier</strong> les requêtes complexes : une vue peut cacher une jointure lourde.</li>
+  <li><strong>Sécuriser</strong> : on expose seulement certaines colonnes, sans donner accès aux tables complètes.</li>
+  <li><strong>Standardiser</strong> : tous les utilisateurs voient la même logique.</li>
+  <li><strong>Compatibilité</strong> : si la structure de la table change, on modifie la vue, pas les requêtes.</li>
+</ul>
+
+<h2>Exemple : vue avec jointure</h2>
+[CODE]
+CREATE VIEW commandes_completes AS
+SELECT
+  cmd.id,
+  cmd.date_commande,
+  cmd.total,
+  c.nom AS client_nom,
+  c.email AS client_email
+FROM commandes cmd
+INNER JOIN clients c ON c.id = cmd.client_id;
+[/CODE]
+
+<p>Interroger la vue :</p>
+[CODE]
+SELECT * FROM commandes_completes WHERE total > 50000;
+[/CODE]
+
+<p>Le SGBD exécute la requête interne (jointure) puis filtre.</p>
+
+<h2>Modifier ou supprimer une vue</h2>
+[CODE]
+-- Recréer (MySQL)
+CREATE OR REPLACE VIEW etudiants_adultes AS ...;
+
+-- Supprimer
+DROP VIEW etudiants_adultes;
+[/CODE]
+
+<h2>Vues matérialisées</h2>
+<p>Une <strong>vue matérialisée</strong> stocke physiquement le résultat. Elle est plus rapide à lire, mais doit être rafraîchie.</p>
+
+[CODE]
+-- PostgreSQL
+CREATE MATERIALIZED VIEW stats_ventes AS
+SELECT produit, SUM(quantite) AS total
+FROM ventes
+GROUP BY produit;
+
+-- Rafraîchir
+REFRESH MATERIALIZED VIEW stats_ventes;
+[/CODE]
+
+<p>MySQL ne propose pas de vues matérialisées natives (il faut émuler avec des tables + triggers).</p>
+
+<h2>Les index</h2>
+<p>Un <strong>index</strong> est une structure qui accélère la recherche. Sans index, le SGBD doit parcourir toutes les lignes (full scan) pour trouver une correspondance.</p>
+
+<h2>Analogie</h2>
+<p>Chercher un mot dans un livre :</p>
+<ul>
+  <li><strong>Sans index</strong> : feuilleter toutes les pages.</li>
+  <li><strong>Avec index</strong> : consulter la table des matières, aller directement à la bonne page.</li>
+</ul>
+
+<h2>Créer un index</h2>
+[CODE]
+CREATE INDEX idx_nom ON etudiants(nom);
+CREATE UNIQUE INDEX idx_email ON etudiants(email);
+CREATE INDEX idx_client_date ON commandes(client_id, date_commande);
+
+DROP INDEX idx_nom ON etudiants;
+[/CODE]
+
+<p>La clé primaire est <strong>automatiquement indexée</strong>. On n'a pas besoin de créer un index dessus.</p>
+
+<h2>Quand créer un index ?</h2>
+<ul>
+  <li>Colonne <strong>souvent utilisée dans WHERE</strong>.</li>
+  <li>Colonne <strong>souvent utilisée dans JOIN</strong> (clé étrangère).</li>
+  <li>Colonne <strong>souvent utilisée dans ORDER BY</strong>.</li>
+  <li>Colonne <strong>souvent utilisée dans GROUP BY</strong>.</li>
+</ul>
+
+<h2>Quand ne PAS créer d'index ?</h2>
+<ul>
+  <li>Colonnes <strong>rarement recherchées</strong>.</li>
+  <li>Colonnes à <strong>faible cardinalité</strong> (peu de valeurs distinctes) : ex. « sexe » (M/F).</li>
+  <li><strong>Petites tables</strong> (< 1000 lignes).</li>
+  <li>Colonnes <strong>beaucoup modifiées</strong> : chaque écriture met à jour l'index.</li>
+</ul>
+
+<h2>Le coût d'un index</h2>
+<p>Un index n'est pas gratuit :</p>
+<ul>
+  <li><strong>Espace disque</strong> : 10 à 30 % de la taille de la table.</li>
+  <li><strong>INSERT/UPDATE/DELETE</strong> : chaque écriture met à jour l'index.</li>
+  <li><strong>Maintenance</strong> : parfois nécessaire de reconstruire (<code>REINDEX</code>).</li>
+</ul>
+
+<h2>EXPLAIN — voir si l'index est utilisé</h2>
+[CODE]
+EXPLAIN SELECT * FROM etudiants WHERE email = 'awa@ex.com';
+[/CODE]
+
+<p>La colonne <code>type</code> (MySQL) ou <code>Scan</code> (PostgreSQL) indique comment le SGBD accède aux données :</p>
+<ul>
+  <li><strong>ALL</strong> (MySQL) / <strong>Seq Scan</strong> (PostgreSQL) : full scan, l'index n'est pas utilisé.</li>
+  <li><strong>ref</strong>, <strong>const</strong>, <strong>range</strong> : index utilisé.</li>
+</ul>
+
+<h2>Exemple concret</h2>
+[CODE]
+-- Table de 1 million de lignes
+-- Sans index : 800 ms
+SELECT * FROM commandes WHERE client_id = 42;
+
+-- Créer l'index
+CREATE INDEX idx_client ON commandes(client_id);
+
+-- Avec index : 2 ms
+SELECT * FROM commandes WHERE client_id = 42;
+[/CODE]
+
+<p>Un facteur 400× sur une simple requête. C'est pour cela que les index sont cruciaux.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Créez une vue <code>top_clients</code> qui affiche les clients avec au moins 3 commandes et leur chiffre d'affaires total, triés par CA décroissant.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+CREATE VIEW top_clients AS
+SELECT
+  c.id,
+  c.nom,
+  COUNT(cmd.id) AS nb_commandes,
+  SUM(cmd.total) AS ca_total
+FROM clients c
+INNER JOIN commandes cmd ON cmd.client_id = c.id
+GROUP BY c.id, c.nom
+HAVING COUNT(cmd.id) >= 3
+ORDER BY ca_total DESC;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une table <code>commandes</code> contient 500 000 lignes. Les requêtes fréquentes sont : (1) filtrer par <code>client_id</code>, (2) trier par <code>date_commande</code>, (3) filtrer par <code>statut</code> (3 valeurs possibles). Quels index créer ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Index sur client_id</strong> : oui, très utile pour les jointures et recherches par client.</li>
+    <li><strong>Index sur date_commande</strong> : oui, pour accélérer les tris et filtres par période.</li>
+    <li><strong>Index sur statut</strong> : non, car faible cardinalité (3 valeurs). Un index ne fait pas de différence et ralentit les écritures.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 14 — TRANSACTIONS ET SÉCURITÉ
+       ============================================================ */
+    {
+      title: "Transactions et sécurité",
+      content: `
+<h2>Les transactions</h2>
+<p>Une <strong>transaction</strong> est un ensemble d'opérations SQL qui doivent être exécutées comme un tout : soit toutes réussissent, soit aucune n'a d'effet.</p>
+
+<h2>Exemple : virement bancaire</h2>
+<p>Un virement implique deux opérations qui doivent réussir ensemble :</p>
+<ul>
+  <li>Débiter le compte A.</li>
+  <li>Créditer le compte B.</li>
+</ul>
+<p>Si l'une échoue, l'autre doit être annulée pour éviter de créer ou détruire de l'argent.</p>
+
+<h2>Syntaxe</h2>
+[CODE]
+START TRANSACTION;
+
+UPDATE comptes SET solde = solde - 100 WHERE id = 1;
+UPDATE comptes SET solde = solde + 100 WHERE id = 2;
+
+COMMIT;
+[/CODE]
+
+<ul>
+  <li><code>START TRANSACTION</code> (ou <code>BEGIN</code>) : commence.</li>
+  <li><code>COMMIT</code> : valide toutes les opérations.</li>
+  <li><code>ROLLBACK</code> : annule toutes les opérations.</li>
+</ul>
+
+<h2>Rollback en cas d'erreur</h2>
+[CODE]
+START TRANSACTION;
+
+UPDATE comptes SET solde = solde - 100 WHERE id = 1;
+-- Erreur : compte 2 n'existe pas
+UPDATE comptes SET solde = solde + 100 WHERE id = 999;
+
+-- On annule tout
+ROLLBACK;
+[/CODE]
+
+<h2>Les 4 propriétés ACID</h2>
+<div class="schema">
+  <div class="schema-head">Propriétés ACID</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">A</span> — Atomicité</td><td class="schema-label">Tout ou rien</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">C</span> — Cohérence</td><td class="schema-label">Les contraintes sont toujours respectées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">I</span> — Isolation</td><td class="schema-label">Les transactions concurrentes ne se voient pas</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">D</span> — Durabilité</td><td class="schema-label">Une fois validée, la donnée persiste</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Niveaux d'isolation</h2>
+<p>L'isolation parfaite est coûteuse. On choisit un niveau :</p>
+<ul>
+  <li><code>READ UNCOMMITTED</code> : peut lire des données non validées (permissif).</li>
+  <li><code>READ COMMITTED</code> : ne lit que des données validées (défaut PostgreSQL).</li>
+  <li><code>REPEATABLE READ</code> : les données lues ne changent pas (défaut MySQL).</li>
+  <li><code>SERIALIZABLE</code> : équivalent à une exécution séquentielle (strict).</li>
+</ul>
+
+<h2>Exemple complet : panier d'achat</h2>
+[CODE]
+START TRANSACTION;
+
+-- 1. Verrouiller la ligne du produit pour éviter les conflits
+SELECT stock FROM produits WHERE id = 42 FOR UPDATE;
+
+-- 2. Vérifier le stock
+-- (si stock < quantite, ROLLBACK)
+
+-- 3. Décrémenter le stock
+UPDATE produits SET stock = stock - 1 WHERE id = 42;
+
+-- 4. Créer la commande
+INSERT INTO commandes (client_id, total) VALUES (7, 1500);
+
+-- 5. Créer la ligne
+INSERT INTO lignes_commande (commande_id, produit_id, quantite, prix)
+VALUES (LAST_INSERT_ID(), 42, 1, 1500);
+
+COMMIT;
+[/CODE]
+
+<h2>Sécurité : les injections SQL</h2>
+<p>Une <strong>injection SQL</strong> est une attaque où l'utilisateur insère du code SQL malveillant dans une requête. C'est l'une des failles les plus courantes.</p>
+
+<h3>Exemple de vulnérabilité</h3>
+[CODE]
+-- Code PHP VULNÉRABLE
+$email = $_POST['email'];
+$sql = "SELECT * FROM utilisateurs WHERE email = '$email'";
+$result = $pdo->query($sql);
+[/CODE]
+
+<p>Si l'utilisateur envoie <code>' OR '1'='1</code>, la requête devient :</p>
+[CODE]
+SELECT * FROM utilisateurs WHERE email = '' OR '1'='1'
+[/CODE]
+<p>Résultat : toutes les lignes sont renvoyées. Le pirate a contourné l'authentification.</p>
+
+<h3>Solution : requêtes préparées</h3>
+[CODE]
+-- Code PHP SÉCURISÉ
+$stmt = $pdo->prepare(
+  "SELECT * FROM utilisateurs WHERE email = ?"
+);
+$stmt->execute([$_POST['email']]);
+$result = $stmt->fetchAll();
+[/CODE]
+
+<p>Les <strong>requêtes préparées</strong> (ou <em>prepared statements</em>) séparent la requête SQL des données. Le SGBD traite les valeurs comme des données, jamais comme du code.</p>
+
+<p>Autre syntaxe avec paramètres nommés :</p>
+[CODE]
+$stmt = $pdo->prepare(
+  "SELECT * FROM utilisateurs WHERE email = :email"
+);
+$stmt->execute(['email' => $_POST['email']]);
+[/CODE]
+
+<h2>Autres bonnes pratiques de sécurité</h2>
+<ul>
+  <li><strong>Jamais de mots de passe en clair</strong> : utiliser <code>password_hash()</code> et <code>password_verify()</code>.</li>
+  <li><strong>Compte applicatif limité</strong> : ne pas utiliser root/admin. Créer un utilisateur avec les droits minimaux.</li>
+  <li><strong>Échapper les sorties</strong> : quand on réaffiche des données venant de l'utilisateur (<code>htmlspecialchars()</code> en PHP).</li>
+  <li><strong>Valider les entrées</strong> : vérifier les types, les plages de valeurs.</li>
+  <li><strong>Sauvegardes régulières</strong> : au moins une par jour.</li>
+  <li><strong>Chiffrer les données sensibles</strong> : cartes bancaires, données médicales.</li>
+</ul>
+
+<h2>Exemple : créer un utilisateur MySQL</h2>
+[CODE]
+-- Compte administrateur (à éviter pour l'app)
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'motdepasse_fort';
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+
+-- Compte applicatif (recommandé)
+CREATE USER 'app'@'localhost' IDENTIFIED BY 'autre_motdepasse';
+GRANT SELECT, INSERT, UPDATE, DELETE ON bibliotheque.* TO 'app'@'localhost';
+
+-- Retirer un droit
+REVOKE DELETE ON bibliotheque.* FROM 'app'@'localhost';
+
+-- Voir les droits
+SHOW GRANTS FOR 'app'@'localhost';
+
+-- Supprimer un utilisateur
+DROP USER 'app'@'localhost';
+[/CODE]
+
+<h2>Conclusion du cours SQL</h2>
+<p>Vous maîtrisez maintenant les fondations de SQL :</p>
+<ul>
+  <li><strong>SELECT</strong> et <strong>WHERE</strong> pour lire et filtrer.</li>
+  <li><strong>ORDER BY</strong> et <strong>LIMIT</strong> pour trier et paginer.</li>
+  <li><strong>Fonctions d'agrégation</strong> : COUNT, SUM, AVG, MIN, MAX.</li>
+  <li><strong>GROUP BY</strong> et <strong>HAVING</strong> pour les statistiques.</li>
+  <li><strong>JOIN</strong> pour relier les tables.</li>
+  <li><strong>Sous-requêtes</strong> et <strong>CTE</strong> pour les requêtes complexes.</li>
+  <li><strong>INSERT</strong>, <strong>UPDATE</strong>, <strong>DELETE</strong> pour manipuler les données.</li>
+  <li><strong>Fonctions utiles</strong> : chaîne, date, conditionnelles.</li>
+  <li><strong>Vues</strong> et <strong>index</strong> pour la performance.</li>
+  <li><strong>Transactions</strong> et <strong>sécurité</strong> pour la robustesse.</li>
+</ul>
+<p>La suite logique : mettre tout cela en pratique dans une application concrète (par exemple avec PHP + PDO ou Node.js + un driver MySQL).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une transaction qui transfère 5000 FCFA du compte 1 au compte 3. Vérifiez d'abord que le compte 1 a assez de solde.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+START TRANSACTION;
+
+-- Vérifier le solde (for UPDATE pour verrouiller)
+SELECT solde FROM comptes WHERE id = 1 FOR UPDATE;
+
+-- Débiter (seulement si le solde est suffisant)
+UPDATE comptes
+SET solde = solde - 5000
+WHERE id = 1 AND solde >= 5000;
+
+-- Créditer
+UPDATE comptes
+SET solde = solde + 5000
+WHERE id = 3;
+
+-- Vérifier manuellement que les deux opérations ont eu lieu
+-- Sinon ROLLBACK
+
+COMMIT;
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi le code suivant est-il vulnérable aux injections SQL ? Comment le corriger ?</p>
+  [CODE]
+SELECT * FROM produits WHERE nom LIKE '%$recherche%'
+  [/CODE]
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Si <code>$recherche</code> contient <code>%' OR '1'='1</code>, la requête devient :</p>
+  [CODE]
+SELECT * FROM produits WHERE nom LIKE '%%' OR '1'='1%'
+  [/CODE]
+  <p>Tous les produits sont renvoyés.</p>
+  <p><strong>Correction</strong> : requête préparée.</p>
+  [CODE]
+$stmt = $pdo->prepare(
+  "SELECT * FROM produits WHERE nom LIKE ?"
+);
+$stmt->execute(["%$recherche%"]);
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un développeur écrit <code>UPDATE produits SET prix = prix * 0.9;</code> pour appliquer une remise de 10 %. Quel est le problème ? Comment vérifier avant d'exécuter ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Problème</strong> : la requête n'a pas de <code>WHERE</code>. <strong>Tous</strong> les produits sont remisés, y compris ceux qui ne devraient pas l'être.</p>
+  <p><strong>Vérification préalable</strong> :</p>
+  [CODE]
+-- Voir tous les produits concernés (tous, ici)
+SELECT id, nom, prix FROM produits;
+
+-- Voir seulement ceux qui doivent l'être
+SELECT id, nom, prix FROM produits WHERE categorie = 'promo';
+  [/CODE]
+  <p>Il faut ajouter une condition, par exemple <code>WHERE categorie = 'promo'</code>, et travailler dans une transaction pour pouvoir annuler.</p>
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("sql");
+  render();
+});
+</script>
+</body>
+</html>
