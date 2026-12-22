@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En cours de développement — DJOLO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dev-page {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .dev-content {
+            max-width: 550px;
+        }
+
+        .dev-icon {
+            font-size: 65px;
+            margin-bottom: 25px;
+        }
+
+        .dev-content h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .dev-content p {
+            line-height: 1.8;
+            opacity: 0.75;
+            font-size: 16px;
+        }
+
+        .dev-loader {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 30px 0;
+        }
+
+        .dev-loader span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: loading 1s infinite alternate;
+        }
+
+        .dev-loader span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .dev-loader span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        @keyframes loading {
+            from { opacity: .25; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(-7px); }
+        }
+
+        .dev-footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            opacity: .65;
+        }
+    </style>
+
+    <script>
+        setTimeout(function () {
+            window.location.href = "index.html";
+        }, 3000);
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand">D J O L O</a>
+    </header>
+
+    <main class="dev-page">
+        <div class="dev-content">
+
+            <div class="dev-icon">⚙️</div>
+
+            <h1>En cours de développement</h1>
+
+            <p>
+                Nous travaillons actuellement à améliorer cette
+                expérience afin de vous proposer un contenu de qualité.
+                Cette page sera bientôt disponible.
+            </p>
+
+            <div class="dev-loader">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p>Redirection vers l'accueil dans quelques instants...</p>
+
+        </div>
+    </main>
+
+    <footer class="dev-footer">
+        © DJOLO — Apprendre autrement.
+    </footer>
+
+</body>
+</html>
