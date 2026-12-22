@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méthode Argile — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Méthode Argile",
+  description: "La méthode française de modélisation orientée objet : cas d'utilisation, diagrammes de classes, relations entre objets, séquences et états. Une approche complète pour concevoir un système logiciel avant de le coder.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à la méthode Argile",
+      content: `
+<h2>Qu'est-ce que la méthode Argile ?</h2>
+<p>La <strong>méthode Argile</strong> est une méthode française de <strong>modélisation orientée objet</strong> utilisée pour concevoir des systèmes logiciels avant de les programmer. Elle a été développée dans les années 1990, à une époque où UML n'était pas encore le standard universel.</p>
+<p>Argile partage avec UML les mêmes concepts fondamentaux (classes, objets, associations, héritage, séquence) mais propose une démarche et des notations adaptées à un contexte francophone.</p>
+
+<h2>Pourquoi apprendre la modélisation objet ?</h2>
+<p>Avant d'écrire du code, il faut <strong>comprendre</strong> et <strong>représenter</strong> le système à construire. La modélisation objet consiste à :</p>
+<ul>
+  <li><strong>Identifier les objets</strong> qui composent le système (un client, une commande, un produit).</li>
+  <li><strong>Décrire leurs attributs</strong> (les données qu'ils portent).</li>
+  <li><strong>Décrire leurs comportements</strong> (les méthodes qu'ils exposent).</li>
+  <li><strong>Décrire leurs relations</strong> (qui connaît qui, qui contient qui, qui hérite de qui).</li>
+</ul>
+<p>Une bonne modélisation évite les erreurs coûteuses et rend le code plus clair, plus maintenable et plus extensible.</p>
+
+<h2>Argile vs MERISE : quelle différence ?</h2>
+<p>Ces deux méthodes françaises ne poursuivent pas le même objectif :</p>
+
+<div class="schema">
+  <div class="schema-head">MERISE vs Argile / UML</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Approche</span></td><td class="schema-label">MERISE = données · Argile = objets</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cible</span></td><td class="schema-label">MERISE = bases de données · Argile = logiciel</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Modèle clé</span></td><td class="schema-label">MCD (entité/association) · Diagramme de classes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Paradigme</span></td><td class="schema-label">Relationnel · Orienté objet</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Traduction</span></td><td class="schema-label">MLD → SQL · Classes → code objet</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>En résumé</strong> : MERISE modélise <em>les données</em> (comment les stocker), Argile modélise <em>le logiciel</em> (comment le structurer). Les deux peuvent cohabiter dans un même projet.</p>
+
+<h2>La démarche générale</h2>
+<p>La méthode Argile suit une démarche en plusieurs étapes :</p>
+
+<div class="schema">
+  <div class="schema-head">Les étapes de la méthode Argile</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. Analyse des besoins</span></td><td class="schema-label">Comprendre le problème, identifier les acteurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Cas d'utilisation</span></td><td class="schema-label">Décrire ce que le système doit faire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Diagramme de classes</span></td><td class="schema-label">Identifier les objets et leurs attributs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">4. Relations entre classes</span></td><td class="schema-label">Associations, héritage, compositions</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">5. Diagrammes dynamiques</span></td><td class="schema-label">Séquence et états pour les interactions</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">6. Codage</span></td><td class="schema-label">Traduction en Python, Java, PHP…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les grandes familles de diagrammes</h2>
+<p>La méthode Argile propose plusieurs types de diagrammes, chacun répondant à une question différente :</p>
+
+<div class="schema">
+  <div class="schema-head">Les diagrammes Argile</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Cas d'utilisation</span></td><td class="schema-label">QUE fait le système ? Qui l'utilise ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Diagramme de classes</span></td><td class="schema-label">DE QUOI est fait le système ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Diagramme d'objets</span></td><td class="schema-label">COMMENT les objets collaborent ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Diagramme de séquence</span></td><td class="schema-label">QUAND les interactions se déroulent-elles ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Diagramme d'états</span></td><td class="schema-label">COMMENT un objet évolue-t-il dans le temps ?</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple concret : une application de e-commerce</h2>
+<p>Imaginons que nous devons concevoir une boutique en ligne. Voici comment la méthode Argile guide la réflexion :</p>
+
+<ol>
+  <li><strong>Cas d'utilisation</strong> : un client peut parcourir le catalogue, ajouter un produit au panier, commander, payer. Un administrateur peut ajouter des produits, gérer les stocks.</li>
+  <li><strong>Classes</strong> : <code>Client</code>, <code>Produit</code>, <code>Panier</code>, <code>Commande</code>, <code>Paiement</code>, <code>Administrateur</code>.</li>
+  <li><strong>Relations</strong> : un <code>Client</code> possède un <code>Panier</code>. Une <code>Commande</code> contient plusieurs <code>Produit</code>. Un <code>Paiement</code> est associé à une <code>Commande</code>.</li>
+  <li><strong>Séquence</strong> : quand le client clique « Commander », le panier est transformé en commande, un paiement est initié, la commande est enregistrée.</li>
+</ol>
+
+<h2>Les bénéfices de la modélisation</h2>
+<ul>
+  <li><strong>Communiquer</strong> : un diagramme se lit par tout le monde, développeurs et non-développeurs.</li>
+  <li><strong>Détecter les erreurs tôt</strong> : un mauvais choix de conception se voit sur le papier, pas en production.</li>
+  <li><strong>Faciliter la maintenance</strong> : le code suit un modèle clair.</li>
+  <li><strong>Documenter le projet</strong> : les diagrammes restent une référence.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une application de gestion de bibliothèque, listez trois <strong>acteurs</strong> et trois <strong>cas d'utilisation</strong> principaux.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Acteurs</strong> : Bibliothécaire, Adhérent, Administrateur.</p>
+  <p><strong>Cas d'utilisation</strong> :</p>
+  <ul>
+    <li>Le bibliothécaire enregistre un nouvel emprunt.</li>
+    <li>L'adhérent consulte le catalogue et réserve un livre.</li>
+    <li>L'administrateur gère les comptes des adhérents.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans le contexte d'une école, identifiez cinq classes principales et décrivez en une phrase leur rôle.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Etudiant</strong> : représente un élève inscrit dans l'établissement.</li>
+    <li><strong>Professeur</strong> : représente un enseignant qui donne des cours.</li>
+    <li><strong>Cours</strong> : représente une matière enseignée, avec un volume horaire.</li>
+    <li><strong>Note</strong> : représente une évaluation obtenue par un étudiant.</li>
+    <li><strong>Bulletin</strong> : regroupe les notes d'un étudiant pour une période donnée.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — CAS D'UTILISATION
+       ============================================================ */
+    {
+      title: "Cas d'utilisation",
+      content: `
+<h2>Qu'est-ce qu'un cas d'utilisation ?</h2>
+<p>Un <strong>cas d'utilisation</strong> (use case) décrit <strong>ce que fait le système</strong>, du point de vue de l'utilisateur. C'est le premier diagramme qu'on construit, car il répond à la question la plus importante : <em>« À quoi sert le système ? »</em></p>
+<p>Un cas d'utilisation est une <strong>unité fonctionnelle</strong> : « Passer une commande », « S'inscrire », « Consulter son profil », « Émettre une facture ».</p>
+
+<h2>Les trois éléments d'un diagramme de cas d'utilisation</h2>
+<div class="schema">
+  <div class="schema-head">Composants d'un cas d'utilisation</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Acteur</span></td><td class="schema-label">Un utilisateur (humain ou système) qui interagit avec le système</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cas d'utilisation</span></td><td class="schema-label">Une fonctionnalité, un service rendu par le système</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Système</span></td><td class="schema-label">La frontière du système (ce qui est dedans, ce qui est dehors)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>L'acteur</h2>
+<p>Un <strong>acteur</strong> est un <strong>rôle</strong> joué par un utilisateur ou un système externe. Ce n'est pas forcément une personne physique : cela peut être :</p>
+<ul>
+  <li>Un <strong>humain</strong> : client, bibliothécaire, administrateur.</li>
+  <li>Un <strong>système externe</strong> : passerelle de paiement, service d'email, autre application.</li>
+  <li>Un <strong>capteur</strong> : capteur de température, lecteur de code-barres.</li>
+</ul>
+
+<p>Un acteur est représenté par un <strong>bonhomme bâton</strong> dans le diagramme.</p>
+
+[CODE]
+     O
+    /|\\
+    / \\
+   
+  Acteur (humain)
+[/CODE]
+
+<h2>Le cas d'utilisation</h2>
+<p>Un <strong>cas d'utilisation</strong> est représenté par une <strong>ellipse</strong> avec un verbe à l'infinitif :</p>
+
+[CODE]
+╭────────────────────────╮
+│                        │
+│  ( Passer commande )   │
+│                        │
+╰────────────────────────╯
+[/CODE]
+
+<p>On le nomme toujours par un <strong>verbe à l'infinitif</strong> + un complément : « Passer une commande », « Consulter un catalogue », « Ajouter un produit ».</p>
+
+<h2>Exemple simple</h2>
+<p>Voici le diagramme de cas d'utilisation d'une boutique en ligne :</p>
+
+[CODE]
+         ┌───────────────────────────────┐
+         │    BOUTIQUE EN LIGNE          │
+         │                               │
+   O     │  ( Consulter le catalogue )   │
+  /|\\    │                               │
+  / \\    │  ( Ajouter au panier )        │
+Client   │                               │
+         │  ( Passer commande )          │
+         │                               │
+         │  ( Payer )                    │
+         │                               │
+         └───────────────────────────────┘
+[/CODE]
+
+<p>La ligne qui entoure les cas d'utilisation s'appelle la <strong>frontière du système</strong>. Ce qui est à l'intérieur fait partie du système. Ce qui est en dehors (les acteurs) interagit avec lui.</p>
+
+<h2>Les relations entre cas d'utilisation</h2>
+<p>Les cas d'utilisation peuvent être reliés entre eux par <strong>trois types de relations</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Relations entre cas d'utilisation</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">«include»</span></td><td class="schema-label">Un cas en inclut toujours un autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">«extend»</span></td><td class="schema-label">Un cas peut optionnellement étendre un autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Généralisation</span></td><td class="schema-label">Un cas est une spécialisation d'un autre</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La relation «include»</h2>
+<p>La relation <strong>«include»</strong> signifie : « ce cas <strong>utilise toujours</strong> un autre cas ». Le cas inclus est <strong>obligatoire</strong>.</p>
+
+<p><strong>Exemple</strong> : « Passer commande » <em>inclut toujours</em> « Vérifier le stock ».</p>
+
+[CODE]
+( Passer commande ) ───── «include» ─────► ( Vérifier le stock )
+[/CODE]
+
+<p>Lecture : quand on passe une commande, le système <strong>vérifie nécessairement</strong> le stock. Ce n'est pas optionnel.</p>
+
+<h2>La relation «extend»</h2>
+<p>La relation <strong>«extend»</strong> signifie : « ce cas <strong>peut optionnellement</strong> étendre un autre ». L'extension est <strong>conditionnelle</strong>.</p>
+
+<p><strong>Exemple</strong> : « Passer commande » <em>peut être étendu par</em> « Appliquer un code promo » (seulement si le client en a un).</p>
+
+[CODE]
+( Appliquer un code promo ) ──── «extend» ────► ( Passer commande )
+[/CODE]
+
+<p>Lecture : quand on passe une commande, <strong>on peut éventuellement</strong> appliquer un code promo. C'est une extension facultative.</p>
+
+<p><strong>Différence clé</strong> : «include» = obligatoire ; «extend» = optionnel.</p>
+
+<h2>La généralisation entre cas d'utilisation</h2>
+<p>Un cas peut <strong>hériter</strong> d'un autre : c'est une spécialisation.</p>
+
+<p><strong>Exemple</strong> : « Payer par carte » et « Payer par virement » sont des spécialisations de « Payer ».</p>
+
+[CODE]
+     ( Payer )                    ← cas général
+         ▲
+        /_\\  généralisation
+      /     \\
+( Payer carte )  ( Payer virement )    ← cas spécialisés
+[/CODE]
+
+<h2>La relation entre acteur et cas d'utilisation</h2>
+<p>Un acteur est relié à un cas par un <strong>trait plein</strong> (ligne simple). Cela signifie : « l'acteur peut déclencher ce cas ».</p>
+
+[CODE]
+   O                    ╭─────────────────╮
+  /|\\ ────────────────► │  ( Passer commande ) │
+  / \\                  ╰─────────────────╯
+Client
+[/CODE]
+
+<h2>Exemple complet : gestion de bibliothèque</h2>
+
+[CODE]
+         ┌────────────────────────────────────────┐
+         │       GESTION DE BIBLIOTHÈQUE          │
+         │                                        │
+   O     │  ( Consulter le catalogue )            │
+  /|\\    │                                        │
+  / \\    │  ( Réserver un livre )                 │
+Adhérent │                                        │
+         │  ( Emprunter un livre )                │
+         │        │                               │
+         │        └─ «include» ──► ( Vérifier disponibilité )
+         │                                        │
+   O     │  ( Enregistrer un retour )             │
+  /|\\    │                                        │
+  / \\    │  ( Enregistrer un nouvel adhérent )    │
+Bibliothécaire                                     │
+         │                                        │
+   O     │  ( Gérer les comptes )                │
+  /|\\    │                                        │
+  / \\    │                                        │
+Admin    │                                        │
+         └────────────────────────────────────────┘
+[/CODE]
+
+<h2>Comment identifier les cas d'utilisation ?</h2>
+<ol>
+  <li><strong>Identifier les acteurs</strong> : qui utilise le système ? Qui en bénéficie ? Qui le maintient ?</li>
+  <li><strong>Pour chaque acteur</strong>, se demander : « Que veut-il faire avec le système ? »</li>
+  <li><strong>Formuler chaque cas</strong> avec un verbe à l'infinitif.</li>
+  <li><strong>Regrouper</strong> les cas similaires et identifier les relations (include, extend, généralisation).</li>
+  <li><strong>Vérifier</strong> que chaque besoin exprimé par un acteur est couvert par au moins un cas.</li>
+</ol>
+
+<h2>À quoi servent les cas d'utilisation ?</h2>
+<ul>
+  <li><strong>Cadrer le projet</strong> : on sait ce que le système fait et ce qu'il ne fait pas.</li>
+  <li><strong>Prioriser</strong> : tous les cas ne sont pas de même importance.</li>
+  <li><strong>Estimer</strong> : chaque cas d'utilisation peut être chiffré en jours/homme.</li>
+  <li><strong>Communiquer</strong> : les utilisateurs valident plus facilement un diagramme qu'un document de 100 pages.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une application de messagerie instantanée, identifiez trois acteurs et cinq cas d'utilisation.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Acteurs</strong> : Utilisateur, Administrateur, Service de notification.</p>
+  <p><strong>Cas d'utilisation</strong> :</p>
+  <ul>
+    <li>Envoyer un message.</li>
+    <li>Recevoir un message.</li>
+    <li>Créer un groupe de discussion.</li>
+    <li>Bloquer un contact.</li>
+    <li>Supprimer un compte.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Représentez la relation entre « Commander un repas » et « Payer en ligne » : est-ce un «include» ou un «extend » ? Justifiez.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>C'est un <strong>«include»</strong> : quand on commande un repas sur une plateforme de livraison, le paiement en ligne est <strong>obligatoire</strong> pour valider la commande. On ne peut pas commander sans payer. La relation est donc systématique.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une application bancaire, représentez un diagramme de cas d'utilisation avec au moins deux acteurs et quatre cas d'utilisation.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+  ┌──────────────────────────────────┐
+  │       APPLICATION BANCAIRE        │
+  │                                   │
+  O  ( Consulter le solde )            │
+ /|\\                                  │
+ / \\  ( Effectuer un virement )       │
+Client                                │
+  │  ( Consulter l'historique )        │
+  │                                   │
+  O  ( Valider un prêt )              │
+ /|\\                                  │
+ / \\  ( Gérer les comptes )           │
+Conseiller                             │
+  └──────────────────────────────────┘
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — DIAGRAMMES DE CLASSES
+       ============================================================ */
+    {
+      title: "Diagrammes de classes",
+      content: `
+<h2>Qu'est-ce qu'un diagramme de classes ?</h2>
+<p>Le <strong>diagramme de classes</strong> est le cœur de la méthode Argile. Il représente la <strong>structure statique</strong> du système : les classes, leurs attributs, leurs méthodes et leurs relations.</p>
+<p>C'est le diagramme que les développeurs regardent en premier, car il annonce directement le code qui sera écrit.</p>
+
+<h2>La classe</h2>
+<p>Une <strong>classe</strong> est un <strong>modèle</strong> qui décrit un ensemble d'objets ayant les mêmes attributs et les mêmes comportements. Elle est représentée par un <strong>rectangle divisé en trois compartiments</strong> :</p>
+
+[CODE]
+┌─────────────────────┐
+│    ETUDIANT         │  ← Nom de la classe
+├─────────────────────┤
+│ - id : int          │  ← Attributs
+│ - nom : string      │
+│ - age : int         │
+├─────────────────────┤
+│ + sInscrire()       │  ← Méthodes
+│ + getMoyenne()      │
+└─────────────────────┘
+[/CODE]
+
+<ol>
+  <li><strong>Nom</strong> : écrit en majuscules, au centre, en haut.</li>
+  <li><strong>Attributs</strong> : les données portées par la classe.</li>
+  <li><strong>Méthodes</strong> : les comportements exposés par la classe.</li>
+</ol>
+
+<h2>Les attributs</h2>
+<p>Un <strong>attribut</strong> est une donnée portée par chaque objet de la classe. Il a :</p>
+<ul>
+  <li><strong>Un nom</strong> : <code>nom</code>, <code>age</code>, <code>email</code>.</li>
+  <li><strong>Un type</strong> : <code>int</code>, <code>string</code>, <code>Date</code>, <code>booléen</code>…</li>
+  <li><strong>Une visibilité</strong> : public (+), privé (-), protégé (#).</li>
+</ul>
+
+[CODE]
+- id : int
+- nom : string
+- date_naissance : Date
+[/CODE]
+
+<h2>Les méthodes</h2>
+<p>Une <strong>méthode</strong> est une fonction attachée à la classe. Elle a :</p>
+<ul>
+  <li><strong>Un nom</strong> (verbe à l'infinitif : <code>calculerTotal</code>, <code>enregistrer</code>).</li>
+  <li><strong>Des paramètres</strong> (avec leurs types).</li>
+  <li><strong>Un type de retour</strong> (ou <code>void</code> si elle ne renvoie rien).</li>
+  <li><strong>Une visibilité</strong>.</li>
+</ul>
+
+[CODE]
++ calculerTotal() : double
++ ajouterProduit(produit : Produit) : void
++ getNom() : string
+[/CODE]
+
+<h2>La visibilité des membres</h2>
+<p>La <strong>visibilité</strong> indique qui peut accéder à un attribut ou une méthode :</p>
+
+<div class="schema">
+  <div class="schema-head">Les niveaux de visibilité</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">+</span> public</td><td class="schema-label">Accessible partout</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">-</span> privé</td><td class="schema-label">Accessible seulement dans la classe</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">#</span> protégé</td><td class="schema-label">Accessible dans la classe et ses sous-classes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">~</span> package</td><td class="schema-label">Accessible dans le même package (rare)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Bonne pratique</strong> : les attributs sont en général <strong>privés</strong> (-), les méthodes utiles <strong>publiques</strong> (+). On accède aux attributs via des méthodes (getters/setters).</p>
+
+<h2>Exemple : la classe Etudiant</h2>
+
+[CODE]
+┌──────────────────────────────┐
+│         ETUDIANT             │
+├──────────────────────────────┤
+│ - id : int                   │
+│ - nom : string               │
+│ - prenom : string            │
+│ - date_naissance : Date      │
+│ - notes : List<Double>       │
+├──────────────────────────────┤
+│ + ajouterNote(note : double) │
+│ + calculerMoyenne() : double │
+│ + getNomComplet() : string   │
+└──────────────────────────────┘
+[/CODE]
+
+<h2>Exemple : la classe Produit</h2>
+
+[CODE]
+┌──────────────────────────────┐
+│          PRODUIT             │
+├──────────────────────────────┤
+│ - id : int                   │
+│ - nom : string               │
+│ - prix : decimal             │
+│ - stock : int                │
+├──────────────────────────────┤
+│ + estDisponible() : boolean  │
+│ + decrementerStock(qte : int)│
+│ + augmenterStock(qte : int)  │
+└──────────────────────────────┘
+[/CODE]
+
+<h2>La classe abstraite</h2>
+<p>Une <strong>classe abstraite</strong> est une classe qui ne peut pas être instanciée directement. Elle sert de base à d'autres classes. On la note avec <em>{abstract}</em> ou en italique.</p>
+
+[CODE]
+┌──────────────────────────────┐
+│      {abstract}              │
+│         COMPTE                │
+├──────────────────────────────┤
+│ # numero : string            │
+│ # solde : decimal            │
+├──────────────────────────────┤
+│ + {abstract} retirer(m : dec)│
+│ + getSolde() : decimal       │
+└──────────────────────────────┘
+[/CODE]
+
+<p>La méthode <code>retirer</code> est <strong>abstraite</strong> : elle est déclarée mais pas implémentée. Chaque sous-classe doit la définir.</p>
+
+<h2>Les interfaces</h2>
+<p>Une <strong>interface</strong> est un contrat : elle déclare des méthodes sans les implémenter. Une classe qui implémente une interface doit fournir toutes les méthodes déclarées.</p>
+
+[CODE]
+┌──────────────────────────────┐
+│       <<interface>>          │
+│         PAYABLE              │
+├──────────────────────────────┤
+│ + payer(montant : decimal)   │
+│ + rembourser(montant : dec)  │
+└──────────────────────────────┘
+[/CODE]
+
+<p>On la note avec <code>&lt;&lt;interface&gt;&gt;</code> au-dessus du nom.</p>
+
+<h2>Exemple complet : une école</h2>
+
+[CODE]
+┌──────────────┐    ┌──────────────┐
+│   ETUDIANT   │    │   PROFESSEUR │
+├──────────────┤    ├──────────────┤
+│ - id         │    │ - id         │
+│ - nom        │    │ - nom        │
+│ - prenom     │    │ - matiere    │
+│ - age        │    ├──────────────┤
+├──────────────┤    │ + enseigner()│
+│ + sInscrire()│    └──────────────┘
+└──────────────┘
+
+┌──────────────┐    ┌──────────────┐
+│    COURS     │    │     NOTE     │
+├──────────────┤    ├──────────────┤
+│ - id         │    │ - valeur     │
+│ - titre      │    │ - date       │
+│ - heures     │    ├──────────────┤
+├──────────────┤    │ + getValeur()│
+│ + getDuree() │    └──────────────┘
+└──────────────┘
+[/CODE]
+
+<h2>Comment identifier les classes ?</h2>
+<p>On peut identifier les classes à partir de plusieurs sources :</p>
+
+<ol>
+  <li><strong>Les noms</strong> : un nom commun important (Client, Commande, Facture) est souvent une classe.</li>
+  <li><strong>Les acteurs</strong> : chaque acteur humain peut devenir une classe (Client, Administrateur).</li>
+  <li><strong>Les cas d'utilisation</strong> : chaque cas met en jeu des objets qui deviennent des classes.</li>
+  <li><strong>Les documents</strong> : un formulaire, une facture, un bon de commande → autant de classes.</li>
+</ol>
+
+<p><strong>Règle</strong> : une classe est un <strong>nom</strong> (substantif), pas un verbe. « Passer commande » est un cas d'utilisation, <code>Commande</code> est une classe.</p>
+
+<h2>À retenir</h2>
+<ul>
+  <li>Une classe a un <strong>nom</strong>, des <strong>attributs</strong> et des <strong>méthodes</strong>.</li>
+  <li>Les <strong>attributs</strong> sont des données typées, avec une visibilité.</li>
+  <li>Les <strong>méthodes</strong> sont des comportements, avec des paramètres et un type de retour.</li>
+  <li>La <strong>visibilité</strong> (+, -, #) contrôle l'accès aux membres.</li>
+  <li>Une classe <strong>abstraite</strong> ne peut pas être instanciée.</li>
+  <li>Une <strong>interface</strong> est un contrat à implémenter.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Créez le diagramme de classes d'une classe <code>Livre</code> avec : titre, auteur, isbn, nombre_pages, et les méthodes <code>emprunter()</code> et <code>retourner()</code>. Indiquez la visibilité des attributs et méthodes.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+┌──────────────────────────────┐
+│           LIVRE              │
+├──────────────────────────────┤
+│ - id : int                   │
+│ - titre : string             │
+│ - auteur : string            │
+│ - isbn : string              │
+│ - nombre_pages : int         │
+│ - disponible : boolean       │
+├──────────────────────────────┤
+│ + emprunter() : void         │
+│ + retourner() : void         │
+│ + estDisponible() : boolean  │
+└──────────────────────────────┘
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Modélisez la classe <code>CompteBancaire</code> avec un attribut <code>solde</code> privé, et deux méthodes publiques <code>deposer(montant)</code> et <code>retirer(montant)</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+┌──────────────────────────────────┐
+│        COMPTE BANCAIRE           │
+├──────────────────────────────────┤
+│ - numero : string                │
+│ - solde : decimal                │
+│ - titulaire : string             │
+├──────────────────────────────────┤
+│ + deposer(montant : decimal)     │
+│ + retirer(montant : decimal)     │
+│ + getSolde() : decimal           │
+└──────────────────────────────────┘
+  [/CODE]
+  <p>L'attribut <code>solde</code> est privé (-) : on ne peut le modifier qu'à travers les méthodes <code>deposer</code> et <code>retirer</code>. C'est l'<strong>encapsulation</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi marque-t-on les attributs en privé (-) plutôt qu'en public (+)?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que c'est le principe d'<strong>encapsulation</strong> : un objet doit contrôler l'accès à ses propres données. Si un attribut <code>solde</code> est public, n'importe qui peut le modifier à <code>-1000000</code>. En le rendant privé et en exposant une méthode <code>retirer(montant)</code>, on peut vérifier que le solde reste positif avant la modification.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — RELATIONS ENTRE CLASSES
+       ============================================================ */
+    {
+      title: "Relations entre classes",
+      content: `
+<h2>Pourquoi des relations ?</h2>
+<p>Les classes ne vivent pas isolées. Elles sont reliées par des <strong>relations</strong> qui décrivent comment elles collaborent. Une bonne modélisation identifie ces relations et leur donne un <strong>nom</strong>, une <strong>cardinalité</strong> et un <strong>type</strong>.</p>
+
+<h2>Les grands types de relations</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de relations entre classes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Association</span></td><td class="schema-label">Lien simple entre deux classes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Agrégation</span></td><td class="schema-label">« a un » faible (le tout peut exister sans la partie)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Composition</span></td><td class="schema-label">« a un » fort (le tout contrôle la partie)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Héritage</span></td><td class="schema-label">« est un » (spécialisation)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Dépendance</span></td><td class="schema-label">Utilisation ponctuelle</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. L'association</h2>
+<p>Une <strong>association</strong> est un lien simple entre deux classes. Elle est représentée par un <strong>trait plein</strong> entre les deux classes.</p>
+
+[CODE]
+┌──────────┐                 ┌──────────┐
+│  CLIENT  │─────────────────│ COMMANDE │
+└──────────┘   passer        └──────────┘
+[/CODE]
+
+<p>L'association porte souvent un <strong>nom</strong> (un verbe) : « passer », « posséder », « travailler pour ».</p>
+
+<h3>Les cardinalités</h3>
+<p>Les <strong>cardinalités</strong> indiquent combien d'objets participent à l'association de chaque côté :</p>
+
+<div class="schema">
+  <div class="schema-head">Multiplicités courantes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1</span></td><td class="schema-label">Exactement un</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">0..1</span></td><td class="schema-label">Zéro ou un</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">*</span> ou <span class="tok-kw">0..*</span></td><td class="schema-label">Zéro ou plusieurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">1..*</span></td><td class="schema-label">Un ou plusieurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">n..m</span></td><td class="schema-label">Entre n et m</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Exemple</strong> : un client passe 0 à plusieurs commandes ; une commande appartient à exactement un client.</p>
+
+[CODE]
+┌──────────┐   1          0..*   ┌──────────┐
+│  CLIENT  │─────────────────────│ COMMANDE │
+└──────────┘   passer            └──────────┘
+[/CODE]
+
+<p>Lecture :</p>
+<ul>
+  <li>Côté CLIENT : <strong>0..*</strong> → un client passe 0 à plusieurs commandes.</li>
+  <li>Côté COMMANDE : <strong>1</strong> → une commande appartient à exactement un client.</li>
+</ul>
+
+<h2>Les associations porteuses d'attributs</h2>
+<p>Une association peut porter des attributs propres :</p>
+
+[CODE]
+┌──────────┐                 ┌──────────┐
+│ ETUDIANT │─────────────────│   COURS  │
+└──────────┘   suivre        └──────────┘
+       │
+       │ date_inscription : Date
+       │ note : double
+[/CODE]
+
+<p>Ici, <code>date_inscription</code> et <code>note</code> concernent le <strong>couple</strong> (étudiant, cours), pas l'un ou l'autre isolément.</p>
+
+<h2>2. L'agrégation</h2>
+<p>L'<strong>agrégation</strong> est une relation « a un » <strong>faible</strong>. Le « tout » contient la « partie », mais les parties peuvent exister sans le tout.</p>
+<p>Elle est représentée par un <strong>losange vide</strong> (blanc) du côté du « tout ».</p>
+
+<p><strong>Exemple</strong> : un <code>Panier</code> contient des <code>Produit</code>s. Si on supprime le panier, les produits existent toujours.</p>
+
+[CODE]
+┌──────────┐                 ┌──────────┐
+│  PANIER  │◇────────────────│ PRODUIT  │
+└──────────┘   contenir      └──────────┘
+[/CODE]
+
+<p>Le losange vide (◇) côté PANIER indique : le panier agrège des produits.</p>
+
+<h2>3. La composition</h2>
+<p>La <strong>composition</strong> est une relation « a un » <strong>forte</strong>. Le « tout » <strong>contrôle</strong> la vie de la « partie » : si le tout est détruit, les parties le sont aussi.</p>
+<p>Elle est représentée par un <strong>losange plein</strong> (noir).</p>
+
+<p><strong>Exemple</strong> : une <code>Facture</code> contient des <code>LigneFacture</code>. Si on supprime la facture, ses lignes n'ont plus de sens.</p>
+
+[CODE]
+┌──────────┐                 ┌──────────────┐
+│ FACTURE  │◆────────────────│ LIGNEFACTURE │
+└──────────┘   contenir      └──────────────┘
+[/CODE]
+
+<p>Le losange plein (◆) côté FACTURE indique : la facture est composée de lignes, et si la facture est supprimée, les lignes le sont aussi.</p>
+
+<h2>Agrégation vs Composition</h2>
+<div class="schema">
+  <div class="schema-head">Différences à retenir</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Agrégation (◇)</td><td class="schema-label">Le tout peut exister sans la partie · Ex. Panier / Produit</td></tr>
+      <tr><td class="schema-code">Composition (◆)</td><td class="schema-label">Le tout contrôle la partie · Ex. Facture / LigneFacture</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Question à se poser</strong> : si je supprime le « tout », la « partie » survit-elle ? Si oui → agrégation. Si non → composition.</p>
+
+<h2>4. L'héritage (généralisation)</h2>
+<p>L'<strong>héritage</strong> est une relation « est un » : une classe <strong>fille</strong> hérite d'une classe <strong>mère</strong>. Elle est représentée par une <strong>flèche triangulaire vide</strong> qui pointe vers la classe mère.</p>
+
+<p><strong>Exemple</strong> : un <code>Etudiant</code> et un <code>Professeur</code> sont tous les deux des <code>Personne</code>s.</p>
+
+[CODE]
+          ┌──────────┐
+          │ PERSONNE │
+          └──────────┘
+                ▲
+               ╱ ╲
+              ╱   ╲
+        ┌────────┐ ┌──────────┐
+        │ ETUDIANT│ │PROFESSEUR│
+        └────────┘ └──────────┘
+[/CODE]
+
+<p>La flèche triangulaire pointe vers la classe mère (<code>Personne</code>).</p>
+
+<h3>Pourquoi hériter ?</h3>
+<ul>
+  <li><strong>Réutilisation</strong> : les attributs et méthodes de <code>Personne</code> (nom, prénom, date_naissance) sont automatiquement disponibles pour <code>Etudiant</code> et <code>Professeur</code>.</li>
+  <li><strong>Polymorphisme</strong> : on peut manipuler un <code>Etudiant</code> comme une <code>Personne</code>.</li>
+  <li><strong>Modélisation naturelle</strong> : « un étudiant est une personne » se traduit directement.</li>
+</ul>
+
+<h3>Exemple complet</h3>
+
+[CODE]
+┌──────────────────────────┐
+│        PERSONNE          │
+├──────────────────────────┤
+│ - nom : string           │
+│ - prenom : string        │
+│ - date_naissance : Date  │
+├──────────────────────────┤
+│ + getNom() : string      │
+└──────────────────────────┘
+            ▲
+           ╱ ╲
+          ╱   ╲
+┌─────────────────┐ ┌─────────────────┐
+│    ETUDIANT     │ │   PROFESSEUR    │
+├─────────────────┤ ├─────────────────┤
+│ - numero_etud   │ │ - matiere       │
+├─────────────────┤ ├─────────────────┤
+│ + sInscrire()   │ │ + enseigner()   │
+└─────────────────┘ └─────────────────┘
+[/CODE]
+
+<p>Les attributs <code>nom</code>, <code>prenom</code>, <code>date_naissance</code> et la méthode <code>getNom()</code> sont <strong>hérités</strong> : on n'a pas besoin de les redéclarer dans <code>Etudiant</code> ni dans <code>Professeur</code>.</p>
+
+<h2>5. La dépendance</h2>
+<p>La <strong>dépendance</strong> est une relation <strong>faible</strong> et <strong>ponctuelle</strong> : une classe utilise une autre sans la posséder. Elle est représentée par une <strong>flèche en pointillés</strong>.</p>
+
+<p><strong>Exemple</strong> : la classe <code>Facture</code> utilise <code>Imprimante</code> pour s'imprimer, mais ne possède pas d'imprimante.</p>
+
+[CODE]
+┌──────────┐  - - - - -►  ┌────────────┐
+│ FACTURE  │               │ IMPRIMANTE │
+└──────────┘   utiliser     └────────────┘
+[/CODE]
+
+<h2>Récapitulatif des notations</h2>
+<div class="schema">
+  <div class="schema-head">Symboles à retenir</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">─── (trait plein)</td><td class="schema-label">Association</td></tr>
+      <tr><td class="schema-code">◇─── (losange vide)</td><td class="schema-label">Agrégation</td></tr>
+      <tr><td class="schema-code">◆─── (losange plein)</td><td class="schema-label">Composition</td></tr>
+      <tr><td class="schema-code">───▷ (flèche triangle vide)</td><td class="schema-label">Héritage / généralisation</td></tr>
+      <tr><td class="schema-code">- - -► (flèche pointillée)</td><td class="schema-label">Dépendance</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple complet : un site e-commerce</h2>
+
+[CODE]
+┌──────────┐  1        0..*  ┌──────────┐
+│  CLIENT  │─────────────────│ COMMANDE │
+└──────────┘   passer        └──────────┘
+                                   │
+                                   │ ◆ (composition)
+                                   │ 1
+                                   │
+                                   │ 1..*
+                                   ▼
+                              ┌──────────────┐
+                              │ LIGNECOMMANDE │
+                              └──────────────┘
+                                   │
+                                   │ 1
+                                   │
+                                   │ 1
+                                   ▼
+                              ┌──────────┐
+                              │ PRODUIT  │
+                              └──────────┘
+[/CODE]
+
+<p>Lecture :</p>
+<ul>
+  <li>Un <strong>Client</strong> passe 0 à plusieurs <strong>Commandes</strong>.</li>
+  <li>Une <strong>Commande</strong> est composée (◆) de 1 à plusieurs <strong>LigneCommande</strong>. Si on supprime la commande, ses lignes sont supprimées.</li>
+  <li>Une <strong>LigneCommande</strong> référence exactement 1 <strong>Produit</strong>.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Modélisez la relation entre <code>Bibliothèque</code> et <code>Livre</code>. Est-ce une agrégation ou une composition ? Justifiez.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>C'est une <strong>agrégation</strong> : une bibliothèque contient des livres, mais si la bibliothèque ferme, les livres ne disparaissent pas — ils peuvent être vendus, transférés, etc. La vie de la bibliothèque ne contrôle pas celle des livres.</p>
+  [CODE]
+┌────────────┐                ┌──────────┐
+│ BIBLIOTHÈQUE│◇───────────────│  LIVRE   │
+└────────────┘  contenir      └──────────┘
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Représentez les relations entre <code>Commande</code>, <code>LigneCommande</code> et <code>Produit</code>, avec les cardinalités et le type de relation.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+┌──────────┐                ┌───────────────┐
+│ COMMANDE │◆───────────────│ LIGNECOMMANDE │
+└──────────┘  1       1..*  └───────────────┘
+                                    │
+                                    │ 1
+                                    │
+                                    │ 1
+                                    ▼
+                              ┌──────────┐
+                              │ PRODUIT  │
+                              └──────────┘
+  [/CODE]
+  <p>Composition (◆) entre <code>Commande</code> et <code>LigneCommande</code> : supprimer la commande supprime ses lignes. Association simple entre <code>LigneCommande</code> et <code>Produit</code> : le produit existe indépendamment.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une école, <code>Professeur</code> et <code>Etudiant</code> partagent certains attributs (nom, prénom, adresse). Comment modéliser cette situation ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>On crée une classe <code>Personne</code> qui regroupe les attributs communs, et <code>Etudiant</code> et <code>Professeur</code> héritent de <code>Personne</code>.</p>
+  [CODE]
+┌──────────┐
+│ PERSONNE │
+├──────────┤
+│ nom      │
+│ prenom   │
+│ adresse  │
+└──────────┘
+      ▲
+     ╱ ╲
+    ╱   ╲
+┌──────────┐ ┌───────────┐
+│ ETUDIANT │ │ PROFESSEUR│
+└──────────┘ └───────────┘
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — SÉQUENCE ET ÉTATS
+       ============================================================ */
+    {
+      title: "Diagrammes de séquence et d'états",
+      content: `
+<h2>Les diagrammes dynamiques</h2>
+<p>Les diagrammes de classes décrivent ce qui <strong>existe</strong> dans le système. Les diagrammes <strong>dynamiques</strong> décrivent ce qui <strong>se passe</strong> : comment les objets collaborent dans le temps, comment un objet change d'état.</p>
+<p>Il existe deux grands diagrammes dynamiques dans la méthode Argile :</p>
+<ul>
+  <li>Le <strong>diagramme de séquence</strong> : comment les objets échangent des messages dans le temps.</li>
+  <li>Le <strong>diagramme d'états</strong> : comment un objet évolue entre différents états.</li>
+</ul>
+
+<h2>Le diagramme de séquence</h2>
+<p>Le <strong>diagramme de séquence</strong> montre une <strong>interaction</strong> entre plusieurs objets, ordonnée dans le temps. C'est la représentation d'un scénario concret.</p>
+
+<h2>Les éléments</h2>
+<div class="schema">
+  <div class="schema-head">Composants d'un diagramme de séquence</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Objet</span></td><td class="schema-label">En haut, un rectangle avec son nom</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Ligne de vie</span></td><td class="schema-label">Trait vertical en pointillés sous l'objet</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Message</span></td><td class="schema-label">Flèche horizontale d'un objet à un autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Activation</span></td><td class="schema-label">Rectangle fin sur la ligne de vie (traitement en cours)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Retour</span></td><td class="schema-label">Flèche en pointillés qui revient (réponse)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple simple : passer une commande</h2>
+
+[CODE]
+Client         Système         Commande         Stock
+  │               │                 │              │
+  │── passerCommande() ───►│        │              │
+  │               │                 │              │
+  │               │── créer() ──────►│              │
+  │               │                 │              │
+  │               │── vérifierStock() ──────────────►│
+  │               │◄── disponible ───────────────────│
+  │               │                 │              │
+  │               │── enregistrer() ─►│              │
+  │               │◄── commande créée ─│              │
+  │◄── commande #123 ───│            │              │
+  │               │                 │              │
+[/CODE]
+
+<p>Lecture :</p>
+<ol>
+  <li>Le <strong>Client</strong> envoie un message <code>passerCommande()</code> au <strong>Système</strong>.</li>
+  <li>Le <strong>Système</strong> crée un objet <strong>Commande</strong> via <code>créer()</code>.</li>
+  <li>Le <strong>Système</strong> vérifie le stock en interrogeant l'objet <strong>Stock</strong>.</li>
+  <li>Le <strong>Stock</strong> répond <code>disponible</code>.</li>
+  <li>Le <strong>Système</strong> enregistre la commande.</li>
+  <li>Le <strong>Système</strong> renvoie le numéro de commande au <strong>Client</strong>.</li>
+</ol>
+
+<p>Le temps s'écoule <strong>de haut en bas</strong>. Les flèches horizontales représentent les messages échangés.</p>
+
+<h2>Exemple complet : paiement en ligne</h2>
+
+[CODE]
+Client    Commande    Paiement    Banque
+  │          │           │           │
+  │── payer() ─►│       │           │
+  │          │── initierPaiement() ─►│
+  │          │           │── autoriser() ─►│
+  │          │           │◄── accepté ────│
+  │          │◄── paiementOK ─│       │
+  │◄── confirmation ───────│       │
+  │          │           │           │
+[/CODE]
+
+<h2>Les messages synchrones et asynchrones</h2>
+<div class="schema">
+  <div class="schema-head">Types de messages</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">──►</td><td class="schema-label">Message synchrone (attend la réponse)</td></tr>
+      <tr><td class="schema-code">- - -►</td><td class="schema-label">Message asynchrone (n'attend pas)</td></tr>
+      <tr><td class="schema-code">◄──</td><td class="schema-label">Retour (réponse à un message synchrone)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Quand utiliser un diagramme de séquence ?</h2>
+<ul>
+  <li><strong>Pour clarifier un cas d'utilisation complexe</strong> : on déroule les étapes concrètes.</li>
+  <li><strong>Pour identifier les méthodes</strong> : chaque message reçu par un objet doit correspondre à une méthode.</li>
+  <li><strong>Pour valider une architecture</strong> : vérifier que les objets collaborent correctement.</li>
+  <li><strong>Pour communiquer avec l'équipe</strong> : un scénario de séquence est très lisible.</li>
+</ul>
+
+<h2>Le diagramme d'états</h2>
+<p>Le <strong>diagramme d'états</strong> (ou diagramme de machine à états) décrit le <strong>cycle de vie</strong> d'un objet : les états par lesquels il passe et les événements qui le font changer d'état.</p>
+
+<h2>Exemple : cycle de vie d'une commande</h2>
+
+[CODE]
+      ┌────────────┐
+      │  Créée     │
+      └─────┬──────┘
+            │ valider
+            ▼
+      ┌────────────┐
+      │  Validée   │
+      └─────┬──────┘
+            │ payer
+            ▼
+      ┌────────────┐
+      │  Payée     │
+      └─────┬──────┘
+            │ expédier
+            ▼
+      ┌────────────┐
+      │  Expédiée  │
+      └─────┬──────┘
+            │ livrer
+            ▼
+      ┌────────────┐
+      │  Livrée    │
+      └────────────┘
+
+      À tout moment :
+      │ annuler
+      ▼
+      ┌────────────┐
+      │  Annulée   │
+      └────────────┘
+[/CODE]
+
+<p>Une commande commence à l'état « Créée », passe par « Validée », « Payée », « Expédiée », « Livrée ». Elle peut être annulée à tout moment (sauf après livraison).</p>
+
+<h2>Les éléments d'un diagramme d'états</h2>
+<div class="schema">
+  <div class="schema-head">Composants d'un diagramme d'états</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">État</span></td><td class="schema-label">Rectangle avec coins arrondis</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Transition</span></td><td class="schema-label">Flèche d'un état à un autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Événement</span></td><td class="schema-label">Texte sur la transition (ce qui déclenche)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">État initial</span></td><td class="schema-label">Cercle noir plein</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">État final</span></td><td class="schema-label">Cercle noir plein entouré d'un cercle</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple : cycle de vie d'un compte bancaire</h2>
+
+[CODE]
+● (début)
+  │
+  │ création
+  ▼
+┌─────────────┐
+│   Ouvert    │
+└──────┬──────┘
+       │
+       │──────────────┐
+       │ suspendre    │ clôturer
+       ▼              ▼
+┌─────────────┐  ┌─────────────┐
+│  Suspendu   │  │   Clôturé   │
+└──────┬──────┘  └─────────────┘
+       │                 │
+       │ réactiver       │
+       ▼                 │
+┌─────────────┐          │
+│   Ouvert    │          │
+└─────────────┘          │
+                         ▼
+                     ◎ (fin)
+[/CODE]
+
+<p>Un compte démarre à l'état « Ouvert ». Il peut être suspendu (puis réactivé) ou clôturé. Une fois clôturé, il ne peut plus changer d'état.</p>
+
+<h2>Diagramme de séquence vs diagramme d'états</h2>
+
+<div class="schema">
+  <div class="schema-head">Comparaison</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Séquence</span></td><td class="schema-label">Interaction entre PLUSIEURS objets</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">États</span></td><td class="schema-label">Cycle de vie d'UN objet</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Temps</span></td><td class="schema-label">Séquence : de haut en bas</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Focus</span></td><td class="schema-label">Séquence : qui parle à qui</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Focus (états)</span></td><td class="schema-label">États : dans quel état se trouve l'objet</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple complet : réservation d'hôtel</h2>
+
+<h3>Diagramme de séquence</h3>
+
+[CODE]
+Client    Réception    Chambre    Paiement
+  │           │           │          │
+  │── demanderChambre() ─►│          │
+  │           │── vérifierDispo() ──►│
+  │           │◄── disponible ───────│
+  │           │── réserver() ──────►│
+  │           │           │          │
+  │           │── initierPaiement() ─►│
+  │           │◄── paiementOK ───────│
+  │◄── confirmation ───────│          │
+  │           │           │          │
+[/CODE]
+
+<h3>Diagramme d'états d'une réservation</h3>
+
+[CODE]
+●
+│
+│ créer
+▼
+┌───────────┐
+│  Créée    │
+└─────┬─────┘
+      │ confirmer
+      ▼
+┌───────────┐
+│ Confirmée │
+└─────┬─────┘
+      │
+      │──── arriver ────►┌──────────┐
+      │                  │Occupée   │
+      │                  └────┬─────┘
+      │                       │ partir
+      │                       ▼
+      │                  ┌──────────┐
+      │                  │  Terminée│
+      │                  └──────────┘
+      │
+      │ annuler
+      ▼
+┌───────────┐
+│  Annulée  │
+└───────────┘
+[/CODE]
+
+<h2>À retenir</h2>
+<ul>
+  <li>Un <strong>diagramme de séquence</strong> montre les échanges entre plusieurs objets dans le temps.</li>
+  <li>Un <strong>diagramme d'états</strong> montre le cycle de vie d'un seul objet.</li>
+  <li>Le diagramme de séquence aide à identifier les <strong>méthodes</strong> de chaque classe.</li>
+  <li>Le diagramme d'états aide à identifier les <strong>attributs</strong> (l'état est souvent stocké).</li>
+  <li>Les deux sont <strong>complémentaires</strong> : le premier pour les scénarios, le second pour les automates.</li>
+</ul>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant les bases de la méthode Argile :</p>
+<ul>
+  <li>Les <strong>cas d'utilisation</strong> pour cadrer le périmètre.</li>
+  <li>Les <strong>diagrammes de classes</strong> pour identifier les objets, leurs attributs et méthodes.</li>
+  <li>Les <strong>relations</strong> (association, agrégation, composition, héritage) pour relier les classes.</li>
+  <li>Les <strong>diagrammes de séquence et d'états</strong> pour décrire le comportement dynamique.</li>
+</ul>
+<p>Tu peux maintenant modéliser n'importe quel système avant de le coder. La suite logique : appliquer cette méthode à un projet concret (une boutique en ligne, un gestionnaire de tâches, une application de messagerie), puis traduire les classes en code Python, PHP ou JavaScript.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dessinez le diagramme de séquence d'une connexion utilisateur : l'utilisateur saisit son email et mot de passe, le système vérifie, et renvoie un token ou un message d'erreur.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Utilisateur  Système    BaseDonnées
+    │          │            │
+    │── seConnecter(email, mdp) ─►│
+    │          │── chercherUtilisateur(email) ─►│
+    │          │◄── utilisateur ou null ────────│
+    │          │            │
+    │          │── vérifierMotDePasse() ────────│
+    │          │◄── valide ────────────────────│
+    │          │            │
+    │◄── token ou erreur ──│            │
+    │          │            │
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dessinez le diagramme d'états d'un article de blog : brouillon → en relecture → publié → archivé. Un article peut aussi être rejeté en relecture et revenir à brouillon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+●
+│
+│ créer
+▼
+┌──────────────┐
+│  Brouillon   │◄────────┐
+└──────┬───────┘         │
+       │ soumettre       │
+       ▼                 │
+┌──────────────┐         │
+│ En relecture │         │
+└──────┬───────┘         │
+       │                 │
+       ├─ rejeter ───────┘
+       │
+       │ approuver
+       ▼
+┌──────────────┐
+│   Publié     │
+└──────┬───────┘
+       │ archiver
+       ▼
+┌──────────────┐
+│   Archivé    │
+└──────────────┘
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une application de covoiturage, identifiez les classes principales, leurs relations, et dessinez un diagramme de séquence pour l'action « réserver un trajet ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Classes</strong> : <code>Conducteur</code>, <code>Passager</code>, <code>Trajet</code>, <code>Réservation</code>, <code>Paiement</code>.</p>
+  <p><strong>Relations</strong> :</p>
+  [CODE]
+Conducteur 1 ──── 0..* Trajet 1 ──── 0..* Réservation 0..* ──── 1 Passager
+                                          │
+                                          │ 1
+                                          ▼
+                                      Paiement
+  [/CODE]
+  <p><strong>Diagramme de séquence « réserver un trajet »</strong> :</p>
+  [CODE]
+Passager   Système   Trajet   Paiement
+   │          │         │        │
+   │── réserver(trajetId) ─►│
+   │          │── verifierPlaces() ─►│
+   │          │◄── places dispo ────│
+   │          │── creerReservation() ──►│
+   │          │── initierPaiement() ──►│
+   │          │◄── paiementOK ────────│
+   │◄── confirmation ─│        │
+   │          │         │        │
+  [/CODE]
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("argile");
+  render();
+});
+</script>
+</body>
+</html>

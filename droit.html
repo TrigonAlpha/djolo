@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Droit du travail ivoirien — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Droit du travail ivoirien",
+  description: "Le droit qui régit les relations entre employeurs et travailleurs en Côte d'Ivoire. Contrat de travail, durée légale, salaire, congés, licenciement, CNPS, conflits collectifs. Un parcours complet appuyé sur le Code du travail de 2015 et la pratique quotidienne.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction et sources du droit du travail",
+      content: `
+<h2>Qu'est-ce que le droit du travail ?</h2>
+<p>Le <strong>droit du travail</strong> est l'ensemble des règles juridiques qui régissent les relations entre <strong>employeurs</strong> et <strong>travailleurs salariés</strong> dans le cadre de l'exercice d'une activité professionnelle.</p>
+<p>C'est une branche du droit <strong>protectrice du salarié</strong> : elle compense le déséquilibre naturel entre un employeur (qui détient le capital) et un travailleur (qui dépend de son salaire pour vivre).</p>
+
+<h2>Le champ d'application</h2>
+<p>Le Code du travail ivoirien (loi n° 2015-532 du 20 juillet 2015) s'applique à :</p>
+<ul>
+  <li>L'<strong>industrie</strong>, le <strong>commerce</strong>, l'<strong>agriculture</strong> et les <strong>professions libérales</strong>.</li>
+  <li>Les <strong>entreprises artisanales</strong>.</li>
+  <li>Les <strong>entreprises publiques</strong> industrielles et commerciales.</li>
+  <li>Les <strong>coopératives</strong>.</li>
+  <li>Les <strong>établissements privés</strong> d'enseignement, de santé.</li>
+</ul>
+<p><strong>Exceptions principales</strong> : les fonctionnaires (régis par le statut de la fonction publique), les travailleurs indépendants, et certaines professions spécifiques.</p>
+
+<h2>Les sources du droit du travail ivoirien</h2>
+<p>Le droit du travail ivoirien s'appuie sur plusieurs sources hiérarchisées :</p>
+
+<div class="schema">
+  <div class="schema-head">Hiérarchie des sources</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. Constitution</span></td><td class="schema-label">Loi suprême (2000, 2016)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Traités internationaux</span></td><td class="schema-label">OIT, ONU, Union africaine</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Code du travail</span></td><td class="schema-label">Loi n° 2015-532</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">4. Décrets d'application</span></td><td class="schema-label">SMIG, CNPS, inspection…</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">5. Conventions collectives</span></td><td class="schema-label">Accords par branche</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">6. Règlement intérieur</span></td><td class="schema-label">Propre à l'entreprise</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">7. Contrat de travail</span></td><td class="schema-label">Accord individuel</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">8. Usages et coutumes</span></td><td class="schema-label">Pratiques établies</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le principe de faveur</h2>
+<p>Un principe fondamental guide tout le droit du travail : la <strong>norme la plus favorable au travailleur prévaut</strong>.</p>
+<p>Exemple : si le Code du travail prévoit 24 jours de congés payés et que la convention collective en prévoit 26, alors c'est 26 qui s'appliquent. Le contrat individuel peut toujours faire mieux que la loi, jamais moins bien.</p>
+
+<h2>Les acteurs du droit du travail</h2>
+
+<div class="schema">
+  <div class="schema-head">Acteurs institutionnels</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Inspection du travail</span></td><td class="schema-label">Contrôle l'application de la loi</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Direction générale du travail</span></td><td class="schema-label">Ministère de tutelle</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CNPS</span></td><td class="schema-label">Caisse Nationale de Prévoyance Sociale</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Tribunal du travail</span></td><td class="schema-label">Juge les litiges individuels</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Organisations syndicales</span></td><td class="schema-label">Défendent les travailleurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Organisations patronales</span></td><td class="schema-label">CGECI, FIPME</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les grandes organisations syndicales ivoiriennes</h2>
+<ul>
+  <li><strong>UGTCI</strong> : Union Générale des Travailleurs de Côte d'Ivoire.</li>
+  <li><strong>DIGNITÉ</strong> : Centrale syndicale Dignité.</li>
+  <li><strong>FESACI</strong> : Fédération des Syndicats Agricoles de Côte d'Ivoire.</li>
+  <li><strong>SYNAP-CI</strong> : Syndicat National des Agents Publics.</li>
+</ul>
+
+<h2>Les organisations patronales</h2>
+<ul>
+  <li><strong>CGECI</strong> : Confédération Générale des Entreprises de Côte d'Ivoire (le grand patronat).</li>
+  <li><strong>FIPME</strong> : Fédération Ivoirienne des PME.</li>
+  <li><strong>CGPME-CI</strong> : Confédération Générale des PME de Côte d'Ivoire.</li>
+</ul>
+
+<h2>Pourquoi étudier le droit du travail ?</h2>
+<ul>
+  <li><strong>Pour les travailleurs</strong> : connaître ses droits (salaire, congés, licenciement, CNPS).</li>
+  <li><strong>Pour les employeurs</strong> : éviter les litiges, recruter légalement, gérer les conflits.</li>
+  <li><strong>Pour les étudiants</strong> : se préparer à la vie professionnelle.</li>
+  <li><strong>Pour les entrepreneurs</strong> : savoir créer et gérer une entreprise dans le respect de la loi.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur ivoirien veut offrir seulement 20 jours de congés payés à ses salariés. Est-ce légal ? Pourquoi ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non, ce n'est pas légal.</strong> Le Code du travail ivoirien prévoit un minimum de congés payés (généralement 2,2 jours ouvrables par mois de travail effectif, soit 26 jours par an). Un employeur ne peut pas offrir moins que ce minimum légal. Il peut offrir plus, mais jamais moins — c'est le <strong>principe de faveur</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Cite trois sources du droit du travail ivoirien et explique pourquoi elles sont hiérarchisées.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>La Constitution</strong> : norme suprême, garantit les droits fondamentaux (droit au travail, liberté syndicale).</li>
+    <li><strong>Le Code du travail</strong> : loi principale qui fixe les règles générales.</li>
+    <li><strong>Le contrat de travail</strong> : accord individuel, qui peut préciser mais jamais contredire la loi dans un sens défavorable au salarié.</li>
+  </ul>
+  <p>La hiérarchie garantit la <strong>cohérence</strong> du système juridique : une règle inférieure ne peut pas contredire une règle supérieure. C'est le principe de <strong>légalité</strong> et de <strong>primauté de la loi</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié est fonctionnaire de l'État. Est-il soumis au Code du travail ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> Les fonctionnaires sont régis par le <strong>statut général de la fonction publique</strong> (loi n° 92-570 du 11 septembre 1992 et ses textes modificatifs), pas par le Code du travail. En revanche, les <strong>agents contractuels de l'État</strong> sont souvent soumis aux règles du Code du travail, sauf dispositions particulières.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — LE CONTRAT DE TRAVAIL
+       ============================================================ */
+    {
+      title: "Le contrat de travail",
+      content: `
+<h2>Qu'est-ce qu'un contrat de travail ?</h2>
+<p>Le <strong>contrat de travail</strong> est une convention par laquelle une personne (le <strong>travailleur</strong>) s'engage à fournir une prestation de travail pour le compte et sous la direction d'une autre (l'<strong>employeur</strong>), en échange d'une <strong>rémunération</strong>.</p>
+
+<h2>Les trois éléments constitutifs</h2>
+
+<div class="schema">
+  <div class="schema-head">Les éléments du contrat de travail</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. Prestation de travail</span></td><td class="schema-label">Le salarié fournit un travail effectif</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Lien de subordination</span></td><td class="schema-label">Le salarié travaille sous l'autorité de l'employeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Rémunération</span></td><td class="schema-label">Le salarié reçoit un salaire</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le <strong>lien de subordination</strong> est l'élément le plus important : il distingue le contrat de travail d'un contrat d'entreprise ou d'un contrat de prestation de services.</p>
+
+<h2>Les types de contrats</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de contrats de travail</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">CDI</span></td><td class="schema-label">Contrat à Durée Indéterminée · règle générale</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CDD</span></td><td class="schema-label">Contrat à Durée Déterminée · exception, limité dans le temps</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Contrat d'apprentissage</span></td><td class="schema-label">Formation en alternance</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Contrat de stage</span></td><td class="schema-label">Formation en entreprise</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Contrat de travail temporaire</span></td><td class="schema-label">Intérim, mission</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le CDI (Contrat à Durée Indéterminée)</h2>
+<p>Le <strong>CDI</strong> est le contrat de droit commun. Il n'a pas de date de fin prévue. Il peut être rompu à l'initiative :</p>
+<ul>
+  <li>Du salarié : <strong>démission</strong>.</li>
+  <li>De l'employeur : <strong>licenciement</strong> (avec motif valable).</li>
+  <li>Des deux : <strong>rupture négociée</strong>.</li>
+</ul>
+
+<h2>Le CDD (Contrat à Durée Déterminée)</h2>
+<p>Le <strong>CDD</strong> est un contrat <strong>exceptionnel</strong>, qui ne peut être utilisé que dans certains cas prévus par la loi :</p>
+<ul>
+  <li>Remplacement d'un salarié absent.</li>
+  <li>Accroissement temporaire d'activité.</li>
+  <li>Emplois saisonniers.</li>
+  <li>Travaux urgents.</li>
+  <li>Emplois à caractère temporaire par nature.</li>
+</ul>
+
+<h3>Durée maximale</h3>
+<p>Le CDD ivoirien peut être conclu pour une durée maximale de <strong>2 ans</strong>, renouvelable une seule fois (soit <strong>4 ans au total</strong>). Au-delà, le contrat est requalifié en CDI.</p>
+
+<h3>Mentions obligatoires du CDD</h3>
+<ul>
+  <li>La <strong>durée</strong> précise du contrat.</li>
+  <li>Le <strong>motif</strong> du recours au CDD.</li>
+  <li>Le <strong>terme</strong> (date de fin ou événement qui y met fin).</li>
+  <li>La <strong>période d'essai</strong> éventuelle.</li>
+</ul>
+
+<h2>L'écrit obligatoire</h2>
+<p>En Côte d'Ivoire, le contrat de travail doit être <strong>écrit</strong>, en français, en deux exemplaires signés par les deux parties.</p>
+
+<h3>Mentions obligatoires</h3>
+<ul>
+  <li>Identité des parties (employeur et salarié).</li>
+  <li>Lieu de travail.</li>
+  <li>Nature du travail (poste, fonctions).</li>
+  <li>Durée du travail (heures, jours).</li>
+  <li>Salaire et accessoires (primes, avantages).</li>
+  <li>Convention collective applicable.</li>
+  <li>Durée de la période d'essai.</li>
+</ul>
+
+<h2>La période d'essai</h2>
+<p>La <strong>période d'essai</strong> permet à l'employeur d'évaluer les compétences du salarié et à celui-ci de vérifier si le poste lui convient. Pendant cette période, le contrat peut être rompu <strong>librement</strong>, sans motif ni préavis (sauf respect d'un délai de prévenance).</p>
+
+<h3>Durée de la période d'essai (Code du travail ivoirien)</h3>
+
+<div class="schema">
+  <div class="schema-head">Durées maximales de la période d'essai</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Ouvriers / employés</td><td class="schema-label">1 mois maximum</td></tr>
+      <tr><td class="schema-code">Agents de maîtrise / techniciens</td><td class="schema-label">2 mois maximum</td></tr>
+      <tr><td class="schema-code">Cadres</td><td class="schema-label">3 mois maximum</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>La période d'essai peut être <strong>renouvelée une fois</strong> si le contrat le prévoit expressément.</p>
+
+<h2>L'embauche : déclaration à la CNPS</h2>
+<p>Tout employeur doit <strong>déclarer</strong> ses salariés à la <strong>CNPS</strong> dans les <strong>8 jours</strong> suivant l'embauche. C'est une obligation légale.</p>
+
+<h2>Le règlement intérieur</h2>
+<p>Dans les entreprises employant habituellement <strong>au moins 11 salariés</strong>, un <strong>règlement intérieur</strong> est obligatoire. Il fixe :</p>
+<ul>
+  <li>Les règles d'hygiène et de sécurité.</li>
+  <li>Les règles relatives à l'organisation du travail.</li>
+  <li>Les sanctions disciplinaires (échelle des sanctions).</li>
+  <li>Les règles relatives à la discipline générale.</li>
+</ul>
+<p>Le règlement intérieur doit être <strong>visé par l'inspecteur du travail</strong> avant d'être affiché.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur embauche un salarié pour une durée de 3 ans sans motif particulier. Est-ce légal ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non, ce n'est pas légal.</strong> Le CDD ivoirien a une durée maximale de <strong>2 ans renouvelable une fois</strong> (4 ans au total). De plus, le recours au CDD exige un <strong>motif précis</strong> (remplacement, accroissement temporaire d'activité, emploi saisonnier…). Un CDD de 3 ans sans motif serait requalifié en CDI par le tribunal.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié est embauché en CDI comme ouvrier. Quelle est la durée maximale de sa période d'essai ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Pour un <strong>ouvrier</strong>, la période d'essai maximale est de <strong>1 mois</strong>. Elle peut être renouvelée une fois, si le contrat le prévoit, mais cela reste limité.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quels sont les trois éléments qui caractérisent un contrat de travail ? Lequel est le plus discriminant ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Prestation de travail</strong> : le salarié fournit un travail effectif.</li>
+    <li><strong>Rémunération</strong> : le salarié reçoit un salaire.</li>
+    <li><strong>Lien de subordination</strong> : le salarié travaille sous l'autorité de l'employeur.</li>
+  </ul>
+  <p>Le <strong>lien de subordination</strong> est le critère le plus discriminant : sans lui, il ne s'agit pas d'un contrat de travail mais d'un contrat d'entreprise (prestation indépendante).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur de 5 salariés est-il obligé d'avoir un règlement intérieur ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> Le règlement intérieur est obligatoire à partir de <strong>11 salariés</strong> habituellement employés. En dessous de ce seuil, l'employeur n'est pas tenu d'en établir un, mais il reste soumis aux règles générales du Code du travail.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — DURÉE DU TRAVAIL
+       ============================================================ */
+    {
+      title: "Durée du travail et heures supplémentaires",
+      content: `
+<h2>La durée légale du travail</h2>
+<p>En Côte d'Ivoire, la <strong>durée légale du travail</strong> est fixée à <strong>40 heures par semaine</strong>, sur <strong>6 jours</strong> (soit environ 6 heures 40 par jour ouvrable).</p>
+
+<div class="schema">
+  <div class="schema-head">Règles de durée du travail</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Durée hebdomadaire</td><td class="schema-label">40 heures sur 6 jours</td></tr>
+      <tr><td class="schema-code">Journée de travail</td><td class="schema-label">8 heures maximum</td></tr>
+      <tr><td class="schema-code">Repos hebdomadaire</td><td class="schema-label">24 heures consécutives minimum</td></tr>
+      <tr><td class="schema-code">Pause repas</td><td class="schema-label">30 minutes minimum après 6 h</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>La durée légale peut être dépassée dans certaines circonstances, sous conditions, avec compensation : ce sont les <strong>heures supplémentaires</strong>.</p>
+
+<h2>Les heures supplémentaires</h2>
+<p>Une <strong>heure supplémentaire</strong> est une heure travaillée <strong>au-delà de la durée légale</strong> (40 h/semaine). Elle doit être <strong>autorisée</strong> par l'employeur et donne droit à une <strong>majoration de salaire</strong>.</p>
+
+<h3>Les taux de majoration</h3>
+
+<div class="schema">
+  <div class="schema-head">Majoration des heures supplémentaires en Côte d'Ivoire</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">41ᵉ à 46ᵉ heure</td><td class="schema-label">+ 15 %</td></tr>
+      <tr><td class="schema-code">47ᵉ à 54ᵉ heure</td><td class="schema-label">+ 50 %</td></tr>
+      <tr><td class="schema-code">Au-delà de 54ᵉ heure</td><td class="schema-label">+ 100 %</td></tr>
+      <tr><td class="schema-code">Heures de nuit (21 h - 5 h)</td><td class="schema-label">+ 75 % (majoration spéciale)</td></tr>
+      <tr><td class="schema-code">Jours de repos / fériés</td><td class="schema-label">+ 75 % à + 100 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Plafond des heures supplémentaires</h3>
+<p>Les heures supplémentaires ne peuvent dépasser <strong>20 heures par semaine</strong>, sauf <strong>autorisation exceptionnelle</strong> de l'inspecteur du travail.</p>
+
+<h2>Le travail de nuit</h2>
+<p>Le <strong>travail de nuit</strong> (de 21 h à 5 h) est encadré par le Code du travail :</p>
+<ul>
+  <li>Il doit être justifié par la nature de l'activité.</li>
+  <li>Il nécessite une <strong>autorisation de l'inspection du travail</strong> dans certains cas.</li>
+  <li>Il donne droit à une <strong>majoration de salaire</strong>.</li>
+  <li>Il est <strong>interdit aux femmes enceintes</strong> et aux <strong>jeunes de moins de 18 ans</strong>, sauf dérogations particulières.</li>
+</ul>
+
+<h2>Le travail dominical et les jours fériés</h2>
+<p>Le <strong>repos hebdomadaire</strong> est obligatoire. Il est en principe le dimanche. Travailler le dimanche ou un jour férié nécessite :</p>
+<ul>
+  <li>Une <strong>autorisation de l'inspecteur du travail</strong>.</li>
+  <li>Une <strong>rémunération majorée</strong> (+ 75 % minimum).</li>
+  <li>Un <strong>repos compensateur</strong> dans certains cas.</li>
+</ul>
+
+<h2>Les jours fériés en Côte d'Ivoire</h2>
+<p>Les jours fériés légaux sont fixés par la loi :</p>
+
+<div class="schema">
+  <div class="schema-head">Jours fériés légaux (Côte d'Ivoire)</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">1ᵉʳ janvier</td><td class="schema-label">Jour de l'An</td></tr>
+      <tr><td class="schema-code">Lundi de Pâques</td><td class="schema-label">Fête chrétienne</td></tr>
+      <tr><td class="schema-code">1ᵉʳ mai</td><td class="schema-label">Fête du Travail</td></tr>
+      <tr><td class="schema-code">Ascension</td><td class="schema-label">Fête chrétienne</td></tr>
+      <tr><td class="schema-code">Lundi de Pentecôte</td><td class="schema-label">Fête chrétienne</td></tr>
+      <tr><td class="schema-code">7 août</td><td class="schema-label">Fête nationale (Indépendance)</td></tr>
+      <tr><td class="schema-code">15 août</td><td class="schema-label">Assomption</td></tr>
+      <tr><td class="schema-code">1ᵉʳ novembre</td><td class="schema-label">Toussaint</td></tr>
+      <tr><td class="schema-code">15 novembre</td><td class="schema-label">Journée nationale de la Paix</td></tr>
+      <tr><td class="schema-code">25 décembre</td><td class="schema-label">Noël</td></tr>
+      <tr><td class="schema-code">Fêtes mobiles musulmanes</td><td class="schema-label">Aïd el-Fitr, Aïd el-Adha, Maouloud</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le travail des femmes et des jeunes</h2>
+
+<h3>Protection des femmes</h3>
+<ul>
+  <li><strong>Congé maternité</strong> : 14 semaines (dont 6 après l'accouchement).</li>
+  <li>Interdiction du travail de nuit pour les femmes enceintes.</li>
+  <li>Aménagement du temps de travail pour les mères allaitantes.</li>
+</ul>
+
+<h3>Protection des jeunes</h3>
+<ul>
+  <li><strong>Âge minimum d'admission à l'emploi</strong> : 16 ans (sauf exceptions pour l'apprentissage à partir de 14 ans).</li>
+  <li><strong>Interdiction des travaux dangereux</strong> avant 18 ans.</li>
+  <li><strong>Visite médicale obligatoire</strong> avant l'embauche des moins de 18 ans.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié travaille 47 heures dans la semaine. Combien d'heures supplémentaires a-t-il effectué et à quel taux sont-elles majorées ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le salarié a travaillé <strong>7 heures supplémentaires</strong> (47 − 40).</p>
+  <p>Répartition :</p>
+  <ul>
+    <li>41ᵉ à 46ᵉ heure (soit 6 heures) : majoration de <strong>15 %</strong>.</li>
+    <li>47ᵉ heure (soit 1 heure) : majoration de <strong>50 %</strong>.</li>
+  </ul>
+  <p>Calcul si le taux horaire est de 1 000 FCFA :</p>
+  [CODE]
+6 h × 1000 × 1,15 = 6 900 FCFA
+1 h × 1000 × 1,50 = 1 500 FCFA
+Total heures sup = 8 400 FCFA
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une entreprise veut faire travailler ses salariés 60 heures par semaine pendant un mois, en raison d'une commande urgente. Est-ce possible ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non, pas sans autorisation spéciale.</strong> Le plafond normal des heures supplémentaires est de <strong>20 heures par semaine</strong> (soit 60 heures au total au maximum : 40 h légales + 20 h supplémentaires). Pour dépasser ce plafond, l'employeur doit obtenir une <strong>autorisation exceptionnelle de l'inspecteur du travail</strong>, qui vérifie que les conditions de sécurité et de santé sont respectées.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une jeune femme de 22 ans, enceinte de 6 mois, est employée dans une usine. Peut-elle travailler la nuit ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> Le Code du travail ivoirien interdit le travail de nuit aux <strong>femmes enceintes</strong>. Cette protection s'applique dès que la grossesse est connue de l'employeur (avec certificat médical). L'employeur doit proposer un poste de jour ou respecter l'interdiction.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — LE SALAIRE
+       ============================================================ */
+    {
+      title: "Le salaire et le SMIG",
+      content: `
+<h2>Qu'est-ce que le salaire ?</h2>
+<p>Le <strong>salaire</strong> est la contrepartie du travail fourni par le salarié. Il constitue la principale obligation de l'employeur envers le salarié.</p>
+
+<h2>Les formes du salaire</h2>
+
+<div class="schema">
+  <div class="schema-head">Formes de rémunération</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire au temps</span></td><td class="schema-label">Basé sur la durée travaillée (horaire, mensuel)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire au rendement</span></td><td class="schema-label">Basé sur la production (pièce, tâche)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire au pourboire</span></td><td class="schema-label">Complément versé par les clients</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire en nature</span></td><td class="schema-label">Logement, nourriture, voiture</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le SMIG</h2>
+<p>Le <strong>SMIG</strong> (Salaire Minimum Interprofessionnel Garanti) est le <strong>salaire minimum légal</strong> qu'un employeur doit verser à un salarié pour un travail normal.</p>
+
+<h3>Montant du SMIG en Côte d'Ivoire</h3>
+<p>Le SMIG est fixé par <strong>décret</strong>, après consultation des partenaires sociaux. Il a été relevé plusieurs fois ces dernières années :</p>
+
+<div class="schema">
+  <div class="schema-head">Évolution récente du SMIG</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">2018</td><td class="schema-label">60 000 FCFA/mois</td></tr>
+      <tr><td class="schema-code">2022</td><td class="schema-label">75 000 FCFA/mois</td></tr>
+      <tr><td class="schema-code">Aujourd'hui</td><td class="schema-label">75 000 FCFA/mois (environ)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le SMIG s'applique pour <strong>40 heures de travail par semaine</strong>. Les heures supplémentaires s'ajoutent avec majoration.</p>
+
+<h2>Le SMAG</h2>
+<p>Pour le secteur agricole, il existe un <strong>SMAG</strong> (Salaire Minimum Agricole Garanti), distinct du SMIG. Il est généralement inférieur au SMIG en raison des conditions particulières du travail agricole.</p>
+
+<h2>Les composantes du salaire</h2>
+<p>Le salaire versé au salarié comprend plusieurs éléments :</p>
+
+<div class="schema">
+  <div class="schema-head">Composantes du salaire</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire de base</span></td><td class="schema-label">Rémunération fixée au contrat</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Primes</span></td><td class="schema-label">Ancienneté, rendement, responsabilité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Indemnités</span></td><td class="schema-label">Transport, logement, zone, salissure</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Heures supplémentaires</span></td><td class="schema-label">Majorées selon taux</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Avantages en nature</span></td><td class="schema-label">Véhicule, logement, téléphone</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Commissions</span></td><td class="schema-label">Pour les commerciaux</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le bulletin de paie</h2>
+<p>Chaque mois, l'employeur doit remettre au salarié un <strong>bulletin de paie</strong>, qui mentionne :</p>
+<ul>
+  <li>Identité de l'employeur et du salarié.</li>
+  <li>Période concernée.</li>
+  <li>Nombre d'heures travaillées.</li>
+  <li>Salaire de base et accessoires.</li>
+  <li>Heures supplémentaires et majorations.</li>
+  <li><strong>Cotisations sociales</strong> (part salariale et part patronale).</li>
+  <li>Salaire net à payer.</li>
+</ul>
+
+<h2>Les retenues sur salaire</h2>
+<p>L'employeur ne peut pas retenir arbitrairement sur le salaire. Les <strong>retenues autorisées</strong> sont :</p>
+<ul>
+  <li>Cotisations sociales (CNPS, impôts).</li>
+  <li>Avances et prêts (avec accord écrit).</li>
+  <li>Pension alimentaire (sur décision de justice).</li>
+  <li>Sanctions disciplinaires (dans la limite du Code).</li>
+</ul>
+<p>Le total des retenues ne peut dépasser <strong>un certain pourcentage</strong> du salaire, pour laisser au salarié un minimum vital.</p>
+
+<h2>Le paiement du salaire</h2>
+<ul>
+  <li>Le salaire est payé <strong>à intervalles réguliers</strong> (mensuel en général).</li>
+  <li>Il doit être payé <strong>en espèces</strong>, par <strong>chèque</strong> ou par <strong>virement</strong>.</li>
+  <li>Le paiement doit se faire sur le <strong>lieu de travail</strong>, pendant les heures de travail.</li>
+  <li>Le salarié doit recevoir un <strong>reçu</strong> (bulletin de paie signé).</li>
+</ul>
+
+<h2>La prescription salariale</h2>
+<p>Un salarié peut réclamer un salaire impayé pendant <strong>3 ans</strong> à compter de la date d'exigibilité. Au-delà, la créance est prescrite.</p>
+
+<h2>Le salaire et les cotisations sociales</h2>
+<p>Sur le salaire brut, plusieurs <strong>cotisations</strong> sont prélevées :</p>
+
+<div class="schema">
+  <div class="schema-head">Cotisations sociales (CNPS)</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Pension (retraite)</td><td class="schema-label">Part salariale + part patronale</td></tr>
+      <tr><td class="schema-code">Prestations familiales</td><td class="schema-label">Part patronale uniquement</td></tr>
+      <tr><td class="schema-code">Accidents du travail</td><td class="schema-label">Part patronale uniquement</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le salaire <strong>brut</strong> moins les cotisations salariales donne le salaire <strong>net</strong>.</p>
+
+<h2>Le salaire net vs salaire brut</h2>
+
+[CODE]
+Salaire brut
+  - Cotisations sociales salariales (CNPS ~6,3 %)
+  - Impôt sur le revenu (ITS)
+= Salaire net à payer
+[/CODE]
+
+<p>L'employeur paie en plus les <strong>cotisations patronales</strong> (charges sociales).</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié gagne 150 000 FCFA brut par mois. On lui retire 6,3 % de cotisations sociales. Quel est son salaire net (avant impôt) ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Cotisations = 150 000 × 6,3 / 100 = 9 450 FCFA
+Salaire net = 150 000 - 9 450 = 140 550 FCFA
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Le SMIG est de 75 000 FCFA par mois pour 40 h/semaine. Un salarié travaille 45 heures par semaine. Peut-on le payer 75 000 FCFA ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> Le SMIG correspond à 40 heures par semaine. Les <strong>5 heures supplémentaires</strong> (41ᵉ à 45ᵉ) doivent être majorées de <strong>15 %</strong>.</p>
+  <p>Calcul approximatif :</p>
+  [CODE]
+Taux horaire = 75 000 / 173,33 (heures mensuelles) ≈ 432 FCFA/h
+5 h × 432 × 1,15 = 2 484 FCFA de majoration
+Salaire total ≈ 77 484 FCFA
+  [/CODE]
+  <p>Le salarié doit recevoir au moins 75 000 + majoration.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur oublie de payer le salaire de février. Jusqu'à quand le salarié peut-il le réclamer en justice ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le salarié peut réclamer son salaire impayé pendant <strong>3 ans</strong> à compter de la date à laquelle le salaire aurait dû être versé (prescription triennale). Au-delà, la créance est prescrite et le salarié ne peut plus agir.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — LES CONGÉS PAYÉS
+       ============================================================ */
+    {
+      title: "Congés payés et repos",
+      content: `
+<h2>Le droit aux congés payés</h2>
+<p>Tout salarié a droit à des <strong>congés payés</strong> après une période de travail effectif. C'est un droit fondamental reconnu par le Code du travail.</p>
+
+<h2>La durée des congés payés</h2>
+<p>Le Code du travail ivoirien accorde <strong>2,2 jours ouvrables de congé par mois de travail effectif</strong>, soit :</p>
+
+[CODE]
+2,2 jours × 12 mois = 26,4 jours ouvrables par an
+(soit environ 26 jours ouvrables)
+[/CODE]
+
+<p>Les congés payés sont calculés sur la base des <strong>jours ouvrables</strong> (généralement du lundi au samedi).</p>
+
+<h2>Les congés supplémentaires</h2>
+<p>Des <strong>congés supplémentaires</strong> sont accordés pour :</p>
+
+<div class="schema">
+  <div class="schema-head">Congés supplémentaires</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Ancienneté</span></td><td class="schema-label">+ 1 à 2 jours par période de 5 ans</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Maternité</span></td><td class="schema-label">14 semaines (dont 6 après accouchement)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Événements familiaux</span></td><td class="schema-label">Mariage, naissance, décès</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Congés pour événements familiaux</h3>
+<ul>
+  <li><strong>Mariage du salarié</strong> : 4 jours ouvrables.</li>
+  <li><strong>Mariage d'un enfant</strong> : 1 jour.</li>
+  <li><strong>Naissance d'un enfant</strong> : 3 jours.</li>
+  <li><strong>Décès du conjoint</strong> : 5 jours.</li>
+  <li><strong>Décès d'un enfant</strong> : 5 jours.</li>
+  <li><strong>Décès du père ou de la mère</strong> : 3 jours.</li>
+  <li><strong>Décès d'un frère ou d'une sœur</strong> : 2 jours.</li>
+</ul>
+<p>Ces congés ne sont pas déduits des congés payés annuels.</p>
+
+<h2>Les conditions d'acquisition</h2>
+<p>Pour avoir droit aux congés payés, le salarié doit avoir travaillé <strong>au moins un mois</strong> chez le même employeur.</p>
+<p>Les périodes suivantes sont <strong>assimilées à du travail effectif</strong> :</p>
+<ul>
+  <li>Congé maternité.</li>
+  <li>Accident du travail ou maladie professionnelle.</li>
+  <li>Congés payés eux-mêmes.</li>
+  <li>Repos des femmes en couches.</li>
+</ul>
+
+<h2>La période de prise des congés</h2>
+<p>Les congés payés sont pris <strong>une fois par an</strong>, généralement pendant une période fixée par l'employeur, après consultation des représentants du personnel.</p>
+<p>L'ordre des départs est fixé en tenant compte :</p>
+<ul>
+  <li>De la situation de famille du salarié.</li>
+  <li>De son ancienneté.</li>
+  <li>Des nécessités du service.</li>
+</ul>
+
+<h2>L'indemnité de congés payés</h2>
+<p>Pendant les congés, le salarié perçoit une <strong>indemnité de congés payés</strong>, calculée de deux manières. L'employeur retient la plus favorable :</p>
+
+<div class="schema">
+  <div class="schema-head">Calcul de l'indemnité</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1/10 de la rémunération</span></td><td class="schema-label">10 % du salaire total de l'année</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Salaire du mois de congé</span></td><td class="schema-label">Équivalent au salaire habituel</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>L'employeur choisit la formule la plus favorable au salarié.</p>
+
+<h2>Les congés non pris</h2>
+<p>Si le salarié n'a pas pu prendre ses congés pour des raisons indépendantes de sa volonté (maladie, fermeture de l'entreprise), il peut les reporter sur l'année suivante. En cas de rupture du contrat, il reçoit une <strong>indemnité compensatrice de congés payés</strong>.</p>
+
+<h2>Le repos hebdomadaire</h2>
+<p>Le <strong>repos hebdomadaire</strong> est obligatoire : <strong>24 heures consécutives minimum</strong>, en principe le <strong>dimanche</strong>.</p>
+<p>Des dérogations sont possibles pour certaines activités (hôtellerie, restauration, santé), avec compensation et autorisation de l'inspection du travail.</p>
+
+<h2>Les jours fériés et le repos compensateur</h2>
+<p>Les jours fériés légaux sont chômés et payés. Si le salarié travaille un jour férié :</p>
+<ul>
+  <li>Il reçoit une <strong>majoration de salaire</strong> (+ 75 % ou + 100 %).</li>
+  <li>Il peut bénéficier d'un <strong>repos compensateur</strong>.</li>
+</ul>
+
+<h2>Le congé maternité</h2>
+<p>La femme salariée bénéficie d'un <strong>congé maternité de 14 semaines</strong> (6 semaines avant la date présumée de l'accouchement et 8 semaines après).</p>
+<p>Pendant ce congé :</p>
+<ul>
+  <li>Le contrat de travail est <strong>suspendu</strong>, pas rompu.</li>
+  <li>La salariée bénéficie des <strong>prestations de la CNPS</strong>.</li>
+  <li>Elle ne peut pas être licenciée pendant son congé maternité (sauf faute grave).</li>
+  <li>Elle retrouve son poste à la fin du congé.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié travaille depuis 1 an dans une entreprise. Combien de jours de congés payés a-t-il acquis ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Il a acquis <strong>2,2 jours × 12 mois = 26,4 jours ouvrables</strong>, soit environ <strong>26 jours ouvrables</strong> par an. S'il a de l'ancienneté (5 ans, 10 ans…), il bénéficie de congés supplémentaires.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Le salarié de l'exercice précédent perçoit un salaire mensuel de 200 000 FCFA. Quelle est son indemnité de congés payés s'il prend 26 jours ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'employeur calcule les deux méthodes et retient la plus favorable :</p>
+  <p><strong>Méthode 1/10</strong> :</p>
+  [CODE]
+Salaire annuel = 200 000 × 12 = 2 400 000 FCFA
+Indemnité = 2 400 000 / 10 = 240 000 FCFA
+  [/CODE]
+  <p><strong>Méthode salaire du mois de congé</strong> :</p>
+  [CODE]
+Salaire d'un mois = 200 000 FCFA
+  [/CODE]
+  <p>La méthode la plus favorable est celle du 1/10 : <strong>240 000 FCFA</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une salariée accouche le 15 juin. Jusqu'à quand son congé maternité court-il ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le congé maternité est de <strong>14 semaines</strong>. Si l'accouchement a lieu le 15 juin, le congé se termine 14 semaines plus tard, soit vers le <strong>21 septembre</strong>. La répartition légale est : 6 semaines avant l'accouchement (donc à partir du 4 mai si l'accouchement est prévu le 15 juin) et 8 semaines après.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — SUSPENSION DU CONTRAT
+       ============================================================ */
+    {
+      title: "La suspension du contrat de travail",
+      content: `
+<h2>Qu'est-ce que la suspension ?</h2>
+<p>La <strong>suspension du contrat de travail</strong> est une situation temporaire pendant laquelle le contrat existe toujours, mais ses effets principaux (travail effectif et salaire) sont suspendus.</p>
+<p>Pendant la suspension, le salarié ne travaille pas, mais son contrat <strong>n'est pas rompu</strong>. À la fin de la suspension, il retrouve son poste.</p>
+
+<h2>Les principales causes de suspension</h2>
+
+<div class="schema">
+  <div class="schema-head">Causes de suspension</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Maladie</span></td><td class="schema-label">Certificat médical obligatoire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Maternité</span></td><td class="schema-label">14 semaines</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Accident du travail</span></td><td class="schema-label">Jusqu'à consolidation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Congé payé</span></td><td class="schema-label">Durée légale ou conventionnelle</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Congé sans solde</span></td><td class="schema-label">Autorisé par l'employeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Service militaire</span></td><td class="schema-label">Obligations nationales</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Grève</span></td><td class="schema-label">Suspension collective</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Fermeture temporaire</span></td><td class="schema-label">Chômage technique</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La maladie</h2>
+<p>En cas de maladie dûment constatée par un médecin, le contrat est suspendu. Le salarié doit :</p>
+<ul>
+  <li>Prévenir l'employeur <strong>dans les 48 heures</strong>.</li>
+  <li>Fournir un <strong>certificat médical</strong>.</li>
+  <li>Se soumettre à une <strong>contre-visite</strong> si l'employeur le demande.</li>
+</ul>
+
+<h3>Rémunération pendant la maladie</h3>
+<p>Selon le Code du travail ivoirien, le salarié malade peut bénéficier :</p>
+<ul>
+  <li>De <strong>prestations de la CNPS</strong> (indemnités journalières).</li>
+  <li>D'un <strong>maintien partiel du salaire</strong> par l'employeur (selon l'ancienneté et la convention collective).</li>
+</ul>
+
+<h3>La longue maladie</h3>
+<p>Si la maladie se prolonge au-delà d'une certaine durée (souvent 6 mois), l'employeur peut :</p>
+<ul>
+  <li>Proposer un <strong>reclassement</strong> à un poste compatible.</li>
+  <li>Prononcer un <strong>licenciement pour inaptitude</strong> (avec indemnités).</li>
+</ul>
+
+<h2>L'accident du travail</h2>
+<p>L'<strong>accident du travail</strong> est un accident survenu par le fait ou à l'occasion du travail. Il est <strong>présumé</strong> professionnel dès lors qu'il survient au lieu et pendant le temps de travail.</p>
+
+<h3>Conséquences</h3>
+<ul>
+  <li>Suspension du contrat jusqu'à <strong>consolidation</strong> (guérison ou stabilisation).</li>
+  <li><strong>Prise en charge</strong> des frais médicaux par la CNPS.</li>
+  <li><strong>Indemnités journalières</strong> pendant l'arrêt.</li>
+  <li><strong>Rente</strong> en cas d'incapacité permanente.</li>
+</ul>
+
+<h2>La maternité</h2>
+<p>Pendant le <strong>congé maternité</strong> (14 semaines) :</p>
+<ul>
+  <li>Le contrat est suspendu, pas rompu.</li>
+  <li>La salariée reçoit les <strong>prestations de la CNPS</strong>.</li>
+  <li>Elle ne peut pas être licenciée (sauf faute grave).</li>
+  <li>Elle retrouve son poste à la fin du congé.</li>
+</ul>
+
+<h2>Le congé sans solde</h2>
+<p>Le <strong>congé sans solde</strong> est accordé à la demande du salarié, avec l'accord de l'employeur. Pendant ce congé :</p>
+<ul>
+  <li>Le contrat est suspendu.</li>
+  <li>Le salarié ne perçoit pas de salaire.</li>
+  <li>Il conserve son ancienneté (dans certaines limites).</li>
+  <li>Il retrouve son poste à la fin du congé.</li>
+</ul>
+
+<h2>Le service militaire</h2>
+<p>Le salarié appelé sous les drapeaux bénéficie d'une suspension du contrat. À son retour, il retrouve son poste ou un poste équivalent.</p>
+
+<h2>La grève</h2>
+<p>La <strong>grève</strong> est un droit constitutionnel. Elle suspend le contrat de travail pendant sa durée :</p>
+<ul>
+  <li>Le salarié ne travaille pas.</li>
+  <li>Il ne perçoit pas de salaire (sauf accord contraire).</li>
+  <li>Il ne peut pas être licencié pour avoir fait grève.</li>
+</ul>
+
+<h2>Le chômage technique</h2>
+<p>En cas de difficultés économiques, l'employeur peut suspendre temporairement l'activité (chômage technique) :</p>
+<ul>
+  <li>Avec <strong>information de l'inspection du travail</strong>.</li>
+  <li>Avec <strong>indemnisation partielle</strong> des salariés (selon accord).</li>
+  <li>Le salarié conserve son contrat et retrouve son poste à la reprise.</li>
+</ul>
+
+<h2>La reprise du travail</h2>
+<p>À la fin de la suspension, le salarié doit reprendre son travail. L'employeur doit :</p>
+<ul>
+  <li><strong>Réintégrer</strong> le salarié à son poste ou un poste équivalent.</li>
+  <li>Respecter <strong>l'ancienneté</strong> acquise.</li>
+  <li>Ne pas sanctionner le salarié pour avoir été en suspension.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié tombe malade. Combien de temps a-t-il pour prévenir son employeur ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le salarié doit prévenir son employeur <strong>dans les 48 heures</strong> suivant le début de la maladie, et fournir un <strong>certificat médical</strong>. À défaut, l'employeur peut considérer l'absence comme injustifiée.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une salariée enceinte est licenciée pendant son congé maternité. Est-ce légal ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non, ce n'est pas légal</strong> (sauf faute grave). Le licenciement d'une femme enceinte ou pendant son congé maternité est interdit. L'employeur qui licencie dans ces conditions s'expose à des <strong>dommages et intérêts</strong> importants devant le tribunal du travail.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié est appelé sous les drapeaux pour 12 mois. Que devient son contrat de travail ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Son contrat est <strong>suspendu</strong> pendant les 12 mois de service militaire. À son retour, il retrouve son poste ou un poste équivalent, avec son ancienneté préservée. L'employeur ne peut pas le licencier pendant ou à cause de son service militaire.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — RUPTURE DU CONTRAT
+       ============================================================ */
+    {
+      title: "La rupture du contrat de travail",
+      content: `
+<h2>Les modes de rupture</h2>
+<p>Le contrat de travail peut être rompu de plusieurs manières :</p>
+
+<div class="schema">
+  <div class="schema-head">Modes de rupture</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Démission</span></td><td class="schema-label">À l'initiative du salarié</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Licenciement</span></td><td class="schema-label">À l'initiative de l'employeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Rupture négociée</span></td><td class="schema-label">Accord des deux parties</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Départ à la retraite</span></td><td class="schema-label">À l'initiative du salarié</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Mise à la retraite</span></td><td class="schema-label">À l'initiative de l'employeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Force majeure</span></td><td class="schema-label">Événement imprévisible</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Décès</span></td><td class="schema-label">Du salarié ou de l'employeur</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. La démission</h2>
+<p>La <strong>démission</strong> est la rupture du contrat à l'initiative du salarié. Elle doit être <strong>claire et non équivoque</strong> (sans ambiguïté).</p>
+
+<h3>Préavis de démission</h3>
+<p>Le salarié doit respecter un <strong>préavis</strong> fixé par la convention collective ou, à défaut, par le Code du travail :</p>
+
+<div class="schema">
+  <div class="schema-head">Durée du préavis (indicatif)</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Ouvriers / employés</td><td class="schema-label">1 mois</td></tr>
+      <tr><td class="schema-code">Agents de maîtrise / techniciens</td><td class="schema-label">2 mois</td></tr>
+      <tr><td class="schema-code">Cadres</td><td class="schema-label">3 mois</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le salarié qui ne respecte pas le préavis peut être condamné à verser une indemnité compensatrice.</p>
+
+<h2>2. Le licenciement</h2>
+<p>Le <strong>licenciement</strong> est la rupture du contrat à l'initiative de l'employeur. Il doit être <strong>motivé</strong> par une cause réelle et sérieuse.</p>
+
+<h3>Les motifs valables de licenciement</h3>
+<ul>
+  <li><strong>Motif personnel</strong> : faute du salarié (discipline, insubordination, absence injustifiée).</li>
+  <li><strong>Motif non personnel</strong> : inaptitude, maladie, suppression de poste.</li>
+  <li><strong>Motif économique</strong> : difficultés économiques, restructuration.</li>
+</ul>
+
+<h3>La procédure de licenciement</h3>
+<ol>
+  <li><strong>Convocation à un entretien préalable</strong> : l'employeur convoque le salarié par écrit, en précisant l'objet de l'entretien.</li>
+  <li><strong>Entretien</strong> : l'employeur expose les motifs, le salarié peut se défendre (assisté si possible).</li>
+  <li><strong>Décision</strong> : l'employeur notifie sa décision par écrit, avec motif.</li>
+  <li><strong>Préavis</strong> : sauf faute grave, le salarié effectue un préavis (ou est dispensé).</li>
+  <li><strong>Notification</strong> : licenciement notifié par lettre recommandée avec accusé de réception.</li>
+</ol>
+
+<h3>Le préavis de licenciement</h3>
+<p>Même en cas de licenciement, le salarié a droit à un <strong>préavis</strong> (durée selon l'ancienneté et la catégorie) qui court à partir de la notification du licenciement. L'employeur peut dispenser le salarié d'effectuer le préavis, mais doit alors verser une <strong>indemnité compensatrice de préavis</strong>.</p>
+
+<h3>L'indemnité de licenciement</h3>
+<p>En cas de licenciement, le salarié a droit à une <strong>indemnité de licenciement</strong> (sauf faute grave ou lourde) calculée selon l'ancienneté et le salaire.</p>
+
+<div class="schema">
+  <div class="schema-head">Barème indicatif de l'indemnité de licenciement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">1 à 5 ans d'ancienneté</td><td class="schema-label">1/4 de mois de salaire par année</td></tr>
+      <tr><td class="schema-code">6 à 10 ans</td><td class="schema-label">1/3 de mois par année</td></tr>
+      <tr><td class="schema-code">Au-delà de 10 ans</td><td class="schema-label">1/2 mois par année</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Le licenciement abusif</h3>
+<p>Si le licenciement est jugé <strong>sans cause réelle et sérieuse</strong>, le tribunal du travail peut condamner l'employeur à verser des <strong>dommages et intérêts</strong> au salarié.</p>
+
+<h3>Le licenciement pour faute grave</h3>
+<p>La <strong>faute grave</strong> est un manquement très grave aux obligations du salarié (vol, violence, insubordination, abandon de poste). Elle prive le salarié de préavis et d'indemnité de licenciement.</p>
+
+<h2>3. La rupture négociée</h2>
+<p>La <strong>rupture négociée</strong> (ou rupture conventionnelle) est un accord entre l'employeur et le salarié pour mettre fin au contrat. Elle doit être <strong>écrite</strong> et prévoir les conditions (date, indemnités). Elle ouvre droit aux allocations chômage (si elles existent).</p>
+
+<h2>4. Le départ à la retraite</h2>
+<p>Le salarié qui atteint l'âge légal de la retraite peut demander à partir. L'employeur peut aussi le mettre à la retraite (avec préavis et indemnité).</p>
+<p>L'âge légal de la retraite en Côte d'Ivoire est de <strong>60 ans</strong> (avec possibilité de prolongation selon la catégorie professionnelle).</p>
+
+<h2>5. Le décès</h2>
+<p>Le décès du salarié met fin automatiquement au contrat. Ses ayants droit (conjoint, enfants) peuvent bénéficier :</p>
+<ul>
+  <li>Des <strong>salaires et indemnités</strong> restant dus.</li>
+  <li>Des <strong>prestations de la CNPS</strong> (capital décès, rentes).</li>
+</ul>
+
+<h2>Les documents de fin de contrat</h2>
+<p>À la rupture du contrat, l'employeur doit remettre au salarié :</p>
+<ul>
+  <li><strong>Certificat de travail</strong> mentionnant les dates et l'emploi occupé.</li>
+  <li><strong>Solde de tout compte</strong> : salaires restant dus, indemnités, congés payés.</li>
+  <li><strong>Attestation destinée à la CNPS</strong>.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié commet une faute grave (vol dans l'entreprise). Que peut faire l'employeur ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>En cas de <strong>faute grave</strong>, l'employeur peut licencier immédiatement le salarié. Celui-ci :</p>
+  <ul>
+    <li>Ne bénéficie pas de <strong>préavis</strong>.</li>
+    <li>Ne bénéficie pas d'<strong>indemnité de licenciement</strong>.</li>
+    <li>Perd ses droits aux congés payés acquis mais peut recevoir l'indemnité compensatrice correspondante.</li>
+  </ul>
+  <p>La faute grave doit être prouvée par l'employeur.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié démissionne sans respecter le préavis. Que peut faire l'employeur ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'employeur peut demander au salarié de verser une <strong>indemnité compensatrice de préavis</strong>, égale au salaire qu'il aurait perçu pendant le préavis non effectué. Il peut aussi demander des dommages et intérêts s'il prouve un préjudice supplémentaire.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié avec 12 ans d'ancienneté et un salaire mensuel de 300 000 FCFA est licencié (sans faute grave). Quel est le montant de son indemnité de licenciement ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Selon le barème indicatif :</p>
+  <ul>
+    <li>1 à 5 ans : 5 × 1/4 = 1,25 mois</li>
+    <li>6 à 10 ans : 5 × 1/3 ≈ 1,67 mois</li>
+    <li>Au-delà de 10 ans : 2 × 1/2 = 1 mois</li>
+  </ul>
+  <p>Total : 1,25 + 1,67 + 1 = <strong>3,92 mois de salaire</strong></p>
+  [CODE]
+Indemnité = 3,92 × 300 000 ≈ 1 176 000 FCFA
+  [/CODE]
+  <p>Le montant exact dépend de la convention collective et du barème applicable.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — PROTECTION SOCIALE (CNPS)
+       ============================================================ */
+    {
+      title: "La protection sociale (CNPS)",
+      content: `
+<h2>Qu'est-ce que la CNPS ?</h2>
+<p>La <strong>CNPS</strong> (Caisse Nationale de Prévoyance Sociale) est l'organisme ivoirien chargé de la <strong>protection sociale</strong> des travailleurs salariés. C'est un établissement public à caractère social, créé en 1960.</p>
+
+<h2>Les missions de la CNPS</h2>
+
+<div class="schema">
+  <div class="schema-head">Les branches de la CNPS</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Prestations familiales</span></td><td class="schema-label">Allocations pour enfants à charge</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Accidents du travail</span></td><td class="schema-label">Prise en charge des accidents professionnels</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Maladies professionnelles</span></td><td class="schema-label">Reconnaissance et indemnisation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Retraite</span></td><td class="schema-label">Pension de vieillesse</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Invalidité</span></td><td class="schema-label">Pension en cas d'invalidité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Décès</span></td><td class="schema-label">Capital décès, rentes aux ayants droit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>L'affiliation à la CNPS</h2>
+<p>Tout employeur doit <strong>affilier</strong> ses salariés à la CNPS et <strong>déclarer</strong> les salaires chaque mois. Les cotisations sont versées trimestriellement.</p>
+
+<h3>Obligations de l'employeur</h3>
+<ul>
+  <li>Déclarer ses salariés dans les <strong>8 jours</strong> suivant l'embauche.</li>
+  <li>Déclarer les salaires chaque mois.</li>
+  <li>Verser les cotisations sociales.</li>
+  <li>Tenir un registre d'employeur.</li>
+</ul>
+
+<h2>Les cotisations sociales</h2>
+<p>Les cotisations sont réparties entre l'employeur et le salarié :</p>
+
+<div class="schema">
+  <div class="schema-head">Taux indicatifs des cotisations CNPS</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Pension (vieillesse)</td><td class="schema-label">Salarié : 3,6 % · Employeur : 4,8 %</td></tr>
+      <tr><td class="schema-code">Prestations familiales</td><td class="schema-label">Employeur : 5,75 %</td></tr>
+      <tr><td class="schema-code">Accidents du travail</td><td class="schema-label">Employeur : 2 à 5 % (selon risque)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le <strong>salaire brut</strong> sert de base au calcul. Une partie est prélevée sur le salaire du travailleur (part salariale), l'autre est payée par l'employeur (part patronale).</p>
+
+<h2>Les prestations familiales</h2>
+<p>Elles sont versées aux salariés qui ont des <strong>enfants à charge</strong> :</p>
+<ul>
+  <li><strong>Allocations familiales</strong> : versées mensuellement par enfant à charge (dans la limite de 6 enfants).</li>
+  <li><strong>Prestations de maternité</strong> : versées pendant le congé maternité.</li>
+</ul>
+
+<h3>Conditions</h3>
+<ul>
+  <li>Avoir travaillé un certain nombre de jours dans les 3 mois précédents.</li>
+  <li>Enfants à charge : moins de 21 ans (ou 25 ans si étudiants/apprentis).</li>
+  <li>Justificatifs (certificat de scolarité, acte de naissance).</li>
+</ul>
+
+<h2>Les accidents du travail et maladies professionnelles</h2>
+
+<h3>L'accident du travail</h3>
+<p>Un <strong>accident du travail</strong> est un accident survenu <strong>par le fait ou à l'occasion du travail</strong>. Il est <strong>présumé professionnel</strong> si l'accident survient au lieu et pendant le temps de travail.</p>
+
+<h3>La maladie professionnelle</h3>
+<p>Une <strong>maladie professionnelle</strong> est une maladie contractée du fait de l'activité professionnelle. Elle est reconnue par un <strong>tableau de maladies professionnelles</strong>.</p>
+
+<h3>Prestations</h3>
+<ul>
+  <li><strong>Prise en charge</strong> des frais médicaux, pharmaceutiques, chirurgicaux.</li>
+  <li><strong>Indemnités journalières</strong> pendant l'arrêt (à partir du 1ᵉʳ jour en cas d'accident).</li>
+  <li><strong>Rente</strong> en cas d'incapacité permanente.</li>
+</ul>
+
+<h2>La retraite</h2>
+<p>La <strong>retraite</strong> est versée au salarié qui a atteint l'âge légal (60 ans) et qui a cotisé suffisamment.</p>
+
+<h3>Conditions</h3>
+<ul>
+  <li><strong>Âge</strong> : 60 ans (avec possibilité de retraite anticipée selon conditions).</li>
+  <li><strong>Durée de cotisation</strong> : minimum requis (par exemple 180 mois, soit 15 ans).</li>
+  <li><strong>Cessation d'activité</strong> : ne plus travailler.</li>
+</ul>
+
+<h3>Montant de la pension</h3>
+<p>La pension de retraite est calculée en fonction :</p>
+<ul>
+  <li>Du <strong>salaire moyen</strong> des dernières années.</li>
+  <li>Du <strong>nombre d'années de cotisation</strong>.</li>
+</ul>
+<p>Le montant est généralement compris entre <strong>30 % et 60 %</strong> du salaire moyen.</p>
+
+<h2>L'invalidité</h2>
+<p>En cas d'invalidité permanente (accident ou maladie), le salarié peut bénéficier d'une <strong>pension d'invalidité</strong>, calculée selon le taux d'invalidité.</p>
+
+<h2>Le décès</h2>
+<p>En cas de décès du salarié, ses ayants droit (conjoint, enfants) peuvent bénéficier :</p>
+<ul>
+  <li>D'un <strong>capital décès</strong>.</li>
+  <li>D'une <strong>rente de survivants</strong> (conjoint, enfants).</li>
+</ul>
+
+<h2>Le rôle de la CNPS dans l'économie</h2>
+<p>La CNPS joue un rôle essentiel dans la <strong>protection des travailleurs</strong> et la <strong>stabilité sociale</strong> :</p>
+<ul>
+  <li>Elle garantit un revenu en cas de maladie, accident, maternité.</li>
+  <li>Elle assure la retraite et la couverture des risques de la vie.</li>
+  <li>Elle contribue à la paix sociale en réduisant la précarité.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur embauche un salarié le 5 mai. Quand doit-il le déclarer à la CNPS ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'employeur doit déclarer le salarié à la CNPS dans les <strong>8 jours</strong> suivant l'embauche, soit avant le <strong>13 mai</strong>. C'est une obligation légale.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié a un accident du travail sur son lieu de travail. Que doit faire l'employeur ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'employeur doit :</p>
+  <ul>
+    <li><strong>Faire soigner</strong> le salarié (médecin, hôpital).</li>
+    <li><strong>Déclarer l'accident</strong> à la CNPS dans les <strong>48 heures</strong>.</li>
+    <li>Fournir à la CNPS les informations nécessaires.</li>
+    <li>Remettre au salarié un <strong>certificat médical</strong>.</li>
+  </ul>
+  <p>L'accident du travail est <strong>présumé professionnel</strong> dès lors qu'il survient pendant le travail.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié a cotisé 15 ans à la CNPS. Peut-il partir à la retraite à 60 ans ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Oui.</strong> Il remplit les deux conditions principales :</p>
+  <ul>
+    <li>Âge légal : 60 ans.</li>
+    <li>Durée de cotisation suffisante : 15 ans (180 mois).</li>
+  </ul>
+  <p>Il peut donc bénéficier de sa pension de retraite à taux plein (ou partiel selon le nombre exact de mois cotisés).</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — CONFLITS DU TRAVAIL
+       ============================================================ */
+    {
+      title: "Le règlement des conflits du travail",
+      content: `
+<h2>Les conflits du travail</h2>
+<p>Les <strong>conflits du travail</strong> opposent employeurs et salariés. On distingue :</p>
+
+<div class="schema">
+  <div class="schema-head">Types de conflits</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Conflit individuel</span></td><td class="schema-label">Un salarié contre son employeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Conflit collectif</span></td><td class="schema-label">Plusieurs salariés (syndicat) contre l'employeur</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les conflits individuels</h2>
+<p>Un <strong>conflit individuel</strong> oppose un salarié à son employeur (licenciement abusif, salaire impayé, congés, etc.).</p>
+
+<h3>Les étapes du règlement</h3>
+<ol>
+  <li><strong>Conciliation amiable</strong> : discussion directe entre les parties.</li>
+  <li><strong>Inspection du travail</strong> : tentative de conciliation par l'inspecteur.</li>
+  <li><strong>Bureau de conciliation</strong> du tribunal du travail.</li>
+  <li><strong>Jugement</strong> : si la conciliation échoue, le tribunal tranche.</li>
+</ol>
+
+<h3>Le rôle de l'inspection du travail</h3>
+<p>L'<strong>inspecteur du travail</strong> est chargé de :</p>
+<ul>
+  <li>Contrôler l'application de la législation du travail.</li>
+  <li>Conseiller employeurs et salariés.</li>
+  <li>Faciliter la conciliation des litiges individuels.</li>
+  <li>Constater les infractions.</li>
+</ul>
+
+<h3>Le tribunal du travail</h3>
+<p>Le <strong>tribunal du travail</strong> est compétent pour juger les litiges individuels entre employeur et salarié. Il est composé :</p>
+<ul>
+  <li>D'un <strong>magistrat professionnel</strong> (président).</li>
+  <li>De <strong>deux assesseurs</strong> : un représentant des employeurs, un représentant des salariés.</li>
+</ul>
+
+<h3>La procédure</h3>
+<ol>
+  <li><strong>Saisine</strong> : le salarié dépose sa requête au greffe.</li>
+  <li><strong>Bureau de conciliation</strong> : tentative obligatoire de conciliation.</li>
+  <li><strong>Bureau de jugement</strong> : si la conciliation échoue, le tribunal juge.</li>
+  <li><strong>Jugement</strong> : décision motivée, susceptible d'appel.</li>
+</ol>
+
+<h2>Les conflits collectifs</h2>
+<p>Un <strong>conflit collectif</strong> oppose un groupe de salariés (souvent représentés par un syndicat) à un employeur ou à une organisation patronale. Il porte sur :</p>
+<ul>
+  <li>Les <strong>salaires</strong> (augmentation, primes).</li>
+  <li>Les <strong>conditions de travail</strong> (horaires, sécurité).</li>
+  <li>Les <strong>avantages sociaux</strong>.</li>
+  <li>Les <strong>licenciements collectifs</strong>.</li>
+</ul>
+
+<h3>Les étapes du règlement</h3>
+<ol>
+  <li><strong>Négociation directe</strong> entre les parties.</li>
+  <li><strong>Conciliation</strong> devant l'inspecteur du travail.</li>
+  <li><strong>Médiation</strong> par un tiers neutre.</li>
+  <li><strong>Arbitrage</strong> si les parties l'acceptent.</li>
+  <li><strong>Grève</strong> si aucune solution n'est trouvée.</li>
+</ol>
+
+<h2>La grève</h2>
+<p>La <strong>grève</strong> est un droit constitutionnel. C'est une <strong>cessation collective et concertée du travail</strong> pour appuyer des revendications professionnelles.</p>
+
+<h3>Conditions de la grève licite</h3>
+<ul>
+  <li><strong>Arrêt total du travail</strong> (pas de grève perlée).</li>
+  <li><strong>Collectif</strong> (au moins deux salariés).</li>
+  <li><strong>Concerté</strong> (décision commune).</li>
+  <li><strong>Revendications professionnelles</strong> (pas politiques).</li>
+  <li><strong>Préavis</strong> dans certains secteurs (services publics essentiels).</li>
+</ul>
+
+<h3>Effets de la grève</h3>
+<ul>
+  <li><strong>Suspension</strong> du contrat de travail.</li>
+  <li><strong>Perte de salaire</strong> pour les jours de grève (sauf accord contraire).</li>
+  <li><strong>Interdiction de licencier</strong> pour fait de grève.</li>
+</ul>
+
+<h3>La grève dans les services essentiels</h3>
+<p>Dans certains secteurs (santé, eau, électricité, transport), la grève peut être <strong>limitée</strong> pour assurer un <strong>service minimum</strong>.</p>
+
+<h2>Le lock-out</h2>
+<p>Le <strong>lock-out</strong> est la fermeture de l'entreprise par l'employeur pour répondre à un conflit. En droit ivoirien, le lock-out est <strong>interdit</strong> (sauf cas particuliers comme la force majeure).</p>
+
+<h2>Les conventions collectives</h2>
+<p>Une <strong>convention collective</strong> est un accord écrit entre :</p>
+<ul>
+  <li>Une ou plusieurs <strong>organisations syndicales de salariés</strong>.</li>
+  <li>Une ou plusieurs <strong>organisations patronales</strong> ou une ou plusieurs entreprises.</li>
+</ul>
+
+<p>Elle fixe les conditions d'emploi et de travail, ainsi que les garanties sociales. Elle peut être :</p>
+<ul>
+  <li><strong>De branche</strong> : pour un secteur d'activité (ex. BTP, commerce, banque).</li>
+  <li><strong>D'entreprise</strong> : pour une entreprise particulière.</li>
+</ul>
+
+<h2>Le rôle des délégués du personnel</h2>
+<p>Les <strong>délégués du personnel</strong> sont élus par les salariés pour les représenter auprès de l'employeur. Ils sont obligatoires dans les entreprises de <strong>plus de 10 salariés</strong>.</p>
+
+<h3>Missions</h3>
+<ul>
+  <li>Présenter les réclamations individuelles et collectives.</li>
+  <li>Saisir l'inspection du travail.</li>
+  <li>Participer aux réunions avec l'employeur.</li>
+</ul>
+
+<h2>Le comité d'entreprise</h2>
+<p>Le <strong>comité d'entreprise</strong> est obligatoire dans les entreprises de <strong>plus de 50 salariés</strong>. Il est consulté sur :</p>
+<ul>
+  <li>Les questions économiques et financières.</li>
+  <li>Les questions sociales et culturelles.</li>
+  <li>Les licenciements collectifs.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié réclame un rappel de salaire à son employeur. Quelle est la première étape à suivre ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>La première étape est la <strong>conciliation amiable</strong> : le salarié discute directement avec l'employeur pour trouver un accord. Si la discussion échoue, il peut <strong>saisir l'inspection du travail</strong>, puis le <strong>tribunal du travail</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une grève peut-elle être sanctionnée par un licenciement ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> La grève est un droit constitutionnel. Un salarié ne peut pas être licencié ou sanctionné pour avoir fait grève. En revanche, les jours de grève ne sont pas payés (suspension du contrat).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans une entreprise de 60 salariés, quels organes de représentation sont obligatoires ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Dans une entreprise de 60 salariés :</p>
+  <ul>
+    <li><strong>Délégués du personnel</strong> : obligatoires à partir de 11 salariés.</li>
+    <li><strong>Comité d'entreprise</strong> : obligatoire à partir de 50 salariés.</li>
+  </ul>
+  <p>Les deux sont donc obligatoires.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur décide de fermer son entreprise pour protester contre une grève. Est-ce légal ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Non.</strong> Le <strong>lock-out</strong> (fermeture par l'employeur pour répondre à un conflit) est <strong>interdit</strong> en Côte d'Ivoire, sauf cas de force majeure. L'employeur qui pratique un lock-out illégal s'expose à des sanctions et à des dommages et intérêts.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — CONTENTIEUX ET PRATIQUE
+       ============================================================ */
+    {
+      title: "Contentieux et pratique du droit du travail",
+      content: `
+<h2>Le contentieux du travail</h2>
+<p>Le <strong>contentieux du travail</strong> regroupe l'ensemble des litiges portés devant les juridictions compétentes.</p>
+
+<h2>Les juridictions compétentes</h2>
+
+<div class="schema">
+  <div class="schema-head">Juridictions du travail</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Tribunal du travail</span></td><td class="schema-label">Litiges individuels · 1ᵉʳ degré</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cour d'appel</span></td><td class="schema-label">Appel des jugements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cour de cassation</span></td><td class="schema-label">Pourvoi en cassation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le déroulement d'un procès</h2>
+
+<h3>1. La saisine du tribunal</h3>
+<p>Le salarié (ou son avocat, ou son syndicat) dépose une <strong>requête</strong> au greffe du tribunal du travail. La requête contient :</p>
+<ul>
+  <li>Les coordonnées du demandeur et du défendeur.</li>
+  <li>Les faits.</li>
+  <li>Les demandes (salaires, indemnités, dommages).</li>
+  <li>Les pièces justificatives.</li>
+</ul>
+
+<h3>2. La conciliation</h3>
+<p>Le tribunal convoque les parties à une <strong>audience de conciliation</strong>. C'est une étape <strong>obligatoire</strong>. Si les parties trouvent un accord, un <strong>procès-verbal de conciliation</strong> est établi et a force exécutoire.</p>
+
+<h3>3. Le jugement</h3>
+<p>Si la conciliation échoue, l'affaire est renvoyée devant le <strong>bureau de jugement</strong>. Les parties présentent leurs arguments et preuves. Le tribunal rend un jugement.</p>
+
+<h3>4. L'appel</h3>
+<p>La partie qui n'est pas satisfaite peut faire appel dans un <strong>délai de 1 mois</strong> devant la Cour d'appel.</p>
+
+<h3>5. La cassation</h3>
+<p>La Cour de cassation est la plus haute juridiction. Elle vérifie que la loi a été correctement appliquée.</p>
+
+<h2>La charge de la preuve</h2>
+<p>En droit du travail, la <strong>charge de la preuve</strong> est partagée :</p>
+<ul>
+  <li><strong>Licenciement</strong> : l'employeur doit prouver la cause réelle et sérieuse.</li>
+  <li><strong>Salaires impayés</strong> : le salarié doit prouver qu'il a travaillé (bulletins, témoignages).</li>
+  <li><strong>Heures supplémentaires</strong> : le salarié doit fournir des éléments (relevés de pointage).</li>
+</ul>
+
+<h2>Les documents à conserver</h2>
+<p>Le salarié doit conserver :</p>
+<ul>
+  <li><strong>Contrat de travail</strong>.</li>
+  <li><strong>Bulletins de paie</strong>.</li>
+  <li><strong>Certificat de travail</strong>.</li>
+  <li><strong>Lettres de licenciement</strong>.</li>
+  <li><strong>Attestations</strong> diverses.</li>
+  <li><strong>Échanges</strong> avec l'employeur (emails, courriers).</li>
+</ul>
+
+<h2>Les conseils pratiques</h2>
+
+<h3>Pour le salarié</h3>
+<ul>
+  <li><strong>Lire attentivement</strong> son contrat de travail avant de signer.</li>
+  <li><strong>Conserver une copie</strong> de tous les documents.</li>
+  <li><strong>Noter</strong> les heures travaillées, les absences, les incidents.</li>
+  <li><strong>Ne pas signer</strong> un document sans comprendre.</li>
+  <li><strong>Se rapprocher</strong> d'un syndicat ou de l'inspection du travail en cas de problème.</li>
+  <li><strong>Respecter les délais</strong> pour agir (prescription).</li>
+</ul>
+
+<h3>Pour l'employeur</h3>
+<ul>
+  <li><strong>Rédiger</strong> un contrat de travail clair et complet.</li>
+  <li><strong>Respecter</strong> les obligations légales (CNPS, déclaration, règlement intérieur).</li>
+  <li><strong>Tenir</strong> un registre d'employeur.</li>
+  <li><strong>Conserver</strong> les preuves des paiements et des décisions.</li>
+  <li><strong>Motiver</strong> tout licenciement par écrit.</li>
+  <li><strong>Consulter</strong> l'inspection du travail en cas de doute.</li>
+</ul>
+
+<h2>Les délais de prescription</h2>
+
+<div class="schema">
+  <div class="schema-head">Délais pour agir</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Salaires</span></td><td class="schema-label">3 ans à compter de l'exigibilité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Licenciement</span></td><td class="schema-label">1 an à compter de la rupture</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Congés payés</span></td><td class="schema-label">1 an à compter de la rupture</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Discrimination</span></td><td class="schema-label">5 ans</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Attention</strong> : ces délais sont indicatifs et peuvent varier selon la nature du litige et les textes applicables.</p>
+
+<h2>Le rôle de l'inspection du travail</h2>
+<p>L'<strong>inspection du travail</strong> est un service public chargé de :</p>
+<ul>
+  <li><strong>Contrôler</strong> l'application de la législation du travail.</li>
+  <li><strong>Conseiller</strong> les employeurs et les salariés.</li>
+  <li><strong>Concilier</strong> les parties en cas de conflit.</li>
+  <li><strong>Constater</strong> les infractions et dresser des procès-verbaux.</li>
+  <li><strong>Autoriser</strong> certaines opérations (heures supplémentaires, licenciements collectifs).</li>
+</ul>
+
+<h2>Exemples de litiges fréquents</h2>
+
+<h3>Licenciement abusif</h3>
+<p>Un salarié est licencié sans motif valable. Le tribunal peut condamner l'employeur à verser :</p>
+<ul>
+  <li>Une <strong>indemnité de licenciement</strong>.</li>
+  <li>Une <strong>indemnité compensatrice de préavis</strong>.</li>
+  <li>Des <strong>dommages et intérêts</strong> pour licenciement abusif.</li>
+  <li>Les <strong>congés payés</strong> non pris.</li>
+</ul>
+
+<h3>Salaires impayés</h3>
+<p>Un salarié n'a pas reçu son salaire pendant 2 mois. Il peut :</p>
+<ul>
+  <li>Réclamer les <strong>salaires impayés</strong>.</li>
+  <li>Demander des <strong>dommages et intérêts</strong>.</li>
+  <li>Prendre acte de la rupture du contrat aux torts de l'employeur (rupture aux torts exclusifs de l'employeur).</li>
+</ul>
+
+<h3>Harcèlement</h3>
+<p>Un salarié victime de harcèlement moral ou sexuel peut :</p>
+<ul>
+  <li>Saisir l'<strong>inspection du travail</strong>.</li>
+  <li>Déposer <strong>plainte</strong> au pénal.</li>
+  <li>Saisir le <strong>tribunal du travail</strong> pour obtenir réparation.</li>
+</ul>
+<p>L'employeur a une <strong>obligation de prévention</strong> du harcèlement.</p>
+
+<h2>L'importance du droit du travail</h2>
+<p>Le droit du travail ivoirien protège les travailleurs, mais aussi les employeurs :</p>
+<ul>
+  <li>Il <strong>protège</strong> les salariés contre les abus.</li>
+  <li>Il <strong>sécurise</strong> les relations professionnelles.</li>
+  <li>Il <strong>favorise</strong> le dialogue social.</li>
+  <li>Il <strong>contribue</strong> à la paix sociale et au développement économique.</li>
+</ul>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant les fondements du droit du travail ivoirien :</p>
+<ul>
+  <li>Les <strong>sources</strong> et le principe de faveur.</li>
+  <li>Le <strong>contrat de travail</strong> (CDI, CDD, essai).</li>
+  <li>La <strong>durée du travail</strong> et les heures supplémentaires.</li>
+  <li>Le <strong>salaire</strong> et le SMIG.</li>
+  <li>Les <strong>congés payés</strong> et le repos.</li>
+  <li>La <strong>suspension</strong> du contrat.</li>
+  <li>La <strong>rupture</strong> (démission, licenciement).</li>
+  <li>La <strong>CNPS</strong> et la protection sociale.</li>
+  <li>Les <strong>conflits</strong> et leur règlement.</li>
+  <li>Le <strong>contentieux</strong> et la pratique.</li>
+</ul>
+<p>Tu peux maintenant aborder la vie professionnelle avec confiance : tu sais quels sont tes droits, comment les faire respecter, et comment agir en cas de litige.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié est licencié le 15 mars. Jusqu'à quand peut-il saisir le tribunal du travail ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le salarié dispose d'un <strong>délai de 1 an</strong> à compter de la rupture du contrat. Il peut donc saisir le tribunal jusqu'au <strong>15 mars de l'année suivante</strong>.</p>
+  <p><strong>Attention</strong> : ce délai est indicatif et varie selon la nature du litige. Il est toujours conseillé d'agir rapidement.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un employeur ne peut pas prouver la faute grave qu'il reproche à un salarié licencié. Que se passe-t-il ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'employeur supporte la <strong>charge de la preuve</strong> de la faute grave. S'il ne peut pas la prouver, le licenciement est considéré comme <strong>sans cause réelle et sérieuse</strong>. Le tribunal peut alors condamner l'employeur à verser :</p>
+  <ul>
+    <li>L'<strong>indemnité de licenciement</strong>.</li>
+    <li>L'<strong>indemnité compensatrice de préavis</strong>.</li>
+    <li>Des <strong>dommages et intérêts</strong> pour licenciement abusif.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un salarié pense être victime de harcèlement moral. Quelles démarches peut-il entreprendre ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Saisir l'inspection du travail</strong> pour un signalement.</li>
+    <li><strong>Rassembler des preuves</strong> (témoignages, emails, messages).</li>
+    <li><strong>Déposer plainte</strong> au pénal (le harcèlement moral est une infraction).</li>
+    <li><strong>Saisir le tribunal du travail</strong> pour obtenir réparation.</li>
+    <li>Se faire <strong>assister</strong> par un syndicat ou un avocat.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi est-il important de conserver ses bulletins de paie ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Les bulletins de paie sont des <strong>preuves</strong> :</p>
+  <ul>
+    <li>De la relation de travail (contrat, ancienneté).</li>
+    <li>Du montant du salaire perçu.</li>
+    <li>Des cotisations sociales versées.</li>
+    <li>Des heures travaillées et des primes.</li>
+  </ul>
+  <p>En cas de litige (rappel de salaire, calcul d'indemnité de licenciement, retraite), ils sont indispensables. Il est conseillé de les conserver <strong>sans limite de durée</strong>.</p>
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("droit");
+  render();
+});
+</script>
+</body>
+</html>

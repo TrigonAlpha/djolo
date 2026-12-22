@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Économie — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Économie",
+  description: "Les fondements de la science économique : besoins, biens, agents, marché, monnaie, PIB, inflation, chômage et développement. Un parcours complet illustré par des exemples ivoiriens et ouest-africains (FCFA, UEMOA).",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à l'économie",
+      content: `
+<h2>Qu'est-ce que l'économie ?</h2>
+<p>Le mot « économie » vient du grec <em>oikonomia</em> (« administration de la maison »). Aujourd'hui, l'<strong>économie</strong> est la <strong>science qui étudie comment les individus et les sociétés utilisent des ressources limitées pour satisfaire des besoins illimités</strong>.</p>
+<p>Autrement dit, l'économie répond à trois questions fondamentales :</p>
+<ul>
+  <li><strong>Que produire ?</strong> (riz ? cacao ? téléphones ?)</li>
+  <li><strong>Comment produire ?</strong> (avec quelles techniques, quels travailleurs, quelles machines ?)</li>
+  <li><strong>Pour qui produire ?</strong> (qui reçoit les biens et services produits ?)</li>
+</ul>
+
+<h2>L'économie, science humaine</h2>
+<p>L'économie est une <strong>science humaine</strong>, pas une science exacte. Contrairement à la physique, on ne peut pas faire d'expériences en laboratoire. On observe, on modélise, on interprète.</p>
+<p>Elle utilise des <strong>outils mathématiques</strong> (statistiques, pourcentages, courbes) mais aussi une <strong>réflexion philosophique</strong> sur le comportement humain.</p>
+
+<h2>Microéconomie et macroéconomie</h2>
+<p>L'économie se divise en deux grandes branches :</p>
+
+<div class="schema">
+  <div class="schema-head">Microéconomie vs Macroéconomie</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Microéconomie</span></td><td class="schema-label">Étudie les comportements individuels (consommateur, entreprise)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Macroéconomie</span></td><td class="schema-label">Étudie l'économie dans son ensemble (PIB, inflation, chômage)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Exemple micro</span></td><td class="schema-label">Pourquoi Awa achète-t-elle du riz plutôt que du pain ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Exemple macro</span></td><td class="schema-label">Pourquoi les prix augmentent-ils en Côte d'Ivoire ?</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les grands courants de la pensée économique</h2>
+<p>Depuis le XVIIIᵉ siècle, plusieurs écoles se sont succédé :</p>
+<ul>
+  <li><strong>Les classiques</strong> (Adam Smith, David Ricardo) : le marché s'autorégule. « La main invisible » guide l'économie.</li>
+  <li><strong>Les marxistes</strong> (Karl Marx) : critique du capitalisme, analyse des classes sociales.</li>
+  <li><strong>Les néoclassiques</strong> (Walras, Marshall) : l'économie est un calcul d'optimisation.</li>
+  <li><strong>Les keynésiens</strong> (John Maynard Keynes) : l'État doit intervenir pour relancer l'économie.</li>
+  <li><strong>Les monétaristes</strong> (Milton Friedman) : la monnaie est le facteur clé.</li>
+</ul>
+
+<h2>Les grands agrégats économiques</h2>
+<p>Pour mesurer l'activité économique, on utilise des indicateurs appelés <strong>agrégats</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Indicateurs économiques clés</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">PIB</span></td><td class="schema-label">Produit Intérieur Brut · richesse produite</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Inflation</span></td><td class="schema-label">Hausse générale des prix</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Chômage</span></td><td class="schema-label">Part des actifs sans emploi</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Balance commerciale</span></td><td class="schema-label">Exportations − Importations</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Dette publique</span></td><td class="schema-label">Ce que l'État doit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>L'économie ivoirienne en quelques chiffres</h2>
+<p>La <strong>Côte d'Ivoire</strong> est la <strong>première économie de l'UEMOA</strong> (Union Économique et Monétaire Ouest-Africaine). Quelques repères :</p>
+<ul>
+  <li>Premier producteur mondial de <strong>cacao</strong> (environ 40 % de la production mondiale).</li>
+  <li>Premier producteur africain de <strong>noix de cajou</strong>.</li>
+  <li>PIB d'environ <strong>70 milliards de dollars</strong> (2023).</li>
+  <li>Monnaie : le <strong>Franc CFA (XOF)</strong>, partagé avec 7 autres pays.</li>
+  <li>Capitale économique : <strong>Abidjan</strong>. Capitale politique : <strong>Yamoussoukro</strong>.</li>
+</ul>
+
+<h2>Pourquoi étudier l'économie ?</h2>
+<ul>
+  <li><strong>Comprendre le monde</strong> : crise, inflation, chômage, commerce international.</li>
+  <li><strong>Prendre de meilleures décisions</strong> : épargner, investir, consommer intelligemment.</li>
+  <li><strong>Analyser les politiques publiques</strong> : budget de l'État, fiscalité, subventions.</li>
+  <li><strong>Se préparer à une carrière</strong> : finance, gestion, entrepreneuriat, administration.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Classe les sujets suivants en <strong>microéconomie</strong> ou <strong>macroéconomie</strong> :</p>
+  <ul>
+    <li>Le prix du kilo de riz sur le marché d'Adjamé.</li>
+    <li>Le taux de chômage en Côte d'Ivoire.</li>
+    <li>La décision d'une entreprise d'embaucher un ouvrier.</li>
+    <li>Le taux d'inflation annuel de la zone UEMOA.</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Prix du kilo de riz → <strong>microéconomie</strong> (marché d'un bien précis).</li>
+    <li>Taux de chômage national → <strong>macroéconomie</strong> (agrégat global).</li>
+    <li>Décision d'embauche d'une entreprise → <strong>microéconomie</strong> (comportement individuel).</li>
+    <li>Taux d'inflation UEMOA → <strong>macroéconomie</strong> (indicateur régional).</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique en une phrase pourquoi l'économie est qualifiée de « science humaine ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce qu'elle étudie les comportements humains (consommation, production, échange) qui sont variables, imprévisibles et influencés par la culture, la psychologie et le contexte social. Contrairement aux sciences exactes, on ne peut pas isoler une variable en laboratoire.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — LES BESOINS ÉCONOMIQUES
+       ============================================================ */
+    {
+      title: "Les besoins économiques",
+      content: `
+<h2>Qu'est-ce qu'un besoin ?</h2>
+<p>Un <strong>besoin</strong> est un sentiment de <strong>manque</strong> ou de <strong>nécessité</strong> ressenti par un individu ou une collectivité, qui le pousse à accomplir un acte pour le satisfaire.</p>
+
+<div class="schema">
+  <div class="schema-head">Deux types de besoins</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Besoin non économique</span></td><td class="schema-label">Satisfait sans effort particulier · respirer, dormir</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Besoin économique</span></td><td class="schema-label">Nécessite un effort (production, achat) · manger, se loger</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les caractéristiques des besoins</h2>
+
+<div class="schema">
+  <div class="schema-head">Propriétés des besoins économiques</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Illimités</span></td><td class="schema-label">Toujours de nouveaux besoins apparaissent</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Satiables</span></td><td class="schema-label">Un besoin précis diminue quand il est satisfait</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Substituables</span></td><td class="schema-label">Un besoin peut être remplacé par un autre</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Complémentaires</span></td><td class="schema-label">Certains besoins vont ensemble</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Relatifs</span></td><td class="schema-label">Varient selon l'époque, la culture, le milieu social</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Évolutifs</span></td><td class="schema-label">Se transforment avec le progrès technique</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Exemple concret</h2>
+<p><strong>Substituables</strong> : Awa peut boire du café au lieu du thé pour son « besoin de boisson chaude ».</p>
+<p><strong>Complémentaires</strong> : le besoin de transporter ↔ le besoin de carburant (une voiture sans essence ne roule pas).</p>
+<p><strong>Évolutifs</strong> : il y a 30 ans, un téléphone servait à appeler. Aujourd'hui, il sert à payer, photographier, se géolocaliser.</p>
+
+<h2>La classification des besoins</h2>
+
+<h3>Selon la nature</h3>
+<ul>
+  <li><strong>Besoins primaires (vitaux)</strong> : nourriture, logement, vêtement, santé. Indispensables à la survie.</li>
+  <li><strong>Besoins secondaires</strong> : éducation, loisirs, transport, culture. Améliorent le confort.</li>
+  <li><strong>Besoins tertiaires (de luxe)</strong> : bijoux, parfums de luxe, yachts. Superflus, variables.</li>
+</ul>
+
+<h3>Selon le sujet</h3>
+<ul>
+  <li><strong>Besoins individuels</strong> : propres à une personne (manger, se loger).</li>
+  <li><strong>Besoins collectifs</strong> : ressentis par un groupe (sécurité, éducation nationale, routes, hôpitaux).</li>
+</ul>
+
+<h2>La pyramide de Maslow</h2>
+<p>Le psychologue <strong>Abraham Maslow</strong> (1943) a proposé une hiérarchie des besoins humains, souvent utilisée en économie :</p>
+
+[CODE]
+                     ┌──────────────────┐
+                     │  Réalisation     │  ← S'accomplir
+                     │  de soi          │
+                 ┌───┴──────────────────┴───┐
+                 │   Estime de soi          │  ← Reconnaissance
+             ┌───┴──────────────────────────┴───┐
+             │   Appartenance                   │  ← Amour, amis
+         ┌───┴──────────────────────────────────┴───┐
+         │   Sécurité                              │  ← Emploi, santé
+     ┌───┴──────────────────────────────────────────┴───┐
+     │   Physiologiques                                │  ← Manger, dormir
+     └──────────────────────────────────────────────────┘
+[/CODE]
+
+<p>Selon Maslow, on doit satisfaire les besoins du bas avant de pouvoir accéder à ceux du haut. Un ménage qui peine à manger ne pense pas à « la réalisation de soi ».</p>
+
+<h2>La rareté : le fondement de l'économie</h2>
+<p>Le problème économique fondamental naît d'un déséquilibre :</p>
+<ul>
+  <li>Les <strong>besoins sont illimités</strong>.</li>
+  <li>Les <strong>ressources sont limitées</strong> (temps, argent, matières premières, travail).</li>
+  <li>→ Il faut <strong>choisir</strong>. C'est le <strong>problème économique</strong>.</li>
+</ul>
+
+<h2>Le coût d'opportunité</h2>
+<div class="exo">
+  <h4>Définition</h4>
+  <p>Le <strong>coût d'opportunité</strong> est la valeur de la <strong>meilleure option sacrifiée</strong> quand on fait un choix.</p>
+</div>
+
+<p><strong>Exemple</strong> : Awa a 10 000 FCFA. Elle peut acheter un livre <em>ou</em> aller au cinéma. Si elle choisit le livre, le coût d'opportunité est le cinéma auquel elle renonce.</p>
+
+<p><strong>Exemple économique</strong> : un hectare de terre à San Pedro peut produire du cacao <em>ou</em> de l'hévéa. Si le paysan choisit le cacao, le coût d'opportunité est la production d'hévéa abandonnée.</p>
+
+<h2>Les besoins dans le contexte africain</h2>
+<p>En Afrique subsaharienne, la classification des besoins prend une dimension particulière :</p>
+<ul>
+  <li><strong>Besoins primaires</strong> : accès à l'eau potable, à la nourriture, aux soins de santé — encore incomplètement satisfaits dans certaines zones rurales.</li>
+  <li><strong>Besoins collectifs</strong> : écoles, routes, électricité, hôpitaux — objets de politiques publiques prioritaires.</li>
+  <li><strong>Besoins nouveaux</strong> : téléphone mobile (désormais quasi universel), internet, transfert d'argent mobile (Orange Money, MTN MoMo, Wave).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Classe les besoins suivants selon la pyramide de Maslow :</p>
+  <ul>
+    <li>Manger un plat de riz</li>
+    <li>Avoir une assurance maladie</li>
+    <li>Appartenir à une association d'amis</li>
+    <li>Être promu chef de service</li>
+    <li>Écrire un roman</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Manger → <strong>physiologique</strong></li>
+    <li>Assurance maladie → <strong>sécurité</strong></li>
+    <li>Association d'amis → <strong>appartenance</strong></li>
+    <li>Promotion → <strong>estime de soi</strong></li>
+    <li>Écrire un roman → <strong>réalisation de soi</strong></li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Kofi a 20 000 FCFA. Il peut soit acheter un téléphone d'occasion, soit payer trois mois de connexion internet pour étudier. Il choisit le téléphone. Quel est son coût d'opportunité ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Son coût d'opportunité est le trimestre de connexion internet auquel il renonce (soit 20 000 FCFA de connexion).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi les besoins sont dits « illimités » alors que chaque besoin pris isolément est « satiable ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Un besoin précis est satiable (une fois rassasié, on arrête de manger). Mais dès qu'un besoin est satisfait, un autre apparaît : on veut un meilleur logement, une meilleure école pour ses enfants, un moyen de transport. C'est la <strong>naissance perpétuelle de nouveaux besoins</strong> qui rend l'ensemble illimité.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — LES BIENS ET SERVICES
+       ============================================================ */
+    {
+      title: "Les biens et services",
+      content: `
+<h2>Comment satisfaire ses besoins ?</h2>
+<p>Pour satisfaire ses besoins, l'homme utilise des <strong>biens</strong> et des <strong>services</strong>.</p>
+
+<div class="schema">
+  <div class="schema-head">Bien vs Service</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Bien</span></td><td class="schema-label">Objet matériel, tangible, stockable · sac de riz</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Service</span></td><td class="schema-label">Prestation immatérielle, non stockable · cours, transport</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La classification des biens</h2>
+
+<h3>Selon la disponibilité</h3>
+<ul>
+  <li><strong>Bien libre</strong> : disponible gratuitement en quantité illimitée (air, soleil).</li>
+  <li><strong>Bien économique</strong> : rare, produit par l'homme, a un coût (riz, voiture, téléphone).</li>
+</ul>
+
+<h3>Selon la destination</h3>
+<ul>
+  <li><strong>Bien de consommation</strong> : utilisé directement pour satisfaire un besoin (pain, lait).</li>
+  <li><strong>Bien de production</strong> : sert à produire d'autres biens (machine, outil, matière première).</li>
+</ul>
+
+<h3>Selon la durabilité</h3>
+<ul>
+  <li><strong>Bien durable</strong> : utilisé plusieurs fois (voiture, maison, réfrigérateur).</li>
+  <li><strong>Bien non durable</strong> : détruit à la première utilisation (pain, lait, essence).</li>
+</ul>
+
+<h3>Selon l'usage</h3>
+<ul>
+  <li><strong>Bien privé</strong> : exclusif et rival. Si Awa mange le pain, Kofi ne peut plus le manger.</li>
+  <li><strong>Bien public</strong> : non-rival et non-exclusif. L'éclairage public profite à tous sans qu'on puisse en priver quelqu'un.</li>
+</ul>
+
+<h2>Exemples concrets en Côte d'Ivoire</h2>
+
+<div class="schema">
+  <div class="schema-head">Bien / Service dans la vie quotidienne</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Se déplacer</td><td class="schema-label">Voiture (bien) + assurance (service)</td></tr>
+      <tr><td class="schema-code">Se soigner</td><td class="schema-label">Médicament (bien) + consultation (service)</td></tr>
+      <tr><td class="schema-code">Étudier</td><td class="schema-label">Livre (bien) + cours du professeur (service)</td></tr>
+      <tr><td class="schema-code">Se nourrir</td><td class="schema-label">Riz (bien) + livraison à domicile (service)</td></tr>
+      <tr><td class="schema-code">Se connecter</td><td class="schema-label">Téléphone (bien) + forfait internet (service)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le couple bien/service : un exemple concret</h2>
+<p>Un <strong>taxi</strong> à Abidjan :</p>
+<ul>
+  <li><strong>Biens</strong> : la voiture (bien durable), le carburant (bien non durable).</li>
+  <li><strong>Services</strong> : la course (transport), l'assurance, l'entretien.</li>
+</ul>
+<p>Le client achète un <strong>service de transport</strong>, mais ce service est rendu grâce à des <strong>biens</strong>.</p>
+
+<h2>La production de biens et services</h2>
+<p>Pour produire des biens et services, il faut combiner des <strong>facteurs de production</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Les facteurs de production</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Travail</span></td><td class="schema-label">L'activité humaine (ouvriers, employés, cadres)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Capital</span></td><td class="schema-label">Les machines, outils, bâtiments, équipements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Terre</span></td><td class="schema-label">Les ressources naturelles (sol, sous-sol, eau)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Exemple</strong> : pour produire du cacao, il faut :</p>
+<ul>
+  <li>La <strong>terre</strong> (un terrain à Soubré, dans la région du cacao).</li>
+  <li>Le <strong>travail</strong> (les planteurs et leurs ouvriers).</li>
+  <li>Le <strong>capital</strong> (machettes, séchoirs, sacs de jute, camions).</li>
+</ul>
+
+<h2>Les branches d'activité économique</h2>
+<p>On classe les activités économiques en trois grands secteurs :</p>
+
+<div class="schema">
+  <div class="schema-head">Les 3 secteurs de l'économie</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Primaire</span></td><td class="schema-label">Agriculture, élevage, pêche, mines · cacao, café, or</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Secondaire</span></td><td class="schema-label">Industrie, transformation · usines, BTP, énergie</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Tertiaire</span></td><td class="schema-label">Services · commerce, banque, transport, tourisme</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>En Côte d'Ivoire</strong> :</p>
+<ul>
+  <li><strong>Primaire</strong> : cacao (1ᵉʳ mondial), café, hévéa, anacarde, coton, or.</li>
+  <li><strong>Secondaire</strong> : transformation du cacao (chocolat), raffinage du pétrole, cimenteries, agroalimentaire.</li>
+  <li><strong>Tertiaire</strong> : Abidjan est un hub financier et commercial de l'Afrique de l'Ouest (banques, port d'Abidjan).</li>
+</ul>
+
+<h2>Le circuit économique</h2>
+<p>Les biens et services circulent entre les agents économiques : c'est le <strong>circuit économique</strong>.</p>
+
+[CODE]
+        ┌──────────────┐
+        │   MÉNAGES    │──── Travail ────┐
+        └──────┬───────┘                 │
+               │                         ▼
+               │ Salaires        ┌───────────────┐
+               └─────────────────│  ENTREPRISES  │
+                                 └───────┬───────┘
+                                         │
+                                   Biens & services
+                                         │
+                                         ▼
+                                     MÉNAGES
+[/CODE]
+
+<ul>
+  <li><strong>Flux réels</strong> : travail (ménages → entreprises), biens (entreprises → ménages).</li>
+  <li><strong>Flux monétaires</strong> : salaires (entreprises → ménages), dépenses (ménages → entreprises).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Classe chaque élément dans la bonne catégorie : <code>pain</code>, <code>cours d'anglais</code>, <code>voiture</code>, <code>consultation médicale</code>, <code>billet d'avion</code>, <code>livre</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Biens</strong> : pain (non durable), voiture (durable), livre (durable).</li>
+    <li><strong>Services</strong> : cours d'anglais, consultation médicale, billet d'avion.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Parmi les éléments suivants, lesquels sont des <strong>biens publics</strong> ? Justifie.</p>
+  <ul>
+    <li>L'éclairage public</li>
+    <li>Une montre de luxe</li>
+    <li>Un vaccin</li>
+    <li>Une route nationale</li>
+    <li>Un téléphone portable</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Éclairage public</strong> → bien public (non-rival : tout le monde en profite, non-exclusif : on ne peut pas en priver quelqu'un).</li>
+    <li><strong>Route nationale</strong> → bien public (tout le monde peut l'utiliser).</li>
+    <li>Montre de luxe, vaccin, téléphone portable → biens privés (rivaux, exclusifs).</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Identifie les facteurs de production nécessaires à une boulangerie à Yopougon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Travail</strong> : le boulanger, ses employés, le vendeur.</li>
+    <li><strong>Capital</strong> : le four, le pétrin, la boutique, les plateaux, le local.</li>
+    <li><strong>Terre</strong> : le local (peut être loué) et l'eau utilisée.</li>
+    <li><strong>Matières premières</strong> : farine, levure, sel, sucre.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — LES AGENTS ÉCONOMIQUES
+       ============================================================ */
+    {
+      title: "Les agents économiques",
+      content: `
+<h2>Qu'est-ce qu'un agent économique ?</h2>
+<p>Un <strong>agent économique</strong> est un acteur qui participe à l'activité économique. On en distingue <strong>cinq grands</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Les 5 agents économiques</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Ménages</span></td><td class="schema-label">Consomment, épargnent, travaillent</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Entreprises</span></td><td class="schema-label">Produisent des biens et services marchands</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Administrations</span></td><td class="schema-label">État, collectivités, sécurité sociale</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Institutions financières</span></td><td class="schema-label">Banques, assurances, marchés financiers</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Reste du monde</span></td><td class="schema-label">Étranger (importations, exportations)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. Les ménages</h2>
+<p>Un <strong>ménage</strong> est un ensemble de personnes vivant sous le même toit. C'est l'agent qui <strong>consomme</strong> et qui <strong>travaille</strong>.</p>
+
+<h3>Les fonctions du ménage</h3>
+<ul>
+  <li><strong>Consommer</strong> : acheter des biens et services pour satisfaire ses besoins.</li>
+  <li><strong>Travailler</strong> : offrir sa force de travail aux entreprises.</li>
+  <li><strong>Épargner</strong> : mettre de l'argent de côté pour l'avenir.</li>
+  <li><strong>Investir</strong> : acheter un logement, un terrain, ouvrir un commerce.</li>
+</ul>
+
+<h3>Exemple concret</h3>
+<p>La famille Diallo à Abidjan :</p>
+<ul>
+  <li>Père : comptable dans une banque (revenu : salaire).</li>
+  <li>Mère : commerçante au marché d'Adjamé (revenu : bénéfice commercial).</li>
+  <li>Fils : étudiant (pas de revenu, mais consommateur).</li>
+  <li>Dépenses : riz, électricité, transport, école, santé.</li>
+</ul>
+
+<h2>2. Les entreprises</h2>
+<p>Une <strong>entreprise</strong> est une unité économique qui <strong>produit</strong> des biens ou des services <strong>marchands</strong> pour les vendre et réaliser un <strong>bénéfice</strong>.</p>
+
+<h3>Les types d'entreprises</h3>
+
+<div class="schema">
+  <div class="schema-head">Classification des entreprises</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Taille</span></td><td class="schema-label">TPE, PME, grande entreprise</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Secteur</span></td><td class="schema-label">Primaire, secondaire, tertiaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Statut</span></td><td class="schema-label">Publique, privée, mixte</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">But</span></td><td class="schema-label">Lucratif, non lucratif (association)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Exemples ivoiriens</h3>
+<ul>
+  <li><strong>Grande entreprise publique</strong> : CIE (électricité), SODECI (eau).</li>
+  <li><strong>Grande entreprise privée</strong> : SIFCA (groupe agro-industriel), Orange CI, NSIA Banque.</li>
+  <li><strong>PME</strong> : boulangerie, atelier de couture, imprimerie.</li>
+  <li><strong>TPE</strong> : vendeuse de fruits au marché, coiffeur de quartier.</li>
+</ul>
+
+<h2>3. Les administrations</h2>
+<p>Les <strong>administrations</strong> produisent des <strong>services non marchands</strong> (services gratuits ou quasi-gratuits), financés par les <strong>impôts</strong> et les <strong>taxes</strong>.</p>
+
+<h3>Les fonctions de l'État</h3>
+<ul>
+  <li><strong>Régulation</strong> : faire respecter les lois, la concurrence.</li>
+  <li><strong>Redistribution</strong> : impôts, allocations, subventions, services publics.</li>
+  <li><strong>Production</strong> : écoles, hôpitaux, armée, police, justice.</li>
+  <li><strong>Investissement</strong> : routes, ponts, barrages, aéroports.</li>
+</ul>
+
+<h3>Les administrations en Côte d'Ivoire</h3>
+<ul>
+  <li><strong>État central</strong> : ministères, présidence.</li>
+  <li><strong>Collectivités territoriales</strong> : communes, régions, districts.</li>
+  <li><strong>Établissements publics</strong> : universités publiques, hôpitaux, CNPS (Caisse Nationale de Prévoyance Sociale).</li>
+</ul>
+
+<h2>4. Les institutions financières</h2>
+<p>Elles <strong>collectent l'épargne</strong> et le <strong>financement</strong> de l'économie.</p>
+
+<h3>Les types d'institutions</h3>
+<ul>
+  <li><strong>Banques commerciales</strong> : SGBCI, NSIA Banque, Ecobank, BOA.</li>
+  <li><strong>Banque centrale</strong> : BCEAO (Banque Centrale des États de l'Afrique de l'Ouest), qui émet le FCFA.</li>
+  <li><strong>Assurances</strong> : SUNU Assurances, NSIA Assurances.</li>
+  <li><strong>Microfinances</strong> : institutions de microfinance qui prêtent aux petits entrepreneurs.</li>
+  <li><strong>Marché financier</strong> : BRVM (Bourse Régionale des Valeurs Mobilières), basée à Abidjan.</li>
+</ul>
+
+<h2>5. Le reste du monde</h2>
+<p>Le <strong>reste du monde</strong> regroupe tous les agents économiques étrangers qui échangent avec le pays :</p>
+<ul>
+  <li><strong>Exportations</strong> : ce que le pays vend à l'étranger (cacao, café, pétrole).</li>
+  <li><strong>Importations</strong> : ce que le pays achète à l'étranger (riz, machines, voitures).</li>
+  <li><strong>Investissements directs étrangers (IDE)</strong> : capitaux venus de l'étranger.</li>
+  <li><strong>Aides</strong> : dons, prêts concessionnels.</li>
+</ul>
+
+<h2>Les relations entre agents : le circuit économique</h2>
+
+[CODE]
+                 ┌─────────────┐
+                 │   ÉTAT      │
+                 │ (impôts,    │
+                 │  services)  │
+                 └──┬───────┬──┘
+                    │       │
+        Impôts ─────┘       └───── Services publics
+            │                       │
+            │                       │
+   ┌────────┴───────┐       ┌──────┴───────┐
+   │   MÉNAGES      │◄─────►│  ENTREPRISES │
+   └────────┬───────┘       └──────┬───────┘
+            │                       │
+            │  Épargne              │  Investissement
+            │                       │
+            └───────────┬───────────┘
+                        │
+                        ▼
+                ┌──────────────────┐
+                │  BANQUES         │
+                │  (crédit)        │
+                └──────────────────┘
+                        │
+                        │  Import/Export
+                        ▼
+                ┌──────────────────┐
+                │  RESTE DU MONDE  │
+                └──────────────────┘
+[/CODE]
+
+<h2>Le circuit en quelques phrases</h2>
+<ol>
+  <li>Les <strong>ménages</strong> offrent leur travail aux <strong>entreprises</strong> contre un <strong>salaire</strong>.</li>
+  <li>Avec ce revenu, ils <strong>consomment</strong> les biens produits.</li>
+  <li>Une partie du revenu est <strong>épargnée</strong> dans les <strong>banques</strong>, qui la <strong>prêtent</strong> aux entreprises.</li>
+  <li>Les entreprises <strong>investissent</strong> et <strong>produisent</strong> plus.</li>
+  <li>L'<strong>État</strong> prélève des <strong>impôts</strong> et fournit des <strong>services publics</strong>.</li>
+  <li>Le <strong>reste du monde</strong> échange des biens, des services et des capitaux.</li>
+</ol>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Identifie l'agent économique principal dans chaque situation :</p>
+  <ul>
+    <li>Awa fait ses courses au marché</li>
+    <li>Une boulangerie achète un nouveau four</li>
+    <li>L'État construit une école</li>
+    <li>Une banque prête à un entrepreneur</li>
+    <li>La Côte d'Ivoire vend du cacao à la France</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Awa → <strong>ménage</strong> (consommation)</li>
+    <li>Boulangerie → <strong>entreprise</strong> (investissement)</li>
+    <li>État → <strong>administration</strong> (service public)</li>
+    <li>Banque → <strong>institution financière</strong> (crédit)</li>
+    <li>Vente de cacao → <strong>reste du monde</strong> (exportation)</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi l'État est un agent économique particulier par rapport aux entreprises.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'État ne cherche pas le <strong>bénéfice</strong> mais l'<strong>intérêt général</strong>. Il produit des services <strong>non marchands</strong> (souvent gratuits ou subventionnés), financés par les impôts. Il a aussi un pouvoir de <strong>régulation</strong> (lois, taxes) que les entreprises n'ont pas.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans un village, imagine cinq agents économiques et décris leur rôle en une phrase.</p>
+</div>
+<details>
+  <summary>Voir la correction (exemple)</summary>
+  <ul>
+    <li><strong>Ménage Koffi</strong> : famille de planteurs qui cultive du cacao et consomme au marché local.</li>
+    <li><strong>Coopérative</strong> : entreprise qui collecte et revend le cacao des planteurs.</li>
+    <li><strong>Mairie</strong> : administration locale qui entretient les routes et l'école.</li>
+    <li><strong>Microfinance</strong> : institution qui prête aux petits commerçants.</li>
+    <li><strong>Acheteur étranger</strong> : reste du monde qui importe le cacao vers l'Europe.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — LA PRODUCTION ET SES FACTEURS
+       ============================================================ */
+    {
+      title: "La production et ses facteurs",
+      content: `
+<h2>Qu'est-ce que la production ?</h2>
+<p>La <strong>production</strong> est l'activité économique qui consiste à créer des biens et des services destinés à satisfaire des besoins. C'est l'étape centrale de la vie économique.</p>
+
+<div class="schema">
+  <div class="schema-head">Production marchande vs non marchande</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Marchande</span></td><td class="schema-label">Vendue à un prix de marché · pain, voiture</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Non marchande</span></td><td class="schema-label">Gratuite ou quasi-gratuite · école publique, hôpital</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les facteurs de production</h2>
+<p>Pour produire, il faut combiner <strong>trois facteurs</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Les 3 facteurs de production</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Travail (L)</span></td><td class="schema-label">Activité humaine · ouvriers, employés, cadres</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Capital (K)</span></td><td class="schema-label">Machines, outils, bâtiments, équipements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Terre (T)</span></td><td class="schema-label">Ressources naturelles · sol, sous-sol, eau</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le facteur travail</h2>
+<p>Le <strong>travail</strong> désigne l'activité humaine physique ou intellectuelle déployée pour produire.</p>
+
+<h3>Les formes de travail</h3>
+<ul>
+  <li><strong>Travail manuel</strong> : ouvriers, planteurs, artisans.</li>
+  <li><strong>Travail intellectuel</strong> : ingénieurs, enseignants, cadres.</li>
+  <li><strong>Travail qualifié</strong> : nécessite une formation (médecin, informaticien).</li>
+  <li><strong>Travail non qualifié</strong> : ne nécessite pas de formation (manœuvre, manutentionnaire).</li>
+</ul>
+
+<h3>Le capital humain</h3>
+<p>Le <strong>capital humain</strong> est l'ensemble des connaissances et compétences accumulées par un travailleur. Il augmente la productivité :</p>
+<ul>
+  <li>Un ingénieur produit plus qu'un ouvrier non formé.</li>
+  <li>Un agriculteur formé aux techniques modernes a de meilleurs rendements.</li>
+</ul>
+
+<h2>Le facteur capital</h2>
+<p>Le <strong>capital</strong> est l'ensemble des biens de production durables utilisés pour produire d'autres biens.</p>
+
+<h3>Capital fixe vs capital circulant</h3>
+<ul>
+  <li><strong>Capital fixe</strong> : utilisé plusieurs fois (machine, bâtiment). Se déprécie progressivement → <strong>amortissement</strong>.</li>
+  <li><strong>Capital circulant</strong> : consommé en une seule fois (matières premières, énergie).</li>
+</ul>
+
+<h3>L'investissement</h3>
+<p>L'<strong>investissement</strong> est l'achat de capital fixe. Deux types :</p>
+<ul>
+  <li><strong>Investissement de capacité</strong> : acheter plus de machines pour produire plus.</li>
+  <li><strong>Investissement de productivité</strong> : acheter de meilleures machines pour produire mieux.</li>
+</ul>
+
+<h2>Le facteur terre</h2>
+<p>La <strong>terre</strong> regroupe toutes les <strong>ressources naturelles</strong> : sol agricole, sous-sol (pétrole, or, diamant), eau, forêts, air.</p>
+<p>En Côte d'Ivoire, la terre joue un rôle majeur :</p>
+<ul>
+  <li>Le <strong>cacao</strong> pousse dans les régions forestières du Sud-Ouest.</li>
+  <li>Le <strong>coton</strong> et l'<strong>anacarde</strong> dans le Nord.</li>
+  <li>L'<strong>or</strong> dans les mines d'Ity et de Tongon.</li>
+</ul>
+
+<h2>La fonction de production</h2>
+<p>La <strong>fonction de production</strong> relie les quantités de facteurs (L, K) à la quantité produite (Q) :</p>
+
+[CODE]
+Q = f(L, K)
+[/CODE]
+
+<p>Exemple simple : si une entreprise emploie 5 ouvriers et utilise 2 machines, elle produit peut-être 100 unités. Avec 10 ouvriers et 4 machines, elle produira 200 unités.</p>
+
+<h2>La productivité</h2>
+
+<div class="schema">
+  <div class="schema-head">Les indicateurs de performance</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Productivité moyenne</span></td><td class="schema-label">Production ÷ quantité de facteur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Productivité marginale</span></td><td class="schema-label">Production supplémentaire d'une unité de facteur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Rendement</span></td><td class="schema-label">Production par unité de surface (agriculture)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Les rendements décroissants</h3>
+<p><strong>Loi des rendements décroissants</strong> : à partir d'un certain seuil, augmenter un seul facteur (ex. le travail) sans augmenter les autres (ex. la terre) produit des gains de plus en plus faibles.</p>
+<p><strong>Exemple agricole</strong> : sur un hectare de cacao, 1 planteur produit 100 kg. Avec 2 planteurs, 180 kg. Avec 3, 220 kg. Avec 4, 240 kg. Chaque planteur supplémentaire ajoute moins que le précédent.</p>
+
+<h2>La combinaison optimale des facteurs</h2>
+<p>Une entreprise doit choisir la <strong>combinaison</strong> de facteurs la plus efficace selon les prix :</p>
+<ul>
+  <li>Si le travail est <strong>cher</strong> et le capital <strong>abordable</strong> → mécaniser.</li>
+  <li>Si le travail est <strong>abondant</strong> et le capital <strong>cher</strong> → embaucher.</li>
+</ul>
+<p><strong>Exemple</strong> : en Chine, la main-d'œuvre abondante favorise une production intensive en travail. En Allemagne, la main-d'œuvre est chère et le capital abondant : l'industrie est très automatisée.</p>
+
+<h2>Le progrès technique</h2>
+<p>Le <strong>progrès technique</strong> augmente la productivité sans augmenter les facteurs. Il provient :</p>
+<ul>
+  <li>De l'<strong>innovation</strong> (nouvelles machines, nouvelles méthodes).</li>
+  <li>De la <strong>formation</strong> (capital humain).</li>
+  <li>De la <strong>recherche</strong> (R&amp;D).</li>
+</ul>
+
+<h2>La production en Côte d'Ivoire</h2>
+<p>La production ivoirienne repose sur trois piliers :</p>
+<ul>
+  <li><strong>Agriculture</strong> : cacao, café, hévéa, anacarde, coton, banane, ananas.</li>
+  <li><strong>Mines</strong> : or, manganèse, nickel, pétrole et gaz (en développement).</li>
+  <li><strong>Industrie et services</strong> : transformation agroalimentaire, BTP, banque, télécoms.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pour une usine de chocolat à Abidjan, identifie les facteurs de production :</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Travail</strong> : ouvriers de production, techniciens, cadres, commerciaux.</li>
+    <li><strong>Capital</strong> : machines de transformation, bâtiments, camions, systèmes informatiques.</li>
+    <li><strong>Terre</strong> : le terrain de l'usine et les fèves de cacao (issues de la terre).</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une entreprise produit 500 unités avec 10 ouvriers. Elle embauche 5 ouvriers supplémentaires et produit 650 unités. Calcule la productivité moyenne avant et après.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Avant : 500 ÷ 10 = <strong>50 unités par ouvrier</strong>.</li>
+    <li>Après : 650 ÷ 15 = <strong>43,3 unités par ouvrier</strong>.</li>
+    <li>La productivité <strong>moyenne a baissé</strong> : c'est l'illustration de la loi des rendements décroissants.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique la différence entre <strong>investissement de capacité</strong> et <strong>investissement de productivité</strong>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>L'<strong>investissement de capacité</strong> augmente la quantité produite (on achète plus de machines pour produire plus). L'<strong>investissement de productivité</strong> augmente l'efficacité (on remplace une machine par une plus performante, ce qui produit mieux avec les mêmes ressources).</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — LE MARCHÉ
+       ============================================================ */
+    {
+      title: "Le marché : offre et demande",
+      content: `
+<h2>Qu'est-ce qu'un marché ?</h2>
+<p>Un <strong>marché</strong> est le lieu (réel ou virtuel) où se rencontrent l'<strong>offre</strong> et la <strong>demande</strong> d'un bien ou service, et où se détermine un <strong>prix</strong>.</p>
+<p>On distingue :</p>
+<ul>
+  <li><strong>Marché physique</strong> : le marché d'Adjamé, de Treichville.</li>
+  <li><strong>Marché virtuel</strong> : Jumia, Facebook Marketplace.</li>
+  <li><strong>Marché financier</strong> : la BRVM (bourse d'Abidjan).</li>
+  <li><strong>Marché du travail</strong> : rencontre entre offreurs d'emploi et demandeurs d'emploi.</li>
+</ul>
+
+<h2>La demande</h2>
+<p>La <strong>demande</strong> est la quantité de biens ou services que les <strong>acheteurs</strong> sont prêts à acheter à un prix donné.</p>
+
+<h3>La loi de la demande</h3>
+<p><strong>Quand le prix augmente, la demande diminue. Quand le prix baisse, la demande augmente.</strong></p>
+
+[CODE]
+Prix ↑ → Demande ↓
+Prix ↓ → Demande ↑
+[/CODE]
+
+<p>Cette relation s'appelle la <strong>loi de la demande</strong>.</p>
+
+<h3>Les déterminants de la demande</h3>
+<ul>
+  <li><strong>Le prix</strong> du bien.</li>
+  <li><strong>Le revenu</strong> des consommateurs (plus de revenu → plus de demande).</li>
+  <li><strong>Les prix des biens substituts</strong> (thé vs café).</li>
+  <li><strong>Les prix des biens complémentaires</strong> (voiture vs carburant).</li>
+  <li><strong>Les goûts et préférences</strong>.</li>
+  <li><strong>Les anticipations</strong> (si on anticipe une hausse, on achète maintenant).</li>
+</ul>
+
+<h2>L'offre</h2>
+<p>L'<strong>offre</strong> est la quantité de biens ou services que les <strong>vendeurs</strong> sont prêts à vendre à un prix donné.</p>
+
+<h3>La loi de l'offre</h3>
+<p><strong>Quand le prix augmente, l'offre augmente. Quand le prix baisse, l'offre diminue.</strong></p>
+
+[CODE]
+Prix ↑ → Offre ↑
+Prix ↓ → Offre ↓
+[/CODE]
+
+<p>Cette relation s'appelle la <strong>loi de l'offre</strong>.</p>
+
+<h3>Les déterminants de l'offre</h3>
+<ul>
+  <li><strong>Le prix</strong> du bien.</li>
+  <li><strong>Les coûts de production</strong> (matières premières, salaires).</li>
+  <li><strong>La technologie</strong> (machines plus efficaces → offre plus élevée).</li>
+  <li><strong>Le nombre de producteurs</strong>.</li>
+  <li><strong>Les conditions climatiques</strong> (sécheresse → moins de cacao → offre plus faible).</li>
+</ul>
+
+<h2>L'équilibre du marché</h2>
+<p>L'<strong>équilibre</strong> est atteint quand la quantité demandée = la quantité offerte. Ce point détermine le <strong>prix d'équilibre</strong>.</p>
+
+[CODE]
+Prix
+  │                Offre
+  │              ╱
+  │            ╱
+  │          ╱
+  │    ════╬════  ← Point d'équilibre
+  │      ╱  │
+  │    ╱    │
+  │  ╱      Demande
+  │╱________│___________ Quantité
+         Q*
+[/CODE]
+
+<p>Au point d'équilibre, tout ce qui est offert est demandé, et tout ce qui est demandé est offert.</p>
+
+<h2>Déséquilibres du marché</h2>
+
+<div class="schema">
+  <div class="schema-head">Les déséquilibres possibles</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Pénurie</span></td><td class="schema-label">Demande > Offre · prix trop bas · ex. rupture de riz</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Surproduction</span></td><td class="schema-label">Offre > Demande · prix trop haut · ex. trop de mangues en saison</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le rôle des prix</h2>
+<p>Les prix jouent un rôle central dans l'économie de marché :</p>
+<ul>
+  <li><strong>Signal</strong> : ils informent sur la rareté (prix élevé = bien rare).</li>
+  <li><strong>Incitation</strong> : ils orientent les choix (produire ce qui est cher).</li>
+  <li><strong>Régulation</strong> : ils équilibrent l'offre et la demande.</li>
+</ul>
+
+<h2>Application : le marché du cacao en Côte d'Ivoire</h2>
+<p>Le <strong>prix bord champ</strong> du cacao est fixé par le <strong>Conseil Café-Cacao</strong> avant chaque campagne. Ce prix protège les planteurs contre la volatilité des cours mondiaux.</p>
+<ul>
+  <li>Le <strong>prix mondial</strong> varie selon l'offre et la demande internationales.</li>
+  <li>Le <strong>prix bord champ</strong> est versé directement aux planteurs.</li>
+</ul>
+
+<h2>Les structures de marché</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de marchés</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Concurrence pure et parfaite</span></td><td class="schema-label">Beaucoup d'offreurs, produits identiques · ex. marché de légumes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Monopole</span></td><td class="schema-label">Un seul offreur · ex. CIE pour l'électricité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Oligopole</span></td><td class="schema-label">Peu d'offreurs · ex. télécoms (Orange, MTN, Moov)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Concurrence monopolistique</span></td><td class="schema-label">Produits différenciés · ex. restaurants, marques</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Si le prix du kilo de riz passe de 500 FCFA à 800 FCFA, que se passe-t-il pour la demande ? Et pour l'offre ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>La <strong>demande diminue</strong> : certains consommateurs vont réduire leur consommation ou se tourner vers des substituts (igname, manioc).</li>
+    <li>L'<strong>offre augmente</strong> : les producteurs sont incités à produire plus, car le prix est plus attractif.</li>
+    <li>Le marché va chercher un nouvel équilibre.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>En période de fête, la demande de poulets augmente. Que se passe-t-il sur le marché ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>La courbe de demande se déplace vers la droite. À offre constante, le <strong>prix augmente</strong> et la <strong>quantité échangée augmente</strong>. C'est pourquoi les poulets sont plus chers à Noël et à la Tabaski.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Classe ces marchés selon leur structure :</p>
+  <ul>
+    <li>Le marché de l'électricité en Côte d'Ivoire</li>
+    <li>Le marché des télécoms mobiles</li>
+    <li>Le marché des fruits et légumes au marché de Bouaké</li>
+    <li>Le marché des smartphones</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Électricité → <strong>monopole</strong> (CIE est le seul opérateur).</li>
+    <li>Télécoms → <strong>oligopole</strong> (Orange, MTN, Moov).</li>
+    <li>Fruits et légumes → <strong>concurrence pure et parfaite</strong> (produits identiques, nombreux vendeurs).</li>
+    <li>Smartphones → <strong>concurrence monopolistique</strong> (marques différenciées : Samsung, Tecno, iPhone).</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — LA MONNAIE ET LES BANQUES
+       ============================================================ */
+    {
+      title: "La monnaie et les banques",
+      content: `
+<h2>Qu'est-ce que la monnaie ?</h2>
+<p>La <strong>monnaie</strong> est l'ensemble des moyens de paiement dont dispose un agent économique pour régler ses dépenses.</p>
+
+<h2>Les fonctions de la monnaie</h2>
+
+<div class="schema">
+  <div class="schema-head">Les 3 fonctions de la monnaie</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Unité de compte</span></td><td class="schema-label">Mesure la valeur des biens · 1 sac de riz = 25 000 FCFA</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Intermédiaire des échanges</span></td><td class="schema-label">Évite le troc · on paie en monnaie</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Réserve de valeur</span></td><td class="schema-label">Conserver la richesse dans le temps · épargner</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le troc et ses limites</h2>
+<p>Avant la monnaie, on pratiquait le <strong>troc</strong> : échange d'un bien contre un autre. Il pose trois problèmes :</p>
+<ul>
+  <li><strong>Double coïncidence des besoins</strong> : il faut que deux personnes veuillent exactement ce que l'autre possède.</li>
+  <li><strong>Indivisibilité</strong> : on ne peut pas échanger une vache contre une moitié de sac de riz.</li>
+  <li><strong>Transport et conservation</strong> : les marchandises s'abîment, ne se conservent pas.</li>
+</ul>
+<p>La monnaie résout ces trois problèmes.</p>
+
+<h2>Les formes de la monnaie</h2>
+
+<div class="schema">
+  <div class="schema-head">Évolution de la monnaie</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Marchandise</span></td><td class="schema-label">Cauris, sel, bétail · antiquité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Métallique</span></td><td class="schema-label">Or, argent, bronze · monnaies frappées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Fiduciaire</span></td><td class="schema-label">Billets et pièces · émis par la banque centrale</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Scripturale</span></td><td class="schema-label">Dépôts en banque · chèques, virements, cartes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Électronique</span></td><td class="schema-label">Mobile money · Orange Money, MTN MoMo, Wave</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le Franc CFA</h2>
+<p>Le <strong>Franc CFA (XOF)</strong> est la monnaie de huit pays d'Afrique de l'Ouest : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal, Togo.</p>
+
+<h3>Caractéristiques</h3>
+<ul>
+  <li>Émis par la <strong>BCEAO</strong> (Banque Centrale des États de l'Afrique de l'Ouest), dont le siège est à Dakar.</li>
+  <li>Parité fixe avec l'euro : <strong>1 euro = 655,957 FCFA</strong>.</li>
+  <li>Garantie de convertibilité par le Trésor français (dépôt de garantie).</li>
+  <li>Politique monétaire commune aux 8 pays.</li>
+</ul>
+
+<h2>La création monétaire</h2>
+<p>La monnaie est créée principalement par les <strong>banques commerciales</strong>, sous le contrôle de la <strong>banque centrale</strong>.</p>
+
+<h3>Le mécanisme du crédit</h3>
+<p>Quand une banque accorde un crédit à un client, elle crée un dépôt en sa faveur : c'est de la <strong>monnaie scripturale nouvelle</strong>.</p>
+
+[CODE]
+1. La banque accorde un crédit de 1 000 000 FCFA à Awa
+2. Elle inscrit 1 000 000 FCFA sur le compte d'Awa
+3. Awa peut utiliser cette somme pour acheter
+4. → La masse monétaire a augmenté de 1 000 000 FCFA
+[/CODE]
+
+<h3>Le multiplicateur de crédit</h3>
+<p>Un dépôt initial dans une banque peut générer plusieurs fois plus de monnaie, à travers une succession de crédits et de dépôts. C'est le <strong>multiplicateur de crédit</strong>.</p>
+
+<h2>Les banques</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de banques</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Banque centrale (BCEAO)</span></td><td class="schema-label">Émet la monnaie, supervise les banques</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Banques commerciales</span></td><td class="schema-label">Collectent l'épargne et prêtent · SGBCI, Ecobank, NSIA</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Banques d'investissement</span></td><td class="schema-label">Financent les grandes entreprises</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Microfinances</span></td><td class="schema-label">Prêts aux petits entrepreneurs</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les opérations bancaires</h2>
+<ul>
+  <li><strong>Collecte de dépôts</strong> : les clients déposent leur argent.</li>
+  <li><strong>Distribution de crédits</strong> : la banque prête aux particuliers et entreprises.</li>
+  <li><strong>Gestion des moyens de paiement</strong> : chèques, cartes, virements.</li>
+  <li><strong>Change</strong> : achat et vente de devises.</li>
+  <li><strong>Conseil et gestion de patrimoine</strong>.</li>
+</ul>
+
+<h2>Le rôle de la BCEAO</h2>
+<p>La <strong>Banque Centrale des États de l'Afrique de l'Ouest</strong> :</p>
+<ul>
+  <li>Émet les billets et les pièces en FCFA.</li>
+  <li>Fixe les taux d'intérêt directeurs.</li>
+  <li>Surveille les banques commerciales.</li>
+  <li>Gère les réserves de change de l'UEMOA.</li>
+  <li>Conduit la politique monétaire commune.</li>
+</ul>
+
+<h2>Le mobile money : une révolution africaine</h2>
+<p>En Afrique de l'Ouest, le <strong>mobile money</strong> a transformé l'accès aux services financiers.</p>
+<ul>
+  <li><strong>Orange Money</strong>, <strong>MTN MoMo</strong>, <strong>Moov Money</strong>, <strong>Wave</strong>.</li>
+  <li>Permet d'envoyer de l'argent, payer des factures, retirer du cash, épargner.</li>
+  <li>Ne nécessite <strong>pas de compte bancaire</strong> — juste un téléphone.</li>
+  <li>Une partie importante de la population africaine n'a pas accès aux banques traditionnelles mais utilise le mobile money.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi le troc est inefficace dans une économie moderne.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le troc exige la <strong>double coïncidence des besoins</strong> : il faut que deux personnes veuillent exactement ce que l'autre possède. De plus, les biens peuvent être <strong>indivisibles</strong> (une vache contre un demi-sac de riz) et <strong>périssables</strong>. La monnaie résout ces problèmes en servant d'intermédiaire universel.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Combien vaut 1 000 euros en FCFA ? (parité : 1 euro = 655,957 FCFA)</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+1 000 × 655,957 = 655 957 FCFA
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Cite trois avantages du mobile money par rapport à un compte bancaire classique en Afrique de l'Ouest.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Accessibilité</strong> : pas besoin de se rendre dans une agence bancaire, souvent éloignée.</li>
+    <li><strong>Simplicité</strong> : un téléphone suffit, pas de formalités administratives lourdes.</li>
+    <li><strong>Coût réduit</strong> : pas de frais de tenue de compte.</li>
+    <li><strong>Rapidité</strong> : transferts instantanés vers n'importe quel numéro.</li>
+    <li><strong>Inclusion financière</strong> : touche des populations exclues du système bancaire.</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — LE PIB ET LA MESURE DE LA RICHESSE
+       ============================================================ */
+    {
+      title: "Le PIB et la mesure de la richesse",
+      content: `
+<h2>Qu'est-ce que le PIB ?</h2>
+<p>Le <strong>PIB</strong> (Produit Intérieur Brut) est la <strong>valeur totale de tous les biens et services produits dans un pays pendant une période donnée (généralement une année)</strong>.</p>
+<p>C'est l'indicateur le plus utilisé pour mesurer la richesse d'un pays.</p>
+
+<h2>La formule du PIB</h2>
+<p>Il existe trois approches pour calculer le PIB :</p>
+
+<h3>1. Approche par la production</h3>
+<p>Somme des <strong>valeurs ajoutées</strong> de toutes les branches :</p>
+
+[CODE]
+PIB = Σ (Production - Consommations intermédiaires)
+[/CODE]
+
+<h3>2. Approche par les dépenses</h3>
+<p>Somme des utilisations finales :</p>
+
+[CODE]
+PIB = C + I + G + (X - M)
+[/CODE]
+
+<ul>
+  <li><strong>C</strong> : consommation des ménages</li>
+  <li><strong>I</strong> : investissement (formation brute de capital fixe)</li>
+  <li><strong>G</strong> : dépenses publiques</li>
+  <li><strong>X - M</strong> : exportations − importations (solde commercial)</li>
+</ul>
+
+<h3>3. Approche par les revenus</h3>
+<p>Somme des revenus distribués :</p>
+
+[CODE]
+PIB = Salaires + Profits + Intérêts + Loyers + Impôts
+[/CODE]
+
+<p>Les trois approches donnent le même résultat en théorie.</p>
+
+<h2>PIB nominal vs PIB réel</h2>
+
+<div class="schema">
+  <div class="schema-head">PIB nominal vs PIB réel</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">PIB nominal</span></td><td class="schema-label">Aux prix courants · inclut l'inflation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">PIB réel</span></td><td class="schema-label">Aux prix constants · corrige l'inflation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Déflateur</span></td><td class="schema-label">PIB nominal ÷ PIB réel × 100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le <strong>PIB réel</strong> est plus fiable pour mesurer la vraie croissance : il élimine l'effet de la hausse des prix.</p>
+
+<h2>Le taux de croissance</h2>
+<p>Le <strong>taux de croissance</strong> mesure la variation du PIB d'une année à l'autre :</p>
+
+[CODE]
+Taux de croissance = (PIB année N - PIB année N-1) / PIB année N-1 × 100
+[/CODE]
+
+<p><strong>Exemple</strong> : le PIB de la Côte d'Ivoire passe de 60 à 66 milliards de dollars :</p>
+
+[CODE]
+(66 - 60) / 60 × 100 = 10 %
+[/CODE]
+
+<p>Le pays a connu une croissance de 10 %.</p>
+
+<h2>Le PIB par habitant</h2>
+<p>Pour comparer les pays entre eux, on utilise le <strong>PIB par habitant</strong> :</p>
+
+[CODE]
+PIB par habitant = PIB total / population
+[/CODE]
+
+<p><strong>Exemple</strong> : PIB de 70 milliards de dollars, population de 28 millions :</p>
+
+[CODE]
+PIB par habitant = 70 000 000 000 / 28 000 000 ≈ 2 500 $/hab
+[/CODE]
+
+<p>Le PIB par habitant reflète mieux le <strong>niveau de vie moyen</strong> que le PIB total.</p>
+
+<h2>Les limites du PIB</h2>
+<p>Le PIB est un indicateur imparfait. Il ne mesure pas :</p>
+<ul>
+  <li>Les <strong>inégalités</strong> (le PIB peut augmenter alors que la pauvreté persiste).</li>
+  <li>La <strong>qualité de vie</strong> (santé, éducation, environnement).</li>
+  <li>L'<strong>économie informelle</strong> (très importante en Afrique — parfois 40 à 60 % de l'activité).</li>
+  <li>Le <strong>travail domestique</strong> (ménage, éducation des enfants).</li>
+  <li>Les <strong>dégâts environnementaux</strong>.</li>
+  <li>Le <strong>bien-être subjectif</strong>.</li>
+</ul>
+
+<h2>Les autres indicateurs de richesse</h2>
+
+<div class="schema">
+  <div class="schema-head">Indicateurs complémentaires au PIB</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">IDH</span></td><td class="schema-label">Indice de Développement Humain (santé, éducation, revenu)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Gini</span></td><td class="schema-label">Mesure des inégalités (0 = égalité parfaite, 1 = inégalité totale)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Seuil de pauvreté</span></td><td class="schema-label">Revenu minimum pour satisfaire les besoins de base</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">IPH</span></td><td class="schema-label">Indice de Pauvreté Humaine</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Bonheur national brut</span></td><td class="schema-label">Indicateur alternatif (Bhoutan)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>L'IDH : l'indicateur du développement</h2>
+<p>L'<strong>IDH</strong> combine trois dimensions :</p>
+<ul>
+  <li><strong>Santé</strong> : espérance de vie à la naissance.</li>
+  <li><strong>Éducation</strong> : années de scolarisation.</li>
+  <li><strong>Revenu</strong> : PIB par habitant en parité de pouvoir d'achat.</li>
+</ul>
+<p>L'IDH varie de 0 (très faible développement) à 1 (développement très élevé).</p>
+
+<h2>Le PIB de la Côte d'Ivoire en chiffres</h2>
+<ul>
+  <li>PIB total (2023) : environ <strong>70 milliards de dollars</strong>.</li>
+  <li>PIB par habitant : environ <strong>2 500 dollars</strong>.</li>
+  <li>Croissance annuelle : <strong>6 à 7 %</strong> ces dernières années.</li>
+  <li>Part de l'agriculture dans le PIB : environ <strong>20 %</strong>.</li>
+  <li>Part des services : environ <strong>50 %</strong>.</li>
+  <li>Part de l'industrie : environ <strong>30 %</strong>.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Le PIB d'un pays passe de 500 à 540 milliards FCFA en un an. Calcule le taux de croissance.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Taux = (540 - 500) / 500 × 100 = 40 / 500 × 100 = 8 %
+  [/CODE]
+  <p>La croissance est de <strong>8 %</strong>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un pays a un PIB de 100 milliards $ et une population de 25 millions. Quel est le PIB par habitant ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+PIB/hab = 100 000 000 000 / 25 000 000 = 4 000 $/hab
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi le PIB par habitant peut augmenter alors que la majorité de la population reste pauvre.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le PIB par habitant est une <strong>moyenne</strong>. Si la richesse est très concentrée (par exemple, si 10 % de la population détient 80 % des revenus), la moyenne peut augmenter sans que le niveau de vie du plus grand nombre s'améliore. C'est pour cela qu'il faut aussi regarder le <strong>coefficient de Gini</strong> (qui mesure les inégalités) et le <strong>taux de pauvreté</strong>.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — INFLATION ET CHÔMAGE
+       ============================================================ */
+    {
+      title: "Inflation et chômage",
+      content: `
+<h2>Qu'est-ce que l'inflation ?</h2>
+<p>L'<strong>inflation</strong> est la <strong>hausse générale et durable des prix</strong> dans une économie. Elle réduit le pouvoir d'achat de la monnaie.</p>
+
+<h2>Comment la mesure-t-on ?</h2>
+<p>On utilise le <strong>taux d'inflation</strong>, calculé à partir de l'<strong>indice des prix à la consommation (IPC)</strong> :</p>
+
+[CODE]
+Taux d'inflation = (IPC année N - IPC année N-1) / IPC année N-1 × 100
+[/CODE]
+
+<p><strong>Exemple</strong> : un panier de biens coûtait 100 000 FCFA en 2023 et 104 000 FCFA en 2024 :</p>
+
+[CODE]
+(104 000 - 100 000) / 100 000 × 100 = 4 %
+[/CODE]
+
+<p>L'inflation est de 4 %.</p>
+
+<h2>Les causes de l'inflation</h2>
+
+<div class="schema">
+  <div class="schema-head">Types d'inflation</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Inflation par la demande</span></td><td class="schema-label">Demande > offre · ex. ruée sur les produits</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Inflation par les coûts</span></td><td class="schema-label">Hausse des matières premières, salaires</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Inflation monétaire</span></td><td class="schema-label">Trop de monnaie en circulation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Inflation importée</span></td><td class="schema-label">Hausse des prix des produits importés</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les effets de l'inflation</h2>
+
+<h3>Sur les ménages</h3>
+<ul>
+  <li><strong>Perte de pouvoir d'achat</strong> : avec le même salaire, on achète moins.</li>
+  <li>Les <strong>bas revenus</strong> sont les plus touchés (part plus grande du budget consacrée à l'alimentation).</li>
+  <li>Les <strong>épargnants</strong> perdent si le taux d'intérêt < inflation.</li>
+</ul>
+
+<h3>Sur les entreprises</h3>
+<ul>
+  <li>Incertitude sur les coûts futurs.</li>
+  <li>Baisse des investissements à long terme.</li>
+</ul>
+
+<h3>Sur l'économie</h3>
+<ul>
+  <li>Baisse de la compétitivité des exportations.</li>
+  <li>Distorsion des prix relatifs.</li>
+</ul>
+
+<h2>La déflation et la stagflation</h2>
+
+<div class="schema">
+  <div class="schema-head">Autres phénomènes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Déflation</span></td><td class="schema-label">Baisse générale des prix · ex. Japon années 90</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Désinflation</span></td><td class="schema-label">Ralentissement de l'inflation (elle reste positive)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Stagflation</span></td><td class="schema-label">Inflation + stagnation économique</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Hyperinflation</span></td><td class="schema-label">Inflation > 50 % par mois · ex. Zimbabwe 2008</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>L'inflation en zone UEMOA</h2>
+<p>La BCEAO a pour objectif de maintenir l'inflation <strong>autour de 2 % par an</strong> (norme communautaire).</p>
+<ul>
+  <li>Inflation moyenne UEMOA 2023 : environ <strong>3 à 4 %</strong>.</li>
+  <li>Les chocs (hausse du pétrole, sécheresse, guerre en Ukraine) ont fait monter l'inflation en 2022.</li>
+  <li>Le FCFA étant arrimé à l'euro, l'inflation reste contenue grâce à la parité fixe.</li>
+</ul>
+
+<h2>Qu'est-ce que le chômage ?</h2>
+<p>Le <strong>chômage</strong> est la situation des personnes <strong>sans emploi</strong>, <strong>disponibles</strong> pour travailler, et <strong>à la recherche d'un emploi</strong>.</p>
+
+<h2>Le taux de chômage</h2>
+
+[CODE]
+Taux de chômage = (Nombre de chômeurs / Population active) × 100
+[/CODE]
+
+<p><strong>Population active</strong> = personnes en emploi + personnes à la recherche d'un emploi.</p>
+
+<p><strong>Exemple</strong> : 1 500 000 chômeurs pour une population active de 10 000 000 :</p>
+
+[CODE]
+Taux = 1 500 000 / 10 000 000 × 100 = 15 %
+[/CODE]
+
+<h2>Les types de chômage</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de chômage</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Frictionnel</span></td><td class="schema-label">Entre deux emplois · courte durée</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Structurel</span></td><td class="schema-label">Inadéquation entre offres et qualifications</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Conjoncturel</span></td><td class="schema-label">Lié à une récession économique</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Saisonnier</span></td><td class="schema-label">Lié aux saisons · ex. agriculture</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Technologique</span></td><td class="schema-label">Remplacé par des machines</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les causes du chômage</h2>
+<ul>
+  <li><strong>Croissance insuffisante</strong> : l'économie ne crée pas assez d'emplois.</li>
+  <li><strong>Coût du travail trop élevé</strong> : les entreprises hésitent à embaucher.</li>
+  <li><strong>Manque de formation</strong> : la main-d'œuvre ne correspond pas aux besoins.</li>
+  <li><strong>Rigidités du marché du travail</strong> : lois, syndicats, conventions.</li>
+  <li><strong>Chômage des jeunes</strong> : les nouveaux diplômés n'ont pas d'expérience.</li>
+</ul>
+
+<h2>Le chômage en Côte d'Ivoire</h2>
+<ul>
+  <li>Taux de chômage officiel : environ <strong>3 %</strong> (mais les chiffres sont sous-estimés).</li>
+  <li>Chômage des jeunes urbains : bien plus élevé, notamment chez les diplômés.</li>
+  <li><strong>Emploi informel</strong> : plus de 80 % des actifs ivoiriens travaillent dans le secteur informel (vendeurs, artisans, transporteurs).</li>
+  <li><strong>Sous-emploi</strong> : personnes qui travaillent moins qu'elles ne le souhaiteraient.</li>
+</ul>
+
+<h2>La courbe de Phillips</h2>
+<p>La <strong>courbe de Phillips</strong> montre une relation inverse entre inflation et chômage : quand le chômage baisse, l'inflation monte.</p>
+
+[CODE]
+Inflation
+  │●
+  │  ●
+  │    ●
+  │      ●
+  │        ●
+  │          ●
+  └─────────────── Chômage
+[/CODE]
+
+<p>Cette relation est débattue, mais elle a marqué la politique économique des années 1960-1970.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un panier de biens coûtait 200 000 FCFA en 2023 et 210 000 FCFA en 2024. Calcule le taux d'inflation.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Taux = (210 000 - 200 000) / 200 000 × 100
+     = 10 000 / 200 000 × 100
+     = 5 %
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi les épargnants perdent du pouvoir d'achat quand l'inflation est supérieure au taux d'intérêt de leur livret d'épargne.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Si l'inflation est de 5 % et que le livret rapporte 2 %, la valeur réelle de l'épargne <strong>baisse de 3 %</strong> par an : l'argent placé augmente moins vite que les prix. Un épargnant qui laisse dormir son argent perd du pouvoir d'achat.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans un pays, la population active est de 12 millions et il y a 1,8 million de chômeurs. Calcule le taux de chômage.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Taux = 1,8 / 12 × 100 = 15 %
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — COMMERCE INTERNATIONAL ET DÉVELOPPEMENT
+       ============================================================ */
+    {
+      title: "Commerce international et développement",
+      content: `
+<h2>Pourquoi les pays échangent-ils ?</h2>
+<p>Les pays échangent parce qu'ils ne peuvent pas tout produire efficacement. Chacun se spécialise dans ce qu'il fait le mieux, puis échange le reste.</p>
+
+<h2>Les théories du commerce international</h2>
+
+<h3>1. L'avantage absolu (Adam Smith)</h3>
+<p>Un pays a intérêt à se spécialiser dans les biens qu'il produit <strong>plus efficacement</strong> que les autres.</p>
+
+<h3>2. L'avantage comparatif (David Ricardo)</h3>
+<p>Même si un pays est moins efficace partout, il a intérêt à se spécialiser dans ce où il est <strong>relativement</strong> le moins mauvais.</p>
+
+<h3>3. La dotation en facteurs (Heckscher-Ohlin)</h3>
+<p>Chaque pays exporte les biens qui utilisent intensivement le facteur qu'il possède en abondance.</p>
+<ul>
+  <li>Un pays avec beaucoup de <strong>travail</strong> → exporte des produits intensifs en travail (textile).</li>
+  <li>Un pays avec beaucoup de <strong>terre</strong> → exporte des produits agricoles.</li>
+  <li>Un pays avec beaucoup de <strong>capital</strong> → exporte des produits industriels.</li>
+</ul>
+
+<h2>Les avantages du libre-échange</h2>
+<ul>
+  <li><strong>Spécialisation</strong> : chaque pays fait ce qu'il fait le mieux.</li>
+  <li><strong>Gains de productivité</strong> : accès aux meilleures technologies.</li>
+  <li><strong>Baisse des prix</strong> : plus de concurrence, plus de choix.</li>
+  <li><strong>Croissance économique</strong> : élargissement des marchés.</li>
+  <li><strong>Diffusion de l'innovation</strong>.</li>
+</ul>
+
+<h2>Les inconvénients et les risques</h2>
+<ul>
+  <li><strong>Dépendance</strong> : un pays peut devenir dépendant d'un autre.</li>
+  <li><strong>Destruction d'emplois locaux</strong> : concurrence des pays à bas salaires.</li>
+  <li><strong>Dumping</strong> : vente à perte pour éliminer la concurrence.</li>
+  <li><strong>Inégalités</strong> : les pays riches profitent plus que les pays pauvres.</li>
+</ul>
+
+<h2>Le protectionnisme</h2>
+<p>Le <strong>protectionnisme</strong> consiste à limiter les importations pour protéger la production nationale.</p>
+
+<div class="schema">
+  <div class="schema-head">Outils protectionnistes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Droits de douane</span></td><td class="schema-label">Taxes sur les produits importés</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Quotas</span></td><td class="schema-label">Limites quantitatives d'importation</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Subventions</span></td><td class="schema-label">Aides aux producteurs nationaux</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Barrières non tarifaires</span></td><td class="schema-label">Normes, contrôles sanitaires</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La balance commerciale</h2>
+
+[CODE]
+Balance commerciale = Exportations - Importations
+[/CODE>
+
+<ul>
+  <li><strong>Excédent</strong> : Exportations > Importations → le pays vend plus qu'il n'achète.</li>
+  <li><strong>Déficit</strong> : Exportations < Importations → le pays achète plus qu'il ne vend.</li>
+</ul>
+
+<h2>Le commerce de la Côte d'Ivoire</h2>
+<ul>
+  <li><strong>Exportations</strong> : cacao, café, hévéa, anacarde, coton, banane, ananas, poisson, or, pétrole raffiné.</li>
+  <li><strong>Importations</strong> : riz, blé, machines, véhicules, produits pharmaceutiques, pétrole brut.</li>
+  <li><strong>Balance commerciale</strong> : excédentaire grâce au cacao et à l'or, mais dépendante des cours mondiaux.</li>
+  <li><strong>Principaux partenaires</strong> : France, Pays-Bas, États-Unis, Chine, Nigeria, Ghana, Burkina Faso.</li>
+</ul>
+
+<h2>Les organisations internationales</h2>
+
+<div class="schema">
+  <div class="schema-head">Institutions du commerce mondial</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">OMC</span></td><td class="schema-label">Organisation Mondiale du Commerce · règles du commerce</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">FMI</span></td><td class="schema-label">Fonds Monétaire International · stabilité financière</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Banque mondiale</span></td><td class="schema-label">Financement du développement</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CEDEAO</span></td><td class="schema-label">Communauté Économique des États d'Afrique de l'Ouest</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">UEMOA</span></td><td class="schema-label">Union Économique et Monétaire Ouest-Africaine</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Union africaine</span></td><td class="schema-label">Intégration continentale</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La ZLECAf</h2>
+<p>La <strong>Zone de Libre-Échange Continentale Africaine (ZLECAf)</strong> est un accord signé en 2018 par 54 pays africains. Objectif : créer le plus grand marché commun du monde (1,3 milliard de personnes), en supprimant les droits de douane entre pays membres.</p>
+<ul>
+  <li>Favorise le commerce intra-africain (actuellement très faible : environ 15 %).</li>
+  <li>Attire les investissements étrangers.</li>
+  <li>Renforce la position de l'Afrique dans le commerce mondial.</li>
+</ul>
+
+<h2>Croissance vs développement</h2>
+
+<div class="schema">
+  <div class="schema-head">Croissance vs développement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Croissance</span></td><td class="schema-label">Augmentation du PIB · quantitative</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Développement</span></td><td class="schema-label">Amélioration durable du niveau de vie · qualitative</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Indicateurs</span></td><td class="schema-label">PIB · IDH, Gini, taux d'alphabétisation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>La croissance est une condition du développement, mais elle ne suffit pas. Un pays peut avoir une forte croissance et une population qui reste pauvre (inégalités, mauvaise répartition).</p>
+
+<h2>Les indicateurs de développement</h2>
+<ul>
+  <li><strong>IDH</strong> : Indice de Développement Humain.</li>
+  <li><strong>Espérance de vie</strong> : nombre d'années qu'un nouveau-né peut espérer vivre.</li>
+  <li><strong>Taux d'alphabétisation</strong> : proportion de la population qui sait lire et écrire.</li>
+  <li><strong>Taux de mortalité infantile</strong> : décès d'enfants de moins de 5 ans.</li>
+  <li><strong>Accès à l'eau potable</strong>.</li>
+  <li><strong>Accès à l'électricité</strong>.</li>
+</ul>
+
+<h2>Le développement de la Côte d'Ivoire</h2>
+<ul>
+  <li>IDH : environ <strong>0,55</strong> (développement moyen).</li>
+  <li>Espérance de vie : environ <strong>62 ans</strong>.</li>
+  <li>Taux d'alphabétisation : environ <strong>50 %</strong>.</li>
+  <li>Accès à l'électricité : environ <strong>70 %</strong> (encore loin des 100 %).</li>
+  <li>Défis : jeunesse nombreuse, urbanisation rapide, dépendance aux matières premières.</li>
+</ul>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant les fondements de l'économie :</p>
+<ul>
+  <li>Les <strong>besoins</strong> et leur classification.</li>
+  <li>Les <strong>biens et services</strong>.</li>
+  <li>Les <strong>agents économiques</strong> et le circuit.</li>
+  <li>La <strong>production</strong> et ses facteurs.</li>
+  <li>Le <strong>marché</strong> (offre et demande).</li>
+  <li>La <strong>monnaie</strong> et les banques.</li>
+  <li>Le <strong>PIB</strong> et les indicateurs de richesse.</li>
+  <li>L'<strong>inflation</strong> et le <strong>chômage</strong>.</li>
+  <li>Le <strong>commerce international</strong> et le développement.</li>
+</ul>
+<p>Tu peux maintenant lire un journal économique, comprendre les grands débats (dette, inflation, ZLECAf, protectionnisme) et analyser les politiques publiques.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>La Côte d'Ivoire exporte pour 12 milliards de dollars et importe pour 11 milliards. Calcule la balance commerciale. Est-elle excédentaire ou déficitaire ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+Balance = 12 - 11 = +1 milliard de dollars
+  [/CODE]
+  <p>La balance est <strong>excédentaire</strong> de 1 milliard de dollars.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique la différence entre <strong>croissance</strong> et <strong>développement</strong>. Donne un exemple concret.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>La <strong>croissance</strong> est l'augmentation quantitative de la production (le PIB augmente). Le <strong>développement</strong> est l'amélioration qualitative et durable du niveau de vie (santé, éducation, justice, environnement).</p>
+  <p><strong>Exemple</strong> : un pays peut avoir un PIB qui augmente de 5 % par an grâce à l'exportation de pétrole, mais si la richesse reste concentrée dans une petite élite et que les écoles et hôpitaux ne se développent pas, il n'y a pas de développement. La croissance est un moyen, pas une fin.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Cite deux avantages et deux inconvénients du libre-échange pour un pays africain.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Avantages</strong> :</p>
+  <ul>
+    <li>Accès aux marchés extérieurs pour les produits agricoles (cacao, café).</li>
+    <li>Baisse des prix des produits importés (machines, médicaments).</li>
+  </ul>
+  <p><strong>Inconvénients</strong> :</p>
+  <ul>
+    <li>Concurrence des produits importés moins chers qui fragilise les industries locales.</li>
+    <li>Dépendance aux cours mondiaux des matières premières (volatilité des prix).</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi l'Afrique ne commerce-t-elle qu'environ 15 % avec elle-même, alors que l'Europe commerce à 60 % en interne ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Plusieurs raisons :</p>
+  <ul>
+    <li><strong>Infrastructures insuffisantes</strong> : routes, chemins de fer, ports mal connectés entre pays voisins.</li>
+    <li><strong>Barrières non tarifaires</strong> : normes, contrôles aux frontières, lenteur administrative.</li>
+    <li><strong>Monnaies multiples</strong> : plusieurs zones monétaires (FCFA, naira, cedi…).</li>
+    <li><strong>Économies peu complémentaires</strong> : beaucoup de pays exportent les mêmes produits (cacao, café).</li>
+    <li><strong>Héritage colonial</strong> : les échanges se sont historiquement orientés vers l'Europe.</li>
+  </ul>
+  <p>La <strong>ZLECAf</strong> vise précisément à corriger cette situation.</p>
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("economie");
+  render();
+});
+</script>
+</body>
+</html>

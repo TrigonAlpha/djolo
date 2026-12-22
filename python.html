@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Python",
+  description: "Le langage de programmation le plus accessible et le plus polyvalent : syntaxe claire, types, boucles, fonctions, fichiers, modules et programmation orientée objet. Un parcours complet pour débuter et aller loin.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à Python",
+      content: `
+<h2>Qu'est-ce que Python ?</h2>
+<p><strong>Python</strong> est un langage de programmation <strong>interprété</strong>, <strong>multi-paradigme</strong> et à <strong>typage dynamique</strong>. Créé par Guido van Rossum en 1991, il est aujourd'hui l'un des langages les plus utilisés au monde.</p>
+
+<h2>Pourquoi apprendre Python ?</h2>
+<ul>
+  <li><strong>Syntaxe simple</strong> : le code se lit comme de l'anglais. Idéal pour débuter.</li>
+  <li><strong>Polyvalent</strong> : web, data science, intelligence artificielle, automatisation, jeux, scripts.</li>
+  <li><strong>Une immense communauté</strong> : des millions de bibliothèques prêtes à l'emploi.</li>
+  <li><strong>Demandé sur le marché</strong> : l'un des langages les plus recherchés par les employeurs.</li>
+  <li><strong>Gratuit et open source</strong> : utilisable sans licence, sur tous les systèmes.</li>
+</ul>
+
+<h2>Où Python est-il utilisé ?</h2>
+<div class="schema">
+  <div class="schema-head">Domaines d'application de Python</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Web</span></td><td class="schema-label">Django, Flask, FastAPI</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Data Science</span></td><td class="schema-label">Pandas, NumPy, Matplotlib</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Intelligence artificielle</span></td><td class="schema-label">TensorFlow, PyTorch, scikit-learn</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Automatisation</span></td><td class="schema-label">Scripts, Selenium, cron</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Jeux vidéo</span></td><td class="schema-label">Pygame, Panda3D</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Scientifique</span></td><td class="schema-label">SciPy, SymPy, Jupyter</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Installation</h2>
+<p>Pour écrire et exécuter du Python, il faut un <strong>interpréteur</strong> (le programme qui lit et exécute ton code).</p>
+
+<h3>Sur Windows</h3>
+<ol>
+  <li>Télécharger Python sur <code>python.org/downloads</code>.</li>
+  <li>Lancer l'installateur, cocher <strong>« Add Python to PATH »</strong>.</li>
+  <li>Ouvrir un terminal et taper <code>python --version</code> pour vérifier.</li>
+</ol>
+
+<h3>Sur macOS et Linux</h3>
+<p>Python est souvent préinstallé. Taper <code>python3 --version</code> dans un terminal.</p>
+
+<h3>L'éditeur de code</h3>
+<p>Pour écrire du Python, il faut un éditeur. Les plus recommandés :</p>
+<ul>
+  <li><strong>VS Code</strong> — gratuit, léger, très populaire, avec l'extension Python.</li>
+  <li><strong>PyCharm</strong> — IDE complet pour Python, gratuit en version Community.</li>
+  <li><strong>Thonny</strong> — pensé pour les débutants.</li>
+  <li><strong>Replit</strong> — en ligne, aucune installation.</li>
+</ul>
+
+<h2>Ton premier programme</h2>
+<p>Crée un fichier <code>hello.py</code> et écris ceci :</p>
+
+[CODE]
+print("Bonjour le monde !")
+[/CODE]
+
+<p>Puis dans un terminal :</p>
+
+[CODE]
+python hello.py
+[/CODE]
+
+<p>Résultat :</p>
+
+[CODE]
+Bonjour le monde !
+[/CODE]
+
+<p>Félicitations, tu viens d'écrire ton premier programme Python.</p>
+
+<h2>Le REPL : la console interactive</h2>
+<p>Python a un mode interactif très pratique. En tapant simplement <code>python</code> (ou <code>python3</code>) dans un terminal, tu entres dans le <strong>REPL</strong> (Read-Eval-Print Loop) :</p>
+
+[CODE]
+>>> 2 + 3
+5
+>>> "Bonjour " + "Awa"
+'Bonjour Awa'
+>>> 10 / 3
+3.3333333333333335
+[/CODE]
+
+<p>Le REPL est parfait pour tester une idée, une expression, une fonction.</p>
+
+<h2>Les commentaires</h2>
+<p>Les commentaires ne sont pas exécutés. Ils servent à documenter le code.</p>
+
+[CODE]
+# Ceci est un commentaire sur une ligne
+print("Bonjour")  # Commentaire en fin de ligne
+
+# Les commentaires multi-lignes sont rares
+# en Python : on utilise plusieurs lignes
+# préfixées par #
+[/CODE]
+
+<h2>Python est interprété</h2>
+<p>Contrairement au C ou au Java, Python n'est pas <strong>compilé</strong> en un fichier exécutable. Le code est lu et exécuté ligne par ligne par l'interpréteur. Avantages :</p>
+<ul>
+  <li>Pas de cycle compilation → exécution : on modifie, on relance, c'est tout.</li>
+  <li>Les erreurs apparaissent à l'exécution : plus facile à déboguer.</li>
+</ul>
+<p>Inconvénient : Python est <strong>plus lent</strong> que le C ou le Rust sur les calculs intensifs.</p>
+
+<h2>L'indentation est obligatoire</h2>
+<p>En Python, l'<strong>indentation</strong> (les espaces en début de ligne) fait partie de la syntaxe. C'est ce qui définit les blocs de code, contrairement aux accolades <code>{ }</code> du C.</p>
+
+[CODE]
+if 5 > 3:
+    print("Oui")
+    print("5 est plus grand que 3")
+print("Fin du programme")
+[/CODE]
+
+<p>Les deux premières lignes après <code>if</code> sont dans le bloc. La dernière n'y est pas. <strong>On utilise 4 espaces</strong> par niveau (jamais de tabulation mélangée).</p>
+
+<h2>Écrire du code propre</h2>
+<p>Python a un guide de style officiel, la <strong>PEP 8</strong>. Les règles principales :</p>
+<ul>
+  <li>4 espaces d'indentation.</li>
+  <li>Noms de variables en <code>snake_case</code> : <code>nom_utilisateur</code>.</li>
+  <li>Noms de classes en <code>CamelCase</code> : <code>CompteBancaire</code>.</li>
+  <li>Noms de constantes en <code>UPPER_CASE</code> : <code>PI</code>, <code>MAX_UTILISATEURS</code>.</li>
+  <li>Deux lignes vides entre deux fonctions.</li>
+  <li>Espaces autour des opérateurs : <code>a + b</code>, pas <code>a+b</code>.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme <code>presentation.py</code> qui affiche trois lignes :</p>
+  <ul>
+    <li>Ton nom</li>
+    <li>Ton âge</li>
+    <li>Ton langage préféré</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+print("Nom : Awa Diallo")
+print("Âge : 22 ans")
+print("Langage préféré : Python")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Dans le REPL, teste les expressions suivantes et observe le résultat :</p>
+  <ul>
+    <li><code>7 // 2</code> (division entière)</li>
+    <li><code>7 / 2</code> (division flottante)</li>
+    <li><code>7 % 2</code> (modulo)</li>
+    <li><code>2 ** 10</code> (puissance)</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+>>> 7 // 2
+3
+>>> 7 / 2
+3.5
+>>> 7 % 2
+1
+>>> 2 ** 10
+1024
+  [/CODE]
+  <p><code>//</code> est la division entière (résultat entier), <code>/</code> est la division flottante (résultat réel), <code>%</code> renvoie le reste, <code>**</code> est la puissance.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — VARIABLES ET TYPES
+       ============================================================ */
+    {
+      title: "Variables et types de données",
+      content: `
+<h2>Qu'est-ce qu'une variable ?</h2>
+<p>Une <strong>variable</strong> est un nom associé à une valeur en mémoire. En Python, on ne déclare pas le type : la variable prend automatiquement le type de la valeur qu'on lui donne.</p>
+
+[CODE]
+nom = "Awa"        # chaîne de caractères (str)
+age = 22           # entier (int)
+taille = 1.65      # nombre à virgule (float)
+majeur = True      # booléen (bool)
+[/CODE]
+
+<h2>Les types intégrés</h2>
+<div class="schema">
+  <div class="schema-head">Types de données fondamentaux en Python</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">int</span></td><td class="schema-label">Entiers · 42, -7, 1000000</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">float</span></td><td class="schema-label">Décimaux · 3.14, -0.5, 1e10</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">str</span></td><td class="schema-label">Chaînes · "Bonjour", 'Awa'</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">bool</span></td><td class="schema-label">Booléens · True, False</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">list</span></td><td class="schema-label">Listes · [1, 2, 3]</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">tuple</span></td><td class="schema-label">Tuples · (1, 2, 3)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">dict</span></td><td class="schema-label">Dictionnaires · {"nom": "Awa"}</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">set</span></td><td class="schema-label">Ensembles · {1, 2, 3}</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">NoneType</span></td><td class="schema-label">Absence de valeur · None</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Nommer ses variables</h2>
+<p>Les règles de nommage :</p>
+<ul>
+  <li>Commencer par une lettre ou <code>_</code> (jamais un chiffre).</li>
+  <li>Ne contenir que des lettres, chiffres et <code>_</code>.</li>
+  <li>Pas de mots réservés (<code>if</code>, <code>for</code>, <code>class</code>…).</li>
+  <li>Sensible à la casse : <code>age</code> ≠ <code>Age</code>.</li>
+  <li>Convention : <code>snake_case</code> (minuscules avec underscores).</li>
+</ul>
+
+[CODE]
+# Bons noms
+nom_utilisateur = "Awa"
+prix_total = 1500
+est_connecte = True
+
+# Mauvais noms (à éviter)
+x = 5                  # trop vague
+var = "Awa"            # ne dit rien
+NomUtilisateur = "Awa" # convention non pythonique
+[/CODE]
+
+<h2>Affichage : print</h2>
+<p><code>print()</code> affiche une ou plusieurs valeurs :</p>
+
+[CODE]
+print("Bonjour")
+print("Awa", 22)                    # plusieurs valeurs
+print("Awa", 22, sep=" - ")         # séparateur personnalisé
+print("Bonjour", end=" ")           # pas de retour à la ligne
+print("le monde")
+[/CODE]
+
+Résultat :
+
+[CODE]
+Bonjour
+Awa 22
+Awa - 22
+Bonjour le monde
+[/CODE]
+
+<h2>Les f-strings (formatage moderne)</h2>
+<p>Depuis Python 3.6, les <strong>f-strings</strong> sont la méthode recommandée pour insérer des variables dans un texte :</p>
+
+[CODE]
+nom = "Awa"
+age = 22
+
+print(f"Bonjour {nom}, tu as {age} ans.")
+# → Bonjour Awa, tu as 22 ans.
+
+# Calculs dans les f-strings
+prix = 1500
+quantite = 3
+print(f"Total : {prix * quantite} FCFA")
+# → Total : 4500 FCFA
+
+# Formatage avancé
+pi = 3.14159
+print(f"Pi vaut environ {pi:.2f}")    # 2 décimales → 3.14
+print(f"Pourcentage : {0.75:.1%}")   # → 75.0%
+print(f"Nombre aligné : {42:5d}")    # → "   42"
+[/CODE]
+
+<h2>Saisie utilisateur : input</h2>
+<p><code>input()</code> lit une ligne saisie par l'utilisateur. Elle renvoie toujours une <strong>chaîne</strong> :</p>
+
+[CODE]
+nom = input("Ton nom ? ")
+age = input("Ton âge ? ")
+
+print(f"Bonjour {nom}")
+
+# Attention : age est une str !
+age = int(input("Ton âge ? "))    # conversion
+[/CODE]
+
+<h2>Conversion de types</h2>
+<p>Pour convertir une valeur d'un type à un autre :</p>
+
+[CODE]
+int("42")       # → 42
+float("3.14")   # → 3.14
+str(42)         # → "42"
+bool(0)         # → False
+bool(1)         # → True
+bool("")        # → False
+bool("abc")     # → True
+[/CODE]
+
+<p>Ces conversions servent surtout après un <code>input()</code>, qui renvoie toujours du texte.</p>
+
+<h2>Les opérateurs arithmétiques</h2>
+
+[CODE]
+a = 10
+b = 3
+
+print(a + b)    # 13   addition
+print(a - b)    # 7    soustraction
+print(a * b)    # 30   multiplication
+print(a / b)    # 3.33 division (toujours float)
+print(a // b)   # 3    division entière
+print(a % b)    # 1    modulo (reste)
+print(a ** b)   # 1000 puissance
+[/CODE]
+
+<h2>Les opérateurs de comparaison</h2>
+<p>Ils renvoient un booléen (<code>True</code> ou <code>False</code>) :</p>
+
+[CODE]
+10 == 10      # True
+10 != 5       # True
+10 > 5        # True
+10 >= 10      # True
+10 < 5        # False
+10 <= 10      # True
+[/CODE]
+
+<h2>Les opérateurs logiques</h2>
+
+[CODE]
+True and False   # False
+True or False    # True
+not True         # False
+
+age = 22
+majeur = age >= 18
+print(majeur)    # True
+[/CODE]
+
+<h2>None : l'absence de valeur</h2>
+<p><code>None</code> est une valeur spéciale qui signifie « pas de valeur ». Ce n'est ni <code>0</code>, ni <code>False</code>, ni <code>""</code>.</p>
+
+[CODE]
+resultat = None
+print(resultat)          # None
+print(resultat is None)  # True
+[/CODE]
+
+<h2>type() : vérifier le type</h2>
+
+[CODE]
+print(type(42))       # <class 'int'>
+print(type(3.14))     # <class 'float'>
+print(type("Awa"))    # <class 'str'>
+print(type(True))     # <class 'bool'>
+print(type([1, 2, 3])) # <class 'list'>
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande à l'utilisateur son nom et son année de naissance, puis affiche : « Bonjour [nom], tu as [âge] ans. »</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+nom = input("Ton nom ? ")
+annee_naissance = int(input("Ton année de naissance ? "))
+
+age = 2024 - annee_naissance
+print(f"Bonjour {nom}, tu as {age} ans.")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui convertit des euros en FCFA. On suppose qu'1 euro = 655,957 FCFA (taux fixe). Demande un montant en euros et affiche le résultat arrondi à 0 décimale.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+euros = float(input("Montant en euros ? "))
+fcfa = euros * 655.957
+print(f"{euros} EUR = {fcfa:.0f} FCFA")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quel est le résultat des expressions suivantes ? Devine avant de tester dans le REPL :</p>
+  <ul>
+    <li><code>17 // 5</code></li>
+    <li><code>17 / 5</code></li>
+    <li><code>17 % 5</code></li>
+    <li><code>2 ** 5</code></li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+17 // 5   → 3
+17 / 5    → 3.4
+17 % 5    → 2
+2 ** 5    → 32
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — CHAÎNES DE CARACTÈRES
+       ============================================================ */
+    {
+      title: "Chaînes de caractères",
+      content: `
+<h2>Qu'est-ce qu'une chaîne ?</h2>
+<p>Une <strong>chaîne de caractères</strong> (<code>str</code>) est une suite de caractères entourée de guillemets simples <code>'...'</code> ou doubles <code>"..."</code>. En Python, il n'y a aucune différence entre les deux, mais on choisit souvent les guillemets doubles.</p>
+
+[CODE]
+nom = "Awa"
+message = 'Bonjour'
+vide = ""
+phrase = "Il a dit 'bonjour'"    # apostrophe à l'intérieur
+phrase2 = 'Il a dit "bonjour"'   # guillemets à l'intérieur
+[/CODE]
+
+<h2>Les chaînes multi-lignes</h2>
+<p>Pour écrire sur plusieurs lignes, on utilise les <strong>triple guillemets</strong> :</p>
+
+[CODE]
+texte = """Ceci est
+un texte
+sur plusieurs
+lignes."""
+
+print(texte)
+[/CODE]
+
+<h2>Les chaînes sont immuables</h2>
+<p>Une chaîne ne peut pas être modifiée : on ne peut que créer une nouvelle chaîne.</p>
+
+[CODE]
+nom = "Awa"
+# nom[0] = "K"    # ERREUR : TypeError
+
+# Solution : créer une nouvelle chaîne
+nom = "K" + nom[1:]
+print(nom)   # "Kwa"
+[/CODE]
+
+<h2>Accéder aux caractères (indices)</h2>
+<p>Chaque caractère a un indice, de <code>0</code> à <code>len(chaine) - 1</code>. On peut aussi utiliser des indices négatifs depuis la fin :</p>
+
+[CODE]
+mot = "Python"
+
+print(mot[0])     # P
+print(mot[1])     # y
+print(mot[-1])    # n    (dernier caractère)
+print(mot[-2])    # o
+print(mot[0:3])   # Pyt  (tranche de 0 à 2)
+print(mot[2:])    # thon
+print(mot[:4])    # Pyth
+print(mot[::2])   # Pto  (un caractère sur deux)
+print(mot[::-1])  # nohtyP (chaîne inversée)
+[/CODE]
+
+<div class="schema">
+  <div class="schema-head">Tranches (slicing) : mot[début:fin:pas]</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">début</span></td><td class="schema-label">Indice de départ (inclus) · défaut 0</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">fin</span></td><td class="schema-label">Indice de fin (exclu) · défaut = longueur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">pas</span></td><td class="schema-label">Saut entre caractères · défaut 1</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les méthodes de chaîne</h2>
+<p>Les chaînes ont de nombreuses méthodes utiles. Elles ne modifient pas la chaîne d'origine, mais renvoient une nouvelle chaîne :</p>
+
+<h3>Mettre en majuscules / minuscules</h3>
+
+[CODE]
+print("bonjour".upper())       # BONJOUR
+print("BONJOUR".lower())       # bonjour
+print("bonjour le monde".title())  # Bonjour Le Monde
+print("bonjour".capitalize())  # Bonjour
+[/CODE]
+
+<h3>Supprimer les espaces</h3>
+
+[CODE]
+print("  Awa  ".strip())    # "Awa"
+print("  Awa  ".lstrip())   # "Awa  "
+print("  Awa  ".rstrip())   # "  Awa"
+[/CODE]
+
+<h3>Rechercher / remplacer</h3>
+
+[CODE]
+print("Bonjour le monde".find("monde"))    # 11
+print("Bonjour le monde".count("o"))      # 2
+print("Bonjour".replace("Bon", "Beau"))   # Beaujour
+print("Bonjour".startswith("Bon"))        # True
+print("Bonjour".endswith("jour"))         # True
+print("jour" in "Bonjour")                # True
+[/CODE]
+
+<h3>Découper / joindre</h3>
+
+[CODE]
+phrase = "Bonjour le monde"
+mots = phrase.split()          # ["Bonjour", "le", "monde"]
+mots = phrase.split(" ")       # équivalent
+csv = "a,b,c"
+items = csv.split(",")         # ["a", "b", "c"]
+
+# Joindre
+resultat = ", ".join(["Awa", "Kofi", "Ama"])   # "Awa, Kofi, Ama"
+[/CODE]
+
+<h3>Vérifier le contenu</h3>
+
+[CODE]
+print("42".isdigit())          # True
+print("abc".isalpha())         # True
+print("abc123".isalnum())      # True
+print("   ".isspace())         # True
+print("AWA".isupper())         # True
+[/CODE]
+
+<h2>Les f-strings : formatage avancé</h2>
+<p>Les f-strings permettent de formater les valeurs avec précision :</p>
+
+[CODE]
+nom = "Awa"
+prix = 1500.5
+age = 22
+
+# Interpolation simple
+print(f"Nom : {nom}")
+
+# Formatage des nombres
+print(f"Prix : {prix:.2f} FCFA")       # 2 décimales → 1500.50 FCFA
+print(f"Prix arrondi : {prix:.0f}")     # 0 décimale → 1500
+print(f"Pourcentage : {0.75:.1%}")      # → 75.0%
+print(f"Hexadécimal : {255:x}")         # → ff
+print(f"Binaire : {255:b}")             # → 11111111
+
+# Alignement
+print(f"|{nom:>10}|")                  # "|       Awa|" (aligné à droite)
+print(f"|{nom:<10}|")                  # "|Awa       |" (aligné à gauche)
+print(f"|{nom:^10}|")                  # "|   Awa    |" (centré)
+
+# Expression dans une f-string
+print(f"L'an prochain, tu auras {age + 1} ans")
+print(f"Message : {nom.upper()}")
+[/CODE]
+
+<h2>Les caractères spéciaux</h2>
+
+[CODE]
+print("Ligne 1\nLigne 2")       # \n = saut de ligne
+print("Colonne 1\tColonne 2")   # \t = tabulation
+print("C:\\Users\\Awa")         # \\ = backslash
+print("Guillemet : \"")
+[/CODE]
+
+<p>Pour écrire une chaîne brute (sans interpréter les échappements) :</p>
+
+[CODE]
+chemin = r"C:\Users\Awa\Documents"
+print(chemin)   # C:\Users\Awa\Documents
+[/CODE]
+
+<h2>Parcourir une chaîne</h2>
+
+[CODE]
+mot = "Python"
+
+# Boucle for
+for lettre in mot:
+    print(lettre)
+
+# Avec index
+for i, lettre in enumerate(mot):
+    print(f"{i} : {lettre}")
+[/CODE]
+
+<h2>Longueur d'une chaîne</h2>
+
+[CODE]
+mot = "Python"
+print(len(mot))   # 6
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un mot et l'affiche :</p>
+  <ul>
+    <li>En majuscules</li>
+    <li>À l'envers</li>
+    <li>La longueur du mot</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+mot = input("Un mot ? ")
+print("Majuscules :", mot.upper())
+print("À l'envers :", mot[::-1])
+print("Longueur :", len(mot))
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande une phrase et compte le nombre de fois où la lettre « a » apparaît.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+phrase = input("Une phrase ? ")
+print(f"La lettre 'a' apparaît {phrase.count('a')} fois.")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Demande trois mots séparés par des espaces et affiche-les en colonne, chacun aligné à droite sur 15 caractères.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+mots = input("Trois mots séparés par des espaces : ").split()
+for mot in mots:
+    print(f"{mot:>15}")
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — LISTES ET TUPLES
+       ============================================================ */
+    {
+      title: "Listes et tuples",
+      content: `
+<h2>Qu'est-ce qu'une liste ?</h2>
+<p>Une <strong>liste</strong> est une collection <strong>ordonnée</strong> et <strong>modifiable</strong> de valeurs, de types éventuellement différents. On la note entre crochets <code>[...]</code>.</p>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+nombres = [1, 2, 3, 4, 5]
+mixte = ["Awa", 22, True, 3.14]
+vide = []
+[/CODE]
+
+<h2>Accéder aux éléments</h2>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+
+print(fruits[0])       # "mangue"
+print(fruits[1])       # "banane"
+print(fruits[-1])      # "ananas"
+print(fruits[0:2])     # ["mangue", "banane"]
+print(len(fruits))     # 3
+[/CODE]
+
+<h2>Modifier une liste</h2>
+<p>Contrairement aux chaînes, les listes sont <strong>mutables</strong> :</p>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+fruits[0] = "papaye"
+print(fruits)   # ["papaye", "banane", "ananas"]
+[/CODE]
+
+<h2>Ajouter des éléments</h2>
+
+[CODE]
+fruits = ["mangue", "banane"]
+
+fruits.append("ananas")       # ajoute à la fin
+fruits.insert(0, "citron")    # insère en position 0
+fruits.extend(["kiwi", "mûre"]) # ajoute plusieurs
+print(fruits)   # ["citron", "mangue", "banane", "ananas", "kiwi", "mûre"]
+[/CODE]
+
+<h2>Supprimer des éléments</h2>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas", "papaye"]
+
+fruits.remove("banane")     # retire la première occurrence
+fruits.pop()                # retire et renvoie le dernier
+fruits.pop(0)               # retire et renvoie l'élément 0
+del fruits[1]               # retire l'élément 1
+fruits.clear()              # vide la liste
+[/CODE]
+
+<h2>Rechercher dans une liste</h2>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+
+print("banane" in fruits)          # True
+print(fruits.index("banane"))      # 1
+print(fruits.count("banane"))      # 1
+[/CODE]
+
+<h2>Trier une liste</h2>
+
+[CODE]
+nombres = [3, 1, 4, 1, 5, 9, 2]
+
+# Tri en place (modifie la liste)
+nombres.sort()
+print(nombres)   # [1, 1, 2, 3, 4, 5, 9]
+
+nombres.sort(reverse=True)
+print(nombres)   # [9, 5, 4, 3, 2, 1, 1]
+
+# sorted() renvoie une nouvelle liste
+originaux = [3, 1, 4]
+tries = sorted(originaux)
+print(originaux)  # [3, 1, 4] (inchangée)
+print(tries)      # [1, 3, 4]
+
+# Inverser
+nombres.reverse()
+[/CODE]
+
+<h2>Parcourir une liste</h2>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+
+# Boucle simple
+for fruit in fruits:
+    print(fruit)
+
+# Avec index
+for i, fruit in enumerate(fruits):
+    print(f"{i}. {fruit}")
+
+# Avec range
+for i in range(len(fruits)):
+    print(fruits[i])
+[/CODE]
+
+<h2>Les listes en compréhension</h2>
+<p>C'est <strong>la signature de Python</strong> : une syntaxe élégante pour créer une liste à partir d'une autre.</p>
+
+[CODE]
+# Sans compréhension
+carres = []
+for n in range(1, 6):
+    carres.append(n ** 2)
+
+# Avec compréhension
+carres = [n ** 2 for n in range(1, 6)]
+print(carres)   # [1, 4, 9, 16, 25]
+
+# Avec condition
+pairs = [n for n in range(1, 11) if n % 2 == 0]
+print(pairs)    # [2, 4, 6, 8, 10]
+
+# Transformation
+majuscules = [nom.upper() for nom in ["awa", "kofi", "ama"]]
+print(majuscules)  # ["AWA", "KOFI", "AMA"]
+
+# Combinaison
+pairs_doubles = [n * 2 for n in range(1, 11) if n % 2 == 0]
+print(pairs_doubles)  # [4, 8, 12, 16, 20]
+[/CODE]
+
+<h2>Les tuples</h2>
+<p>Un <strong>tuple</strong> est comme une liste, mais <strong>immutable</strong> : on ne peut pas modifier ses éléments après création. On le note entre parenthèses <code>(...)</code>.</p>
+
+[CODE]
+point = (3, 5)
+personne = ("Awa", 22, "Abidjan")
+singleton = (42,)    # attention à la virgule !
+vide = ()
+[/CODE]
+
+<h3>Pourquoi utiliser un tuple ?</h3>
+<ul>
+  <li><strong>Immuabilité</strong> : utile pour les données qui ne doivent pas changer.</li>
+  <li><strong>Performance</strong> : légèrement plus rapide qu'une liste.</li>
+  <li><strong>Hashing</strong> : un tuple peut être une clé de dictionnaire, pas une liste.</li>
+  <li><strong>Retour de fonction</strong> : pour renvoyer plusieurs valeurs d'un coup.</li>
+</ul>
+
+[CODE]
+# Déballage (unpacking)
+point = (3, 5)
+x, y = point
+print(x, y)   # 3 5
+
+# Fonction qui renvoie un tuple
+def min_max(liste):
+    return min(liste), max(liste)
+
+mini, maxi = min_max([3, 1, 4, 1, 5])
+print(mini, maxi)   # 1 5
+[/CODE]
+
+<h2>Opérations communes</h2>
+
+[CODE]
+a = [1, 2, 3]
+b = [4, 5, 6]
+
+# Concaténation
+print(a + b)       # [1, 2, 3, 4, 5, 6]
+
+# Répétition
+print(a * 2)       # [1, 2, 3, 1, 2, 3]
+
+# Longueur
+print(len(a))      # 3
+
+# Somme, min, max
+print(sum(a))      # 6
+print(min(a))      # 1
+print(max(a))      # 3
+[/CODE]
+
+<h2>Copier une liste</h2>
+<p><strong>Attention au piège</strong> : <code>b = a</code> ne copie pas la liste, cela crée une nouvelle référence vers la même liste.</p>
+
+[CODE]
+a = [1, 2, 3]
+b = a              # b et a pointent vers la MÊME liste
+b.append(4)
+print(a)           # [1, 2, 3, 4] ← a a changé !
+
+# Vraie copie
+c = a.copy()       # ou a[:] ou list(a)
+c.append(5)
+print(a)           # [1, 2, 3, 4] ← inchangée
+[/CODE]
+
+<h2>Listes imbriquées (matrices)</h2>
+
+[CODE]
+matrice = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print(matrice[0][1])    # 2 (ligne 0, colonne 1)
+
+# Parcourir
+for ligne in matrice:
+    for valeur in ligne:
+        print(valeur, end=" ")
+    print()
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui crée une liste des 10 premiers carrés parfaits (1, 4, 9, 16, ..., 100) en utilisant une compréhension de liste, puis affiche-la.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+carres = [n ** 2 for n in range(1, 11)]
+print(carres)
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Demande une liste de nombres séparés par des espaces, puis affiche : la somme, la moyenne, le minimum et le maximum.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+saisie = input("Nombres séparés par des espaces : ")
+nombres = [float(n) for n in saisie.split()]
+
+print("Somme :", sum(nombres))
+print("Moyenne :", sum(nombres) / len(nombres))
+print("Minimum :", min(nombres))
+print("Maximum :", max(nombres))
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>sans_doublons(liste)</code> qui renvoie une nouvelle liste sans les doublons, en préservant l'ordre d'apparition.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+def sans_doublons(liste):
+    vus = set()
+    resultat = []
+    for x in liste:
+        if x not in vus:
+            vus.add(x)
+            resultat.append(x)
+    return resultat
+
+print(sans_doublons([1, 2, 2, 3, 1, 4, 3]))   # [1, 2, 3, 4]
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — DICTIONNAIRES ET ENSEMBLES
+       ============================================================ */
+    {
+      title: "Dictionnaires et ensembles",
+      content: `
+<h2>Qu'est-ce qu'un dictionnaire ?</h2>
+<p>Un <strong>dictionnaire</strong> (<code>dict</code>) est une collection de paires <strong>clé → valeur</strong>. On y accède par la clé, comme dans un vrai dictionnaire où on cherche un mot pour trouver sa définition.</p>
+
+[CODE]
+personne = {
+    "nom": "Awa",
+    "age": 22,
+    "ville": "Abidjan"
+}
+
+print(personne["nom"])      # "Awa"
+print(personne["age"])      # 22
+[/CODE]
+
+<h2>Propriétés d'un dictionnaire</h2>
+<ul>
+  <li><strong>Clés uniques</strong> : impossible d'avoir deux fois la même clé.</li>
+  <li><strong>Clés immuables</strong> : les clés doivent être de types immuables (<code>str</code>, <code>int</code>, <code>tuple</code>…).</li>
+  <li><strong>Valeurs quelconques</strong> : n'importe quel type.</li>
+  <li><strong>Ordonné</strong> depuis Python 3.7 (ordre d'insertion conservé).</li>
+</ul>
+
+<h2>Créer un dictionnaire</h2>
+
+[CODE]
+# Syntaxe avec accolades
+personne = {"nom": "Awa", "age": 22}
+
+# Avec dict()
+personne = dict(nom="Awa", age=22)
+
+# Vide
+vide = {}
+
+# À partir d'une liste de tuples
+paires = [("nom", "Awa"), ("age", 22)]
+personne = dict(paires)
+[/CODE]
+
+<h2>Accéder aux valeurs</h2>
+
+[CODE]
+personne = {"nom": "Awa", "age": 22}
+
+print(personne["nom"])            # "Awa"
+print(personne.get("nom"))        # "Awa"
+print(personne.get("email"))      # None (pas d'erreur)
+print(personne.get("email", "non renseigné"))  # "non renseigné"
+
+# Accès direct provoque une erreur si absent
+# print(personne["email"])        # KeyError
+[/CODE]
+
+<p><strong>Règle</strong> : utiliser <code>.get()</code> quand la clé peut être absente.</p>
+
+<h2>Modifier un dictionnaire</h2>
+
+[CODE]
+personne = {"nom": "Awa", "age": 22}
+
+# Ajouter
+personne["ville"] = "Abidjan"
+
+# Modifier
+personne["age"] = 23
+
+# Supprimer
+del personne["ville"]
+personne.pop("age")               # retire et renvoie la valeur
+personne.pop("absent", None)      # pas d'erreur si absent
+personne.clear()                  # vide
+[/CODE]
+
+<h2>Parcourir un dictionnaire</h2>
+
+[CODE]
+personne = {"nom": "Awa", "age": 22, "ville": "Abidjan"}
+
+# Par les clés (comportement par défaut)
+for cle in personne:
+    print(cle)
+
+# Par les clés explicitement
+for cle in personne.keys():
+    print(cle)
+
+# Par les valeurs
+for valeur in personne.values():
+    print(valeur)
+
+# Par les paires (clé, valeur)
+for cle, valeur in personne.items():
+    print(f"{cle} : {valeur}")
+[/CODE]
+
+<h2>Vérifier la présence d'une clé</h2>
+
+[CODE]
+personne = {"nom": "Awa", "age": 22}
+
+print("nom" in personne)      # True
+print("email" in personne)    # False
+print("email" not in personne) # True
+[/CODE]
+
+<h2>Les dictionnaires en compréhension</h2>
+
+[CODE]
+# Carrés des nombres de 1 à 5
+carres = {n: n ** 2 for n in range(1, 6)}
+print(carres)   # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+# Avec condition
+pairs = {n: n * 2 for n in range(1, 11) if n % 2 == 0}
+print(pairs)   # {2: 4, 4: 8, 6: 12, 8: 16, 10: 20}
+
+# Inverser clés et valeurs
+original = {"a": 1, "b": 2, "c": 3}
+inverse = {v: k for k, v in original.items()}
+print(inverse)   # {1: 'a', 2: 'b', 3: 'c'}
+[/CODE]
+
+<h2>Dictionnaire de dictionnaires</h2>
+<p>Un cas fréquent : stocker des données structurées.</p>
+
+[CODE]
+etudiants = {
+    "awa": {"age": 22, "filiere": "Info"},
+    "kofi": {"age": 24, "filiere": "Gestion"},
+    "ama": {"age": 21, "filiere": "Info"}
+}
+
+# Accéder à un étudiant
+print(etudiants["awa"]["age"])    # 22
+
+# Parcourir
+for nom, infos in etudiants.items():
+    print(f"{nom} : {infos['age']} ans, {infos['filiere']}")
+[/CODE]
+
+<h2>Les ensembles (set)</h2>
+<p>Un <strong>ensemble</strong> (<code>set</code>) est une collection <strong>non ordonnée</strong> d'éléments <strong>uniques</strong>. On le note entre accolades <code>{...}</code>.</p>
+
+[CODE]
+fruits = {"mangue", "banane", "ananas", "mangue"}   # le doublon est ignoré
+print(fruits)   # {"mangue", "banane", "ananas"} (ordre variable)
+[/CODE]
+
+<h3>Pourquoi utiliser un ensemble ?</h3>
+<ul>
+  <li><strong>Éliminer les doublons</strong> en une ligne.</li>
+  <li><strong>Tester la présence</strong> en O(1) (très rapide).</li>
+  <li><strong>Opérations ensemblistes</strong> : union, intersection, différence.</li>
+</ul>
+
+<h2>Opérations sur les ensembles</h2>
+
+[CODE]
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+# Union (éléments dans a OU dans b)
+print(a | b)      # {1, 2, 3, 4, 5, 6}
+print(a.union(b))
+
+# Intersection (éléments dans a ET dans b)
+print(a & b)      # {3, 4}
+print(a.intersection(b))
+
+# Différence (éléments dans a mais pas dans b)
+print(a - b)      # {1, 2}
+print(a.difference(b))
+
+# Différence symétrique (dans l'un ou l'autre mais pas les deux)
+print(a ^ b)      # {1, 2, 5, 6}
+print(a.symmetric_difference(b))
+[/CODE]
+
+<h2>Ensemble vs liste</h2>
+<div class="schema">
+  <div class="schema-head">Comparaison liste · ensemble</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Ordre</td><td class="schema-label">Liste ordonnée · ensemble non ordonné</td></tr>
+      <tr><td class="schema-code">Doublons</td><td class="schema-label">Autorisés en liste · interdits en ensemble</td></tr>
+      <tr><td class="schema-code">Indexation</td><td class="schema-label">liste[0] possible · ensemble non</td></tr>
+      <tr><td class="schema-code">Présence</td><td class="schema-label">O(n) sur liste · O(1) sur ensemble</td></tr>
+      <tr><td class="schema-code">Modifiable</td><td class="schema-label">Les deux (set et list)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Ensembles en compréhension</h2>
+
+[CODE]
+# Nombres pairs de 1 à 10
+pairs = {n for n in range(1, 11) if n % 2 == 0}
+print(pairs)   # {2, 4, 6, 8, 10}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui compte le nombre de mots distincts dans une phrase saisie par l'utilisateur.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+phrase = input("Une phrase ? ")
+mots = phrase.split()
+mots_uniques = set(mots)
+print(f"La phrase contient {len(mots_uniques)} mots distincts.")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée un dictionnaire qui compte combien de fois chaque lettre apparaît dans un mot.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+mot = input("Un mot ? ")
+compteur = {}
+for lettre in mot:
+    compteur[lettre] = compteur.get(lettre, 0) + 1
+print(compteur)
+  [/CODE]
+  <p>Ce pattern <code>d[cle] = d.get(cle, 0) + 1</code> est très courant.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Soit deux listes <code>a = [1, 2, 3, 4, 5]</code> et <code>b = [3, 4, 5, 6, 7]</code>. Affiche : les éléments communs, les éléments uniquement dans a, les éléments uniquement dans b.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+a = {1, 2, 3, 4, 5}
+b = {3, 4, 5, 6, 7}
+
+print("Communs :", a & b)
+print("Uniques à a :", a - b)
+print("Uniques à b :", b - a)
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — STRUCTURES DE CONTRÔLE
+       ============================================================ */
+    {
+      title: "Structures de contrôle",
+      content: `
+<h2>La condition if</h2>
+<p>En Python, <code>if</code> exécute un bloc si une condition est vraie :</p>
+
+[CODE]
+age = 22
+
+if age >= 18:
+    print("Majeur")
+else:
+    print("Mineur")
+[/CODE]
+
+<p><strong>Note</strong> : pas de parenthèses autour de la condition, et un <strong>deux-points</strong> obligatoire en fin de ligne.</p>
+
+<h2>if / elif / else</h2>
+
+[CODE]
+note = 14
+
+if note >= 16:
+    print("Excellent")
+elif note >= 12:
+    print("Bien")
+elif note >= 10:
+    print("Passable")
+else:
+    print("Insuffisant")
+[/CODE]
+
+<p><code>elif</code> (contracté de « else if ») teste une nouvelle condition si la précédente est fausse.</p>
+
+<h2>Opérateurs de comparaison</h2>
+
+[CODE]
+a = 10
+b = 5
+
+print(a == b)    # False (égal)
+print(a != b)    # True  (différent)
+print(a > b)     # True
+print(a >= b)    # True
+print(a < b)     # False
+print(a <= b)    # False
+[/CODE]
+
+<h2>Opérateurs logiques</h2>
+
+[CODE]
+age = 25
+permis = True
+
+if age >= 18 and permis:
+    print("Peut conduire")
+
+if age < 18 or not permis:
+    print("Ne peut pas conduire")
+[/CODE]
+
+<p>Python utilise <code>and</code>, <code>or</code>, <code>not</code> (et non <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>).</p>
+
+<h2>Valeurs truthy / falsy</h2>
+<p>Dans un contexte booléen, certaines valeurs sont considérées comme fausses :</p>
+
+<div class="schema">
+  <div class="schema-head">Valeurs falsy en Python</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">False</span></td><td class="schema-label">Le booléen faux</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">None</span></td><td class="schema-label">Absence de valeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">0</span>, <span class="tok-kw">0.0</span></td><td class="schema-label">Zéro numérique</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">""</span></td><td class="schema-label">Chaîne vide</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">[]</span>, <span class="tok-kw">()</span>, <span class="tok-kw">{}</span>, <span class="tok-kw">set()</span></td><td class="schema-label">Collections vides</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Tout le reste est <strong>truthy</strong>. Cela permet d'écrire du code concis :</p>
+
+[CODE]
+nom = input("Ton nom ? ")
+
+if nom:                    # équivaut à "si nom n'est pas vide"
+    print(f"Bonjour {nom}")
+else:
+    print("Tu n'as rien entré")
+[/CODE]
+
+<h2>La condition ternaire (expression)</h2>
+
+[CODE]
+age = 22
+statut = "Majeur" if age >= 18 else "Mineur"
+print(statut)   # "Majeur"
+[/CODE]
+
+<h2>La boucle for</h2>
+<p>En Python, <code>for</code> parcourt n'importe quel <strong>itérable</strong> (liste, chaîne, dictionnaire, range…) :</p>
+
+[CODE]
+# Parcourir une liste
+for fruit in ["mangue", "banane", "ananas"]:
+    print(fruit)
+
+# Parcourir une chaîne
+for lettre in "Python":
+    print(lettre)
+
+# Parcourir un dictionnaire
+for cle, valeur in {"nom": "Awa", "age": 22}.items():
+    print(f"{cle} = {valeur}")
+
+# Avec un compteur
+for i in range(5):
+    print(i)   # 0, 1, 2, 3, 4
+[/CODE]
+
+<h2>range() : générer des nombres</h2>
+
+[CODE]
+range(5)         # 0, 1, 2, 3, 4
+range(1, 6)      # 1, 2, 3, 4, 5
+range(0, 10, 2)  # 0, 2, 4, 6, 8 (pas de 2)
+range(10, 0, -1) # 10, 9, 8, ..., 1 (décroissant)
+[/CODE]
+
+<h2>enumerate() : index + valeur</h2>
+
+[CODE]
+fruits = ["mangue", "banane", "ananas"]
+
+for i, fruit in enumerate(fruits):
+    print(f"{i}. {fruit}")
+# → 0. mangue
+# → 1. banane
+# → 2. ananas
+
+# Avec un index de départ
+for i, fruit in enumerate(fruits, start=1):
+    print(f"{i}. {fruit}")
+[/CODE]
+
+<h2>zip() : parcourir deux listes</h2>
+
+[CODE]
+noms = ["Awa", "Kofi", "Ama"]
+ages = [22, 24, 21]
+
+for nom, age in zip(noms, ages):
+    print(f"{nom} a {age} ans")
+[/CODE]
+
+<h2>La boucle while</h2>
+<p><code>while</code> répète tant qu'une condition est vraie :</p>
+
+[CODE]
+i = 0
+while i < 5:
+    print(i)
+    i += 1
+[/CODE]
+
+<p><strong>Attention aux boucles infinies</strong> : si la condition ne devient jamais fausse, le programme tourne indéfiniment.</p>
+
+<h2>break et continue</h2>
+
+[CODE]
+# break : sortir de la boucle
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+# → 0, 1, 2, 3, 4
+
+# continue : passer au tour suivant
+for i in range(10):
+    if i % 2 == 0:
+        continue
+    print(i)
+# → 1, 3, 5, 7, 9
+[/CODE]
+
+<h2>Le mot-clé else dans les boucles</h2>
+<p>Python propose une particularité : un <code>else</code> après une boucle s'exécute si la boucle s'est terminée <strong>sans break</strong>.</p>
+
+[CODE]
+for i in range(5):
+    if i == 10:
+        print("Trouvé")
+        break
+else:
+    print("Non trouvé")   # ← s'exécute
+[/CODE]
+
+<h2>match/case (Python 3.10+)</h2>
+<p>Équivalent du <code>switch</code> dans d'autres langages :</p>
+
+[CODE]
+jour = "lundi"
+
+match jour:
+    case "lundi" | "mardi" | "mercredi" | "jeudi" | "vendredi":
+        print("Jour de semaine")
+    case "samedi" | "dimanche":
+        print("Week-end")
+    case _:
+        print("Jour inconnu")
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un nombre et affiche s'il est positif, négatif ou nul.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+n = float(input("Un nombre ? "))
+
+if n > 0:
+    print("Positif")
+elif n < 0:
+    print("Négatif")
+else:
+    print("Nul")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui affiche la table de multiplication de 7, de 1 à 10.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+for i in range(1, 11):
+    print(f"7 x {i} = {7 * i}")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un mot de passe jusqu'à ce que l'utilisateur saisisse « python123 ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+mot_de_passe = ""
+while mot_de_passe != "python123":
+    mot_de_passe = input("Mot de passe ? ")
+
+print("Mot de passe correct !")
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — FONCTIONS
+       ============================================================ */
+    {
+      title: "Fonctions",
+      content: `
+<h2>Qu'est-ce qu'une fonction ?</h2>
+<p>Une <strong>fonction</strong> regroupe un bloc de code sous un nom, réutilisable à volonté. Elle peut recevoir des <strong>paramètres</strong> et renvoyer un <strong>résultat</strong>.</p>
+
+[CODE]
+def saluer(nom):
+    return f"Bonjour {nom}"
+
+message = saluer("Awa")
+print(message)   # "Bonjour Awa"
+[/CODE]
+
+<h2>Anatomie d'une fonction</h2>
+<div class="schema">
+  <div class="schema-head">Structure d'une fonction Python</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">def</span> nom(params):</td><td class="schema-label">Signature de la fonction</td></tr>
+      <tr><td class="schema-code indent-1">"""Documentation"""</td><td class="schema-label">Docstring (optionnelle)</td></tr>
+      <tr><td class="schema-code indent-1">instructions</td><td class="schema-label">Corps de la fonction</td></tr>
+      <tr><td class="schema-code indent-1"><span class="tok-kw">return</span> valeur</td><td class="schema-label">Renvoyer un résultat</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Une fonction simple</h2>
+
+[CODE]
+def additionner(a, b):
+    """Renvoie la somme de deux nombres."""
+    return a + b
+
+print(additionner(3, 5))    # 8
+[/CODE]
+
+<p>La <strong>docstring</strong> (chaîne de documentation) est optionnelle mais vivement recommandée.</p>
+
+<h2>Paramètres par défaut</h2>
+
+[CODE]
+def saluer(nom="inconnu", langue="français"):
+    if langue == "français":
+        return f"Bonjour {nom}"
+    return f"Hello {nom}"
+
+print(saluer())                  # "Bonjour inconnu"
+print(saluer("Awa"))             # "Bonjour Awa"
+print(saluer("Kofi", "anglais")) # "Hello Kofi"
+[/CODE]
+
+<h2>Arguments nommés</h2>
+<p>On peut passer les arguments dans n'importe quel ordre en les nommant :</p>
+
+[CODE]
+def rectangle(largeur, hauteur):
+    return largeur * hauteur
+
+print(rectangle(3, 5))            # 15
+print(rectangle(hauteur=5, largeur=3))  # 15
+[/CODE]
+
+<h2>*args : nombre variable d'arguments positionnels</h2>
+
+[CODE]
+def somme(*nombres):
+    total = 0
+    for n in nombres:
+        total += n
+    return total
+
+print(somme(1, 2))              # 3
+print(somme(1, 2, 3, 4, 5))     # 15
+print(somme())                  # 0
+[/CODE]
+
+<p><code>*nombres</code> reçoit un tuple contenant tous les arguments passés.</p>
+
+<h2>**kwargs : nombre variable d'arguments nommés</h2>
+
+[CODE]
+def presenter(**infos):
+    for cle, valeur in infos.items():
+        print(f"{cle} : {valeur}")
+
+presenter(nom="Awa", age=22, ville="Abidjan")
+# → nom : Awa
+# → age : 22
+# → ville : Abidjan
+[/CODE]
+
+<p><code>**infos</code> reçoit un dictionnaire.</p>
+
+<h2>Combiner *args et **kwargs</h2>
+
+[CODE]
+def afficher(*args, **kwargs):
+    print("Positionnels :", args)
+    print("Nommés :", kwargs)
+
+afficher(1, 2, 3, nom="Awa", age=22)
+# → Positionnels : (1, 2, 3)
+# → Nommés : {'nom': 'Awa', 'age': 22}
+[/CODE]
+
+<h2>Les fonctions lambda</h2>
+<p>Une <strong>lambda</strong> est une fonction anonyme, sur une seule expression :</p>
+
+[CODE]
+# Fonction classique
+def carre(x):
+    return x * x
+
+# Équivalent en lambda
+carre = lambda x: x * x
+
+print(carre(5))   # 25
+[/CODE]
+
+<p>Usage typique : passer une fonction en argument.</p>
+
+[CODE]
+# Trier une liste de tuples par le deuxième élément
+etudiants = [("Awa", 15), ("Kofi", 12), ("Ama", 18)]
+
+tries = sorted(etudiants, key=lambda e: e[1])
+print(tries)   # [('Kofi', 12), ('Awa', 15), ('Ama', 18)]
+
+# Filtrer avec filter
+pairs = list(filter(lambda n: n % 2 == 0, [1, 2, 3, 4, 5, 6]))
+print(pairs)   # [2, 4, 6]
+
+# Transformer avec map
+doubles = list(map(lambda n: n * 2, [1, 2, 3]))
+print(doubles)   # [2, 4, 6]
+[/CODE]
+
+<h2>Les fonctions sont des objets</h2>
+<p>En Python, une fonction est une valeur comme une autre. On peut la stocker, la passer, la renvoyer :</p>
+
+[CODE]
+def appliquer(fonction, valeur):
+    return fonction(valeur)
+
+print(appliquer(carre, 5))              # 25
+print(appliquer(lambda x: x + 1, 5))    # 6
+[/CODE]
+
+<h2>Portée des variables</h2>
+<p>Une variable définie dans une fonction n'existe que dans cette fonction (portée <strong>locale</strong>). Une variable définie en dehors est <strong>globale</strong>.</p>
+
+[CODE]
+compteur = 0  # variable globale
+
+def incrementer():
+    global compteur
+    compteur += 1
+
+incrementer()
+incrementer()
+print(compteur)   # 2
+[/CODE]
+
+<p><strong>Bonne pratique</strong> : éviter les variables globales modifiées. Préférer passer en paramètre et renvoyer un résultat.</p>
+
+[CODE]
+# Mieux : passer en paramètre
+def incrementer(compteur):
+    return compteur + 1
+
+compteur = 0
+compteur = incrementer(compteur)
+compteur = incrementer(compteur)
+print(compteur)   # 2
+[/CODE]
+
+<h2>Les fonctions récursives</h2>
+<p>Une fonction peut s'appeler elle-même. C'est la <strong>récursivité</strong>.</p>
+
+[CODE]
+def factorielle(n):
+    if n <= 1:
+        return 1
+    return n * factorielle(n - 1)
+
+print(factorielle(5))   # 120
+[/CODE]
+
+<p>Toujours définir une <strong>condition de base</strong> (ici <code>n &lt;= 1</code>) pour éviter une boucle infinie.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>est_pair(n)</code> qui renvoie <code>True</code> si n est pair, <code>False</code> sinon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+def est_pair(n):
+    return n % 2 == 0
+
+print(est_pair(4))   # True
+print(est_pair(7))   # False
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>moyenne(notes)</code> qui prend une liste de nombres et renvoie leur moyenne. Si la liste est vide, renvoie 0.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+def moyenne(notes):
+    if not notes:
+        return 0
+    return sum(notes) / len(notes)
+
+print(moyenne([12, 15, 18]))   # 15.0
+print(moyenne([]))              # 0
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>compter_mots(phrase)</code> qui renvoie un dictionnaire indiquant combien de fois chaque mot apparaît dans une phrase.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+def compter_mots(phrase):
+    compteur = {}
+    for mot in phrase.split():
+        mot = mot.lower()
+        compteur[mot] = compteur.get(mot, 0) + 1
+    return compteur
+
+print(compter_mots("Bonjour le monde bonjour"))
+# → {'bonjour': 2, 'le': 1, 'monde': 1}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — MODULES ET BIBLIOTHÈQUES
+       ============================================================ */
+    {
+      title: "Modules et bibliothèques",
+      content: `
+<h2>Qu'est-ce qu'un module ?</h2>
+<p>Un <strong>module</strong> est un fichier Python (.py) qui contient du code réutilisable : fonctions, classes, constantes. On l'importe pour l'utiliser.</p>
+
+<h2>Importer un module</h2>
+
+[CODE]
+import math
+
+print(math.pi)             # 3.141592653589793
+print(math.sqrt(16))       # 4.0
+print(math.floor(3.7))     # 3
+print(math.ceil(3.2))      # 4
+[/CODE]
+
+<h2>Importer avec un alias</h2>
+
+[CODE]
+import math as m
+
+print(m.pi)
+[/CODE]
+
+<h2>Importer des éléments précis</h2>
+
+[CODE]
+from math import pi, sqrt
+
+print(pi)         # 3.141592653589793
+print(sqrt(16))   # 4.0
+[/CODE]
+
+<p><strong>Bonne pratique</strong> : importer seulement ce dont on a besoin évite la pollution de l'espace de noms.</p>
+
+<h2>Les modules standards utiles</h2>
+
+<h3>math : fonctions mathématiques</h3>
+
+[CODE]
+import math
+
+math.pi                  # 3.14159...
+math.e                   # 2.71828...
+math.sqrt(16)            # 4.0 (racine carrée)
+math.floor(3.7)          # 3
+math.ceil(3.2)           # 4
+math.pow(2, 10)          # 1024.0
+math.log(100, 10)        # 2.0
+math.sin(math.pi / 2)    # 1.0
+[/CODE]
+
+<h3>random : nombres aléatoires</h3>
+
+[CODE]
+import random
+
+random.randint(1, 6)         # entier entre 1 et 6
+random.random()              # float entre 0.0 et 1.0
+random.choice(["a", "b", "c"])  # élément aléatoire
+random.shuffle(liste)        # mélange une liste
+random.sample(liste, 3)      # 3 éléments distincts
+[/CODE]
+
+<h3>datetime : dates et heures</h3>
+
+[CODE]
+from datetime import datetime, date, timedelta
+
+maintenant = datetime.now()
+print(maintenant)   # 2024-05-12 14:30:00.123456
+
+aujourd_hui = date.today()
+print(aujourd_hui)  # 2024-05-12
+
+# Formater
+print(maintenant.strftime("%d/%m/%Y"))   # 12/05/2024
+
+# Parser
+date_naissance = datetime.strptime("2000-05-12", "%Y-%m-%d")
+
+# Calcul de dates
+demain = aujourd_hui + timedelta(days=1)
+[/CODE]
+
+<h3>os : interaction avec le système</h3>
+
+[CODE]
+import os
+
+os.getcwd()                        # dossier courant
+os.listdir(".")                    # fichiers du dossier courant
+os.path.exists("fichier.txt")      # le fichier existe ?
+os.mkdir("nouveau_dossier")        # créer un dossier
+os.environ.get("PATH")             # variable d'environnement
+[/CODE]
+
+<h3>pathlib : chemins modernes</h3>
+
+[CODE]
+from pathlib import Path
+
+chemin = Path("dossier") / "fichier.txt"
+print(chemin)                      # dossier/fichier.txt
+
+chemin.exists()                    # le fichier existe ?
+chemin.parent                      # dossier parent
+chemin.suffix                      # ".txt"
+chemin.stem                        # "fichier"
+[/CODE]
+
+<h3>json : lire et écrire du JSON</h3>
+
+[CODE]
+import json
+
+# Écrire
+donnees = {"nom": "Awa", "age": 22}
+with open("personne.json", "w") as f:
+    json.dump(donnees, f, indent=2)
+
+# Lire
+with open("personne.json") as f:
+    donnees = json.load(f)
+print(donnees["nom"])   # "Awa"
+[/CODE]
+
+<h3>re : expressions régulières</h3>
+
+[CODE]
+import re
+
+texte = "Mon email : awa@example.com"
+
+# Trouver un email
+match = re.search(r"[\\w.-]+@[\\w.-]+", texte)
+if match:
+    print(match.group())   # awa@example.com
+
+# Trouver tous les nombres
+nombres = re.findall(r"\\d+", "J'ai 3 chats et 2 chiens")
+print(nombres)   # ["3", "2"]
+[/CODE]
+
+<h2>pip : installer des bibliothèques</h2>
+<p><strong>pip</strong> est le gestionnaire de paquets de Python. Il permet d'installer des bibliothèques externes depuis le <strong>PyPI</strong> (Python Package Index).</p>
+
+[CODE]
+# Installer une bibliothèque
+pip install requests
+
+# Installer une version précise
+pip install requests==2.31.0
+
+# Lister les bibliothèques installées
+pip list
+
+# Mettre à jour
+pip install --upgrade requests
+
+# Désinstaller
+pip uninstall requests
+[/CODE]
+
+<h2>Un exemple avec requests</h2>
+
+[CODE]
+import requests
+
+# Requête GET
+response = requests.get("https://api.github.com/users/torvalds")
+data = response.json()
+
+print(data["name"])       # "Linus Torvalds"
+print(data["public_repos"])  # nombre de dépôts publics
+[/CODE]
+
+<h2>Créer son propre module</h2>
+<p>Crée un fichier <code>mes_outils.py</code> :</p>
+
+[CODE]
+# mes_outils.py
+def doubler(x):
+    return x * 2
+
+def saluer(nom):
+    return f"Bonjour {nom}"
+[/CODE]
+
+<p>Puis dans un autre fichier :</p>
+
+[CODE]
+# main.py
+import mes_outils
+
+print(mes_outils.doubler(5))     # 10
+print(mes_outils.saluer("Awa"))  # Bonjour Awa
+
+# Ou
+from mes_outils import doubler
+
+print(doubler(5))                # 10
+[/CODE]
+
+<h2>Le bloc if __name__ == "__main__"</h2>
+<p>Ce bloc spécial indique ce qui s'exécute seulement quand le fichier est <strong>lancé directement</strong>, pas quand il est importé.</p>
+
+[CODE]
+# mes_outils.py
+def doubler(x):
+    return x * 2
+
+def main():
+    print("Test :", doubler(5))
+
+if __name__ == "__main__":
+    main()
+[/CODE]
+
+<ul>
+  <li>Si tu lances <code>python mes_outils.py</code> → <code>main()</code> s'exécute.</li>
+  <li>Si tu fais <code>import mes_outils</code> depuis un autre fichier → <code>main()</code> ne s'exécute pas.</li>
+</ul>
+
+<h2>Les environnements virtuels</h2>
+<p>Un <strong>environnement virtuel</strong> isole les bibliothèques d'un projet des autres projets. C'est indispensable pour éviter les conflits de versions.</p>
+
+[CODE]
+# Créer un environnement virtuel
+python -m venv venv
+
+# Activer
+# Sur macOS/Linux :
+source venv/bin/activate
+# Sur Windows :
+venv\\Scripts\\activate
+
+# Installer des paquets dans cet environnement
+pip install requests
+
+# Désactiver
+deactivate
+[/CODE]
+
+<p>Chaque projet a son propre <code>venv/</code> avec ses propres paquets.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui simule un dé à 6 faces et affiche un nombre aléatoire entre 1 et 6.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+import random
+
+de = random.randint(1, 6)
+print(f"Tu as obtenu : {de}")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui calcule la racine carrée d'un nombre saisi par l'utilisateur, en utilisant le module <code>math</code>. Gère le cas des nombres négatifs.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+import math
+
+n = float(input("Un nombre ? "))
+
+if n < 0:
+    print("Impossible : nombre négatif")
+else:
+    print(f"√{n} = {math.sqrt(n):.4f}")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui affiche la date et l'heure actuelles au format « Nous sommes le jj/mm/aaaa et il est hh:mm ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+from datetime import datetime
+
+maintenant = datetime.now()
+print(maintenant.strftime("Nous sommes le %d/%m/%Y et il est %H:%M"))
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — FICHIERS ET EXCEPTIONS
+       ============================================================ */
+    {
+      title: "Fichiers et exceptions",
+      content: `
+<h2>Lire et écrire des fichiers</h2>
+<p>Python permet de manipuler facilement des fichiers texte. La méthode recommandée utilise le mot-clé <code>with</code>.</p>
+
+<h2>Écrire dans un fichier</h2>
+
+[CODE]
+# "w" = write (écrase le fichier s'il existe)
+with open("notes.txt", "w") as f:
+    f.write("Bonjour\\n")
+    f.write("Awa\\n")
+
+# "a" = append (ajoute à la fin)
+with open("notes.txt", "a") as f:
+    f.write("Nouvelle ligne\\n")
+[/CODE]
+
+<h2>Lire un fichier</h2>
+
+[CODE]
+# Lire tout le contenu
+with open("notes.txt", "r") as f:
+    contenu = f.read()
+print(contenu)
+
+# Lire ligne par ligne
+with open("notes.txt") as f:
+    for ligne in f:
+        print(ligne.rstrip())   # rstrip() enlève le \\n
+[/CODE]
+
+<h2>Les modes d'ouverture</h2>
+
+<div class="schema">
+  <div class="schema-head">Modes d'ouverture d'un fichier</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">"r"</span></td><td class="schema-label">Lecture seule (défaut)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">"w"</span></td><td class="schema-label">Écriture (écrase le fichier)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">"a"</span></td><td class="schema-label">Ajout (append)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">"x"</span></td><td class="schema-label">Création exclusive (erreur si existe)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">"rb"</span></td><td class="schema-label">Lecture binaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">"wb"</span></td><td class="schema-label">Écriture binaire</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le mot-clé with</h2>
+<p><code>with</code> garantit que le fichier est <strong>fermé automatiquement</strong>, même si une erreur survient. C'est la bonne pratique.</p>
+
+[CODE]
+# Mauvais : oublie de fermer si erreur
+f = open("fichier.txt", "r")
+contenu = f.read()
+f.close()
+
+# Bon : ferme toujours
+with open("fichier.txt", "r") as f:
+    contenu = f.read()
+[/CODE]
+
+<h2>Lire un CSV</h2>
+
+[CODE]
+import csv
+
+# Lecture
+with open("donnees.csv") as f:
+    lecteur = csv.reader(f)
+    for ligne in lecteur:
+        print(ligne)
+
+# Lecture avec en-tête
+with open("donnees.csv") as f:
+    lecteur = csv.DictReader(f)
+    for ligne in lecteur:
+        print(ligne["nom"])
+[/CODE]
+
+<h2>Écrire un CSV</h2>
+
+[CODE]
+import csv
+
+with open("donnees.csv", "w", newline="") as f:
+    ecrivain = csv.writer(f)
+    ecrivain.writerow(["nom", "age"])
+    ecrivain.writerow(["Awa", 22])
+    ecrivain.writerow(["Kofi", 24])
+[/CODE]
+
+<h2>Les exceptions</h2>
+<p>Une <strong>exception</strong> est une erreur qui interrompt l'exécution normale du programme. Python permet de les <strong>attraper</strong> pour éviter le crash.</p>
+
+<h2>try / except</h2>
+
+[CODE]
+try:
+    n = int(input("Un nombre ? "))
+    print(f"Tu as entré {n}")
+except ValueError:
+    print("Ce n'est pas un nombre valide")
+[/CODE]
+
+<h2>Les exceptions courantes</h2>
+
+<div class="schema">
+  <div class="schema-head">Exceptions Python fréquentes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">ValueError</span></td><td class="schema-label">Valeur invalide pour le type</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TypeError</span></td><td class="schema-label">Type incompatible</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">NameError</span></td><td class="schema-label">Variable non définie</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">IndexError</span></td><td class="schema-label">Indice hors limites</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">KeyError</span></td><td class="schema-label">Clé absente d'un dictionnaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">ZeroDivisionError</span></td><td class="schema-label">Division par zéro</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">FileNotFoundError</span></td><td class="schema-label">Fichier inexistant</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Attraper plusieurs exceptions</h2>
+
+[CODE]
+try:
+    with open("fichier.txt") as f:
+        contenu = f.read()
+    n = int(contenu)
+    print(100 / n)
+except FileNotFoundError:
+    print("Le fichier n'existe pas")
+except ValueError:
+    print("Le contenu n'est pas un nombre")
+except ZeroDivisionError:
+    print("Division par zéro impossible")
+except Exception as e:
+    print(f"Erreur inattendue : {e}")
+[/CODE]
+
+<p><code>Exception</code> attrape tout. À utiliser en dernier recours pour ne pas masquer les vrais bugs.</p>
+
+<h2>finally</h2>
+<p>Le bloc <code>finally</code> s'exécute <strong>toujours</strong>, qu'il y ait erreur ou non.</p>
+
+[CODE]
+try:
+    f = open("fichier.txt")
+    contenu = f.read()
+except FileNotFoundError:
+    print("Fichier absent")
+finally:
+    print("Fin de la tentative")
+    # f.close() si f a été ouvert
+[/CODE]
+
+<h2>else (dans try/except)</h2>
+<p>Le bloc <code>else</code> s'exécute si <strong>aucune</strong> exception n'a été levée.</p>
+
+[CODE]
+try:
+    n = int(input("Un nombre ? "))
+except ValueError:
+    print("Pas un nombre")
+else:
+    print(f"Parfait : {n}")
+[/CODE]
+
+<h2>Lever ses propres exceptions</h2>
+
+[CODE]
+def diviser(a, b):
+    if b == 0:
+        raise ValueError("Division par zéro impossible")
+    return a / b
+
+try:
+    print(diviser(10, 0))
+except ValueError as e:
+    print(f"Erreur : {e}")
+[/CODE]
+
+<h2>Les exceptions personnalisées</h2>
+
+[CODE]
+class MonErreur(Exception):
+    pass
+
+def verifier_age(age):
+    if age < 0:
+        raise MonErreur("Âge négatif impossible")
+    return age
+
+try:
+    verifier_age(-5)
+except MonErreur as e:
+    print(f"Erreur métier : {e}")
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un nombre à l'utilisateur et gère le cas où il n'entre pas un nombre valide (utilise <code>try/except</code>).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+try:
+    n = float(input("Un nombre ? "))
+    print(f"Tu as entré : {n}")
+except ValueError:
+    print("Ce n'est pas un nombre valide")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui lit un fichier <code>notes.txt</code> et affiche son contenu. Si le fichier n'existe pas, affiche « Fichier introuvable ».</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+try:
+    with open("notes.txt") as f:
+        contenu = f.read()
+    print(contenu)
+except FileNotFoundError:
+    print("Fichier introuvable")
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui écrit les nombres de 1 à 100 dans un fichier <code>nombres.txt</code>, un par ligne.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+with open("nombres.txt", "w") as f:
+    for i in range(1, 101):
+        f.write(f"{i}\\n")
+
+print("Fichier écrit avec succès.")
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — PROGRAMMATION ORIENTÉE OBJET
+       ============================================================ */
+    {
+      title: "Programmation orientée objet",
+      content: `
+<h2>Qu'est-ce que la POO ?</h2>
+<p>La <strong>programmation orientée objet</strong> (POO) organise le code autour d'<strong>objets</strong> qui regroupent <strong>données</strong> (attributs) et <strong>comportements</strong> (méthodes). C'est le paradigme dominant en Python pour les applications structurées.</p>
+
+<h2>Classe et objet</h2>
+<ul>
+  <li>Une <strong>classe</strong> est un <strong>modèle</strong> (un plan, un moule).</li>
+  <li>Un <strong>objet</strong> est une <strong>instance</strong> de cette classe (un exemplaire concret).</li>
+</ul>
+
+[CODE]
+class Chien:
+    pass
+
+rex = Chien()        # crée un objet de la classe Chien
+print(rex)            # <__main__.Chien object at 0x...>
+[/CODE]
+
+<h2>Les attributs</h2>
+<p>Les attributs sont les données d'un objet.</p>
+
+[CODE]
+class Chien:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+
+rex = Chien("Rex", 3)
+print(rex.nom)   # "Rex"
+print(rex.age)   # 3
+[/CODE]
+
+<p><code>__init__</code> est le <strong>constructeur</strong> : il est appelé automatiquement quand on crée un objet. <code>self</code> désigne l'objet lui-même.</p>
+
+<h2>Les méthodes</h2>
+<p>Les méthodes sont des fonctions attachées à une classe. Elles prennent toujours <code>self</code> comme premier paramètre.</p>
+
+[CODE]
+class Chien:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+
+    def aboyer(self):
+        return f"{self.nom} dit Waf !"
+
+    def vieillir(self):
+        self.age += 1
+
+rex = Chien("Rex", 3)
+print(rex.aboyer())   # "Rex dit Waf !"
+rex.vieillir()
+print(rex.age)        # 4
+[/CODE]
+
+<h2>Exemple complet</h2>
+
+[CODE]
+class CompteBancaire:
+    def __init__(self, titulaire, solde=0):
+        self.titulaire = titulaire
+        self.solde = solde
+
+    def deposer(self, montant):
+        if montant <= 0:
+            raise ValueError("Montant invalide")
+        self.solde += montant
+
+    def retirer(self, montant):
+        if montant > self.solde:
+            raise ValueError("Solde insuffisant")
+        self.solde -= montant
+
+    def afficher(self):
+        return f"{self.titulaire} : {self.solde} FCFA"
+
+compte = CompteBancaire("Awa", 10000)
+compte.deposer(5000)
+compte.retirer(3000)
+print(compte.afficher())   # "Awa : 12000 FCFA"
+[/CODE]
+
+<h2>Attributs de classe vs attributs d'instance</h2>
+
+[CODE]
+class Compteur:
+    total = 0   # attribut de classe (partagé)
+
+    def __init__(self):
+        Compteur.total += 1   # incrémente le compteur partagé
+        self.id = Compteur.total  # attribut d'instance (unique)
+
+c1 = Compteur()
+c2 = Compteur()
+print(c1.id, c2.id)         # 1 2
+print(Compteur.total)        # 2
+[/CODE]
+
+<h2>L'héritage</h2>
+<p>Une classe peut <strong>hériter</strong> d'une autre : elle reprend ses attributs et méthodes, et peut les redéfinir.</p>
+
+[CODE]
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+class Chien(Animal):
+    def parler(self):
+        return f"{self.nom} dit Waf"
+
+class Chat(Animal):
+    def parler(self):
+        return f"{self.nom} dit Miaou"
+
+rex = Chien("Rex")
+felix = Chat("Félix")
+
+print(rex.parler())    # "Rex dit Waf"
+print(felix.parler())  # "Félix dit Miaou"
+[/CODE]
+
+<h2>super() : appeler la méthode du parent</h2>
+
+[CODE]
+class Etudiant:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+
+class EtudiantInfo(Etudiant):
+    def __init__(self, nom, age, filiere):
+        super().__init__(nom, age)   # appelle __init__ de Etudiant
+        self.filiere = filiere
+
+e = EtudiantInfo("Awa", 22, "Informatique")
+print(e.nom, e.filiere)   # "Awa Informatique"
+[/CODE]
+
+<h2>Les méthodes spéciales (dunder)</h2>
+<p>Les méthodes entourées de doubles underscores (<code>__nom__</code>) ont un rôle spécial. On peut les définir pour personnaliser le comportement d'un objet.</p>
+
+[CODE]
+class Livre:
+    def __init__(self, titre, auteur, pages):
+        self.titre = titre
+        self.auteur = auteur
+        self.pages = pages
+
+    def __str__(self):
+        return f"{self.titre} par {self.auteur}"
+
+    def __repr__(self):
+        return f"Livre({self.titre!r}, {self.auteur!r})"
+
+    def __len__(self):
+        return self.pages
+
+    def __eq__(self, autre):
+        return self.titre == autre.titre
+
+livre = Livre("L'Enfant noir", "Camara Laye", 200)
+print(str(livre))       # "L'Enfant noir par Camara Laye"
+print(repr(livre))      # "Livre('L'Enfant noir', 'Camara Laye')"
+print(len(livre))       # 200
+[/CODE]
+
+<div class="schema">
+  <div class="schema-head">Méthodes spéciales courantes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">__init__</span></td><td class="schema-label">Constructeur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__str__</span></td><td class="schema-label">Représentation lisible (print)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__repr__</span></td><td class="schema-label">Représentation technique (debug)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__len__</span></td><td class="schema-label">Longueur (len(obj))</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__eq__</span></td><td class="schema-label">Égalité (==)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__lt__</span></td><td class="schema-label">Inférieur (&lt;)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__add__</span></td><td class="schema-label">Addition (+)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">__getitem__</span></td><td class="schema-label">Accès par crochets (obj[i])</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les propriétés (getters / setters)</h2>
+<p>Pour contrôler l'accès aux attributs, on utilise <code>@property</code> :</p>
+
+[CODE]
+class Personne:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self._age = age
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, valeur):
+        if valeur < 0:
+            raise ValueError("Âge négatif impossible")
+        self._age = valeur
+
+p = Personne("Awa", 22)
+print(p.age)       # 22 (appelle le getter)
+p.age = 23         # appelle le setter
+print(p.age)       # 23
+# p.age = -5       # ValueError
+[/CODE]
+
+<h2>Les dataclasses (Python 3.7+)</h2>
+<p>Pour les classes qui ne font que contenir des données, les <strong>dataclasses</strong> évitent le code répétitif :</p>
+
+[CODE]
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+p = Point(3.0, 5.0)
+print(p.x, p.y)     # 3.0 5.0
+print(p)            # Point(x=3.0, y=5.0)
+
+p2 = Point(3.0, 5.0)
+print(p == p2)      # True (comparaison automatique)
+[/CODE]
+
+<p>Une dataclass génère automatiquement <code>__init__</code>, <code>__repr__</code> et <code>__eq__</code>.</p>
+
+<h2>Exemple complet : gestion d'étudiants</h2>
+
+[CODE]
+class Etudiant:
+    def __init__(self, nom, notes=None):
+        self.nom = nom
+        self.notes = notes or []
+
+    def ajouter_note(self, note):
+        if not (0 <= note <= 20):
+            raise ValueError("Note entre 0 et 20")
+        self.notes.append(note)
+
+    @property
+    def moyenne(self):
+        if not self.notes:
+            return 0
+        return sum(self.notes) / len(self.notes)
+
+    def __str__(self):
+        return f"{self.nom} : {self.moyenne:.2f}/20"
+
+# Utilisation
+awa = Etudiant("Awa")
+awa.ajouter_note(15)
+awa.ajouter_note(18)
+awa.ajouter_note(12)
+
+print(awa)   # "Awa : 15.00/20"
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une classe <code>Rectangle</code> avec les attributs <code>largeur</code> et <code>hauteur</code>, une méthode <code>aire()</code> et une méthode <code>perimetre()</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+class Rectangle:
+    def __init__(self, largeur, hauteur):
+        self.largeur = largeur
+        self.hauteur = hauteur
+
+    def aire(self):
+        return self.largeur * self.hauteur
+
+    def perimetre(self):
+        return 2 * (self.largeur + self.hauteur)
+
+r = Rectangle(4, 6)
+print("Aire :", r.aire())         # 24
+print("Périmètre :", r.perimetre())  # 20
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une classe <code>Voiture</code> avec les attributs <code>marque</code>, <code>vitesse</code> (initialement 0), et des méthodes <code>accelerer(vitesse)</code> et <code>freiner()</code>. Ajoute une méthode <code>__str__</code> qui affiche la voiture et sa vitesse.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+class Voiture:
+    def __init__(self, marque):
+        self.marque = marque
+        self.vitesse = 0
+
+    def accelerer(self, delta):
+        self.vitesse += delta
+
+    def freiner(self):
+        self.vitesse = 0
+
+    def __str__(self):
+        return f"{self.marque} roule à {self.vitesse} km/h"
+
+v = Voiture("Toyota")
+v.accelerer(50)
+print(v)          # "Toyota roule à 50 km/h"
+v.freiner()
+print(v)          # "Toyota roule à 0 km/h"
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une hiérarchie de classes : <code>Animal</code> avec une méthode <code>parler()</code>, puis <code>Chien</code> et <code>Chat</code> qui héritent et redéfinissent <code>parler()</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+class Chien(Animal):
+    def parler(self):
+        return f"{self.nom} dit Waf"
+
+class Chat(Animal):
+    def parler(self):
+        return f"{self.nom} dit Miaou"
+
+animaux = [Chien("Rex"), Chat("Félix")]
+for a in animaux:
+    print(a.parler())
+  [/CODE]
+</details>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant l'essentiel de Python : variables, types, structures de contrôle, fonctions, modules, fichiers, exceptions et programmation orientée objet. Tu peux maintenant :</p>
+<ul>
+  <li>Écrire des scripts pour automatiser des tâches.</li>
+  <li>Manipuler des fichiers et du JSON.</li>
+  <li>Créer des applications structurées avec des classes.</li>
+  <li>Découvrir les bibliothèques <strong>Pandas</strong>, <strong>Flask</strong>, <strong>Django</strong>, <strong>Requests</strong>…</li>
+</ul>
+<p>La suite logique : apprendre <a href="index.html#/cours/algorithmique">l'algorithmique</a> pour raisonner, découvrir <a href="sql.html">SQL</a> pour les bases de données, et <a href="github.html">GitHub</a> pour partager ton code.</p>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("python");
+  render();
+});
+</script>
+</body>
+</html>

@@ -23,11 +23,30 @@
   <nav class="drawer-nav">
     <a href="index.html" data-key="home">Accueil</a>
     <a href="index.html#/cours" data-key="library">Tous les cours</a>
-    <h4>Cours</h4>
+
+    <h4>Programmation</h4>
     <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
     <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
     <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
     <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
   </nav>
 </aside>
 
@@ -37,16 +56,59 @@
 var ALL_COURSES = [
   { id: "algorithmique", title: "Bases de l'algorithmique",
     description: "Variables, conditions, boucles, fonctions et tableaux, avec exercices corrigés.",
-    chapters: 7, href: "#/cours/algorithmique" },
+    chapters: 7, href: "#/cours/algorithmique", category: "Programmation" },
+
+  { id: "python", title: "Python",
+    description: "Le langage le plus accessible : syntaxe, types, boucles, fonctions, POO et bibliothèques.",
+    chapters: 10, href: "python.html", category: "Programmation" },
+
+  { id: "c", title: "Langage C",
+    description: "Le langage bas niveau par excellence : pointeurs, mémoire, structures et compilation.",
+    chapters: 10, href: "c.html", category: "Programmation" },
+
+  { id: "php", title: "PHP",
+    description: "Le langage des serveurs web : formulaires, sessions, PDO et applications dynamiques.",
+    chapters: 10, href: "php.html", category: "Programmation" },
+
+  { id: "html", title: "HTML",
+    description: "Le langage de structuration du web : balises, sémantique, formulaires et accessibilité.",
+    chapters: 8, href: "html.html", category: "Front-end" },
+
+  { id: "css", title: "CSS",
+    description: "Le langage de style : couleurs, typographie, Flexbox, Grid, responsive et animations.",
+    chapters: 9, href: "css.html", category: "Front-end" },
+
   { id: "merise", title: "MERISE",
-    description: "Méthode de modélisation : du MCD au MLD, avec cardinalités et associations.",
-    chapters: 4, href: "merise.html" },
+    description: "Méthode de modélisation française : dictionnaire, MCD, MCT, MLD, MPD.",
+    chapters: 9, href: "merise.html", category: "Bases de données" },
+
+  { id: "argile", title: "Méthode Argile",
+    description: "Méthode de modélisation orientée objet : UML, cas d'utilisation et diagrammes de classes.",
+    chapters: 5, href: "argile.html", category: "Bases de données" },
+
   { id: "bd", title: "Bases de données",
-    description: "Modèle relationnel, clés, contraintes et normalisation.",
-    chapters: 4, href: "base-de-donnees.html" },
+    description: "Modèle relationnel, clés, contraintes, normalisation et transactions ACID.",
+    chapters: 11, href: "base-de-donnees.html", category: "Bases de données" },
+
   { id: "sql", title: "SQL",
-    description: "SELECT, INSERT, UPDATE, DELETE, jointures et agrégats.",
-    chapters: 5, href: "sql.html" }
+    description: "SELECT, jointures, sous-requêtes, agrégats, INSERT, UPDATE, DELETE et transactions.",
+    chapters: 14, href: "sql.html", category: "Bases de données" },
+
+  { id: "github", title: "GitHub",
+    description: "Git, dépôts, branches, pull requests, workflows collaboratifs et GitHub Pages.",
+    chapters: 6, href: "github.html", category: "Web et outils" },
+
+  { id: "hebergement", title: "Hébergement web",
+    description: "Noms de domaine, DNS, serveurs, mutualisé, VPS, cloud et déploiement.",
+    chapters: 5, href: "hebergement.html", category: "Web et outils" },
+
+  { id: "economie", title: "Économie",
+    description: "Besoins, biens et services, agents économiques, circuit et grands agrégats.",
+    chapters: 10, href: "economie.html", category: "Culture générale" },
+
+  { id: "droit", title: "Droit",
+    description: "Notions fondamentales : sources, personnes, obligations et contrats.",
+    chapters: 8, href: "droit.html", category: "Culture générale" }
 ];
 
 var ALGO = {
@@ -597,23 +659,34 @@ Fin
 };
 
 function viewHome() {
-  var cards = ALL_COURSES.map(function(c, i) {
-    return '<a class="card" style="--i:' + i + '" href="' + c.href + '">' +
-      '<h3>' + c.title + '</h3>' +
-      '<p>' + c.description + '</p>' +
-      '<div class="meta">' + c.chapters + ' chapitres</div>' +
-    '</a>';
-  }).join("");
+  // Regrouper les cours par catégorie
+  var categories = {};
+  ALL_COURSES.forEach(function(c) {
+    var cat = c.category || "Autres";
+    if (!categories[cat]) categories[cat] = [];
+    categories[cat].push(c);
+  });
 
-  return '<div class="view">' +
+  var html = '<div class="view">' +
     '<h1>Apprendre à coder,<br>chapitre par chapitre.</h1>' +
     '<p class="lead">DJOLO est une bibliothèque pédagogique en ligne. Choisissez un cours et avancez à votre rythme.</p>' +
     '<a href="#/cours" class="btn">Voir tous les cours</a>' +
-    '<div style="margin-top:60px;">' +
-      '<h2 style="font-size:1.4rem;margin-bottom:20px;">Cours disponibles</h2>' +
-      cards +
-    '</div>' +
-  '</div>';
+    '<div style="margin-top:60px;">';
+
+  Object.keys(categories).forEach(function(cat) {
+    var cards = categories[cat].map(function(c, i) {
+      return '<a class="card" style="--i:' + i + '" href="' + c.href + '">' +
+        '<h3>' + c.title + '</h3>' +
+        '<p>' + c.description + '</p>' +
+        '<div class="meta">' + c.chapters + ' chapitres</div>' +
+      '</a>';
+    }).join("");
+
+    html += '<h2 style="font-size:1.4rem;margin:48px 0 20px;">' + cat + '</h2>' + cards;
+  });
+
+  html += '</div></div>';
+  return html;
 }
 
 function viewLibrary() {
@@ -621,7 +694,7 @@ function viewLibrary() {
     return '<a class="card" style="--i:' + i + '" href="' + c.href + '">' +
       '<h3>' + c.title + '</h3>' +
       '<p>' + c.description + '</p>' +
-      '<div class="meta">' + c.chapters + ' chapitres</div>' +
+      '<div class="meta">' + c.chapters + ' chapitres · ' + (c.category || '') + '</div>' +
     '</a>';
   }).join("");
 

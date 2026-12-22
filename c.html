@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Langage C — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Langage C",
+  description: "Le langage bas niveau par excellence : proche de la machine, rapide, portable. Vous allez apprendre la syntaxe, la gestion mémoire avec les pointeurs, les tableaux, les chaînes, les structures et l'allocation dynamique. Une base solide pour comprendre comment fonctionnent vraiment les ordinateurs.",
+  chapters: [
+
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction au langage C",
+      content: `
+<h2>Qu'est-ce que le langage C ?</h2>
+<p>Le <strong>langage C</strong> a été créé en 1972 par Dennis Ritchie aux laboratoires Bell. C'est un langage de <strong>bas niveau</strong> (proche de la machine) mais <strong>portable</strong> (le même code peut être compilé sur différentes architectures). Il est encore aujourd'hui l'un des langages les plus utilisés au monde.</p>
+
+<h2>Pourquoi apprendre le C en 2024 ?</h2>
+<ul>
+  <li><strong>Il est partout</strong> : systèmes d'exploitation (Linux, Windows), bases de données (MySQL, PostgreSQL), navigateurs, jeux vidéo, objets connectés.</li>
+  <li><strong>Il forme à la rigueur</strong> : pas de garbage collector, pas de typage dynamique. On comprend vraiment la mémoire, les pointeurs, les octets.</li>
+  <li><strong>Il est rapide</strong> : un programme C s'exécute à la vitesse du matériel.</li>
+  <li><strong>Il est la base de tous les langages modernes</strong> : C++, Java, C#, JavaScript, Python, PHP, Rust… tous s'inspirent du C.</li>
+</ul>
+
+<h2>Où le C est-il utilisé ?</h2>
+<div class="schema">
+  <div class="schema-head">Domaines d'application du C</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Systèmes</span></td><td class="schema-label">Noyaux Linux, Windows, macOS</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Embarqué</span></td><td class="schema-label">Arduino, microcontrôleurs, IoT</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Bases de données</span></td><td class="schema-label">MySQL, PostgreSQL, SQLite</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Jeux vidéo</span></td><td class="schema-label">Moteurs de jeu (id Tech, Unreal partiellement)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Compilateurs</span></td><td class="schema-label">GCC, Clang, interpréteurs Python</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Réseau</span></td><td class="schema-label">Serveurs, protocoles réseau</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Installation de l'environnement</h2>
+<p>Pour écrire et exécuter du C, il faut deux outils :</p>
+<ul>
+  <li>Un <strong>compilateur</strong> : GCC (Linux/macOS/Windows via MinGW), Clang, ou MSVC (Windows).</li>
+  <li>Un <strong>éditeur de code</strong> : VS Code (avec extension C/C++), Code::Blocks, ou CLion.</li>
+</ul>
+
+<h3>Sur Windows</h3>
+<ol>
+  <li>Installer <strong>MinGW-w64</strong> ou utiliser <strong>WSL</strong> (Windows Subsystem for Linux).</li>
+  <li>Ou installer <strong>Visual Studio Community</strong> (avec le workload « Développement Desktop en C++ »).</li>
+</ol>
+
+<h3>Sur macOS et Linux</h3>
+<p>Un compilateur est généralement déjà installé. Taper <code>gcc --version</code> dans un terminal.</p>
+
+<h2>Ton premier programme C</h2>
+<p>Crée un fichier <code>hello.c</code> :</p>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    printf("Bonjour le monde !\n");
+    return 0;
+}
+[/CODE]
+
+<p>Compile et exécute :</p>
+
+[CODE]
+gcc hello.c -o hello
+./hello
+[/CODE]
+
+<p>Résultat :</p>
+
+[CODE]
+Bonjour le monde !
+[/CODE]
+
+<p>Félicitations, tu viens d'écrire ton premier programme C.</p>
+
+<h2>Décomposition du programme</h2>
+
+[CODE]
+#include <stdio.h>          // 1. Bibliothèque d'entrée/sortie
+
+int main(void) {            // 2. Fonction principale
+    printf("Bonjour !\n");  // 3. Affichage
+    return 0;               // 4. Fin du programme
+}
+[/CODE]
+
+<ul>
+  <li><strong>#include &lt;stdio.h&gt;</strong> : importe la bibliothèque standard d'entrée/sortie (pour <code>printf</code>, <code>scanf</code>…).</li>
+  <li><strong>int main(void)</strong> : la fonction principale, le point d'entrée du programme. Le <code>int</code> indique le type de retour, <code>void</code> indique qu'elle ne prend pas d'argument.</li>
+  <li><strong>printf(...)</strong> : affiche du texte à l'écran. Le <code>\n</code> représente un retour à la ligne.</li>
+  <li><strong>return 0</strong> : indique que le programme s'est terminé avec succès.</li>
+</ul>
+
+<h2>C vs Python : les différences clés</h2>
+
+<div class="schema">
+  <div class="schema-head">Comparaison rapide C vs Python</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Typage</td><td class="schema-label">C = statique · Python = dynamique</td></tr>
+      <tr><td class="schema-code">Exécution</td><td class="schema-label">C = compilé · Python = interprété</td></tr>
+      <tr><td class="schema-code">Mémoire</td><td class="schema-label">C = manuelle · Python = automatique</td></tr>
+      <tr><td class="schema-code">Vitesse</td><td class="schema-label">C = très rapide · Python = plus lent</td></tr>
+      <tr><td class="schema-code">Accolades</td><td class="schema-label">C = { } · Python = indentation</td></tr>
+      <tr><td class="schema-code">Point-virgule</td><td class="schema-label">C = obligatoire · Python = non</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les commentaires</h2>
+
+[CODE]
+// Commentaire sur une ligne
+
+/* Commentaire
+   sur plusieurs
+   lignes */
+
+int x = 5;  // commentaire en fin de ligne
+[/CODE]
+
+<h2>La compilation</h2>
+<p>Un programme C passe par plusieurs étapes avant de devenir exécutable :</p>
+
+<div class="schema">
+  <div class="schema-head">Les étapes de la compilation</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. Préprocesseur</span></td><td class="schema-label">Gère les #include, #define</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Compilation</span></td><td class="schema-label">Code source → code assembleur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Assemblage</span></td><td class="schema-label">Assembleur → code machine (objet .o)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">4. Édition de liens</span></td><td class="schema-label">Fusionne les .o et bibliothèques → exécutable</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>C'est pour cela que le C est <strong>rapide</strong> : le code source est entièrement traduit en langage machine avant l'exécution.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui affiche trois lignes : ton nom, ton âge, et ton langage de programmation préféré.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    printf("Nom : Awa Diallo\n");
+    printf("Âge : 22 ans\n");
+    printf("Langage préféré : C\n");
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle est la différence entre un langage <strong>compilé</strong> (comme C) et un langage <strong>interprété</strong> (comme Python) ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Un langage <strong>compilé</strong> est traduit en code machine avant l'exécution, ce qui produit un fichier exécutable rapide. Un langage <strong>interprété</strong> est lu et exécuté ligne par ligne à chaque lancement, ce qui est plus lent mais plus flexible.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — VARIABLES ET TYPES
+       ============================================================ */
+    {
+      title: "Variables et types de données",
+      content: `
+<h2>Qu'est-ce qu'une variable ?</h2>
+<p>Une <strong>variable</strong> en C est un espace mémoire nommé qui contient une valeur d'un type précis. Contrairement à Python, il faut <strong>déclarer</strong> une variable avant de l'utiliser, et son type ne peut plus changer.</p>
+
+[CODE]
+int age = 22;         // entier
+float prix = 3.14f;   // nombre décimal (simple précision)
+char lettre = 'A';    // un caractère
+[/CODE]
+
+<h2>Les types de base</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de base en C</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">char</span></td><td class="schema-label">1 octet · un caractère · 'A' ou code ASCII</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">int</span></td><td class="schema-label">4 octets · entier · -2 147 483 648 à 2 147 483 647</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">long</span></td><td class="schema-label">4 ou 8 octets · grand entier</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">float</span></td><td class="schema-label">4 octets · décimal simple précision</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">double</span></td><td class="schema-label">8 octets · décimal double précision</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">void</span></td><td class="schema-label">Aucun type (utilisé pour les fonctions)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les modificateurs</h2>
+<p>On peut modifier les types avec des mots-clés :</p>
+
+[CODE]
+unsigned int x = 42;     // entier positif uniquement (0 à 4 milliards)
+signed int y = -10;      // entier signé (par défaut)
+short int z = 1000;      // entier plus petit (2 octets)
+long int w = 1000000L;   // entier plus grand
+long long int v = 10000000000LL;  // très grand entier (8 octets)
+[/CODE]
+
+<h2>Déclaration et initialisation</h2>
+
+[CODE]
+// Déclaration sans initialisation
+int age;
+age = 22;
+
+// Déclaration avec initialisation
+int age = 22;
+
+// Plusieurs variables du même type
+int x = 1, y = 2, z = 3;
+
+// Constante (ne peut pas être modifiée)
+const int MAX = 100;
+// MAX = 200;   // ERREUR de compilation
+[/CODE]
+
+<h2>La fonction sizeof</h2>
+<p>La fonction <code>sizeof</code> renvoie la taille en octets d'un type ou d'une variable :</p>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    printf("char   : %zu octets\n", sizeof(char));
+    printf("int    : %zu octets\n", sizeof(int));
+    printf("float  : %zu octets\n", sizeof(float));
+    printf("double : %zu octets\n", sizeof(double));
+    return 0;
+}
+[/CODE]
+
+<p>Résultat (sur la plupart des systèmes 64 bits) :</p>
+
+[CODE]
+char   : 1 octets
+int    : 4 octets
+float  : 4 octets
+double : 8 octets
+[/CODE]
+
+<h2>Formatage avec printf</h2>
+<p><code>printf</code> utilise des <strong>spécificateurs de format</strong> pour afficher les valeurs. Chaque type a son spécificateur :</p>
+
+<div class="schema">
+  <div class="schema-head">Spécificateurs de format</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">%d</td><td class="schema-label">int (décimal)</td></tr>
+      <tr><td class="schema-code">%ld</td><td class="schema-label">long</td></tr>
+      <tr><td class="schema-code">%u</td><td class="schema-label">unsigned int</td></tr>
+      <tr><td class="schema-code">%f</td><td class="schema-label">float / double</td></tr>
+      <tr><td class="schema-code">%.2f</td><td class="schema-label">float avec 2 décimales</td></tr>
+      <tr><td class="schema-code">%c</td><td class="schema-label">char (caractère)</td></tr>
+      <tr><td class="schema-code">%s</td><td class="schema-label">chaîne de caractères</td></tr>
+      <tr><td class="schema-code">%x</td><td class="schema-label">hexadécimal</td></tr>
+      <tr><td class="schema-code">%%</td><td class="schema-label">symbole % littéral</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    int age = 22;
+    float taille = 1.65f;
+    char initiale = 'A';
+    char nom[] = "Awa";
+
+    printf("Nom : %s\n", nom);
+    printf("Âge : %d ans\n", age);
+    printf("Taille : %.2f m\n", taille);
+    printf("Initiale : %c\n", initiale);
+    return 0;
+}
+[/CODE]
+
+<h2>Conversion de types (cast)</h2>
+<p>On peut convertir une valeur d'un type à un autre :</p>
+
+[CODE]
+int a = 10;
+int b = 3;
+
+// Division entière (renvoie 3, pas 3.33)
+printf("%d\n", a / b);
+
+// Cast pour obtenir un réel
+float resultat = (float)a / b;
+printf("%.2f\n", resultat);   // 3.33
+[/CODE]
+
+<p>Autres exemples de cast :</p>
+
+[CODE]
+int x = (int)3.14;     // 3
+char c = (char)65;     // 'A' (code ASCII)
+float f = (float)42;   // 42.0
+[/CODE]
+
+<h2>Saisie utilisateur avec scanf</h2>
+<p>Pour lire une valeur saisie par l'utilisateur :</p>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    int age;
+
+    printf("Ton âge ? ");
+    scanf("%d", &age);         // note le & devant la variable
+
+    printf("Tu as %d ans.\n", age);
+    return 0;
+}
+[/CODE]
+
+<p><strong>Attention</strong> : <code>scanf</code> a besoin de l'adresse de la variable (d'où le <code>&amp;</code>). C'est le premier contact avec les pointeurs !</p>
+
+<h2>Les limites des types</h2>
+<p>Chaque type a des limites. Pour les connaître :</p>
+
+[CODE]
+#include <stdio.h>
+#include <limits.h>
+#include <float.h>
+
+int main(void) {
+    printf("int max : %d\n", INT_MAX);
+    printf("int min : %d\n", INT_MIN);
+    printf("float min positif : %f\n", FLT_MIN);
+    printf("double max : %e\n", DBL_MAX);
+    return 0;
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Déclare trois variables : <code>age</code> (entier), <code>taille</code> (double), <code>initiale</code> (char). Demande leurs valeurs à l'utilisateur et affiche-les.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int age;
+    double taille;
+    char initiale;
+
+    printf("Ton âge ? ");
+    scanf("%d", &age);
+
+    printf("Ta taille (en m) ? ");
+    scanf("%lf", &taille);
+
+    printf("Ton initiale ? ");
+    scanf(" %c", &initiale);
+
+    printf("\nRécapitulatif :\n");
+    printf("Âge    : %d\n", age);
+    printf("Taille : %.2f\n", taille);
+    printf("Initiale : %c\n", initiale);
+
+    return 0;
+}
+  [/CODE]
+  <p>Note le <code>%lf</code> pour lire un <code>double</code>, et l'espace avant <code>%c</code> pour ignorer le retour à la ligne précédent.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande deux entiers et affiche leur somme, leur différence, leur produit, leur quotient et leur reste.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+
+    printf("Deux entiers : ");
+    scanf("%d %d", &a, &b);
+
+    printf("Somme : %d\n", a + b);
+    printf("Différence : %d\n", a - b);
+    printf("Produit : %d\n", a * b);
+    printf("Quotient : %d\n", a / b);
+    printf("Reste : %d\n", a % b);
+
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — OPÉRATEURS ET EXPRESSIONS
+       ============================================================ */
+    {
+      title: "Opérateurs et expressions",
+      content: `
+<h2>Les opérateurs arithmétiques</h2>
+
+<div class="schema">
+  <div class="schema-head">Opérateurs arithmétiques</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">+</td><td class="schema-label">Addition</td></tr>
+      <tr><td class="schema-code">-</td><td class="schema-label">Soustraction</td></tr>
+      <tr><td class="schema-code">*</td><td class="schema-label">Multiplication</td></tr>
+      <tr><td class="schema-code">/</td><td class="schema-label">Division</td></tr>
+      <tr><td class="schema-code">%</td><td class="schema-label">Modulo (reste) · entiers seulement</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+int a = 10, b = 3;
+
+printf("%d\n", a + b);    // 13
+printf("%d\n", a - b);    // 7
+printf("%d\n", a * b);    // 30
+printf("%d\n", a / b);    // 3    ← division entière !
+printf("%d\n", a % b);    // 1
+[/CODE]
+
+<p><strong>Attention</strong> : la division de deux entiers renvoie un entier. Pour obtenir un réel, il faut caster au moins un opérande :</p>
+
+[CODE]
+float resultat = (float)a / b;    // 3.333333
+[/CODE]
+
+<h2>Les opérateurs d'incrémentation</h2>
+
+[CODE]
+int i = 5;
+
+i++;          // incrémente i (i = 6)
+i--;          // décrémente i (i = 5)
+
+++i;          // pré-incrémentation
+i++;          // post-incrémentation
+[/CODE]
+
+<p>La différence entre <code>++i</code> et <code>i++</code> est subtile mais importante :</p>
+
+[CODE]
+int i = 5;
+int a = ++i;    // i devient 6, puis a = 6
+int b = i++;    // b = 6, puis i devient 7
+[/CODE]
+
+<h2>Les opérateurs d'assignation composée</h2>
+
+[CODE]
+int x = 10;
+
+x += 5;    // x = x + 5   → 15
+x -= 3;    // x = x - 3   → 12
+x *= 2;    // x = x * 2   → 24
+x /= 4;    // x = x / 4   → 6
+x %= 4;    // x = x % 4   → 2
+[/CODE]
+
+<h2>Les opérateurs relationnels</h2>
+
+[CODE]
+int a = 10, b = 5;
+
+printf("%d\n", a == b);    // 0 (faux)
+printf("%d\n", a != b);    // 1 (vrai)
+printf("%d\n", a > b);     // 1
+printf("%d\n", a >= b);    // 1
+printf("%d\n", a < b);     // 0
+printf("%d\n", a <= b);    // 0
+[/CODE]
+
+<p>En C, il n'y a pas de type <code>bool</code> historique : <strong>0 = faux</strong>, <strong>toute valeur non nulle = vrai</strong>. Depuis C99, on peut utiliser <code>bool</code> avec <code>#include &lt;stdbool.h&gt;</code>.</p>
+
+<h2>Les opérateurs logiques</h2>
+
+<div class="schema">
+  <div class="schema-head">Opérateurs logiques</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">&amp;&amp;</td><td class="schema-label">ET logique (AND)</td></tr>
+      <tr><td class="schema-code">||</td><td class="schema-label">OU logique (OR)</td></tr>
+      <tr><td class="schema-code">!</td><td class="schema-label">NON logique (NOT)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+int age = 25;
+int permis = 1;    // 1 = vrai
+
+if (age >= 18 && permis) {
+    printf("Peut conduire\n");
+}
+
+if (age < 18 || !permis) {
+    printf("Ne peut pas conduire\n");
+}
+[/CODE]
+
+<h2>Les opérateurs bit à bit</h2>
+<p>Le C permet de manipuler les <strong>bits</strong> d'un entier. C'est ce qui fait sa puissance pour le bas niveau.</p>
+
+<div class="schema">
+  <div class="schema-head">Opérateurs bit à bit</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">&amp;</td><td class="schema-label">ET bit à bit</td></tr>
+      <tr><td class="schema-code">|</td><td class="schema-label">OU bit à bit</td></tr>
+      <tr><td class="schema-code">^</td><td class="schema-label">OU exclusif (XOR)</td></tr>
+      <tr><td class="schema-code">~</td><td class="schema-label">NON bit à bit (complément)</td></tr>
+      <tr><td class="schema-code">&lt;&lt;</td><td class="schema-label">Décalage à gauche</td></tr>
+      <tr><td class="schema-code">&gt;&gt;</td><td class="schema-label">Décalage à droite</td></tr>
+    </tbody>
+  </table>
+</div>
+
+[CODE]
+int a = 5;    // binaire : 0101
+int b = 3;    // binaire : 0011
+
+printf("%d\n", a & b);     // 1   (0001) - ET
+printf("%d\n", a | b);     // 7   (0111) - OU
+printf("%d\n", a ^ b);     // 6   (0110) - XOR
+printf("%d\n", ~a);        // -6
+printf("%d\n", a << 1);    // 10  (1010) - décalage gauche = ×2
+printf("%d\n", a >> 1);    // 2   (0010) - décalage droite = ÷2
+[/CODE]
+
+<h2>L'opérateur ternaire</h2>
+<p>Une condition sur une seule ligne :</p>
+
+[CODE]
+int age = 22;
+char *statut = (age >= 18) ? "Majeur" : "Mineur";
+printf("%s\n", statut);   // "Majeur"
+[/CODE]
+
+<p>Syntaxe : <code>condition ? valeur_si_vrai : valeur_si_faux</code></p>
+
+<h2>Les opérateurs d'adresse</h2>
+<p>Deux opérateurs très importants en C :</p>
+
+[CODE]
+int x = 42;
+
+// & : opérateur d'adresse (renvoie l'adresse mémoire)
+int *ptr = &x;
+
+// * : opérateur de déréférencement (accède à la valeur pointée)
+printf("%d\n", *ptr);    // 42
+[/CODE]
+
+<p>Nous reviendrons en détail sur ces opérateurs dans le chapitre sur les pointeurs.</p>
+
+<h2>Priorité des opérateurs</h2>
+<p>Comme en mathématiques, certains opérateurs passent avant d'autres. De la plus haute à la plus basse priorité :</p>
+
+<ol>
+  <li><code>()</code> parenthèses</li>
+  <li><code>!</code> <code>~</code> <code>++</code> <code>--</code> unaires</li>
+  <li><code>*</code> <code>/</code> <code>%</code></li>
+  <li><code>+</code> <code>-</code></li>
+  <li><code>&lt;&lt;</code> <code>&gt;&gt;</code></li>
+  <li><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></li>
+  <li><code>==</code> <code>!=</code></li>
+  <li><code>&amp;</code></li>
+  <li><code>^</code></li>
+  <li><code>|</code></li>
+  <li><code>&amp;&amp;</code></li>
+  <li><code>||</code></li>
+  <li><code>? :</code></li>
+  <li><code>=</code> <code>+=</code> <code>-=</code> etc.</li>
+</ol>
+
+<p><strong>Conseil</strong> : en cas de doute, mettez des parenthèses. C'est plus lisible et cela évite les erreurs.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui calcule et affiche le reste de la division de 17 par 5, puis teste si ce reste est pair.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int reste = 17 % 5;
+    printf("17 %% 5 = %d\n", reste);
+
+    if (reste % 2 == 0) {
+        printf("%d est pair\n", reste);
+    } else {
+        printf("%d est impair\n", reste);
+    }
+
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui échange les valeurs de deux variables <code>a</code> et <code>b</code> sans utiliser de variable temporaire (indice : utiliser + et -).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int a = 5, b = 10;
+
+    printf("Avant : a=%d, b=%d\n", a, b);
+
+    a = a + b;    // a = 15
+    b = a - b;    // b = 5
+    a = a - b;    // a = 10
+
+    printf("Après : a=%d, b=%d\n", a, b);
+
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui affiche les résultats des opérations bit à bit suivantes sur 12 et 10 : <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt; 1</code>, <code>&gt;&gt; 1</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int a = 12, b = 10;
+
+    printf("12 & 10  = %d\n", a & b);
+    printf("12 | 10  = %d\n", a | b);
+    printf("12 ^ 10  = %d\n", a ^ b);
+    printf("12 << 1  = %d\n", a << 1);
+    printf("12 >> 1  = %d\n", a >> 1);
+
+    return 0;
+}
+  [/CODE]
+  <p>Résultats : 8, 14, 6, 24, 6.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — STRUCTURES DE CONTRÔLE
+       ============================================================ */
+    {
+      title: "Structures de contrôle",
+      content: `
+<h2>La condition if</h2>
+<p>La structure <code>if</code> exécute un bloc si une condition est vraie (non nulle) :</p>
+
+[CODE]
+int age = 22;
+
+if (age >= 18) {
+    printf("Majeur\n");
+}
+[/CODE]
+
+<p><strong>Attention</strong> : en C, une condition est vraie si elle est <strong>différente de 0</strong>, fausse si elle vaut 0.</p>
+
+[CODE]
+if (1) { printf("Toujours vrai\n"); }
+if (0) { printf("Jamais exécuté\n"); }
+if (42) { printf("Vrai aussi\n"); }
+[/CODE]
+
+<h2>if / else</h2>
+
+[CODE]
+int age = 22;
+
+if (age >= 18) {
+    printf("Majeur\n");
+} else {
+    printf("Mineur\n");
+}
+[/CODE]
+
+<h2>if / else if / else</h2>
+
+[CODE]
+int note = 14;
+
+if (note >= 16) {
+    printf("Excellent\n");
+} else if (note >= 12) {
+    printf("Bien\n");
+} else if (note >= 10) {
+    printf("Passable\n");
+} else {
+    printf("Insuffisant\n");
+}
+[/CODE]
+
+<h2>Les opérateurs logiques dans les conditions</h2>
+
+[CODE]
+int age = 25;
+int permis = 1;
+
+if (age >= 18 && permis) {
+    printf("Peut conduire\n");
+}
+
+if (age < 18 || !permis) {
+    printf("Ne peut pas conduire\n");
+}
+[/CODE]
+
+<h2>Le piège classique : = vs ==</h2>
+<p><strong>Erreur fréquente</strong> : utiliser <code>=</code> (assignation) au lieu de <code>==</code> (comparaison) dans une condition.</p>
+
+[CODE]
+int x = 5;
+
+// ERREUR : assigne 10 à x, puis teste si 10 est vrai (donc toujours vrai)
+if (x = 10) {
+    printf("Cette condition est toujours vraie !\n");
+}
+
+// CORRECT : compare x à 10
+if (x == 10) {
+    printf("x vaut bien 10\n");
+}
+[/CODE]
+
+<p><strong>Astuce</strong> : écrire <code>if (10 == x)</code> au lieu de <code>if (x == 10)</code> fait que l'erreur <code>if (10 = x)</code> est <strong>rejetée par le compilateur</strong> (on ne peut pas assigner à une constante).</p>
+
+<h2>La structure switch</h2>
+<p><code>switch</code> compare une variable à plusieurs valeurs :</p>
+
+[CODE]
+int jour = 3;
+
+switch (jour) {
+    case 1:
+        printf("Lundi\n");
+        break;
+    case 2:
+        printf("Mardi\n");
+        break;
+    case 3:
+        printf("Mercredi\n");
+        break;
+    default:
+        printf("Autre jour\n");
+}
+[/CODE]
+
+<p><strong>Points importants</strong> :</p>
+<ul>
+  <li><code>break</code> est <strong>obligatoire</strong> à la fin de chaque <code>case</code>, sinon l'exécution « tombe » dans le cas suivant (fall-through).</li>
+  <li><code>default</code> gère tous les cas non prévus (optionnel mais recommandé).</li>
+  <li>Les <code>case</code> doivent être des <strong>constantes entières</strong> (pas de variables, pas de chaînes).</li>
+</ul>
+
+<h2>La boucle for</h2>
+<p>La boucle <code>for</code> a trois parties : initialisation, condition, incrémentation.</p>
+
+[CODE]
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", i);
+}
+// → 0, 1, 2, 3, 4
+[/CODE]
+
+<h3>Les trois parties détaillées</h3>
+
+[CODE]
+for (initialisation ; condition ; incrément) {
+    // corps de la boucle
+}
+[/CODE]
+
+[CODE]
+// Afficher 1 à 10
+for (int i = 1; i <= 10; i++) {
+    printf("%d ", i);
+}
+
+// Compter à rebours
+for (int i = 10; i >= 1; i--) {
+    printf("%d ", i);
+}
+
+// Sauter de 2 en 2
+for (int i = 0; i <= 20; i += 2) {
+    printf("%d ", i);
+}
+[/CODE]
+
+<h3>Portée de la variable dans for</h3>
+<p>Depuis C99, on peut déclarer la variable directement dans <code>for</code> :</p>
+
+[CODE]
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", i);
+}
+// i n'existe plus ici
+[/CODE]
+
+<h2>La boucle while</h2>
+<p>La condition est testée <strong>avant</strong> chaque tour :</p>
+
+[CODE]
+int i = 0;
+while (i < 5) {
+    printf("%d\n", i);
+    i++;
+}
+[/CODE]
+
+<h2>La boucle do...while</h2>
+<p>La condition est testée <strong>après</strong> le corps. Le corps s'exécute donc <strong>au moins une fois</strong> :</p>
+
+[CODE]
+int i = 0;
+do {
+    printf("%d\n", i);
+    i++;
+} while (i < 5);
+[/CODE]
+
+<p>Utile pour les saisies utilisateur :</p>
+
+[CODE]
+int n;
+do {
+    printf("Entrez un nombre positif : ");
+    scanf("%d", &n);
+} while (n < 0);
+[/CODE]
+
+<h2>break et continue</h2>
+
+[CODE]
+// break : sortir immédiatement de la boucle
+for (int i = 0; i < 10; i++) {
+    if (i == 5) break;
+    printf("%d ", i);   // → 0 1 2 3 4
+}
+
+// continue : passer au tour suivant
+for (int i = 0; i < 10; i++) {
+    if (i % 2 == 0) continue;
+    printf("%d ", i);   // → 1 3 5 7 9
+}
+[/CODE]
+
+<h2>Boucles imbriquées</h2>
+
+[CODE]
+// Table de multiplication 1 à 3
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= 3; j++) {
+        printf("%d x %d = %d\n", i, j, i * j);
+    }
+    printf("\n");
+}
+[/CODE]
+
+<h2>Le piège de la boucle infinie</h2>
+<p>Si la condition ne devient jamais fausse, le programme boucle indéfiniment :</p>
+
+[CODE]
+// Boucle infinie : i ne change jamais
+int i = 0;
+while (i < 5) {
+    printf("%d\n", i);
+    // i++;  ← OUBLI !
+}
+[/CODE]
+
+<p>Pour tuer un programme bloqué dans un terminal : <code>Ctrl + C</code>.</p>
+
+<h2>goto (à éviter)</h2>
+<p>Le C possède l'instruction <code>goto</code> pour sauter à une étiquette. <strong>À éviter</strong> dans 99 % des cas, mais parfois utile pour sortir de boucles imbriquées :</p>
+
+[CODE]
+for (int i = 0; i < 10; i++) {
+    for (int j = 0; j < 10; j++) {
+        if (i * j > 42) {
+            goto fin;
+        }
+    }
+}
+fin:
+printf("Sortie de toutes les boucles\n");
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un nombre et affiche s'il est positif, négatif ou nul.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    float n;
+    printf("Un nombre ? ");
+    scanf("%f", &n);
+
+    if (n > 0) {
+        printf("Positif\n");
+    } else if (n < 0) {
+        printf("Négatif\n");
+    } else {
+        printf("Nul\n");
+    }
+
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui affiche la table de multiplication de 7 de 1 à 10.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 10; i++) {
+        printf("7 x %d = %d\n", i, 7 * i);
+    }
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui calcule la somme des entiers de 1 à n, avec n lu au clavier.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int n, somme = 0;
+
+    printf("n ? ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        somme += i;
+    }
+
+    printf("Somme = %d\n", somme);
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un mot de passe jusqu'à ce que l'utilisateur saisisse « secret » (utilise <code>do...while</code>).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char saisie[100];
+
+    do {
+        printf("Mot de passe ? ");
+        scanf("%s", saisie);
+    } while (strcmp(saisie, "secret") != 0);
+
+    printf("Mot de passe correct !\n");
+    return 0;
+}
+  [/CODE]
+  <p>Note l'utilisation de <code>strcmp</code> pour comparer deux chaînes (on verra cette fonction dans le chapitre sur les chaînes).</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — FONCTIONS
+       ============================================================ */
+    {
+      title: "Fonctions",
+      content: `
+<h2>Qu'est-ce qu'une fonction ?</h2>
+<p>Une <strong>fonction</strong> regroupe un bloc de code sous un nom. Elle peut recevoir des <strong>paramètres</strong> et <strong>renvoyer un résultat</strong>. En C, toute fonction a un <strong>type de retour</strong> (ou <code>void</code> si elle ne renvoie rien).</p>
+
+<h2>Définir et appeler une fonction</h2>
+
+[CODE]
+#include <stdio.h>
+
+// Définition
+int additionner(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int resultat = additionner(3, 5);
+    printf("%d\n", resultat);   // 8
+    return 0;
+}
+[/CODE]
+
+<h2>Anatomie d'une fonction</h2>
+
+<div class="schema">
+  <div class="schema-head">Structure d'une fonction C</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">type</span> nom(params)</td><td class="schema-label">Signature</td></tr>
+      <tr><td class="schema-code indent-1">{ ... }</td><td class="schema-label">Corps de la fonction</td></tr>
+      <tr><td class="schema-code indent-1"><span class="tok-kw">return</span> valeur;</td><td class="schema-label">Renvoyer un résultat</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les fonctions void</h2>
+<p>Une fonction qui ne renvoie rien est déclarée avec <code>void</code> :</p>
+
+[CODE]
+void saluer(char *nom) {
+    printf("Bonjour %s !\n", nom);
+}
+
+int main(void) {
+    saluer("Awa");   // affiche "Bonjour Awa !"
+    return 0;
+}
+[/CODE]
+
+<h2>Le mot-clé return</h2>
+<p><code>return</code> fait deux choses :</p>
+<ol>
+  <li>Il renvoie la valeur spécifiée au code appelant.</li>
+  <li>Il <strong>termine immédiatement</strong> l'exécution de la fonction.</li>
+</ol>
+
+[CODE]
+int verifier_age(int age) {
+    if (age < 0) return -1;   // sortie immédiate
+    if (age < 18) return 0;
+    return 1;
+}
+[/CODE]
+
+<h2>Le prototype (déclaration)</h2>
+<p>Le compilateur C lit le code de <strong>haut en bas</strong>. Si une fonction est appelée avant d'être définie, il faut la <strong>déclarer</strong> avant (c'est le <strong>prototype</strong>).</p>
+
+[CODE]
+#include <stdio.h>
+
+// Prototype (déclaration)
+int additionner(int a, int b);
+
+int main(void) {
+    printf("%d\n", additionner(3, 5));   // appel OK
+    return 0;
+}
+
+// Définition (plus bas)
+int additionner(int a, int b) {
+    return a + b;
+}
+[/CODE]
+
+<p>Le prototype dit au compilateur : « la fonction <code>additionner</code> existe, elle prend deux int et renvoie un int ».</p>
+
+<h2>Passage par valeur</h2>
+<p><strong>Règle fondamentale</strong> : en C, tous les arguments sont passés <strong>par valeur</strong> (une copie). Modifier un paramètre dans la fonction ne modifie pas la variable d'origine.</p>
+
+[CODE]
+void modifier(int x) {
+    x = 100;   // modifie la copie locale
+}
+
+int main(void) {
+    int a = 5;
+    modifier(a);
+    printf("%d\n", a);   // affiche 5, pas 100 !
+    return 0;
+}
+[/CODE]
+
+<h2>Passage par adresse (avec pointeurs)</h2>
+<p>Pour qu'une fonction puisse modifier une variable de l'appelant, il faut passer son <strong>adresse</strong> avec <code>&amp;</code> :</p>
+
+[CODE]
+void modifier(int *x) {
+    *x = 100;   // modifie la valeur pointée
+}
+
+int main(void) {
+    int a = 5;
+    modifier(&a);
+    printf("%d\n", a);   // affiche 100 !
+    return 0;
+}
+[/CODE]
+
+<p>Nous reviendrons en détail sur ce mécanisme dans le chapitre sur les pointeurs.</p>
+
+<h2>La fonction main</h2>
+<p><code>main</code> est la fonction <strong>de point d'entrée</strong> : c'est par elle que commence toujours l'exécution d'un programme C.</p>
+
+[CODE]
+int main(void) {
+    // code du programme
+    return 0;
+}
+[/CODE]
+
+<p><code>return 0;</code> indique que le programme s'est terminé avec succès. Une valeur différente de 0 indique une erreur.</p>
+
+<h2>Les fonctions récursives</h2>
+<p>Une fonction peut s'appeler elle-même : c'est la <strong>récursivité</strong>.</p>
+
+[CODE]
+int factorielle(int n) {
+    if (n <= 1) return 1;         // condition de base
+    return n * factorielle(n - 1);
+}
+
+int main(void) {
+    printf("%d\n", factorielle(5));   // 120
+    return 0;
+}
+[/CODE]
+
+<p><strong>Condition de base obligatoire</strong> pour éviter une récursion infinie (qui plante le programme par stack overflow).</p>
+
+<h2>Portée des variables</h2>
+<p>Une variable déclarée dans une fonction n'existe que dans cette fonction (portée <strong>locale</strong>).</p>
+
+[CODE]
+int globale = 100;   // variable globale
+
+void test(void) {
+    int locale = 50;  // variable locale
+    printf("Locale : %d\n", locale);
+    printf("Globale : %d\n", globale);   // accessible
+}
+
+int main(void) {
+    test();
+    // printf("%d\n", locale);   // ERREUR : locale n'existe pas ici
+    return 0;
+}
+[/CODE]
+
+<p><strong>Bonne pratique</strong> : éviter les variables globales. Elles rendent le code difficile à comprendre et à déboguer.</p>
+
+<h2>Les variables static</h2>
+<p>Le mot-clé <code>static</code> dans une fonction crée une variable qui <strong>conserve sa valeur</strong> entre les appels :</p>
+
+[CODE]
+void compter(void) {
+    static int compteur = 0;   // initialisée une seule fois
+    compteur++;
+    printf("Appel n°%d\n", compteur);
+}
+
+int main(void) {
+    compter();   // Appel n°1
+    compter();   // Appel n°2
+    compter();   // Appel n°3
+    return 0;
+}
+[/CODE]
+
+<h2>Les fonctions de la bibliothèque standard</h2>
+<p>Le C fournit de nombreuses fonctions prêtes à l'emploi :</p>
+
+[CODE]
+#include <stdio.h>    // printf, scanf, fopen…
+#include <stdlib.h>   // malloc, free, exit, atoi…
+#include <string.h>   // strlen, strcpy, strcmp…
+#include <math.h>     // sqrt, pow, sin, cos…
+#include <ctype.h>    // isdigit, isalpha, toupper…
+[/CODE]
+
+<h2>Exemple complet</h2>
+
+[CODE]
+#include <stdio.h>
+
+// Prototypes
+int max(int a, int b);
+int min(int a, int b);
+int est_pair(int n);
+
+int main(void) {
+    int x = 10, y = 25;
+
+    printf("Max : %d\n", max(x, y));
+    printf("Min : %d\n", min(x, y));
+    printf("%d est %s\n", x, est_pair(x) ? "pair" : "impair");
+
+    return 0;
+}
+
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
+int est_pair(int n) {
+    return n % 2 == 0;
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>carre(int x)</code> qui renvoie x². Puis un programme qui affiche le carré des nombres de 1 à 10.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int carre(int x) {
+    return x * x;
+}
+
+int main(void) {
+    for (int i = 1; i <= 10; i++) {
+        printf("%d² = %d\n", i, carre(i));
+    }
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>est_premier(int n)</code> qui renvoie 1 si n est premier, 0 sinon.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int est_premier(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+int main(void) {
+    for (int i = 1; i <= 20; i++) {
+        if (est_premier(i)) {
+            printf("%d est premier\n", i);
+        }
+    }
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>puissance(int base, int exp)</code> qui calcule base^exp sans utiliser de fonction mathématique.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int puissance(int base, int exp) {
+    int resultat = 1;
+    for (int i = 0; i < exp; i++) {
+        resultat *= base;
+    }
+    return resultat;
+}
+
+int main(void) {
+    printf("2^10 = %d\n", puissance(2, 10));   // 1024
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — TABLEAUX
+       ============================================================ */
+    {
+      title: "Tableaux",
+      content: `
+<h2>Qu'est-ce qu'un tableau ?</h2>
+<p>Un <strong>tableau</strong> est une collection d'éléments de <strong>même type</strong>, stockés de façon contiguë en mémoire. On y accède par un <strong>indice</strong> qui commence à <strong>0</strong>.</p>
+
+<h2>Déclarer un tableau</h2>
+
+[CODE]
+int nombres[5];              // tableau de 5 entiers
+float prix[10];              // tableau de 10 floats
+char lettres[26];            // tableau de 26 chars
+[/CODE]
+
+<p>La taille doit être une <strong>constante</strong> connue à la compilation.</p>
+
+<h2>Initialiser un tableau</h2>
+
+[CODE]
+// Tous les éléments à 0
+int t[5] = {0};
+
+// Initialisation explicite
+int nombres[5] = {10, 20, 30, 40, 50};
+
+// Initialisation partielle (les restants à 0)
+int partiel[5] = {1, 2};    // {1, 2, 0, 0, 0}
+
+// Taille déduite
+int auto_size[] = {1, 2, 3, 4, 5};    // taille = 5
+[/CODE]
+
+<h2>Accéder aux éléments</h2>
+
+[CODE]
+int nombres[5] = {10, 20, 30, 40, 50};
+
+printf("%d\n", nombres[0]);    // 10
+printf("%d\n", nombres[4]);    // 50
+printf("%d\n", nombres[2]);    // 30
+
+// Modification
+nombres[1] = 25;
+[/CODE]
+
+<h2>Danger : sortir des limites</h2>
+<p><strong>Le C ne vérifie pas les indices !</strong> Si tu écris <code>nombres[10]</code> sur un tableau de taille 5, le programme lit dans une zone mémoire invalide — comportement indéfini (crash, valeurs aléatoires, corruption).</p>
+
+[CODE]
+int nombres[5];
+
+nombres[5] = 100;    // ERREUR : hors limites !
+nombres[-1] = 50;    // ERREUR aussi !
+[/CODE]
+
+<p><strong>Règle</strong> : les indices valides vont de <code>0</code> à <code>taille - 1</code>. Toujours vérifier avant d'accéder.</p>
+
+<h2>Parcourir un tableau</h2>
+
+[CODE]
+int nombres[5] = {10, 20, 30, 40, 50};
+int taille = 5;
+
+// Affichage
+for (int i = 0; i < taille; i++) {
+    printf("%d ", nombres[i]);
+}
+printf("\n");
+
+// Somme
+int somme = 0;
+for (int i = 0; i < taille; i++) {
+    somme += nombres[i];
+}
+printf("Somme : %d\n", somme);
+
+// Maximum
+int max = nombres[0];
+for (int i = 1; i < taille; i++) {
+    if (nombres[i] > max) {
+        max = nombres[i];
+    }
+}
+printf("Max : %d\n", max);
+[/CODE]
+
+<h2>Tableaux à deux dimensions (matrices)</h2>
+
+[CODE]
+int matrice[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+
+// Accès
+printf("%d\n", matrice[0][0]);    // 1
+printf("%d\n", matrice[1][2]);    // 6
+printf("%d\n", matrice[2][1]);    // 8
+
+// Modification
+matrice[1][1] = 50;
+[/CODE]
+
+<h3>Parcourir une matrice</h3>
+
+[CODE]
+int matrice[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+
+for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
+        printf("%d ", matrice[i][j]);
+    }
+    printf("\n");
+}
+[/CODE]
+
+<h2>Les tableaux et les fonctions</h2>
+<p>Quand on passe un tableau à une fonction, ce n'est pas une copie qui est transmise, mais <strong>l'adresse</strong> du premier élément. Les modifications faites dans la fonction affectent le tableau d'origine.</p>
+
+[CODE]
+void afficher(int tab[], int taille) {
+    for (int i = 0; i < taille; i++) {
+        printf("%d ", tab[i]);
+    }
+    printf("\n");
+}
+
+void doubler(int tab[], int taille) {
+    for (int i = 0; i < taille; i++) {
+        tab[i] *= 2;
+    }
+}
+
+int main(void) {
+    int nombres[5] = {1, 2, 3, 4, 5};
+
+    afficher(nombres, 5);
+    doubler(nombres, 5);
+    afficher(nombres, 5);   // 2 4 6 8 10
+
+    return 0;
+}
+[/CODE]
+
+<p><strong>Important</strong> : la fonction ne connaît pas la taille du tableau. Il faut toujours la passer en paramètre.</p>
+
+<h2>Copier un tableau</h2>
+<p>En C, on ne peut pas copier un tableau avec <code>=</code> :</p>
+
+[CODE]
+int a[5] = {1, 2, 3, 4, 5};
+int b[5];
+
+// b = a;   // ERREUR de compilation
+
+// CORRECT : copier élément par élément
+for (int i = 0; i < 5; i++) {
+    b[i] = a[i];
+}
+
+// Ou avec memcpy
+#include <string.h>
+memcpy(b, a, sizeof(a));
+[/CODE]
+
+<h2>Recherche linéaire</h2>
+
+[CODE]
+int rechercher(int tab[], int taille, int valeur) {
+    for (int i = 0; i < taille; i++) {
+        if (tab[i] == valeur) {
+            return i;   // trouvé à la position i
+        }
+    }
+    return -1;   // non trouvé
+}
+
+int main(void) {
+    int nombres[5] = {10, 20, 30, 40, 50};
+    int pos = rechercher(nombres, 5, 30);
+    printf("30 est à la position %d\n", pos);   // 2
+    return 0;
+}
+[/CODE]
+
+<h2>Tri à bulles</h2>
+<p>Un des algorithmes de tri les plus simples :</p>
+
+[CODE]
+void tri_bulles(int tab[], int taille) {
+    for (int i = 0; i < taille - 1; i++) {
+        for (int j = 0; j < taille - i - 1; j++) {
+            if (tab[j] > tab[j + 1]) {
+                int temp = tab[j];
+                tab[j] = tab[j + 1];
+                tab[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main(void) {
+    int t[5] = {5, 2, 8, 1, 9};
+    tri_bulles(t, 5);
+
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", t[i]);   // 1 2 5 8 9
+    }
+    return 0;
+}
+[/CODE]
+
+<h2>Trouver la taille d'un tableau</h2>
+
+[CODE]
+int tab[10];
+
+// sizeof(tab) donne la taille totale en octets
+// sizeof(tab[0]) donne la taille d'un élément
+// Taille = total / élément
+
+int taille = sizeof(tab) / sizeof(tab[0]);
+printf("Taille : %d\n", taille);   // 10
+[/CODE]
+
+<p><strong>Attention</strong> : ce calcul ne fonctionne que si le tableau est déclaré <strong>dans le même scope</strong>. Dans une fonction qui reçoit un tableau, <code>sizeof</code> renvoie la taille d'un pointeur, pas celle du tableau.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui lit 5 entiers dans un tableau et affiche leur somme, leur moyenne, le minimum et le maximum.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    int t[5];
+
+    printf("Entrez 5 entiers :\n");
+    for (int i = 0; i < 5; i++) {
+        scanf("%d", &t[i]);
+    }
+
+    int somme = 0;
+    int min = t[0];
+    int max = t[0];
+
+    for (int i = 0; i < 5; i++) {
+        somme += t[i];
+        if (t[i] < min) min = t[i];
+        if (t[i] > max) max = t[i];
+    }
+
+    printf("Somme : %d\n", somme);
+    printf("Moyenne : %.2f\n", (float)somme / 5);
+    printf("Min : %d\n", min);
+    printf("Max : %d\n", max);
+
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>inverser(int tab[], int taille)</code> qui inverse l'ordre des éléments d'un tableau en place.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+void inverser(int tab[], int taille) {
+    for (int i = 0; i < taille / 2; i++) {
+        int temp = tab[i];
+        tab[i] = tab[taille - 1 - i];
+        tab[taille - 1 - i] = temp;
+    }
+}
+
+int main(void) {
+    int t[5] = {1, 2, 3, 4, 5};
+    inverser(t, 5);
+
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", t[i]);   // 5 4 3 2 1
+    }
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>compter_occurrences(int tab[], int taille, int valeur)</code> qui renvoie combien de fois <code>valeur</code> apparaît dans le tableau.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int compter_occurrences(int tab[], int taille, int valeur) {
+    int compteur = 0;
+    for (int i = 0; i < taille; i++) {
+        if (tab[i] == valeur) compteur++;
+    }
+    return compteur;
+}
+
+int main(void) {
+    int t[7] = {1, 3, 1, 5, 1, 7, 1};
+    printf("Le 1 apparaît %d fois\n", compter_occurrences(t, 7, 1));   // 4
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — CHAÎNES DE CARACTÈRES
+       ============================================================ */
+    {
+      title: "Chaînes de caractères",
+      content: `
+<h2>Qu'est-ce qu'une chaîne en C ?</h2>
+<p>En C, il n'y a pas de type « chaîne » comme en Python. Une <strong>chaîne de caractères</strong> est un <strong>tableau de <code>char</code></strong> terminé par un caractère spécial : le <strong>caractère nul</strong> <code>'\\0'</code> (valeur 0).</p>
+
+[CODE]
+char nom[] = "Awa";
+[/CODE]
+
+<p>En mémoire, cela ressemble à :</p>
+
+[CODE]
+Indice :   0    1    2    3
+Valeur : 'A'  'w'  'a'  '\0'
+[/CODE]
+
+<p>La chaîne « Awa » occupe donc <strong>4 octets</strong>, pas 3. Le <code>'\0'</code> final est <strong>essentiel</strong> : c'est lui qui marque la fin de la chaîne.</p>
+
+<h2>Déclarer une chaîne</h2>
+
+[CODE]
+// Méthode 1 : tableau avec taille explicite
+char nom[10] = "Awa";    // 3 chars + '\0' + 6 octets non utilisés
+
+// Méthode 2 : tableau avec taille déduite
+char nom[] = "Awa";      // 4 octets automatiques
+
+// Méthode 3 : char par char
+char mot[4] = {'A', 'w', 'a', '\0'};
+
+// Tableau de caractères NON une chaîne (pas de '\0')
+char tab[3] = {'A', 'w', 'a'};    // ⚠ pas une chaîne valide
+[/CODE]
+
+<h2>Lire et afficher une chaîne</h2>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    char nom[100];
+
+    printf("Ton nom ? ");
+    scanf("%s", nom);          // pas de & pour les chaînes !
+
+    printf("Bonjour %s !\n", nom);
+    return 0;
+}
+[/CODE]
+
+<p><strong>Attention</strong> : <code>scanf("%s", ...)</code> s'arrête au premier espace. Pour lire une ligne entière :</p>
+
+[CODE]
+char phrase[200];
+fgets(phrase, sizeof(phrase), stdin);   // lit jusqu'à \n inclus
+[/CODE]
+
+<h2>Les fonctions de la bibliothèque string.h</h2>
+<p>Le C fournit des fonctions pour manipuler les chaînes. Il faut inclure <code>&lt;string.h&gt;</code>.</p>
+
+<div class="schema">
+  <div class="schema-head">Fonctions courantes de string.h</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">strlen(s)</span></td><td class="schema-label">Longueur (sans le '\0')</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strcpy(dest, src)</span></td><td class="schema-label">Copier une chaîne</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strncpy(dest, src, n)</span></td><td class="schema-label">Copier n caractères max</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strcat(dest, src)</span></td><td class="schema-label">Concaténer (ajouter à la fin)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strcmp(s1, s2)</span></td><td class="schema-label">Comparer (0 si égales)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strchr(s, c)</span></td><td class="schema-label">Chercher un caractère</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">strstr(s1, s2)</span></td><td class="schema-label">Chercher une sous-chaîne</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>strlen : longueur d'une chaîne</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nom[] = "Awa";
+    printf("Longueur : %zu\n", strlen(nom));   // 3
+    return 0;
+}
+[/CODE]
+
+<p>Note : <code>strlen("Awa")</code> renvoie 3, pas 4 (le <code>'\0'</code> n'est pas compté).</p>
+
+<h2>strcpy : copier une chaîne</h2>
+<p>On ne peut pas faire <code>nom2 = nom1</code> en C. Il faut utiliser <code>strcpy</code> :</p>
+
+[CODE]
+#include <string.h>
+
+char source[] = "Bonjour";
+char destination[20];
+
+strcpy(destination, source);    // destination = "Bonjour"
+[/CODE]
+
+<p><strong>Attention</strong> : <code>destination</code> doit avoir assez de place, sinon corruption mémoire.</p>
+
+<h2>strcat : concaténer</h2>
+
+[CODE]
+char message[50] = "Bonjour ";
+char nom[] = "Awa";
+
+strcat(message, nom);      // message = "Bonjour Awa"
+printf("%s\n", message);
+[/CODE]
+
+<h2>strcmp : comparer</h2>
+<p><strong>On ne peut pas comparer deux chaînes avec <code>==</code></strong> (cela compare les adresses mémoire, pas le contenu). Il faut utiliser <code>strcmp</code> :</p>
+
+[CODE]
+#include <string.h>
+
+if (strcmp("Awa", "Awa") == 0) {
+    printf("Égales\n");
+}
+
+if (strcmp("Awa", "Kofi") != 0) {
+    printf("Différentes\n");
+}
+
+// Valeur de retour :
+// 0 : chaînes égales
+// < 0 : s1 < s2 (ordre alphabétique)
+// > 0 : s1 > s2
+[/CODE]
+
+<h2>Parcourir une chaîne</h2>
+
+[CODE]
+char mot[] = "Python";
+
+// Avec le '\0'
+for (int i = 0; mot[i] != '\0'; i++) {
+    printf("%c\n", mot[i]);
+}
+
+// Avec strlen
+int longueur = strlen(mot);
+for (int i = 0; i < longueur; i++) {
+    printf("%c\n", mot[i]);
+}
+[/CODE]
+
+<h2>Convertir une chaîne en nombre</h2>
+
+[CODE]
+#include <stdlib.h>
+
+int n = atoi("42");            // → 42
+long l = atol("1000000");      // → 1000000L
+double d = atof("3.14");       // → 3.14
+
+// Fonction plus robuste
+int n2 = atoi("42px");         // → 42 (s'arrête au non-chiffre)
+[/CODE]
+
+<h2>Les fonctions ctype.h</h2>
+
+[CODE]
+#include <ctype.h>
+
+if (isdigit('5')) { /* vrai */ }
+if (isalpha('a')) { /* vrai */ }
+if (isupper('A')) { /* vrai */ }
+if (islower('a')) { /* vrai */ }
+if (isspace(' ')) { /* vrai */ }
+
+char c = toupper('a');    // 'A'
+char d = tolower('A');    // 'a'
+[/CODE]
+
+<h2>Exemple complet : compter les voyelles</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main(void) {
+    char phrase[100];
+    int voyelles = 0;
+
+    printf("Une phrase : ");
+    fgets(phrase, sizeof(phrase), stdin);
+
+    for (int i = 0; phrase[i] != '\0'; i++) {
+        char c = tolower(phrase[i]);
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'y') {
+            voyelles++;
+        }
+    }
+
+    printf("Nombre de voyelles : %d\n", voyelles);
+    return 0;
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande un mot et affiche sa longueur, puis s'il est palindrome.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char mot[100];
+    printf("Un mot ? ");
+    scanf("%s", mot);
+
+    int longueur = strlen(mot);
+    printf("Longueur : %d\n", longueur);
+
+    int palindrome = 1;
+    for (int i = 0; i < longueur / 2; i++) {
+        if (mot[i] != mot[longueur - 1 - i]) {
+            palindrome = 0;
+            break;
+        }
+    }
+
+    if (palindrome) {
+        printf("C'est un palindrome\n");
+    } else {
+        printf("Ce n'est pas un palindrome\n");
+    }
+
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>compter_mots(char phrase[])</code> qui renvoie le nombre de mots d'une phrase (séparés par des espaces).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int compter_mots(char phrase[]) {
+    int compteur = 0;
+    int dans_mot = 0;
+
+    for (int i = 0; phrase[i] != '\0'; i++) {
+        if (isspace(phrase[i])) {
+            dans_mot = 0;
+        } else if (!dans_mot) {
+            dans_mot = 1;
+            compteur++;
+        }
+    }
+    return compteur;
+}
+
+int main(void) {
+    char phrase[] = "Bonjour le monde";
+    printf("Nombre de mots : %d\n", compter_mots(phrase));   // 3
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui met une chaîne en majuscules (sans utiliser <code>strupr</code> qui n'est pas standard).</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <ctype.h>
+
+void majuscules(char s[]) {
+    for (int i = 0; s[i] != '\0'; i++) {
+        s[i] = toupper(s[i]);
+    }
+}
+
+int main(void) {
+    char phrase[] = "Bonjour le monde";
+    majuscules(phrase);
+    printf("%s\n", phrase);   // BONJOUR LE MONDE
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — POINTEURS
+       ============================================================ */
+    {
+      title: "Pointeurs",
+      content: `
+<h2>Qu'est-ce qu'un pointeur ?</h2>
+<p>Un <strong>pointeur</strong> est une variable qui contient une <strong>adresse mémoire</strong>. C'est la fonctionnalité la plus puissante — et la plus délicate — du C. Comprendre les pointeurs, c'est comprendre la mémoire.</p>
+<p>Sur une machine 64 bits, chaque octet de mémoire a une adresse (un grand nombre). Un pointeur stocke cette adresse.</p>
+
+<h2>Déclarer un pointeur</h2>
+
+[CODE]
+int *p;         // pointeur vers un int
+char *s;        // pointeur vers un char (une chaîne)
+float *f;       // pointeur vers un float
+double *d;      // pointeur vers un double
+[/CODE]
+
+<p>L'astérisque <code>*</code> indique qu'on déclare un pointeur. Il ne faut pas le confondre avec l'astérisque de multiplication.</p>
+
+<h2>Les deux opérateurs clés</h2>
+
+<div class="schema">
+  <div class="schema-head">Opérateurs pointeurs</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">&amp;</td><td class="schema-label">Opérateur d'adresse · &amp;x = adresse de x</td></tr>
+      <tr><td class="schema-code">*</td><td class="schema-label">Opérateur de déréférencement · *p = valeur pointée</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Init et manipulation</h2>
+
+[CODE]
+int x = 42;
+int *p = &x;         // p contient l'adresse de x
+
+printf("x = %d\n", x);              // 42
+printf("&x = %p\n", &x);            // adresse de x (ex. 0x7ff...)
+printf("p = %p\n", p);              // même adresse
+printf("*p = %d\n", *p);            // 42 (valeur pointée)
+
+*p = 100;                            // modifie la valeur pointée
+printf("x = %d\n", x);              // 100 !
+[/CODE]
+
+<p>On peut représenter la situation ainsi :</p>
+
+[CODE]
+x : [100]   ← la variable x contient 100
+     ↑
+     │
+     │ p est un pointeur qui pointe vers x
+     │
+p : [adresse de x]
+[/CODE]
+
+<h2>Le pointeur NULL</h2>
+<p>Un pointeur qui ne pointe vers rien doit être initialisé à <code>NULL</code> :</p>
+
+[CODE]
+#include <stddef.h>
+
+int *p = NULL;
+
+if (p == NULL) {
+    printf("p ne pointe nulle part\n");
+}
+
+if (p != NULL) {
+    *p = 10;    // déréférencement seulement si non NULL
+}
+[/CODE]
+
+<p><strong>Important</strong> : ne jamais déréférencer un pointeur <code>NULL</code> ou non initialisé → segfault.</p>
+
+<h2>Pointeurs et fonctions</h2>
+<p>Le grand intérêt des pointeurs : permettre à une fonction de <strong>modifier</strong> ses arguments.</p>
+
+[CODE]
+#include <stdio.h>
+
+// Passage par valeur : x est copié
+void par_valeur(int x) {
+    x = 100;   // modifie la copie
+}
+
+// Passage par pointeur : on reçoit l'adresse
+void par_pointeur(int *x) {
+    *x = 100;  // modifie la valeur pointée
+}
+
+int main(void) {
+    int a = 5;
+
+    par_valeur(a);
+    printf("Après par_valeur : %d\n", a);      // 5
+
+    par_pointeur(&a);
+    printf("Après par_pointeur : %d\n", a);    // 100
+
+    return 0;
+}
+[/CODE]
+
+<h2>Exemple classique : échanger deux variables</h2>
+
+[CODE]
+#include <stdio.h>
+
+void echanger(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x = 5, y = 10;
+    printf("Avant : x=%d, y=%d\n", x, y);
+
+    echanger(&x, &y);
+    printf("Après : x=%d, y=%d\n", x, y);   // x=10, y=5
+
+    return 0;
+}
+[/CODE]
+
+<p>En C, <strong>toute fonction qui doit modifier un argument</strong> reçoit son adresse (un pointeur).</p>
+
+<h2>Pointeurs et tableaux</h2>
+<p>En C, un tableau est <strong>presque</strong> un pointeur : son nom représente l'adresse de son premier élément.</p>
+
+[CODE]
+int tab[5] = {1, 2, 3, 4, 5};
+int *p = tab;          // p pointe vers tab[0]
+
+printf("%d\n", *p);        // 1
+printf("%d\n", *(p + 1));  // 2
+printf("%d\n", tab[1]);    // 2 (équivalent)
+
+// tab[1] est équivalent à *(tab + 1)
+[/CODE]
+
+<h3>Arithmétique des pointeurs</h3>
+
+[CODE]
+int tab[5] = {1, 2, 3, 4, 5};
+int *p = tab;
+
+p++;             // p pointe vers tab[1]
+printf("%d\n", *p);    // 2
+
+p += 2;          // p pointe vers tab[3]
+printf("%d\n", *p);    // 4
+
+p--;             // p pointe vers tab[2]
+printf("%d\n", *p);    // 3
+[/CODE]
+
+<p>Les opérations <code>p+1</code>, <code>p-1</code> déplacent le pointeur d'un <strong>élément</strong> (donc de <code>sizeof(int)</code> octets), pas d'un octet.</p>
+
+<h2>Parcourir un tableau avec un pointeur</h2>
+
+[CODE]
+int tab[5] = {1, 2, 3, 4, 5};
+int *p = tab;
+
+for (int i = 0; i < 5; i++) {
+    printf("%d ", *p);
+    p++;
+}
+[/CODE]
+
+<h2>Les pointeurs de pointeurs</h2>
+
+[CODE]
+int x = 42;
+int *p = &x;
+int **pp = &p;
+
+printf("%d\n", **pp);   // 42
+[/CODE]
+
+<p>Un double pointeur est utilisé par exemple pour modifier un pointeur dans une fonction.</p>
+
+<h2>Pointeurs et chaînes</h2>
+
+[CODE]
+char *nom = "Awa";          // pointeur vers une chaîne littérale (constante)
+char tab[] = "Awa";         // tableau modifiable
+
+printf("%s\n", nom);        // Awa
+printf("%c\n", nom[0]);     // A
+
+// Différence :
+// "Awa" littéral → lecture seule
+// tab[] → on peut modifier les caractères
+[/CODE]
+
+<p><strong>Attention</strong> : modifier une chaîne littérale (<code>nom[0] = 'B'</code>) provoque un comportement indéfini (segfault).</p>
+
+<h2>Pointeur void*</h2>
+<p>Un pointeur <code>void*</code> peut pointer vers n'importe quel type (sans type précis). C'est le type utilisé par <code>malloc</code>.</p>
+
+[CODE]
+void *p = &x;      // accepte n'importe quel type
+
+int *ip = (int *)p;   // cast vers int*
+[/CODE]
+
+<h2>Les erreurs courantes avec les pointeurs</h2>
+<ul>
+  <li><strong>Déréférencer un pointeur NULL</strong> : <code>*p = 5;</code> si p == NULL → segfault.</li>
+  <li><strong>Déréférencer un pointeur non initialisé</strong> : comportement indéfini.</li>
+  <li><strong>Utiliser un pointeur après <code>free</code></strong> : dangling pointer.</li>
+  <li><strong>Oublier le <code>&amp;</code></strong> quand on passe un pointeur à <code>scanf</code>.</li>
+</ul>
+
+<h2>Exemple complet</h2>
+
+[CODE]
+#include <stdio.h>
+
+// Fonction qui double chaque élément via un pointeur
+void doubler(int *tab, int taille) {
+    for (int i = 0; i < taille; i++) {
+        *(tab + i) *= 2;
+    }
+}
+
+int main(void) {
+    int nombres[5] = {1, 2, 3, 4, 5};
+
+    doubler(nombres, 5);
+
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", nombres[i]);   // 2 4 6 8 10
+    }
+    return 0;
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>echanger(int *a, int *b)</code> qui échange les valeurs de deux variables. Teste-la dans <code>main</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+void echanger(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x = 5, y = 10;
+    printf("Avant : x=%d, y=%d\n", x, y);
+    echanger(&x, &y);
+    printf("Après : x=%d, y=%d\n", x, y);
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>void min_max(int tab[], int taille, int *min, int *max)</code> qui calcule le minimum et le maximum d'un tableau via des pointeurs.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+void min_max(int tab[], int taille, int *min, int *max) {
+    *min = tab[0];
+    *max = tab[0];
+    for (int i = 1; i < taille; i++) {
+        if (tab[i] < *min) *min = tab[i];
+        if (tab[i] > *max) *max = tab[i];
+    }
+}
+
+int main(void) {
+    int t[5] = {3, 7, 1, 9, 4};
+    int mini, maxi;
+
+    min_max(t, 5, &mini, &maxi);
+
+    printf("Min : %d, Max : %d\n", mini, maxi);   // Min : 1, Max : 9
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>int *rechercher(int *tab, int taille, int valeur)</code> qui renvoie un pointeur vers la première occurrence de <code>valeur</code>, ou <code>NULL</code> si absente.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int *rechercher(int *tab, int taille, int valeur) {
+    for (int i = 0; i < taille; i++) {
+        if (tab[i] == valeur) {
+            return &tab[i];
+        }
+    }
+    return NULL;
+}
+
+int main(void) {
+    int t[5] = {10, 20, 30, 40, 50};
+    int *p = rechercher(t, 5, 30);
+
+    if (p != NULL) {
+        printf("30 trouvé à la position %ld\n", p - t);
+        printf("Valeur : %d\n", *p);
+    } else {
+        printf("Non trouvé\n");
+    }
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 9 — STRUCTURES
+       ============================================================ */
+    {
+      title: "Structures",
+      content: `
+<h2>Qu'est-ce qu'une structure ?</h2>
+<p>Une <strong>structure</strong> (<code>struct</code>) regroupe plusieurs variables de <strong>types différents</strong> sous un même nom. C'est l'équivalent en C d'un « enregistrement » (record) en Pascal, ou d'un objet simple sans méthodes en POO.</p>
+
+<h2>Déclarer une structure</h2>
+
+[CODE]
+struct Personne {
+    char nom[50];
+    char prenom[50];
+    int age;
+    float taille;
+};
+[/CODE]
+
+<p>Cette déclaration <strong>définit</strong> un type, mais ne crée aucune variable. C'est un modèle.</p>
+
+<h2>Créer une variable de type structure</h2>
+
+[CODE]
+struct Personne p;   // crée une variable p de type struct Personne
+[/CODE]
+
+<h2>Accéder aux champs (le point .)</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+struct Personne {
+    char nom[50];
+    char prenom[50];
+    int age;
+};
+
+int main(void) {
+    struct Personne p;
+
+    strcpy(p.nom, "Diallo");
+    strcpy(p.prenom, "Awa");
+    p.age = 22;
+
+    printf("%s %s a %d ans\n", p.prenom, p.nom, p.age);
+    return 0;
+}
+[/CODE]
+
+<h2>Initialiser une structure à la déclaration</h2>
+
+[CODE]
+struct Personne p = {"Diallo", "Awa", 22};
+[/CODE]
+
+<p>Les valeurs sont données dans l'<strong>ordre</strong> de la déclaration.</p>
+
+<h2>typedef : simplifier les noms</h2>
+<p>Le mot-clé <code>typedef</code> crée un <strong>alias</strong> pour un type. Très utilisé avec les structures :</p>
+
+[CODE]
+typedef struct {
+    char nom[50];
+    int age;
+} Personne;
+
+// Maintenant on peut écrire :
+Personne p;    // au lieu de struct Personne p;
+[/CODE]
+
+<h2>Structures et pointeurs</h2>
+<p>Quand on a un <strong>pointeur</strong> vers une structure, on accède aux champs avec l'opérateur <code>-&gt;</code> :</p>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char nom[50];
+    int age;
+} Personne;
+
+int main(void) {
+    Personne p;
+    strcpy(p.nom, "Awa");
+    p.age = 22;
+
+    Personne *ptr = &p;
+
+    // Deux syntaxes équivalentes :
+    printf("%s\n", (*ptr).nom);     // avec déréférencement + point
+    printf("%s\n", ptr->nom);       // avec flèche (plus lisible)
+
+    ptr->age = 23;
+    printf("%d\n", p.age);          // 23
+
+    return 0;
+}
+[/CODE]
+
+<div class="schema">
+  <div class="schema-head">Accès aux champs d'une structure</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">p.champ</td><td class="schema-label">Si p est une structure</td></tr>
+      <tr><td class="schema-code">ptr-&gt;champ</td><td class="schema-label">Si ptr est un pointeur vers une structure</td></tr>
+      <tr><td class="schema-code">(*ptr).champ</td><td class="schema-label">Équivalent (moins lisible)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Structures et fonctions</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char nom[50];
+    int age;
+} Personne;
+
+// Passage par valeur (copie)
+void afficher(Personne p) {
+    printf("%s, %d ans\n", p.nom, p.age);
+}
+
+// Passage par pointeur (modification possible)
+void anniversaire(Personne *p) {
+    p->age++;
+}
+
+int main(void) {
+    Personne awa = {"Awa", 22};
+
+    afficher(awa);          // Awa, 22 ans
+    anniversaire(&awa);
+    afficher(awa);          // Awa, 23 ans
+
+    return 0;
+}
+[/CODE]
+
+<p>Quand une structure est <strong>grosse</strong>, passer par pointeur est plus rapide (pas de copie).</p>
+
+<h2>Tableaux de structures</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char nom[50];
+    int age;
+} Personne;
+
+int main(void) {
+    Personne personnes[3];
+
+    strcpy(personnes[0].nom, "Awa");
+    personnes[0].age = 22;
+
+    strcpy(personnes[1].nom, "Kofi");
+    personnes[1].age = 24;
+
+    strcpy(personnes[2].nom, "Ama");
+    personnes[2].age = 21;
+
+    for (int i = 0; i < 3; i++) {
+        printf("%s a %d ans\n", personnes[i].nom, personnes[i].age);
+    }
+
+    return 0;
+}
+[/CODE]
+
+<h2>Initialisation d'un tableau de structures</h2>
+
+[CODE]
+Personne personnes[3] = {
+    {"Awa", 22},
+    {"Kofi", 24},
+    {"Ama", 21}
+};
+[/CODE]
+
+<h2>Structures imbriquées</h2>
+
+[CODE]
+typedef struct {
+    int jour;
+    int mois;
+    int annee;
+} Date;
+
+typedef struct {
+    char nom[50];
+    Date naissance;
+} Personne;
+
+int main(void) {
+    Personne p = {"Awa", {12, 5, 2002}};
+    printf("Née le %d/%d/%d\n", p.naissance.jour, p.naissance.mois, p.naissance.annee);
+    return 0;
+}
+[/CODE]
+
+<h2>Les unions</h2>
+<p>Une <strong>union</strong> est comme une structure, mais <strong>tous les champs partagent le même espace mémoire</strong>. On ne peut utiliser qu'un seul champ à la fois. Utile pour économiser la mémoire.</p>
+
+[CODE]
+union Valeur {
+    int entier;
+    float reel;
+    char texte[4];
+};
+
+union Valeur v;
+v.entier = 42;    // utilise 4 octets
+v.reel = 3.14f;   // écrase l'entier !
+[/CODE]
+
+<h2>Les énumérations</h2>
+<p>Un <strong>enum</strong> crée un ensemble de constantes nommées (utile pour les états, les couleurs, etc.) :</p>
+
+[CODE]
+enum Jour {
+    LUNDI,
+    MARDI,
+    MERCREDI,
+    JEUDI,
+    VENDREDI,
+    SAMEDI,
+    DIMANCHE
+};
+
+enum Jour aujourd_hui = MERCREDI;
+
+if (aujourd_hui == MERCREDI) {
+    printf("Milieu de semaine\n");
+}
+[/CODE]
+
+<p>Par défaut, LUNDI = 0, MARDI = 1, etc. On peut imposer des valeurs :</p>
+
+[CODE]
+enum Couleur {
+    ROUGE = 1,
+    VERT = 2,
+    BLEU = 4
+};
+[/CODE]
+
+<h2>Exemple complet : gestion d'une bibliothèque</h2>
+
+[CODE]
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char titre[100];
+    char auteur[100];
+    int annee;
+    int disponible;
+} Livre;
+
+void afficher_livre(Livre l) {
+    printf("« %s » de %s (%d) - %s\n",
+        l.titre, l.auteur, l.annee,
+        l.disponible ? "disponible" : "emprunté");
+}
+
+int main(void) {
+    Livre bibliotheque[3] = {
+        {"L'Enfant noir", "Camara Laye", 1953, 1},
+        {"Une si longue lettre", "Mariama Bâ", 1979, 0},
+        {"Le Pauvre Christ de Bomba", "Mongo Beti", 1956, 1}
+    };
+
+    for (int i = 0; i < 3; i++) {
+        afficher_livre(bibliotheque[i]);
+    }
+
+    return 0;
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une structure <code>Point</code> avec deux champs <code>x</code> et <code>y</code> (float). Écris une fonction <code>distance(Point a, Point b)</code> qui calcule la distance entre deux points.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <math.h>
+
+typedef struct {
+    float x;
+    float y;
+} Point;
+
+float distance(Point a, Point b) {
+    float dx = a.x - b.x;
+    float dy = a.y - b.y;
+    return sqrt(dx * dx + dy * dy);
+}
+
+int main(void) {
+    Point p1 = {0, 0};
+    Point p2 = {3, 4};
+    printf("Distance : %.2f\n", distance(p1, p2));   // 5.00
+    return 0;
+}
+  [/CODE]
+  <p>Compile avec <code>-lm</code> pour lier la bibliothèque mathématique : <code>gcc prog.c -o prog -lm</code>.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une structure <code>Etudiant</code> avec nom, prénom, et 3 notes. Écris une fonction <code>moyenne(Etudiant e)</code> qui calcule la moyenne des 3 notes.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char nom[50];
+    char prenom[50];
+    float notes[3];
+} Etudiant;
+
+float moyenne(Etudiant e) {
+    return (e.notes[0] + e.notes[1] + e.notes[2]) / 3.0f;
+}
+
+int main(void) {
+    Etudiant e = {"Diallo", "Awa", {15.0, 12.5, 18.0}};
+    printf("%s %s : %.2f/20\n", e.prenom, e.nom, moyenne(e));
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Crée une structure <code>Rectangle</code> avec largeur et hauteur. Écris deux fonctions : <code>aire(Rectangle r)</code> et <code>perimetre(Rectangle r)</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+typedef struct {
+    float largeur;
+    float hauteur;
+} Rectangle;
+
+float aire(Rectangle r) {
+    return r.largeur * r.hauteur;
+}
+
+float perimetre(Rectangle r) {
+    return 2 * (r.largeur + r.hauteur);
+}
+
+int main(void) {
+    Rectangle r = {4.0, 6.0};
+    printf("Aire : %.2f\n", aire(r));           // 24.00
+    printf("Périmètre : %.2f\n", perimetre(r)); // 20.00
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 10 — ALLOCATION DYNAMIQUE ET FICHIERS
+       ============================================================ */
+    {
+      title: "Allocation dynamique et fichiers",
+      content: `
+<h2>Pourquoi l'allocation dynamique ?</h2>
+<p>Les tableaux déclarés avec une taille fixe (<code>int t[10]</code>) ont une taille connue à la <strong>compilation</strong>. Que faire si l'utilisateur veut un tableau de 1 000 000 d'éléments, ou de taille inconnue à l'avance ?</p>
+<p>La <strong>bibliothèque standard</strong> du C fournit <code>malloc</code> pour allouer de la mémoire à l'exécution (à la demande).</p>
+
+<h2>malloc et free</h2>
+<p><strong>malloc</strong> (« memory allocation ») réserve un bloc de mémoire et renvoie un pointeur vers le début. <strong>free</strong> libère ce bloc.</p>
+
+[CODE]
+#include <stdlib.h>
+
+int *p = malloc(sizeof(int));   // alloue 4 octets pour un int
+*p = 42;
+printf("%d\n", *p);              // 42
+free(p);                         // libère la mémoire
+[/CODE]
+
+<h2>Allouer un tableau dynamique</h2>
+
+[CODE]
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    printf("Taille du tableau ? ");
+    scanf("%d", &n);
+
+    // Allouer n entiers
+    int *tab = malloc(n * sizeof(int));
+
+    if (tab == NULL) {
+        printf("Échec de l'allocation\n");
+        return 1;
+    }
+
+    // Utiliser le tableau
+    for (int i = 0; i < n; i++) {
+        tab[i] = i * 2;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%d ", tab[i]);
+    }
+
+    // Libérer
+    free(tab);
+    return 0;
+}
+[/CODE]
+
+<p><strong>Toujours vérifier que <code>malloc</code> n'a pas renvoyé NULL</strong> (ce qui arrive en cas de manque de mémoire).</p>
+
+<h2>calloc : allocation initialisée à zéro</h2>
+
+[CODE]
+int *tab = calloc(10, sizeof(int));   // 10 entiers, tous à 0
+[/CODE]
+
+<p><code>calloc(n, taille)</code> alloue <code>n</code> blocs de <code>taille</code> octets et les initialise à 0.</p>
+
+<h2>realloc : redimensionner</h2>
+
+[CODE]
+int *tab = malloc(5 * sizeof(int));
+
+// Agrandir à 10 éléments
+tab = realloc(tab, 10 * sizeof(int));
+if (tab == NULL) {
+    printf("Échec\n");
+    return 1;
+}
+[/CODE]
+
+<p><code>realloc</code> peut déplacer le bloc mémoire : il renvoie la nouvelle adresse.</p>
+
+<h2>Le piège des fuites mémoire</h2>
+<p>Chaque <code>malloc</code> doit être <strong>équilibré</strong> par un <code>free</code>. Une fuite mémoire (memory leak) peut épuiser la RAM.</p>
+
+[CODE]
+void mauvaise_pratique(void) {
+    int *tab = malloc(100 * sizeof(int));
+    // ... utilisation ...
+    // OUBLI de free() → fuite mémoire !
+}
+
+void bonne_pratique(void) {
+    int *tab = malloc(100 * sizeof(int));
+    if (tab == NULL) return;
+    // ... utilisation ...
+    free(tab);
+}
+[/CODE]
+
+<h2>free ne réinitialise pas le pointeur</h2>
+
+[CODE]
+int *p = malloc(sizeof(int));
+*p = 42;
+free(p);
+
+// ATTENTION : p pointe toujours vers la mémoire libérée
+// *p = 100;   // dangling pointer : comportement indéfini !
+
+p = NULL;   // bonne pratique : mettre à NULL après free
+[/CODE]
+
+<h2>Les fichiers en C</h2>
+<p>Le C permet de lire et écrire des fichiers via le type <code>FILE *</code>.</p>
+
+<h2>Ouvrir et fermer un fichier</h2>
+
+[CODE]
+#include <stdio.h>
+
+FILE *f = fopen("fichier.txt", "r");   // ouvrir en lecture
+if (f == NULL) {
+    printf("Impossible d'ouvrir le fichier\n");
+    return 1;
+}
+
+// ... utiliser le fichier ...
+
+fclose(f);   // toujours fermer !
+[/CODE]
+
+<h2>Les modes d'ouverture</h2>
+
+<div class="schema">
+  <div class="schema-head">Modes d'ouverture de fichier</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">"r"</td><td class="schema-label">Lecture (fichier doit exister)</td></tr>
+      <tr><td class="schema-code">"w"</td><td class="schema-label">Écriture (crée ou écrase)</td></tr>
+      <tr><td class="schema-code">"a"</td><td class="schema-label">Ajout (append)</td></tr>
+      <tr><td class="schema-code">"r+"</td><td class="schema-label">Lecture + écriture</td></tr>
+      <tr><td class="schema-code">"w+"</td><td class="schema-label">Lecture + écriture (écrase)</td></tr>
+      <tr><td class="schema-code">"a+"</td><td class="schema-label">Lecture + ajout</td></tr>
+      <tr><td class="schema-code">"rb" / "wb"</td><td class="schema-label">Modes binaires</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Écrire dans un fichier</h2>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("notes.txt", "w");
+
+    if (f == NULL) {
+        printf("Erreur d'ouverture\n");
+        return 1;
+    }
+
+    fprintf(f, "Bonjour\n");
+    fprintf(f, "Awa a 22 ans\n");
+
+    fclose(f);
+    printf("Fichier écrit\n");
+    return 0;
+}
+[/CODE]
+
+<p><code>fprintf</code> fonctionne exactement comme <code>printf</code>, mais écrit dans un fichier.</p>
+
+<h2>Lire un fichier</h2>
+
+<h3>Lire caractère par caractère</h3>
+
+[CODE]
+FILE *f = fopen("notes.txt", "r");
+if (f == NULL) return 1;
+
+char c;
+while ((c = fgetc(f)) != EOF) {
+    putchar(c);
+}
+fclose(f);
+[/CODE]
+
+<h3>Lire ligne par ligne</h3>
+
+[CODE]
+char ligne[200];
+while (fgets(ligne, sizeof(ligne), f) != NULL) {
+    printf("%s", ligne);
+}
+[/CODE]
+
+<h3>Lire avec fscanf</h3>
+
+[CODE]
+int age;
+char nom[50];
+
+FILE *f = fopen("personnes.txt", "r");
+while (fscanf(f, "%s %d", nom, &age) == 2) {
+    printf("%s a %d ans\n", nom, age);
+}
+fclose(f);
+[/CODE]
+
+<h2>Écrire / lire une structure dans un fichier (binaire)</h2>
+
+[CODE]
+typedef struct {
+    char nom[50];
+    int age;
+} Personne;
+
+// Écrire
+FILE *f = fopen("personnes.bin", "wb");
+Personne p = {"Awa", 22};
+fwrite(&p, sizeof(Personne), 1, f);
+fclose(f);
+
+// Lire
+f = fopen("personnes.bin", "rb");
+Personne p2;
+fread(&p2, sizeof(Personne), 1, f);
+fclose(f);
+printf("%s : %d\n", p2.nom, p2.age);
+[/CODE]
+
+<h2>Déplacer le curseur : fseek, ftell, rewind</h2>
+
+[CODE]
+fseek(f, 0, SEEK_SET);   // aller au début
+fseek(f, 10, SEEK_SET);  // aller à l'octet 10
+fseek(f, 0, SEEK_END);   // aller à la fin
+
+long position = ftell(f);   // position actuelle
+rewind(f);                   // retour au début
+[/CODE]
+
+<h2>EOF : fin de fichier</h2>
+
+[CODE]
+char c;
+while ((c = fgetc(f)) != EOF) {
+    printf("%c", c);
+}
+[/CODE]
+
+<p><code>EOF</code> est une constante (généralement -1) qui signale la fin de fichier.</p>
+
+<h2>Exemple complet : compteur de lignes</h2>
+
+[CODE]
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("notes.txt", "r");
+
+    if (f == NULL) {
+        printf("Erreur\n");
+        return 1;
+    }
+
+    int lignes = 0;
+    char c;
+
+    while ((c = fgetc(f)) != EOF) {
+        if (c == '\n') lignes++;
+    }
+
+    fclose(f);
+    printf("Nombre de lignes : %d\n", lignes);
+    return 0;
+}
+[/CODE]
+
+<h2>Récapitulatif des erreurs courantes en C</h2>
+<ul>
+  <li><strong>Oublier free</strong> après malloc (fuite mémoire).</li>
+  <li><strong>Déréférencer NULL</strong> ou un pointeur non initialisé.</li>
+  <li><strong>Sortir des limites</strong> d'un tableau (pas de vérification).</li>
+  <li><strong>Oublier le '\0'</strong> dans une chaîne.</li>
+  <li><strong>Utiliser = au lieu de ==</strong> dans une condition.</li>
+  <li><strong>Utiliser &amp; avec scanf sauf pour les chaînes</strong>.</li>
+  <li><strong>Ne pas fermer un fichier</strong>.</li>
+  <li><strong>Modifier une chaîne littérale</strong> (comportement indéfini).</li>
+</ul>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant le langage C :</p>
+<ul>
+  <li>La <strong>syntaxe</strong> et les types de base.</li>
+  <li>Les <strong>structures de contrôle</strong> (conditions, boucles).</li>
+  <li>Les <strong>fonctions</strong> et la portée des variables.</li>
+  <li>Les <strong>tableaux</strong> et les <strong>chaînes</strong>.</li>
+  <li>Les <strong>pointeurs</strong> et la <strong>gestion mémoire</strong>.</li>
+  <li>Les <strong>structures</strong> et les <strong>unions</strong>.</li>
+  <li>L'<strong>allocation dynamique</strong> (malloc/free).</li>
+  <li>La <strong>lecture et l'écriture</strong> de fichiers.</li>
+</ul>
+<p>Tu es prêt pour aller plus loin : C++, Rust, ou systèmes embarqués. La suite logique dans DJOLO : le cours d'<a href="index.html#/cours/algorithmique">algorithmique</a> pour approfondir les bases, ou le cours de <a href="python.html">Python</a> pour un langage plus haut niveau.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui demande une taille <code>n</code> à l'utilisateur, alloue dynamiquement un tableau de <code>n</code> entiers, les fait saisir, calcule leur somme, puis libère la mémoire.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    printf("Combien d'entiers ? ");
+    scanf("%d", &n);
+
+    int *tab = malloc(n * sizeof(int));
+    if (tab == NULL) {
+        printf("Échec d'allocation\n");
+        return 1;
+    }
+
+    printf("Entrez %d entiers :\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &tab[i]);
+    }
+
+    int somme = 0;
+    for (int i = 0; i < n; i++) {
+        somme += tab[i];
+    }
+
+    printf("Somme : %d\n", somme);
+
+    free(tab);
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui lit un fichier ligne par ligne et affiche chaque ligne numérotée.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("notes.txt", "r");
+    if (f == NULL) {
+        printf("Fichier introuvable\n");
+        return 1;
+    }
+
+    char ligne[200];
+    int numero = 1;
+
+    while (fgets(ligne, sizeof(ligne), f) != NULL) {
+        printf("%d : %s", numero, ligne);
+        numero++;
+    }
+
+    fclose(f);
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris un programme qui écrit les nombres de 1 à 100 dans un fichier <code>nombres.txt</code>, un par ligne, puis le relit et calcule la somme.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+
+int main(void) {
+    // Écriture
+    FILE *f = fopen("nombres.txt", "w");
+    if (f == NULL) return 1;
+
+    for (int i = 1; i <= 100; i++) {
+        fprintf(f, "%d\n", i);
+    }
+    fclose(f);
+
+    // Lecture et somme
+    f = fopen("nombres.txt", "r");
+    if (f == NULL) return 1;
+
+    int n, somme = 0;
+    while (fscanf(f, "%d", &n) == 1) {
+        somme += n;
+    }
+    fclose(f);
+
+    printf("Somme : %d\n", somme);   // 5050
+    return 0;
+}
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écris une fonction <code>char *dupliquer(char *s)</code> qui renvoie une copie dynamique de la chaîne (équivalent de <code>strdup</code>). N'oublie pas le <code>free</code> dans le main.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char *dupliquer(char *s) {
+    int len = strlen(s);
+    char *copie = malloc((len + 1) * sizeof(char));
+    if (copie == NULL) return NULL;
+    strcpy(copie, s);
+    return copie;
+}
+
+int main(void) {
+    char *original = "Bonjour";
+    char *copie = dupliquer(original);
+
+    printf("Original : %s\n", original);
+    printf("Copie    : %s\n", copie);
+
+    free(copie);
+    return 0;
+}
+  [/CODE]
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("c");
+  render();
+});
+</script>
+</body>
+</html>

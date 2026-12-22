@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hébergement web — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "Hébergement web",
+  description: "Comment mettre un site en ligne : noms de domaine, DNS, serveurs, hébergement mutualisé, VPS, cloud, déploiement FTP/SSH, HTTPS et bonnes pratiques. Un parcours concret pour passer du code local au site accessible partout dans le monde.",
+  chapters: [
+
+    {
+      title: "Introduction à l'hébergement web",
+      content: `
+<h2>Qu'est-ce que l'hébergement web ?</h2>
+<p>L'<strong>hébergement web</strong> (ou <em>web hosting</em>) est un service qui consiste à <strong>stocker les fichiers d'un site web sur un serveur connecté à Internet</strong>, afin que n'importe qui puisse le consulter via un navigateur.</p>
+<p>Sans hébergement, votre site existe seulement sur votre ordinateur. Personne d'autre ne peut y accéder. Avec un hébergement, votre site devient accessible au monde entier, 24 heures sur 24, 7 jours sur 7.</p>
+
+<h2>L'analogie de la maison</h2>
+<p>Pour bien comprendre, imaginez :</p>
+<ul>
+  <li>Le <strong>code de votre site</strong> = les meubles et la décoration.</li>
+  <li>L'<strong>hébergement</strong> = le terrain et la maison où poser vos meubles.</li>
+  <li>Le <strong>nom de domaine</strong> = l'adresse postale (« 12 rue de la Paix »).</li>
+  <li>Le <strong>DNS</strong> = l'annuaire qui traduit le nom en adresse.</li>
+  <li>Le <strong>HTTPS</strong> = la serrure de la porte d'entrée.</li>
+</ul>
+<p>Sans terrain, vos meubles restent chez vous. Sans adresse, personne ne sait où vous trouver. Sans serrure, n'importe qui entre.</p>
+
+<h2>Comment fonctionne l'accès à un site web ?</h2>
+<p>Quand un internaute tape <code>monsite.com</code> dans son navigateur, plusieurs étapes se déclenchent :</p>
+
+<div class="schema">
+  <div class="schema-head">Le parcours d'une requête web</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. DNS</span></td><td class="schema-label">Le navigateur demande : quelle est l'IP de monsite.com ?</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Réponse</span></td><td class="schema-label">Le DNS répond : 203.0.113.42</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Requête HTTP</span></td><td class="schema-label">Le navigateur envoie une requête à cette IP</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">4. Serveur</span></td><td class="schema-label">Le serveur reçoit la requête, cherche le fichier</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">5. Réponse</span></td><td class="schema-label">Le serveur renvoie le HTML, le CSS, les images</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">6. Affichage</span></td><td class="schema-label">Le navigateur affiche la page</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les éléments nécessaires pour mettre un site en ligne</h2>
+<p>Pour publier un site web, il faut :</p>
+<ul>
+  <li>Un <strong>nom de domaine</strong> (ex. monsite.com) — acheté chez un registrar.</li>
+  <li>Un <strong>hébergement</strong> (serveur) — loué chez un hébergeur.</li>
+  <li>Les <strong>fichiers</strong> du site (HTML, CSS, JS, images).</li>
+  <li>Un moyen de <strong>transférer</strong> les fichiers (FTP, Git, SSH).</li>
+  <li>Un <strong>certificat SSL</strong> (HTTPS) pour la sécurité.</li>
+</ul>
+
+<h2>Qui a besoin d'un hébergement ?</h2>
+<ul>
+  <li><strong>Blogueurs</strong> : WordPress, Ghost, Hugo.</li>
+  <li><strong>Entreprises</strong> : site vitrine, boutique en ligne.</li>
+  <li><strong>Développeurs</strong> : portfolio, API, application web.</li>
+  <li><strong>Associations</strong> : site de présentation, forum.</li>
+  <li><strong>Étudiants</strong> : projets scolaires, portfolio.</li>
+</ul>
+
+<h2>Le vocabulaire de base</h2>
+
+<div class="schema">
+  <div class="schema-head">Termes essentiels</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Serveur</span></td><td class="schema-label">Ordinateur allumé 24h/24 connecté à Internet</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">IP</span></td><td class="schema-label">Adresse numérique d'une machine (ex. 203.0.113.42)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">DNS</span></td><td class="schema-label">Annuaire qui traduit nom → IP</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Domaine</span></td><td class="schema-label">Nom du site (monsite.com)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Registrar</span></td><td class="schema-label">Vendeur de noms de domaine (OVH, Namecheap…)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Hébergeur</span></td><td class="schema-label">Fournisseur du serveur (Hostinger, OVH, AWS…)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Bandwidth</span></td><td class="schema-label">Volume de données transférées par mois</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Uptime</span></td><td class="schema-label">% de temps où le serveur est en ligne (ex. 99,9 %)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les critères de choix d'un hébergeur</h2>
+<ul>
+  <li><strong>Fiabilité</strong> : uptime, réputation, avis.</li>
+  <li><strong>Performance</strong> : vitesse, localisation des serveurs.</li>
+  <li><strong>Prix</strong> : mensuel, annuel, renouvellement.</li>
+  <li><strong>Support</strong> : langue, réactivité, disponibilité.</li>
+  <li><strong>Fonctionnalités</strong> : PHP, MySQL, SSL gratuit, emails, sauvegardes.</li>
+  <li><strong>Évolutivité</strong> : peut-on passer facilement à plus puissant ?</li>
+  <li><strong>Localisation</strong> : serveurs proches des visiteurs (latence).</li>
+</ul>
+
+<h2>Hébergeurs populaires</h2>
+
+<div class="schema">
+  <div class="schema-head">Hébergeurs courants</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Mutualisé</span></td><td class="schema-label">Hostinger, OVH, Ionos, Infomaniak</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">VPS / Cloud</span></td><td class="schema-label">DigitalOcean, Linode, AWS EC2, Hetzner</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">PaaS</span></td><td class="schema-label">Vercel, Netlify, Render, Heroku</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Statique gratuit</span></td><td class="schema-label">GitHub Pages, Cloudflare Pages, Netlify</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique en une phrase pourquoi un site web a besoin d'un hébergement pour être visible sur Internet.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce qu'un site web est composé de fichiers (HTML, CSS, images) qui doivent être <strong>stockés sur un serveur connecté à Internet 24h/24</strong>. Sans ce serveur, les fichiers restent sur un ordinateur personnel et ne sont pas accessibles aux internautes.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Associe chaque élément à son rôle :</p>
+  <ul>
+    <li>Nom de domaine</li>
+    <li>Hébergement</li>
+    <li>DNS</li>
+    <li>HTTPS</li>
+  </ul>
+  <p>a) La maison où sont les meubles · b) L'adresse postale · c) L'annuaire · d) La serrure</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>Nom de domaine → <strong>b) L'adresse postale</strong></li>
+    <li>Hébergement → <strong>a) La maison</strong></li>
+    <li>DNS → <strong>c) L'annuaire</strong></li>
+    <li>HTTPS → <strong>d) La serrure</strong></li>
+  </ul>
+</details>
+`
+    },
+
+    {
+      title: "Noms de domaine et DNS",
+      content: `
+<h2>Qu'est-ce qu'un nom de domaine ?</h2>
+<p>Un <strong>nom de domaine</strong> est l'adresse lisible d'un site web. C'est ce que les internautes tapent dans leur navigateur (ex. <code>google.com</code>, <code>djolo.ci</code>).</p>
+<p>Il permet d'éviter de mémoriser des adresses IP (comme <code>142.250.75.46</code>), qui sont difficiles à retenir et peuvent changer.</p>
+
+<h2>L'anatomie d'un domaine</h2>
+
+[CODE]
+         monsite.ci
+         │      │
+         │      └── Extension (TLD) : .ci, .com, .fr…
+         └────────── Nom (label)
+
+       blog.monsite.com
+       │    │      │
+       │    │      └── Extension
+       │    └────────── Domaine principal
+       └──────────────── Sous-domaine
+[/CODE]
+
+<h3>Les parties d'un domaine</h3>
+<ul>
+  <li><strong>Le label</strong> : le nom choisi (ex. <code>monsite</code>).</li>
+  <li><strong>Le TLD</strong> (Top Level Domain) : l'extension finale (ex. <code>.com</code>).</li>
+  <li><strong>Le sous-domaine</strong> : une section du domaine principal (ex. <code>blog</code>, <code>api</code>, <code>www</code>).</li>
+</ul>
+
+<h2>Les types de TLD</h2>
+
+<div class="schema">
+  <div class="schema-head">Catégories d'extensions</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Génériques</span></td><td class="schema-label">.com, .net, .org, .info</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pays (ccTLD)</span></td><td class="schema-label">.ci (Côte d'Ivoire), .fr, .sn, .bj</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Nouveaux gTLD</span></td><td class="schema-label">.io, .dev, .app, .tech, .shop</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Sponsorisés</span></td><td class="schema-label">.edu (éducation), .gov (gouvernement)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Choisir un bon nom de domaine</h2>
+<ul>
+  <li><strong>Court</strong> : 2-15 caractères, facile à retenir.</li>
+  <li><strong>Simple à épeler</strong> : évitez les traits d'union, les chiffres ambigus (0/o, 1/l).</li>
+  <li><strong>Mémorable</strong> : reflète votre activité.</li>
+  <li><strong>Extension pertinente</strong> : <code>.ci</code> pour un public ivoirien, <code>.com</code> pour l'international.</li>
+  <li><strong>Évitez les marques</strong> déposées (Coca, Nike…).</li>
+  <li><strong>Vérifiez</strong> qu'il est disponible.</li>
+</ul>
+
+<h2>Enregistrer un domaine (registrar)</h2>
+<p>Un <strong>registrar</strong> est une entreprise accréditée pour vendre des noms de domaine. Les plus courants :</p>
+<ul>
+  <li><strong>Namecheap</strong> — populaire, prix abordables.</li>
+  <li><strong>OVH</strong> — français, très utilisé en Afrique francophone.</li>
+  <li><strong>Infomaniak</strong> — suisse, éthique.</li>
+  <li><strong>Gandi</strong> — français, prix plus élevés mais fiables.</li>
+</ul>
+
+<h3>Le processus d'enregistrement</h3>
+<ol>
+  <li><strong>Rechercher</strong> le domaine : est-il disponible ?</li>
+  <li><strong>Choisir la durée</strong> : 1 à 10 ans.</li>
+  <li><strong>Fournir les informations</strong> : titulaire, adresse, email.</li>
+  <li><strong>Payer</strong> : de 5 000 à 15 000 FCFA par an pour un .com.</li>
+  <li><strong>Confirmer l'email</strong> : une vérification est envoyée.</li>
+</ol>
+
+<h2>Les prix indicatifs</h2>
+
+<div class="schema">
+  <div class="schema-head">Coût annuel indicatif (2024)</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">.com</td><td class="schema-label">8 000 - 15 000 FCFA</td></tr>
+      <tr><td class="schema-code">.ci</td><td class="schema-label">10 000 - 20 000 FCFA</td></tr>
+      <tr><td class="schema-code">.org</td><td class="schema-label">8 000 - 14 000 FCFA</td></tr>
+      <tr><td class="schema-code">.io</td><td class="schema-label">25 000 - 45 000 FCFA</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le DNS : l'annuaire d'Internet</h2>
+<p>Le <strong>DNS</strong> (Domain Name System) est un système qui <strong>traduit les noms de domaine en adresses IP</strong>. C'est le répertoire téléphonique d'Internet.</p>
+
+<h3>Comment ça marche ?</h3>
+<p>Quand vous tapez <code>monsite.com</code>, votre ordinateur interroge un <strong>résolveur DNS</strong> qui :</p>
+<ol>
+  <li>Vérifie son cache (a-t-il déjà l'info ?).</li>
+  <li>Interroge un serveur racine (pointent vers les TLD).</li>
+  <li>Interroge le serveur du TLD (renvoie vers le serveur autoritaire).</li>
+  <li>Interroge le serveur autoritaire (renvoie l'IP finale).</li>
+  <li>Met en cache la réponse.</li>
+</ol>
+
+<h2>Les types d'enregistrements DNS</h2>
+
+<div class="schema">
+  <div class="schema-head">Enregistrements DNS essentiels</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">A</span></td><td class="schema-label">Nom → adresse IPv4 (ex. monsite.com → 203.0.113.42)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">AAAA</span></td><td class="schema-label">Nom → adresse IPv6</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CNAME</span></td><td class="schema-label">Alias (ex. www → monsite.com)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MX</span></td><td class="schema-label">Serveurs de messagerie (email)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">TXT</span></td><td class="schema-label">Texte libre (vérification, SPF, DKIM)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">NS</span></td><td class="schema-label">Serveurs de noms (nameservers)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CAA</span></td><td class="schema-label">Autorités de certification autorisées (SSL)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Exemple de configuration DNS</h3>
+
+[CODE]
+monsite.com.      A      203.0.113.42
+www.monsite.com.  CNAME  monsite.com.
+monsite.com.      MX     10 mail.monsite.com.
+monsite.com.      TXT     "v=spf1 include:_spf.google.com ~all"
+[/CODE]
+
+<h2>Les nameservers</h2>
+<p>Les <strong>nameservers</strong> (serveurs de noms) sont les serveurs qui hébergent la zone DNS de votre domaine. Il y en a toujours au moins deux (pour la redondance).</p>
+<p>Quand vous enregistrez un domaine, le registrar vous demande généralement :</p>
+<ul>
+  <li>« Utiliser les nameservers du registrar » (par défaut).</li>
+  <li>« Utiliser des nameservers personnalisés » (ceux de votre hébergeur).</li>
+</ul>
+<p>Si vous voulez que votre domaine pointe vers votre hébergement, vous devez <strong>mettre les nameservers de l'hébergeur</strong> ou configurer les enregistrements A/CNAME chez le registrar.</p>
+
+<h2>Le temps de propagation DNS</h2>
+<p>Une modification DNS prend du temps pour se propager. C'est le <strong>TTL</strong> (Time To Live) qui détermine combien de temps les serveurs gardent une ancienne valeur en cache.</p>
+<ul>
+  <li>TTL typique : <strong>3600 secondes</strong> (1 heure).</li>
+  <li>Propagation complète : <strong>24 à 48 heures</strong> en moyenne.</li>
+  <li>Pour accélérer : <strong>baisser le TTL</strong> à 300s la veille d'un changement.</li>
+</ul>
+
+<h2>Vérifier la configuration DNS</h2>
+<p>Plusieurs outils permettent de vérifier :</p>
+<ul>
+  <li><code>nslookup monsite.com</code> (Windows, macOS, Linux)</li>
+  <li><code>dig monsite.com</code> (Linux, macOS)</li>
+  <li><strong>whatsmydns.net</strong> (interface web)</li>
+  <li><strong>dnschecker.org</strong></li>
+</ul>
+
+[CODE]
+$ dig monsite.com +short
+203.0.113.42
+
+$ nslookup monsite.com
+Server:  8.8.8.8
+Address: 8.8.8.8#53
+
+Non-authoritative answer:
+Name: monsite.com
+Address: 203.0.113.42
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Identifie le label, le TLD et le sous-domaine dans :</p>
+  <ol>
+    <li><code>shop.maboutique.ci</code></li>
+    <li><code>api.monsite.com</code></li>
+    <li><code>www.monblog.org</code></li>
+  </ol>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><code>shop.maboutique.ci</code> : sous-domaine = <strong>shop</strong>, label = <strong>maboutique</strong>, TLD = <strong>.ci</strong></li>
+    <li><code>api.monsite.com</code> : sous-domaine = <strong>api</strong>, label = <strong>monsite</strong>, TLD = <strong>.com</strong></li>
+    <li><code>www.monblog.org</code> : sous-domaine = <strong>www</strong>, label = <strong>monblog</strong>, TLD = <strong>.org</strong></li>
+  </ol>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quel type d'enregistrement DNS utiliser pour :</p>
+  <ul>
+    <li>Faire pointer <code>www.monsite.com</code> vers <code>monsite.com</code> ?</li>
+    <li>Faire pointer <code>monsite.com</code> vers l'IP 203.0.113.42 ?</li>
+    <li>Configurer l'email sur Google Workspace ?</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><code>www</code> → <strong>CNAME</strong> (alias vers monsite.com)</li>
+    <li><code>monsite.com</code> → <strong>A</strong> (IP directe)</li>
+    <li>Email → <strong>MX</strong> (serveurs de messagerie) + <strong>TXT</strong> (SPF)</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi un nom de domaine <code>.ci</code> coûte-t-il plus cher qu'un <code>.com</code> ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Les TLD de pays (<code>.ci</code>, <code>.fr</code>, <code>.sn</code>…) sont gérés par un organisme national (pour la Côte d'Ivoire, l'<strong>ARTCI</strong> via <strong>NIC.CI</strong>). Ils imposent généralement des <strong>conditions d'éligibilité</strong> (présence locale, justificatifs) et des <strong>prix plus élevés</strong>. Le <code>.com</code> est géré internationalement par <strong>Verisign</strong> avec une concurrence plus forte entre registrars, ce qui tire les prix vers le bas.</p>
+</details>
+`
+    },
+
+    {
+      title: "Les types d'hébergement",
+      content: `
+<h2>Le paysage de l'hébergement</h2>
+<p>Il existe plusieurs types d'hébergement, adaptés à des besoins différents. Comprendre leurs différences permet de <strong>choisir le bon</strong> et de <strong>ne pas payer trop cher</strong>.</p>
+
+<div class="schema">
+  <div class="schema-head">Les grands types d'hébergement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Mutualisé</span></td><td class="schema-label">Plusieurs sites sur un même serveur · moins cher</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">VPS</span></td><td class="schema-label">Serveur virtuel dédié · contrôlé, mais à administrer</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Dédié</span></td><td class="schema-label">Serveur physique entier · très puissant, très cher</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cloud</span></td><td class="schema-label">Ressources élastiques · scalable à l'infini</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">PaaS</span></td><td class="schema-label">Plateforme managée · code + git push = deploy</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Serverless</span></td><td class="schema-label">Fonctions à la demande · zéro serveur à gérer</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Statique</span></td><td class="schema-label">HTML/CSS/JS seulement · gratuit, très rapide</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. L'hébergement mutualisé</h2>
+<p>Dans le <strong>mutualisé</strong>, plusieurs sites partagent le même serveur. C'est la formule la moins chère et la plus simple.</p>
+
+<h3>Avantages</h3>
+<ul>
+  <li><strong>Très abordable</strong> : 2 000 à 10 000 FCFA/mois.</li>
+  <li><strong>Prêt à l'emploi</strong> : PHP, MySQL, emails fournis.</li>
+  <li><strong>Panneau de contrôle</strong> : cPanel, Plesk — clic pour installer WordPress.</li>
+  <li><strong>Support</strong> inclus.</li>
+</ul>
+
+<h3>Inconvénients</h3>
+<ul>
+  <li><strong>Performances partagées</strong> : si un site consomme trop, tous ralentissent.</li>
+  <li><strong>Peu de contrôle</strong> : pas d'accès root, pas d'installation libre.</li>
+  <li><strong>Limites techniques</strong> : nombre de bases, RAM, CPU plafonnés.</li>
+  <li><strong>Moins sécurisé</strong> : un site compromis peut affecter les autres.</li>
+</ul>
+
+<h3>Pour qui ?</h3>
+<ul>
+  <li>Sites vitrines, blogs, portfolios.</li>
+  <li>Petits sites WordPress.</li>
+  <li>Débutants et projets à petit budget.</li>
+</ul>
+
+<h2>2. Le VPS (Virtual Private Server)</h2>
+<p>Un <strong>VPS</strong> est un serveur virtuel : la puissance d'une machine physique est découpée en plusieurs machines virtuelles, chacune avec son propre système d'exploitation.</p>
+
+<h3>Avantages</h3>
+<ul>
+  <li><strong>Contrôle total</strong> : accès root, installation libre.</li>
+  <li><strong>Performances garanties</strong> : RAM et CPU dédiés.</li>
+  <li><strong>Isolation</strong> : votre VPS ne subit pas les autres.</li>
+  <li><strong>Prix raisonnable</strong> : 5 000 à 30 000 FCFA/mois.</li>
+</ul>
+
+<h3>Inconvénients</h3>
+<ul>
+  <li><strong>À administrer</strong> : mises à jour, sécurité, sauvegardes.</li>
+  <li><strong>Compétences techniques</strong> requises (Linux, SSH, Nginx).</li>
+  <li><strong>Responsabilité</strong> : si vous cassez quelque chose, c'est pour vous.</li>
+</ul>
+
+<h3>Pour qui ?</h3>
+<ul>
+  <li>Développeurs avec un peu d'expérience Linux.</li>
+  <li>Applications web avec un trafic modéré.</li>
+  <li>Projets nécessitant des services spécifiques.</li>
+</ul>
+
+<h3>Exemples de fournisseurs VPS</h3>
+<ul>
+  <li><strong>DigitalOcean</strong> — simple, à partir de 6 $/mois.</li>
+  <li><strong>Linode (Akamai)</strong> — fiable.</li>
+  <li><strong>Hetzner</strong> — pas cher, très bon rapport qualité/prix.</li>
+  <li><strong>OVH VPS</strong> — français.</li>
+  <li><strong>Scaleway</strong> — français, éco-responsable.</li>
+</ul>
+
+<h2>3. Le serveur dédié</h2>
+<p>Un <strong>serveur dédié</strong> est une machine physique entière, réservée à vous seul. C'est la solution la plus puissante.</p>
+
+<h3>Avantages</h3>
+<ul>
+  <li><strong>Performance maximale</strong> : tout le matériel pour vous.</li>
+  <li><strong>Personnalisation totale</strong> : matériel, OS, réseau.</li>
+  <li><strong>Sécurité renforcée</strong> : pas de voisins.</li>
+</ul>
+
+<h3>Inconvénients</h3>
+<ul>
+  <li><strong>Très cher</strong> : 50 000 à 500 000 FCFA/mois.</li>
+  <li><strong>Administration complète</strong> à votre charge.</li>
+  <li><strong>Surdimensionné</strong> pour la plupart des projets.</li>
+</ul>
+
+<h2>4. Le cloud</h2>
+<p>Le <strong>cloud computing</strong> (nuage) propose des ressources <strong>à la demande</strong> et <strong>évolutives</strong>. On paie à l'usage (heure, mois).</p>
+
+<h3>Avantages</h3>
+<ul>
+  <li><strong>Élasticité</strong> : augmenter ou réduire les ressources en quelques secondes.</li>
+  <li><strong>Haute disponibilité</strong> : réplication dans plusieurs zones.</li>
+  <li><strong>Services managés</strong> : bases de données, stockage, IA, CDN.</li>
+  <li><strong>Paiement à l'usage</strong> : pas de gaspillage.</li>
+</ul>
+
+<h3>Inconvénients</h3>
+<ul>
+  <li><strong>Complexité</strong> : nombreux services, courbe d'apprentissage.</li>
+  <li><strong>Prix imprévisible</strong> : peut exploser si mal configuré.</li>
+  <li><strong>Vendor lock-in</strong> : difficile de changer après.</li>
+</ul>
+
+<h3>Les géants du cloud</h3>
+<ul>
+  <li><strong>AWS</strong> (Amazon Web Services) — leader mondial.</li>
+  <li><strong>Google Cloud Platform (GCP)</strong>.</li>
+  <li><strong>Microsoft Azure</strong>.</li>
+  <li><strong>Oracle Cloud</strong>.</li>
+  <li><strong>Cloud africain</strong> : <strong>Wingu</strong>, <strong>Africa Data Centres</strong>.</li>
+</ul>
+
+<h2>5. Le PaaS (Platform as a Service)</h2>
+<p>Un <strong>PaaS</strong> est une plateforme managée où vous déployez votre code sans gérer le serveur. Le fournisseur s'occupe du système, des mises à jour, de la sécurité.</p>
+
+<h3>Exemples populaires</h3>
+<ul>
+  <li><strong>Vercel</strong> — idéal pour Next.js, React.</li>
+  <li><strong>Netlify</strong> — parfait pour sites statiques.</li>
+  <li><strong>Render</strong> — alternative simple à Heroku.</li>
+  <li><strong>Railway</strong> — moderne, agréable.</li>
+  <li><strong>Heroku</strong> — pionnier du PaaS.</li>
+  <li><strong>Fly.io</strong> — distribué, rapide.</li>
+</ul>
+
+<h3>Workflow typique</h3>
+
+[CODE]
+1. git push origin main
+2. Le PaaS détecte le changement
+3. Il build et déploie automatiquement
+4. Le site est en ligne en 30 secondes
+[/CODE]
+
+<h2>6. Le serverless</h2>
+<p>Le <strong>serverless</strong> (sans serveur) permet d'exécuter du code à la demande sans gérer de serveur. Vous ne payez que lorsque le code s'exécute.</p>
+
+<h3>Exemples</h3>
+<ul>
+  <li><strong>AWS Lambda</strong></li>
+  <li><strong>Cloudflare Workers</strong></li>
+  <li><strong>Vercel Functions</strong></li>
+  <li><strong>Netlify Functions</strong></li>
+</ul>
+
+<h3>Cas d'usage</h3>
+<ul>
+  <li>API légères, webhooks.</li>
+  <li>Traitement d'événements.</li>
+  <li>Tâches ponctuelles (cron).</li>
+  <li>Chatbots, formulaires de contact.</li>
+</ul>
+
+<h2>7. L'hébergement statique</h2>
+<p>Pour un site sans backend (HTML/CSS/JS uniquement), l'hébergement statique est <strong>gratuit et ultra-rapide</strong>.</p>
+
+<h3>Exemples</h3>
+<ul>
+  <li><strong>GitHub Pages</strong> — gratuit, avec votre dépôt GitHub.</li>
+  <li><strong>Cloudflare Pages</strong> — gratuit, CDN mondial.</li>
+  <li><strong>Netlify</strong> — gratuit jusqu'à un certain usage.</li>
+  <li><strong>Vercel</strong> — gratuit pour projets personnels.</li>
+</ul>
+
+<h3>Pour qui ?</h3>
+<ul>
+  <li>Portfolio, CV en ligne.</li>
+  <li>Documentation, blog statique.</li>
+  <li>Site vitrine (avec formulaire via service tiers).</li>
+  <li>Projets open source.</li>
+</ul>
+
+<h2>Comparaison récapitulative</h2>
+
+<div class="schema">
+  <div class="schema-head">Choisir son type d'hébergement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Budget &lt; 5 000 FCFA</span></td><td class="schema-label">Mutualisé ou statique gratuit</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">WordPress simple</span></td><td class="schema-label">Mutualisé (Hostinger, OVH)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">App avec backend</span></td><td class="schema-label">VPS ou PaaS (Render, Railway)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Site statique</span></td><td class="schema-label">GitHub Pages, Netlify, Vercel</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">API légère</span></td><td class="schema-label">Serverless (Lambda, Workers)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Gros trafic</span></td><td class="schema-label">Cloud (AWS, GCP) ou dédié</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un étudiant veut publier son portfolio (HTML/CSS/JS uniquement). Quel hébergement recommandez-vous et pourquoi ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>GitHub Pages</strong> ou <strong>Cloudflare Pages</strong> : ce sont des hébergements statiques <strong>gratuits</strong>, <strong>rapides</strong>, avec un déploiement automatique à partir du dépôt Git. Pour un portfolio sans backend, aucun besoin de mutualisé ou de VPS payant. GitHub Pages suffit largement.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Une PME veut une boutique en ligne avec WordPress + WooCommerce, environ 500 visiteurs par jour. Quel type d'hébergement lui conseiller ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Un <strong>hébergement mutualisé de qualité</strong> (Hostinger Business, OVH Performance) conviendra pour commencer : 500 visiteurs/jour est un trafic modéré. Il faut néanmoins :</p>
+  <ul>
+    <li>Vérifier les <strong>limites</strong> (RAM, CPU, nombre de bases).</li>
+    <li>Choisir un plan offrant <strong>PHP 8+ et MySQL 8</strong>.</li>
+    <li>Prévoir un <strong>certificat SSL gratuit</strong> (Let's Encrypt).</li>
+    <li>Mettre en place des <strong>sauvegardes automatiques</strong>.</li>
+  </ul>
+  <p>Si le trafic double ou triple, il faudra migrer vers un <strong>VPS</strong> ou un hébergement WordPress managé (Kinsta, WP Engine).</p>
+</details>
+`
+    },
+
+    {
+      title: "Déploiement : FTP et SSH",
+      content: `
+<h2>Comment envoyer ses fichiers sur le serveur ?</h2>
+<p>Une fois l'hébergement et le domaine prêts, il faut <strong>transférer les fichiers</strong> du site vers le serveur. Plusieurs méthodes existent :</p>
+
+<div class="schema">
+  <div class="schema-head">Méthodes de déploiement</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">FTP / SFTP</span></td><td class="schema-label">Glisser-déposer manuel de fichiers</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">SSH / SCP / rsync</span></td><td class="schema-label">Copie sécurisée en ligne de commande</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Git</span></td><td class="schema-label">Déploiement par push (recommandé)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Panneau web</span></td><td class="schema-label">Gestionnaire de fichiers (cPanel)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CI/CD</span></td><td class="schema-label">Déploiement automatique (GitHub Actions)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Le FTP (File Transfer Protocol)</h2>
+<p>Le <strong>FTP</strong> est le protocole historique pour transférer des fichiers entre un ordinateur et un serveur. Il fonctionne sur le port 21.</p>
+
+<h3>Les informations nécessaires</h3>
+<p>Votre hébergeur vous donne :</p>
+<ul>
+  <li><strong>Hôte</strong> : <code>ftp.monsite.com</code> ou une IP.</li>
+  <li><strong>Utilisateur</strong> : <code>monsite</code> ou <code>user123</code>.</li>
+  <li><strong>Mot de passe</strong> : fourni par l'hébergeur.</li>
+  <li><strong>Port</strong> : <code>21</code> (FTP) ou <code>990</code> (FTPS).</li>
+</ul>
+
+<h3>Clients FTP populaires</h3>
+<ul>
+  <li><strong>FileZilla</strong> — gratuit, multiplateforme, référence.</li>
+  <li><strong>Cyberduck</strong> — macOS, gratuit.</li>
+  <li><strong>WinSCP</strong> — Windows, supporte FTP et SFTP.</li>
+  <li><strong>Transmit</strong> — macOS, payant, très bon.</li>
+</ul>
+
+<h3>Workflow FileZilla</h3>
+<ol>
+  <li>Ouvrir FileZilla.</li>
+  <li>Renseigner hôte, utilisateur, mot de passe, port.</li>
+  <li>Cliquer sur « Connexion rapide ».</li>
+  <li>À gauche : votre ordinateur. À droite : le serveur.</li>
+  <li>Glisser-déposer les fichiers de gauche à droite.</li>
+</ol>
+
+<h2>Le SFTP (FTP sécurisé)</h2>
+<p>Le <strong>SFTP</strong> (SSH File Transfer Protocol) est une version <strong>chiffrée</strong> du FTP. Il utilise SSH et fonctionne sur le port 22.</p>
+
+<h3>Pourquoi préférer SFTP ?</h3>
+<ul>
+  <li><strong>Chiffrement</strong> : les mots de passe et fichiers ne circulent pas en clair.</li>
+  <li><strong>Authentification par clé</strong> : plus sécurisée qu'un mot de passe.</li>
+  <li><strong>Standard</strong> : supporté par tous les hébergeurs modernes.</li>
+</ul>
+
+<p><strong>Recommandation</strong> : toujours utiliser SFTP ou FTPS plutôt que FTP en clair.</p>
+
+<h2>Le SSH (Secure Shell)</h2>
+<p>Le <strong>SSH</strong> permet de se connecter à un serveur et d'exécuter des commandes à distance, en toute sécurité. C'est l'outil principal pour administrer un VPS.</p>
+
+<h3>Se connecter en SSH</h3>
+
+[CODE]
+ssh utilisateur@monsite.com
+# ou
+ssh root@203.0.113.42 -p 22
+[/CODE]
+
+<h3>Avec une clé SSH</h3>
+<p>Au lieu d'un mot de passe, on utilise une <strong>paire de clés</strong> (privée + publique) :</p>
+
+[CODE]
+# 1. Générer une clé (sur votre machine)
+ssh-keygen -t ed25519 -C "awa@example.com"
+
+# 2. Copier la clé publique sur le serveur
+ssh-copy-id utilisateur@monsite.com
+
+# 3. Se connecter (sans mot de passe)
+ssh utilisateur@monsite.com
+[/CODE]
+
+<p>La clé privée reste sur votre machine, la clé publique est déposée sur le serveur. C'est <strong>beaucoup plus sûr</strong> qu'un mot de passe.</p>
+
+<h2>SCP et rsync : copier des fichiers</h2>
+
+<h3>SCP (Secure Copy)</h3>
+<p><strong>SCP</strong> copie des fichiers via SSH :</p>
+
+[CODE]
+# Copier un fichier local vers le serveur
+scp index.html utilisateur@monsite.com:/var/www/html/
+
+# Copier un dossier récursivement
+scp -r site/ utilisateur@monsite.com:/var/www/html/
+[/CODE]
+
+<h3>rsync</h3>
+<p><strong>rsync</strong> est plus puissant : il <strong>synchronise</strong> en ne transférant que les différences.</p>
+
+[CODE]
+rsync -avz site/ utilisateur@monsite.com:/var/www/html/
+[/CODE]
+
+<ul>
+  <li><code>-a</code> : archive (préserve les permissions, dates).</li>
+  <li><code>-v</code> : verbose (affiche les fichiers).</li>
+  <li><code>-z</code> : compresse les données.</li>
+</ul>
+
+<p><strong>rsync</strong> est très utile pour déployer rapidement, car il ne renvoie que ce qui a changé.</p>
+
+<h2>Déploiement par Git</h2>
+<p>La méthode <strong>moderne</strong> : on pousse le code sur un dépôt (GitHub, GitLab), et le serveur <strong>pull</strong> le code.</p>
+
+<h3>Sur un VPS</h3>
+
+[CODE]
+# Se connecter en SSH
+ssh utilisateur@monsite.com
+
+# Aller dans le dossier du site
+cd /var/www/html
+
+# Cloner le dépôt (première fois)
+git clone https://github.com/utilisateur/monsite.git .
+
+# À chaque mise à jour
+git pull origin main
+[/CODE]
+
+<h3>Sur un PaaS (Vercel, Netlify, Render)</h3>
+<p>Le déploiement est <strong>automatique</strong> : à chaque <code>git push</code>, la plateforme reconstruit et met en ligne.</p>
+
+[CODE]
+git add .
+git commit -m "Ajout de la page contact"
+git push origin main
+# Le site est en ligne dans 30 secondes
+[/CODE]
+
+<h2>Déploiement automatique avec GitHub Actions</h2>
+<p>Sur un VPS, on peut automatiser le déploiement à chaque push avec <strong>GitHub Actions</strong> :</p>
+
+[CODE]
+# .github/workflows/deploy.yml
+name: Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déployer sur le serveur
+        uses: appleboy/ssh-action@v1
+        with:
+          host: \${{ secrets.SERVER_HOST }}
+          username: \${{ secrets.SERVER_USER }}
+          key: \${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /var/www/html
+            git pull origin main
+[/CODE]
+
+<p>Ce workflow se déclenche à chaque <strong>push sur main</strong>. Le code est déployé automatiquement sur le serveur.</p>
+
+<h2>Où mettre les fichiers ?</h2>
+<p>Selon l'hébergeur, le dossier racine du site peut être :</p>
+<ul>
+  <li><strong>/var/www/html</strong> (Linux standard).</li>
+  <li><strong>/public_html</strong> (cPanel, mutualisé).</li>
+  <li><strong>/htdocs</strong> (OVH).</li>
+  <li><strong>/www</strong> (certains hébergeurs).</li>
+</ul>
+<p>Le fichier <strong>index.html</strong> (ou <code>index.php</code>) doit toujours être à la racine du dossier web.</p>
+
+<h2>Permissions des fichiers</h2>
+<p>Sur un serveur Linux, chaque fichier a des permissions (<strong>chmod</strong>) :</p>
+
+[CODE]
+644  fichiers (rw-r--r--)
+755  dossiers (rwxr-xr-x)
+[/CODE]
+
+<ul>
+  <li><strong>644</strong> : lecture + écriture pour le propriétaire, lecture pour les autres.</li>
+  <li><strong>755</strong> : idem + traversée pour les dossiers.</li>
+  <li><strong>777</strong> : à éviter (dangereux, tout le monde peut écrire).</li>
+</ul>
+
+[CODE]
+# Changer les permissions
+chmod 644 index.html
+chmod 755 images/
+
+# Changer le propriétaire
+chown www-data:www-data /var/www/html -R
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi est-il déconseillé d'utiliser FTP en clair plutôt que SFTP ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le FTP en clair transmet le <strong>mot de passe et les fichiers sans chiffrement</strong>. Un attaquant qui intercepte la connexion peut lire le mot de passe et voler les fichiers. SFTP chiffre tout via SSH, ce qui rend l'interception inutile.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous voulez mettre à jour un fichier <code>app.js</code> sur un VPS. Écrivez la commande <code>scp</code> qui copie ce fichier dans <code>/var/www/html/</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+scp app.js utilisateur@monsite.com:/var/www/html/
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle est la différence entre FTP et Git pour déployer un site ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>FTP</strong> : on copie les fichiers manuellement, un par un ou par dossiers. Fonctionne partout, mais pas de versionnement, pas de rollback automatique.</p>
+  <p><strong>Git</strong> : on pousse le code sur un dépôt, le serveur tire les modifications. On garde un <strong>historique complet</strong>, on peut <strong>revenir en arrière</strong>, on peut <strong>déployer automatiquement</strong> via CI/CD. C'est la méthode professionnelle recommandée aujourd'hui.</p>
+</details>
+`
+    },
+
+    {
+      title: "Serveurs web : Apache et Nginx",
+      content: `
+<h2>Qu'est-ce qu'un serveur web ?</h2>
+<p>Un <strong>serveur web</strong> est un logiciel qui reçoit des requêtes HTTP des navigateurs et renvoie les pages correspondantes. C'est le chef d'orchestre de votre hébergement.</p>
+<p>Les deux plus utilisés dans le monde sont <strong>Apache</strong> et <strong>Nginx</strong>. Ensemble, ils équipent plus de 60 % des sites web.</p>
+
+<div class="schema">
+  <div class="schema-head">Parts de marché (2024, indicatif)</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Nginx</span></td><td class="schema-label">~35 % · en croissance</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Apache</span></td><td class="schema-label">~30 % · historique</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Cloudflare</span></td><td class="schema-label">~20 % · CDN/serveur</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">LiteSpeed</span></td><td class="schema-label">~10 % · très performant</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Apache HTTP Server</h2>
+<p><strong>Apache</strong> est le doyen des serveurs web (1995). Il équipe une grande partie du web historique.</p>
+
+<h3>Caractéristiques</h3>
+<ul>
+  <li><strong>Configuration par fichiers .htaccess</strong> : très flexible, très utilisé en mutualisé.</li>
+  <li><strong>Modules nombreux</strong> : PHP, SSL, réécriture d'URL, sécurité.</li>
+  <li><strong>Gestion des hôtes virtuels</strong> : plusieurs sites sur un même serveur.</li>
+  <li><strong>Bon pour les contenus dynamiques</strong> (PHP, Python).</li>
+</ul>
+
+<h3>Fichier de configuration typique</h3>
+
+[CODE]
+# /etc/apache2/sites-available/monsite.conf
+<VirtualHost *:80>
+    ServerName monsite.com
+    ServerAlias www.monsite.com
+    DocumentRoot /var/www/monsite
+    ErrorLog \${APACHE_LOG_DIR}/monsite-error.log
+    CustomLog \${APACHE_LOG_DIR}/monsite-access.log combined
+
+    <Directory /var/www/monsite>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+[/CODE]
+
+<h3>Activer un site</h3>
+
+[CODE]
+# Créer le lien symbolique
+ln -s /etc/apache2/sites-available/monsite.conf \
+      /etc/apache2/sites-enabled/
+
+# Recharger Apache
+systemctl reload apache2
+[/CODE]
+
+<h3>Le fichier .htaccess</h3>
+<p>Dans Apache, on peut configurer par dossier via <code>.htaccess</code>. C'est très utilisé en mutualisé :</p>
+
+[CODE]
+# Rediriger tout vers HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Supprimer le www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Empêcher l'affichage des dossiers
+Options -Indexes
+[/CODE]
+
+<h2>Nginx</h2>
+<p><strong>Nginx</strong> (prononcé « engine-x ») est arrivé en 2004. Il est conçu pour <strong>servir beaucoup de requêtes simultanées</strong> avec peu de mémoire.</p>
+
+<h3>Caractéristiques</h3>
+<ul>
+  <li><strong>Architecture événementielle</strong> : gère des milliers de connexions simultanées.</li>
+  <li><strong>Très rapide pour les fichiers statiques</strong>.</li>
+  <li><strong>Configuration centralisée</strong> (pas de .htaccess).</li>
+  <li><strong>Reverse proxy</strong> : souvent placé devant d'autres serveurs (Node, Apache, PHP-FPM).</li>
+</ul>
+
+<h3>Fichier de configuration typique</h3>
+
+[CODE]
+# /etc/nginx/sites-available/monsite
+server {
+    listen 80;
+    listen [::]:80;
+    server_name monsite.com www.monsite.com;
+
+    root /var/www/monsite;
+    index index.html index.php;
+
+    access_log /var/log/nginx/monsite-access.log;
+    error_log  /var/log/nginx/monsite-error.log;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+[/CODE]
+
+<h3>Activer un site Nginx</h3>
+
+[CODE]
+# Créer le lien symbolique
+ln -s /etc/nginx/sites-available/monsite \
+      /etc/nginx/sites-enabled/
+
+# Tester la configuration
+nginx -t
+
+# Recharger Nginx
+systemctl reload nginx
+[/CODE]
+
+<h2>Apache vs Nginx : lequel choisir ?</h2>
+
+<div class="schema">
+  <div class="schema-head">Comparaison</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Configuration</td><td class="schema-label">Apache = .htaccess par dossier · Nginx = centralisée</td></tr>
+      <tr><td class="schema-code">Performance statique</td><td class="schema-label">Nginx plus rapide</td></tr>
+      <tr><td class="schema-code">Connexions simultanées</td><td class="schema-label">Nginx gère mieux la charge</td></tr>
+      <tr><td class="schema-code">PHP</td><td class="schema-label">Apache + mod_php · Nginx + PHP-FPM</td></tr>
+      <tr><td class="schema-code">Mutualisé</td><td class="schema-label">Apache (à cause de .htaccess)</td></tr>
+      <tr><td class="schema-code">Modernité</td><td class="schema-label">Nginx pour les nouveaux projets</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>En pratique</strong> : beaucoup de sites utilisent <strong>Nginx devant</strong> (reverse proxy) + <strong>Apache derrière</strong> (pour les .htaccess ou PHP). C'est très courant.</p>
+
+<h2>LiteSpeed</h2>
+<p><strong>LiteSpeed</strong> est un serveur web commercial, très rapide, souvent utilisé par les hébergeurs mutualisés (Hostinger, Namecheap). Il est compatible avec les fichiers <code>.htaccess</code> d'Apache, ce qui facilite la migration.</p>
+
+<h2>Les ports et le pare-feu</h2>
+<p>Un serveur web écoute sur des <strong>ports</strong> :</p>
+
+<div class="schema">
+  <div class="schema-head">Ports standards</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">80</span></td><td class="schema-label">HTTP (non chiffré)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">443</span></td><td class="schema-label">HTTPS (chiffré)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">22</span></td><td class="schema-label">SSH (administration)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">21</span></td><td class="schema-label">FTP (déconseillé)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3306</span></td><td class="schema-label">MySQL (interne)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le <strong>pare-feu</strong> (firewall) doit laisser ouverts <strong>uniquement les ports nécessaires</strong>. Sur un VPS, on utilise <code>ufw</code> :</p>
+
+[CODE]
+# Autoriser SSH, HTTP, HTTPS
+ufw allow 22
+ufw allow 80
+ufw allow 443
+
+# Activer le pare-feu
+ufw enable
+[/CODE]
+
+<h2>Servir un site statique avec Nginx</h2>
+
+[CODE]
+server {
+    listen 80;
+    server_name monsite.com;
+    root /var/www/monsite;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Citez deux avantages d'Apache et deux avantages de Nginx.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p><strong>Apache</strong> :</p>
+  <ul>
+    <li>Configuration par <code>.htaccess</code> (flexible, populaire en mutualisé).</li>
+    <li>Large choix de modules, très documenté.</li>
+  </ul>
+  <p><strong>Nginx</strong> :</p>
+  <ul>
+    <li>Très rapide pour les fichiers statiques.</li>
+    <li>Gère un grand nombre de connexions simultanées avec peu de mémoire.</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous voulez rediriger automatiquement toutes les requêtes HTTP vers HTTPS. Écrivez la règle Nginx correspondante.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+server {
+    listen 80;
+    server_name monsite.com www.monsite.com;
+    return 301 https://$host$request_uri;
+}
+  [/CODE]
+  <p>Le code <code>301</code> indique une redirection permanente (bien référencée par Google).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi ne faut-il pas laisser le port 3306 (MySQL) ouvert sur Internet ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que cela exposerait votre base de données à des attaques (force brute, injections, exploitation de failles). MySQL doit être accessible <strong>uniquement depuis le serveur local</strong> (localhost) ou via un tunnel SSH. Sur un pare-feu, on bloque 3306 depuis Internet par défaut.</p>
+</details>
+`
+    },
+
+    {
+      title: "HTTPS, SSL et sécurité",
+      content: `
+<h2>Pourquoi HTTPS ?</h2>
+<p><strong>HTTPS</strong> (HyperText Transfer Protocol Secure) est la version <strong>chiffrée</strong> de HTTP. Sans HTTPS :</p>
+<ul>
+  <li>Les mots de passe circulent en clair.</li>
+  <li>Les données bancaires sont interceptables.</li>
+  <li>Les navigateurs affichent un avertissement (« Non sécurisé »).</li>
+  <li>Google pénalise le référencement.</li>
+</ul>
+<p>Avec HTTPS :</p>
+<ul>
+  <li>Tout est <strong>chiffré</strong> entre le navigateur et le serveur.</li>
+  <li>Le cadenas vert (ou gris) rassure l'utilisateur.</li>
+  <li>Le SEO est meilleur.</li>
+  <li>Certaines fonctionnalités modernes exigent HTTPS (géolocalisation, service workers, paiement).</li>
+</ul>
+
+<h2>Comment ça marche ?</h2>
+<p>HTTPS repose sur le protocole <strong>TLS</strong> (Transport Layer Security), anciennement SSL (Secure Sockets Layer). Le principe :</p>
+<ol>
+  <li>Le navigateur contacte le serveur sur le port 443.</li>
+  <li>Le serveur présente son <strong>certificat SSL</strong> (qui contient sa clé publique).</li>
+  <li>Le navigateur vérifie que le certificat est <strong>valide et de confiance</strong>.</li>
+  <li>Un <strong>échange de clés</strong> établit une session chiffrée.</li>
+  <li>Toutes les données qui suivent sont chiffrées.</li>
+</ol>
+
+<h2>Le certificat SSL</h2>
+<p>Un <strong>certificat SSL</strong> est un fichier qui prouve l'identité d'un site. Il est délivré par une <strong>autorité de certification (CA)</strong> reconnue.</p>
+
+<h3>Les types de certificats</h3>
+
+<div class="schema">
+  <div class="schema-head">Types de certificats</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DV</span></td><td class="schema-label">Domain Validation · vérifie le domaine uniquement</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">OV</span></td><td class="schema-label">Organization Validation · vérifie l'entreprise</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">EV</span></td><td class="schema-label">Extended Validation · vérification poussée (barre verte)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Wildcard</span></td><td class="schema-label">Couvre *.monsite.com</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Multi-domaines</span></td><td class="schema-label">Couvre plusieurs domaines</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Let's Encrypt : le certificat gratuit</h3>
+<p><strong>Let's Encrypt</strong> est une autorité de certification <strong>gratuite et automatisée</strong>, lancée en 2015. Elle délivre des certificats DV valables 90 jours, renouvelés automatiquement.</p>
+
+<h3>Installer Let's Encrypt avec Certbot</h3>
+
+[CODE]
+# Installer Certbot (Debian/Ubuntu)
+apt install certbot python3-certbot-nginx
+
+# Obtenir un certificat pour Nginx
+certbot --nginx -d monsite.com -d www.monsite.com
+[/CODE]
+
+<p>Sur un <strong>mutualisé</strong>, l'hébergeur propose généralement Let's Encrypt en un clic (dans cPanel, par exemple).</p>
+
+<h2>Le renouvellement automatique</h2>
+<p>Les certificats Let's Encrypt expirent après 90 jours. Il faut les renouveler. Certbot le fait automatiquement via une tâche cron :</p>
+
+[CODE]
+# Vérifier le renouvellement automatique
+systemctl list-timers | grep certbot
+
+# Tester le renouvellement manuellement
+certbot renew --dry-run
+[/CODE]
+
+<h2>Forcer HTTPS</h2>
+<p>Une fois le certificat installé, il faut <strong>rediriger toutes les requêtes HTTP vers HTTPS</strong>.</p>
+
+<h3>Avec Nginx</h3>
+
+[CODE]
+server {
+    listen 80;
+    server_name monsite.com www.monsite.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name monsite.com www.monsite.com;
+
+    ssl_certificate     /etc/letsencrypt/live/monsite.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/monsite.com/privkey.pem;
+}
+[/CODE]
+
+<h3>Avec Apache</h3>
+
+[CODE]
+# Dans .htaccess
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+[/CODE]
+
+<h2>Les en-têtes de sécurité</h2>
+<p>En plus du HTTPS, plusieurs en-têtes HTTP renforcent la sécurité :</p>
+
+[CODE]
+# HSTS : force HTTPS pendant 1 an
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+# Empêche le navigateur de deviner le type MIME
+add_header X-Content-Type-Options "nosniff" always;
+
+# Empêche l'affichage du site dans une iframe (clickjacking)
+add_header X-Frame-Options "SAMEORIGIN" always;
+
+# Contrôle les référents
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+# Content Security Policy (CSP)
+add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: https:;" always;
+[/CODE]
+
+<h2>Les bonnes pratiques de sécurité</h2>
+
+<div class="schema">
+  <div class="schema-head">Sécurité d'un serveur web</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">HTTPS partout</span></td><td class="schema-label">Certificat valide, redirection HTTP → HTTPS</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Mises à jour</span></td><td class="schema-label">Système, serveur, CMS, plugins</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Mots de passe forts</span></td><td class="schema-label">Longs, uniques, avec gestionnaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">SSH par clé</span></td><td class="schema-label">Désactiver l'authentification par mot de passe</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pare-feu</span></td><td class="schema-label">N'ouvrir que les ports nécessaires</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Sauvegardes</span></td><td class="schema-label">Automatiques, hors site, testées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Surveillance</span></td><td class="schema-label">Logs, alertes, uptime monitor</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Permissions</span></td><td class="schema-label">Jamais 777, respecter 644/755</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les sauvegardes</h2>
+<p>Un site peut être perdu à tout moment : disque qui tombe, piratage, erreur humaine. Il faut des <strong>sauvegardes régulières</strong>.</p>
+
+<h3>Les règles de base</h3>
+<ul>
+  <li><strong>Fréquence</strong> : au moins une fois par jour.</li>
+  <li><strong>Localisation</strong> : hors du serveur (S3, Dropbox, autre DC).</li>
+  <li><strong>Rotation</strong> : garder plusieurs versions (7 jours, 4 semaines, 12 mois).</li>
+  <li><strong>Test</strong> : tester la restauration régulièrement.</li>
+  <li><strong>Automatisation</strong> : cron, scripts, services managés.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi un site sans HTTPS est dangereux pour un formulaire de connexion.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Sans HTTPS, le mot de passe saisi circule <strong>en clair</strong> sur le réseau. Un attaquant placé sur le même Wi-Fi peut l'intercepter avec un simple outil comme Wireshark. Avec HTTPS, le mot de passe est <strong>chiffré</strong>, donc inutilisable pour l'attaquant.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Combien de temps un certificat Let's Encrypt est-il valide ? Comment le renouveler ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Let's Encrypt délivre des certificats valides <strong>90 jours</strong>. Le renouvellement se fait automatiquement via <strong>Certbot</strong> (tâche systemd ou cron) qui renouvelle dès qu'il reste moins de 30 jours. Il est recommandé de vérifier avec <code>certbot renew --dry-run</code>.</p>
+</details>
+`
+    },
+
+    {
+      title: "Bonnes pratiques et mise en production",
+      content: `
+<h2>Avant de mettre un site en ligne</h2>
+<p>Passer un site du développement local à la <strong>mise en production</strong> demande quelques vérifications.</p>
+
+<div class="schema">
+  <div class="schema-head">Checklist de mise en production</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">DNS</span></td><td class="schema-label">Domaine configuré, enregistrements A/CNAME valides</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">HTTPS</span></td><td class="schema-label">Certificat installé, HTTP → HTTPS redirigé</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Fichiers</span></td><td class="schema-label">Tous déployés, permissions correctes</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Base de données</span></td><td class="schema-label">Migrée, sauvegardée, accès sécurisé</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Config</span></td><td class="schema-label">Variables d'environnement (DB, secrets)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Erreurs</span></td><td class="schema-label">Mode production (pas de messages internes)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Performance</span></td><td class="schema-label">Cache, compression, images optimisées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Sécurité</span></td><td class="schema-label">Mots de passe, pare-feu, mises à jour</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Sauvegardes</span></td><td class="schema-label">Automatiques, testées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Monitoring</span></td><td class="schema-label">Uptime, logs, alertes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les variables d'environnement</h2>
+<p>Ne mettez <strong>jamais</strong> les mots de passe, les clés API, les identifiants de base de données dans le code source. Utilisez des <strong>variables d'environnement</strong>.</p>
+
+<h3>Avec un fichier .env</h3>
+
+[CODE]
+# .env (à la racine du projet, NE PAS commiter)
+DB_HOST=localhost
+DB_NAME=monsite
+DB_USER=monsite
+DB_PASS=mon_mot_de_passe_secret
+API_KEY=sk_live_123456789
+APP_ENV=production
+APP_DEBUG=false
+[/CODE]
+
+<p>Ce fichier doit être <strong>exclu du dépôt Git</strong> :</p>
+
+[CODE]
+# .gitignore
+.env
+.env.local
+node_modules/
+vendor/
+*.log
+[/CODE]
+
+<p>Au lieu de commiter le <code>.env</code>, on commit un fichier <code>.env.example</code> avec les clés mais sans valeurs :</p>
+
+[CODE]
+# .env.example
+DB_HOST=
+DB_NAME=
+DB_USER=
+DB_PASS=
+API_KEY=
+[/CODE]
+
+<h2>Mode production vs mode développement</h2>
+
+<div class="schema">
+  <div class="schema-head">Différences dev/prod</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Erreurs</td><td class="schema-label">Dev : affichées · Prod : cachées, loggées</td></tr>
+      <tr><td class="schema-code">Cache</td><td class="schema-label">Dev : désactivé · Prod : activé</td></tr>
+      <tr><td class="schema-code">Compression</td><td class="schema-label">Dev : non · Prod : gzip/brotli</td></tr>
+      <tr><td class="schema-code">HTTPS</td><td class="schema-label">Dev : optionnel · Prod : obligatoire</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>La performance</h2>
+
+<h3>Côté serveur</h3>
+<ul>
+  <li><strong>Compression gzip/brotli</strong> : réduire la taille des fichiers texte.</li>
+  <li><strong>Cache HTTP</strong> : les fichiers statiques mis en cache par le navigateur.</li>
+  <li><strong>Cache serveur</strong> : Redis, Varnish, cache d'OPcache (PHP).</li>
+  <li><strong>CDN</strong> : distribuer les fichiers depuis plusieurs points du globe.</li>
+</ul>
+
+<h3>Côté contenu</h3>
+<ul>
+  <li><strong>Images optimisées</strong> : WebP, dimensions correctes, lazy loading.</li>
+  <li><strong>Minification</strong> : CSS, JS, HTML.</li>
+  <li><strong>Polices web</strong> : preload, display=swap.</li>
+</ul>
+
+<h3>Le CDN (Content Delivery Network)</h3>
+<p>Un <strong>CDN</strong> met en cache votre contenu sur des dizaines de serveurs dans le monde.</p>
+<ul>
+  <li><strong>Cloudflare</strong> — gratuit, très populaire.</li>
+  <li><strong>Bunny.net</strong> — pas cher, très rapide.</li>
+  <li><strong>Fastly</strong> — haut de gamme.</li>
+  <li><strong>CloudFront</strong> (AWS).</li>
+</ul>
+
+<h2>Le monitoring</h2>
+
+<div class="schema">
+  <div class="schema-head">Outils de surveillance</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">UptimeRobot</span></td><td class="schema-label">Alerte si le site tombe (toutes les 5 min)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Sentry</span></td><td class="schema-label">Suivi des erreurs applicatives</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Google Analytics</span></td><td class="schema-label">Trafic, comportement des visiteurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Lighthouse</span></td><td class="schema-label">Performance, SEO, accessibilité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Logs serveur</span></td><td class="schema-label">Erreurs, requêtes, sécurité</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Bonnes pratiques images</h2>
+
+<div class="schema">
+  <div class="schema-head">Optimisation des images</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Format</td><td class="schema-label">WebP, AVIF, SVG (icônes)</td></tr>
+      <tr><td class="schema-code">Dimension</td><td class="schema-label">À la taille d'affichage (pas de 4000px pour un logo)</td></tr>
+      <tr><td class="schema-code">Compression</td><td class="schema-label">TinyPNG, Squoosh, ImageOptim</td></tr>
+      <tr><td class="schema-code">Lazy loading</td><td class="schema-label">loading="lazy" sous la ligne de flottaison</td></tr>
+      <tr><td class="schema-code">Responsive</td><td class="schema-label">srcset et sizes pour servir la bonne taille</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les erreurs fréquentes en production</h2>
+<ul>
+  <li><strong>Oublier de rediriger</strong> HTTP vers HTTPS.</li>
+  <li><strong>Laisser le debug activé</strong> (fuite d'informations).</li>
+  <li><strong>Mots de passe en dur</strong> dans le code.</li>
+  <li><strong>Permissions 777</strong> sur les dossiers.</li>
+  <li><strong>Ne pas sauvegarder</strong> ou ne pas tester la restauration.</li>
+  <li><strong>Ignorer les mises à jour</strong> (CMS, dépendances).</li>
+  <li><strong>Ne pas surveiller</strong> (découvrir la panne par un client).</li>
+  <li><strong>Nom de domaine expiré</strong> (renouveler automatiquement).</li>
+</ul>
+
+<h2>Workflow complet de mise en production</h2>
+
+<div class="schema">
+  <div class="schema-head">Les 9 étapes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">1. Choisir</span></td><td class="schema-label">Type d'hébergement adapté</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">2. Enregistrer</span></td><td class="schema-label">Le nom de domaine</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3. Configurer</span></td><td class="schema-label">DNS (A, CNAME)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">4. Déployer</span></td><td class="schema-label">Fichiers + base de données</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">5. Sécuriser</span></td><td class="schema-label">HTTPS, pare-feu, permissions</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">6. Optimiser</span></td><td class="schema-label">Cache, compression, images</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">7. Surveiller</span></td><td class="schema-label">Uptime, logs, erreurs</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">8. Sauvegarder</span></td><td class="schema-label">Automatique, hors site</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">9. Documenter</span></td><td class="schema-label">Accès, configurations, procédures</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Bravo !</h2>
+<p>Tu connais maintenant les bases de l'hébergement web :</p>
+<ul>
+  <li>Le rôle de l'<strong>hébergement</strong> et du <strong>nom de domaine</strong>.</li>
+  <li>Le fonctionnement du <strong>DNS</strong>.</li>
+  <li>Les <strong>types d'hébergement</strong> (mutualisé, VPS, cloud, PaaS, statique).</li>
+  <li>Le <strong>déploiement</strong> par FTP, SFTP, SSH et Git.</li>
+  <li>Les <strong>serveurs web</strong> Apache et Nginx.</li>
+  <li><strong>HTTPS</strong> et la sécurité.</li>
+  <li>Les <strong>bonnes pratiques</strong> de mise en production.</li>
+</ul>
+<p>La suite logique : <a href="github.html">GitHub</a> pour versionner ton code et collaborer, et <a href="html.html">HTML</a> + <a href="css.html">CSS</a> pour le contenu du site.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un ami a publié son site sur un VPS mais il a laissé le mode debug activé. Quel est le risque ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>En mode debug, le serveur affiche les <strong>messages d'erreur détaillés</strong>, y compris les chemins de fichiers, les requêtes SQL, et parfois les mots de passe. Un attaquant peut exploiter ces informations pour cartographier l'architecture du site et découvrir des failles.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Tu viens de publier un site WordPress. Quelles sont les 5 premières actions de sécurité ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><strong>Installer HTTPS</strong> (Let's Encrypt) et forcer la redirection.</li>
+    <li><strong>Changer l'URL d'accès admin</strong> (ne pas laisser <code>/wp-admin</code> par défaut).</li>
+    <li><strong>Mettre à jour</strong> WordPress, thème, plugins.</li>
+    <li><strong>Installer un plugin de sécurité</strong> (Wordfence, Sucuri) et un pare-feu.</li>
+    <li><strong>Mettre en place des sauvegardes automatiques</strong> hors site (UpdraftPlus).</li>
+  </ol>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique pourquoi il ne faut jamais commiter son fichier <code>.env</code> sur GitHub.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Le fichier <code>.env</code> contient les <strong>mots de passe et clés secrètes</strong> (base de données, API, services tiers). Si ce fichier est commité, n'importe qui peut se connecter à votre base de données, utiliser vos clés API, ou prendre le contrôle de votre application. Solution : mettre <code>.env</code> dans <code>.gitignore</code> et fournir un <code>.env.example</code> sans valeurs.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un site WordPress reçoit 50 000 visiteurs par mois et devient lent. Proposez 3 optimisations.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><strong>Activer un cache</strong> (plugin de cache, page statique) et un cache serveur si possible.</li>
+    <li><strong>Mettre un CDN devant</strong> (Cloudflare) pour distribuer les fichiers et absorber le trafic.</li>
+    <li><strong>Optimiser les images</strong> (WebP, compression, lazy loading) — souvent le premier facteur de lenteur.</li>
+  </ol>
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("hebergement");
+  render();
+});
+</script>
+</body>
+</html>
