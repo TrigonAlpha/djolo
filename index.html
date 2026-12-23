@@ -27,6 +27,7 @@
     <h4>Programmation</h4>
     <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
     <a href="python.html" data-key="python">Python</a>
+    <a href="javascript.html" data-key="javascript">JavaScript</a>
     <a href="c.html" data-key="c">Langage C</a>
     <a href="php.html" data-key="php">PHP</a>
 
@@ -34,11 +35,20 @@
     <a href="html.html" data-key="html">HTML</a>
     <a href="css.html" data-key="css">CSS</a>
 
-    <h4>Bases de données</h4>
+    <h4>Bases de données et modélisation</h4>
     <a href="merise.html" data-key="merise">MERISE</a>
     <a href="argile.html" data-key="argile">Méthode Argile</a>
     <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
     <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Réseaux et matériel</h4>
+    <a href="reseau-informatique.html" data-key="reseau">Réseau informatique</a>
+    <a href="architecture-ordinateur.html" data-key="architecture">Architecture d'ordinateur</a>
+
+    <h4>Gestion et mathématiques</h4>
+    <a href="gestion.html" data-key="gestion">Gestion</a>
+    <a href="math-financier.html" data-key="math-financier">Mathématiques financières</a>
+    <a href="math-general.html" data-key="math-general">Mathématiques générales</a>
 
     <h4>Web et outils</h4>
     <a href="github.html" data-key="github">GitHub</a>
@@ -59,607 +69,83 @@ var ALL_COURSES = [
     chapters: 7, href: "#/cours/algorithmique", category: "Programmation" },
 
   { id: "python", title: "Python",
-    description: "Le langage le plus accessible : syntaxe, types, boucles, fonctions, POO et bibliothèques.",
+    description: "Syntaxe, types de données, conditions, boucles, fonctions, programmation orientée objet et bibliothèques.",
     chapters: 10, href: "python.html", category: "Programmation" },
 
+  { id: "javascript", title: "JavaScript",
+    description: "Maîtrisez les variables, fonctions, DOM, événements, tableaux, objets, API et programmation asynchrone.",
+    chapters: 12, href: "javascript.html", category: "Programmation" },
+
   { id: "c", title: "Langage C",
-    description: "Le langage bas niveau par excellence : pointeurs, mémoire, structures et compilation.",
+    description: "Pointeurs, mémoire, structures, fonctions, tableaux et compilation.",
     chapters: 10, href: "c.html", category: "Programmation" },
 
   { id: "php", title: "PHP",
-    description: "Le langage des serveurs web : formulaires, sessions, PDO et applications dynamiques.",
+    description: "Formulaires, sessions, fonctions, PDO et développement d'applications web dynamiques.",
     chapters: 10, href: "php.html", category: "Programmation" },
 
   { id: "html", title: "HTML",
-    description: "Le langage de structuration du web : balises, sémantique, formulaires et accessibilité.",
+    description: "Balises, structure d'une page, sémantique, formulaires et accessibilité.",
     chapters: 8, href: "html.html", category: "Front-end" },
 
   { id: "css", title: "CSS",
-    description: "Le langage de style : couleurs, typographie, Flexbox, Grid, responsive et animations.",
+    description: "Couleurs, typographie, Flexbox, Grid, responsive design et animations.",
     chapters: 9, href: "css.html", category: "Front-end" },
 
   { id: "merise", title: "MERISE",
-    description: "Méthode de modélisation française : dictionnaire, MCD, MCT, MLD, MPD.",
-    chapters: 9, href: "merise.html", category: "Bases de données" },
+    description: "Dictionnaire de données, dépendances fonctionnelles, MCD, MCT, MLD et MPD.",
+    chapters: 9, href: "merise.html", category: "Bases de données et modélisation" },
 
   { id: "argile", title: "Méthode Argile",
-    description: "Méthode de modélisation orientée objet : UML, cas d'utilisation et diagrammes de classes.",
-    chapters: 5, href: "argile.html", category: "Bases de données" },
+    description: "Modélisation orientée objet, cas d'utilisation et diagrammes de classes.",
+    chapters: 7, href: "argile.html", category: "Bases de données et modélisation" },
 
   { id: "bd", title: "Bases de données",
     description: "Modèle relationnel, clés, contraintes, normalisation et transactions ACID.",
-    chapters: 11, href: "base-de-donnees.html", category: "Bases de données" },
+    chapters: 11, href: "base-de-donnees.html", category: "Bases de données et modélisation" },
 
   { id: "sql", title: "SQL",
-    description: "SELECT, jointures, sous-requêtes, agrégats, INSERT, UPDATE, DELETE et transactions.",
-    chapters: 14, href: "sql.html", category: "Bases de données" },
+    description: "Requêtes SELECT, jointures, sous-requêtes, agrégats, INSERT, UPDATE, DELETE et transactions.",
+    chapters: 14, href: "sql.html", category: "Bases de données et modélisation" },
+
+  { id: "reseau", title: "Réseau informatique",
+    description: "Notions de réseau, topologies, équipements, adressage IP, modèles OSI et TCP/IP, services et sécurité.",
+    chapters: 12, href: "reseau-informatique.html", category: "Réseaux et matériel" },
+
+  { id: "architecture", title: "Architecture d'ordinateur",
+    description: "Composants d'un ordinateur, processeur, mémoire, carte mère, stockage, bus et fonctionnement d'une machine.",
+    chapters: 10, href: "architecture-ordinateur.html", category: "Réseaux et matériel" },
+
+  { id: "gestion", title: "Gestion",
+    description: "Entreprise, organisation, fonctions de gestion, planification, prise de décision, comptabilité et gestion des ressources.",
+    chapters: 10, href: "gestion.html", category: "Gestion et mathématiques" },
+
+  { id: "math-financier", title: "Mathématiques financières",
+    description: "Pourcentages, intérêts simples et composés, escompte, annuités, emprunts et actualisation.",
+    chapters: 10, href: "math-financier.html", category: "Gestion et mathématiques" },
+
+  { id: "math-general", title: "Mathématiques générales",
+    description: "Calcul numérique, fractions, puissances, équations, fonctions, géométrie, statistiques et probabilités.",
+    chapters: 12, href: "math-general.html", category: "Gestion et mathématiques" },
 
   { id: "github", title: "GitHub",
-    description: "Git, dépôts, branches, pull requests, workflows collaboratifs et GitHub Pages.",
+    description: "Git, dépôts, branches, pull requests, travail collaboratif et GitHub Pages.",
     chapters: 6, href: "github.html", category: "Web et outils" },
 
   { id: "hebergement", title: "Hébergement web",
-    description: "Noms de domaine, DNS, serveurs, mutualisé, VPS, cloud et déploiement.",
+    description: "Noms de domaine, DNS, serveurs, hébergement mutualisé, VPS, cloud et déploiement.",
     chapters: 5, href: "hebergement.html", category: "Web et outils" },
 
   { id: "economie", title: "Économie",
-    description: "Besoins, biens et services, agents économiques, circuit et grands agrégats.",
+    description: "Besoins, biens et services, agents économiques, circuit économique et grands agrégats.",
     chapters: 10, href: "economie.html", category: "Culture générale" },
 
   { id: "droit", title: "Droit",
-    description: "Notions fondamentales : sources, personnes, obligations et contrats.",
+    description: "Notions fondamentales : sources du droit, personnes, obligations et contrats.",
     chapters: 8, href: "droit.html", category: "Culture générale" }
 ];
 
-var ALGO = {
-  title: "Bases de l'algorithmique",
-  description: "Apprenez à raisonner avant de coder.",
-  chapters: [
-    {
-      title: "Introduction",
-      content: `
-<h2>Qu'est-ce qu'un algorithme ?</h2>
-<p>Un <strong>algorithme</strong> est une suite d'instructions précises et ordonnées qui permet de résoudre un problème.</p>
-
-<h2>Anatomie d'un algorithme</h2>
-<div class="schema">
-  <div class="schema-head">Structure d'un algorithme</div>
-  <table class="schema-table">
-    <tbody>
-      <tr><td class="schema-code"><span class="tok-kw">Algorithme</span> Maximum</td><td class="schema-label">1. Nom</td></tr>
-      <tr><td class="schema-code"><span class="tok-kw">Variables</span> a, b : Entier</td><td class="schema-label">2. Variables</td></tr>
-      <tr><td class="schema-code"><span class="tok-kw">Début</span></td><td class="schema-label">3. Début</td></tr>
-      <tr><td class="schema-code indent-1"><span class="tok-fn">Lire</span>(a)</td><td class="schema-label">4. Instructions</td></tr>
-      <tr><td class="schema-code indent-1"><span class="tok-kw">Si</span> a &gt; b <span class="tok-kw">Alors</span></td><td class="schema-label">↳ Condition</td></tr>
-      <tr><td class="schema-code indent-2"><span class="tok-fn">Ecrire</span>(a)</td><td class="schema-label">↳ Si vrai</td></tr>
-      <tr><td class="schema-code indent-1"><span class="tok-kw">Sinon</span></td><td class="schema-label">↳ Sinon...</td></tr>
-      <tr><td class="schema-code indent-2"><span class="tok-fn">Ecrire</span>(b)</td><td class="schema-label">↳ Si faux</td></tr>
-      <tr><td class="schema-code indent-1"><span class="tok-kw">FinSi</span></td><td class="schema-label">↳ Fin condition</td></tr>
-      <tr><td class="schema-code"><span class="tok-kw">Fin</span></td><td class="schema-label">5. Fin</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<h2>Exemple 1 — Le plus grand de deux nombres</h2>
-[CODE]
-Algorithme Maximum
-Variables a, b : Entier
-Début
-  Lire(a)
-  Lire(b)
-  Si a > b Alors
-    Ecrire(a)
-  Sinon
-    Ecrire(b)
-  FinSi
-Fin
-[/CODE]
-
-<h2>Exemple 2 — Awa au marché de Treichville</h2>
-<p>Awa vend des mangues à 200 FCFA. Si le total dépasse 2 000 FCFA, remise de 10 %.</p>
-[CODE]
-Algorithme Marche
-Variables quantite, total : Entier
-Début
-  Ecrire("Combien de mangues ? ")
-  Lire(quantite)
-  total <- quantite * 200
-  Si total > 2000 Alors
-    total <- total - (total * 10 / 100)
-  FinSi
-  Ecrire("Prix à payer : ", total, " FCFA")
-Fin
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Un chef partage 30 noix de cola entre les enfants. Écrire un algorithme qui calcule combien chacun reçoit et le reste.</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Algorithme Cola
-Variables enfants, chacun, reste : Entier
-Début
-  Lire(enfants)
-  chacun <- 30 / enfants
-  reste <- 30 % enfants
-  Ecrire("Chacun : ", chacun, " - Reste : ", reste)
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Variables et affectation",
-      content: `
-<h2>Qu'est-ce qu'une variable ?</h2>
-<p>Une variable est une zone de mémoire nommée qui contient une valeur.</p>
-
-<h2>Déclarer</h2>
-[CODE]
-Variables age : Entier
-         prenom : Chaîne
-         moyenne : Réel
-[/CODE]
-
-<ul>
-  <li><strong>Entier</strong> : 0, 42, -7</li>
-  <li><strong>Réel</strong> : 3.14</li>
-  <li><strong>Chaîne</strong> : "Bonjour"</li>
-  <li><strong>Booléen</strong> : Vrai ou Faux</li>
-</ul>
-
-<h2>Affecter</h2>
-[CODE]
-Variables a, b : Entier
-Début
-  a <- 5
-  b <- 10
-  a <- a + b
-  Ecrire(a)
-Fin
-[/CODE]
-
-<h2>Le piège de l'échange</h2>
-[CODE]
-Variables a, b, temp : Entier
-Début
-  temp <- a
-  a <- b
-  b <- temp
-Fin
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Lire deux entiers et afficher leur somme et leur différence.</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Variables a, b : Entier
-Début
-  Lire(a, b)
-  Ecrire("Somme : ", a + b)
-  Ecrire("Différence : ", a - b)
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Conditions",
-      content: `
-<h2>Si... Alors... Sinon</h2>
-[CODE]
-Si condition Alors
-  instructions
-Sinon
-  autres instructions
-FinSi
-[/CODE]
-
-<h2>Opérateurs</h2>
-<ul>
-  <li><code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></li>
-  <li><code>ET</code>, <code>OU</code>, <code>NON</code></li>
-</ul>
-
-<h2>SinonSi</h2>
-[CODE]
-Si note >= 16 Alors
-  Ecrire("Excellent")
-SinonSi note >= 12 Alors
-  Ecrire("Bien")
-SinonSi note >= 10 Alors
-  Ecrire("Passable")
-Sinon
-  Ecrire("Insuffisant")
-FinSi
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Lire un nombre et afficher "Pair" ou "Impair".</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Variables n : Entier
-Début
-  Lire(n)
-  Si n % 2 = 0 Alors
-    Ecrire("Pair")
-  Sinon
-    Ecrire("Impair")
-  FinSi
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Boucles",
-      content: `
-<h2>TantQue</h2>
-[CODE]
-TantQue condition Faire
-  instructions
-FinTantQue
-[/CODE]
-
-<h2>Pour</h2>
-[CODE]
-Variables i, somme : Entier
-Début
-  somme <- 0
-  Pour i De 1 A 10 Faire
-    somme <- somme + i
-  FinPour
-  Ecrire(somme)
-Fin
-[/CODE]
-
-<h2>Répéter... Jusqu'à</h2>
-[CODE]
-Répéter
-  Ecrire("Entrez un nombre positif : ")
-  Lire(n)
-Jusqu'à n >= 0
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Calculer la somme des entiers de 1 à n.</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Variables i, n, somme : Entier
-Début
-  Lire(n)
-  somme <- 0
-  Pour i De 1 A n Faire
-    somme <- somme + i
-  FinPour
-  Ecrire(somme)
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Fonctions",
-      content: `
-<h2>Qu'est-ce qu'une fonction ?</h2>
-<p>Une fonction regroupe des instructions sous un nom. Elle peut recevoir des paramètres et renvoyer un résultat.</p>
-
-[CODE]
-Fonction Additionner(a : Entier, b : Entier) : Entier
-Début
-  Retourner a + b
-Fin
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Écrire une fonction EstPair(n) qui renvoie Vrai si n est pair.</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Fonction EstPair(n : Entier) : Booléen
-Début
-  Retourner (n % 2 = 0)
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Tableaux",
-      content: `
-<h2>Qu'est-ce qu'un tableau ?</h2>
-<p>Un tableau est une collection de valeurs de même type, accessibles par leur indice.</p>
-
-[CODE]
-Variables notes : Tableau[1..5] de Réel
-Début
-  notes[1] <- 12.5
-  notes[2] <- 15.0
-  Ecrire(notes[1])
-Fin
-[/CODE]
-
-<h2>Parcourir</h2>
-[CODE]
-Variables i : Entier
-Début
-  Pour i De 1 A 5 Faire
-    Ecrire(notes[i])
-  FinPour
-Fin
-[/CODE]
-
-<div class="exo">
-  <h4>Exercice</h4>
-  <p>Lire 5 entiers dans un tableau, puis afficher leur somme et leur moyenne.</p>
-</div>
-<details>
-  <summary>Voir la correction</summary>
-  [CODE]
-Variables t : Tableau[1..5] de Entier
-         i, somme : Entier
-Début
-  Pour i De 1 A 5 Faire
-    Lire(t[i])
-  FinPour
-  somme <- 0
-  Pour i De 1 A 5 Faire
-    somme <- somme + t[i]
-  FinPour
-  Ecrire("Somme : ", somme)
-  Ecrire("Moyenne : ", somme / 5)
-Fin
-  [/CODE]
-</details>
-`
-    },
-    {
-      title: "Exercices progressifs",
-      content: `
-<p>Dix exercices du plus simple au plus complexe.</p>
-
-<h2>Exercice 1 — Pair ou impair</h2>
-<div class="exo">
-  <h4>Condition</h4>
-  <p>Lire n et afficher Pair ou Impair.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables n : Entier
-Début
-  Lire(n)
-  Si n % 2 = 0 Alors
-    Ecrire("Pair")
-  Sinon
-    Ecrire("Impair")
-  FinSi
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 2 — Maximum de deux nombres</h2>
-<div class="exo">
-  <h4>Conditions</h4>
-  <p>Afficher le plus grand de deux entiers, ou "Égaux".</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables a, b : Entier
-Début
-  Lire(a, b)
-  Si a > b Alors
-    Ecrire(a)
-  SinonSi b > a Alors
-    Ecrire(b)
-  Sinon
-    Ecrire("Égaux")
-  FinSi
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 3 — Somme 1 à N</h2>
-<div class="exo">
-  <h4>Boucle Pour</h4>
-  <p>Calculer 1 + 2 + ... + n.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables i, n, somme : Entier
-Début
-  Lire(n)
-  somme <- 0
-  Pour i De 1 A n Faire
-    somme <- somme + i
-  FinPour
-  Ecrire(somme)
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 4 — Table de multiplication</h2>
-<div class="exo">
-  <h4>Boucle Pour</h4>
-  <p>Afficher la table de n de 1 à 10.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables i, n : Entier
-Début
-  Lire(n)
-  Pour i De 1 A 10 Faire
-    Ecrire(n, " x ", i, " = ", n * i)
-  FinPour
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 5 — Compter les chiffres</h2>
-<div class="exo">
-  <h4>TantQue</h4>
-  <p>Compter le nombre de chiffres d'un entier.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables n, compteur : Entier
-Début
-  Lire(n)
-  Si n = 0 Alors
-    Ecrire(1)
-  Sinon
-    compteur <- 0
-    TantQue n > 0 Faire
-      n <- n / 10
-      compteur <- compteur + 1
-    FinTantQue
-    Ecrire(compteur)
-  FinSi
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 6 — Factorielle</h2>
-<div class="exo">
-  <h4>Fonction</h4>
-  <p>Écrire une fonction Factorielle(n).</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Fonction Factorielle(n : Entier) : Entier
-Variables i, fact : Entier
-Début
-  fact <- 1
-  Pour i De 2 A n Faire
-    fact <- fact * i
-  FinPour
-  Retourner fact
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 7 — Nombre premier</h2>
-<div class="exo">
-  <h4>Fonction, TantQue</h4>
-  <p>Écrire une fonction EstPremier(n).</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Fonction EstPremier(n : Entier) : Booléen
-Variables i : Entier
-Début
-  Si n < 2 Alors
-    Retourner Faux
-  FinSi
-  i <- 2
-  TantQue i * i <= n Faire
-    Si n % i = 0 Alors
-      Retourner Faux
-    FinSi
-    i <- i + 1
-  FinTantQue
-  Retourner Vrai
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 8 — Fibonacci</h2>
-<div class="exo">
-  <h4>Boucle Pour</h4>
-  <p>Afficher les n premiers termes de Fibonacci.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables i, n, a, b, c : Entier
-Début
-  Lire(n)
-  a <- 0
-  b <- 1
-  Pour i De 1 A n Faire
-    Ecrire(a)
-    c <- a + b
-    a <- b
-    b <- c
-  FinPour
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 9 — Tri à bulles</h2>
-<div class="exo">
-  <h4>Tableau, double boucle</h4>
-  <p>Trier un tableau de 8 entiers.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Variables t : Tableau[1..8] de Entier
-         i, j, temp : Entier
-Début
-  Pour i De 1 A 8 Faire
-    Lire(t[i])
-  FinPour
-  Pour i De 1 A 7 Faire
-    Pour j De 1 A 8 - i Faire
-      Si t[j] > t[j + 1] Alors
-        temp <- t[j]
-        t[j] <- t[j + 1]
-        t[j + 1] <- temp
-      FinSi
-    FinPour
-  FinPour
-  Pour i De 1 A 8 Faire
-    Ecrire(t[i])
-  FinPour
-Fin
-[/CODE]
-</details>
-
-<h2>Exercice 10 — Recherche dichotomique</h2>
-<div class="exo">
-  <h4>Fonction, tableau trié</h4>
-  <p>Rechercher une valeur dans un tableau trié.</p>
-</div>
-<details><summary>Correction</summary>
-[CODE]
-Fonction Recherche(t : Tableau[1..100] de Entier,
-                   n, valeur : Entier) : Entier
-Variables debut, fin, milieu : Entier
-Début
-  debut <- 1
-  fin <- n
-  TantQue debut <= fin Faire
-    milieu <- (debut + fin) / 2
-    Si t[milieu] = valeur Alors
-      Retourner milieu
-    SinonSi t[milieu] < valeur Alors
-      debut <- milieu + 1
-    Sinon
-      fin <- milieu - 1
-    FinSi
-  FinTantQue
-  Retourner -1
-Fin
-[/CODE]
-</details>
-`
-    }
-  ]
-};
-
 function viewHome() {
-  // Regrouper les cours par catégorie
   var categories = {};
   ALL_COURSES.forEach(function(c) {
     var cat = c.category || "Autres";
@@ -694,59 +180,15 @@ function viewLibrary() {
     return '<a class="card" style="--i:' + i + '" href="' + c.href + '">' +
       '<h3>' + c.title + '</h3>' +
       '<p>' + c.description + '</p>' +
-      '<div class="meta">' + c.chapters + ' chapitres · ' + (c.category || '') + '</div>' +
+      '<div class="meta">' + c.chapters + ' chapitres · ' + c.category + '</div>' +
     '</a>';
   }).join("");
 
   return '<div class="view">' +
     '<a href="#/" class="back">← Accueil</a>' +
     '<h1>Tous les cours</h1>' +
-    '<p class="lead">' + ALL_COURSES.length + ' cours disponibles.</p>' +
+    '<p class="lead">' + ALL_COURSES.length + ' cours au catalogue.</p>' +
     cards +
-  '</div>';
-}
-
-function viewAlgoSommaire() {
-  var cards = ALGO.chapters.map(function(ch, i) {
-    return '<a class="card" style="--i:' + i + '" href="#/cours/algorithmique/' + i + '">' +
-      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
-      '<p>Chapitre ' + (i + 1) + ' sur ' + ALGO.chapters.length + '</p>' +
-    '</a>';
-  }).join("");
-
-  return '<div class="view">' +
-    '<a href="#/cours" class="back">← Tous les cours</a>' +
-    '<h1>' + ALGO.title + '</h1>' +
-    '<p class="lead">' + ALGO.description + '</p>' +
-    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
-    cards +
-  '</div>';
-}
-
-function viewAlgoChapter(index) {
-  var ch = ALGO.chapters[index];
-  var sidebar = ALGO.chapters.map(function(c, i) {
-    return '<a href="#/cours/algorithmique/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
-      (i + 1) + '. ' + c.title + '</a>';
-  }).join("");
-
-  var prev = index > 0
-    ? '<a href="#/cours/algorithmique/' + (index - 1) + '">← Précédent</a>'
-    : '<span></span>';
-  var next = index < ALGO.chapters.length - 1
-    ? '<a href="#/cours/algorithmique/' + (index + 1) + '">Suivant →</a>'
-    : '<span></span>';
-
-  return '<div class="view">' +
-    '<a href="#/cours/algorithmique" class="back">← Sommaire</a>' +
-    '<div class="reader">' +
-      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
-      '<div class="content">' +
-        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
-        DJOLO.renderContent(ch.content) +
-        '<div class="nav-row">' + prev + next + '</div>' +
-      '</div>' +
-    '</div>' +
   '</div>';
 }
 
@@ -756,24 +198,14 @@ function render() {
   var parts = hash.split("/").filter(Boolean);
 
   if (parts[0] === "cours") {
-    if (parts[1] === "algorithmique" && parts[2] !== undefined) {
-      var idx = parseInt(parts[2], 10);
-      if (isNaN(idx) || idx < 0 || idx >= ALGO.chapters.length) idx = 0;
-      app.innerHTML = viewAlgoChapter(idx);
-      DJOLO.markActive("algorithmique");
-    } else if (parts[1] === "algorithmique") {
-      app.innerHTML = viewAlgoSommaire();
-      DJOLO.markActive("algorithmique");
-    } else {
-      app.innerHTML = viewLibrary();
-      DJOLO.markActive("library");
-    }
+    app.innerHTML = viewLibrary();
+    DJOLO.markActive("library");
   } else {
     app.innerHTML = viewHome();
     DJOLO.markActive("home");
   }
 
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   DJOLO.attachCopy();
 }
 

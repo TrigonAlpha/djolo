@@ -65,8 +65,8 @@ var COURSE = {
       title: "Introduction à la méthode Argile",
       content: `
 <h2>Qu'est-ce que la méthode Argile ?</h2>
-<p>La <strong>méthode Argile</strong> est une méthode française de <strong>modélisation orientée objet</strong> utilisée pour concevoir des systèmes logiciels avant de les programmer. Elle a été développée dans les années 1990, à une époque où UML n'était pas encore le standard universel.</p>
-<p>Argile partage avec UML les mêmes concepts fondamentaux (classes, objets, associations, héritage, séquence) mais propose une démarche et des notations adaptées à un contexte francophone.</p>
+<p>Dans ce cours, la <strong>méthode Argile</strong> désigne une démarche pédagogique de modélisation orientée objet : elle aide à analyser un besoin, représenter les fonctionnalités d'un système, identifier ses classes et décrire les interactions entre ses objets avant le développement.</p>
+<p>Les notions et les diagrammes présentés ici sont proches de ceux de l'<strong>UML</strong> (Unified Modeling Language). Les notations exactes peuvent varier selon le support de cours ou l'établissement : lorsque votre enseignant fournit une convention particulière, appliquez-la en priorité.</p>
 
 <h2>Pourquoi apprendre la modélisation objet ?</h2>
 <p>Avant d'écrire du code, il faut <strong>comprendre</strong> et <strong>représenter</strong> le système à construire. La modélisation objet consiste à :</p>
@@ -94,7 +94,7 @@ var COURSE = {
   </table>
 </div>
 
-<p><strong>En résumé</strong> : MERISE modélise <em>les données</em> (comment les stocker), Argile modélise <em>le logiciel</em> (comment le structurer). Les deux peuvent cohabiter dans un même projet.</p>
+<p><strong>En résumé</strong> : MERISE met l'accent sur l'analyse des données et des traitements d'un système d'information. La modélisation objet décrit les classes, leurs responsabilités et leurs collaborations. Les deux approches peuvent être complémentaires ; elles ne se remplacent pas automatiquement l'une l'autre.</p>
 
 <h2>La démarche générale</h2>
 <p>La méthode Argile suit une démarche en plusieurs étapes :</p>
@@ -267,6 +267,7 @@ Client   │                               │
 </div>
 
 <h2>La relation «include»</h2>
+<p><code>&lt;&lt;include&gt;&gt;</code> indique qu’un cas d’utilisation réutilise obligatoirement le comportement d’un autre cas. La flèche en pointillés va du cas qui inclut vers le cas inclus.</p>
 <p>La relation <strong>«include»</strong> signifie : « ce cas <strong>utilise toujours</strong> un autre cas ». Le cas inclus est <strong>obligatoire</strong>.</p>
 
 <p><strong>Exemple</strong> : « Passer commande » <em>inclut toujours</em> « Vérifier le stock ».</p>
@@ -278,6 +279,7 @@ Client   │                               │
 <p>Lecture : quand on passe une commande, le système <strong>vérifie nécessairement</strong> le stock. Ce n'est pas optionnel.</p>
 
 <h2>La relation «extend»</h2>
+<p><code>&lt;&lt;extend&gt;&gt;</code> ajoute un comportement conditionnel ou optionnel à un cas d’utilisation de base, à un point d’extension défini. La flèche en pointillés va du cas d’extension vers le cas de base.</p>
 <p>La relation <strong>«extend»</strong> signifie : « ce cas <strong>peut optionnellement</strong> étendre un autre ». L'extension est <strong>conditionnelle</strong>.</p>
 
 <p><strong>Exemple</strong> : « Passer commande » <em>peut être étendu par</em> « Appliquer un code promo » (seulement si le client en a un).</p>
@@ -752,6 +754,7 @@ Conseiller                             │
 <p>Le losange vide (◇) côté PANIER indique : le panier agrège des produits.</p>
 
 <h2>3. La composition</h2>
+<p>La composition représente une relation forte de tout à partie : la partie appartient à un tout et son cycle de vie dépend généralement de celui-ci. En UML, elle est représentée par un losange noir du côté du composite. N'utilisez cette relation que si cette dépendance de cycle de vie correspond réellement aux règles métier.</p>
 <p>La <strong>composition</strong> est une relation « a un » <strong>forte</strong>. Le « tout » <strong>contrôle</strong> la vie de la « partie » : si le tout est détruit, les parties le sont aussi.</p>
 <p>Elle est représentée par un <strong>losange plein</strong> (noir).</p>
 
@@ -1299,6 +1302,283 @@ Passager   Système   Trajet   Paiement
 `
     }
 
+
+    ,
+    /* ============================================================
+       CHAPITRE 6 — DÉMARCHE DE MODÉLISATION
+       ============================================================ */
+    {
+      title: "Construire une modélisation de A à Z",
+      content: `
+<h2>Pourquoi suivre une démarche ?</h2>
+<p>Un diagramme utile ne commence pas par des formes dessinées au hasard. Il part d'un problème réel, de personnes concernées et de règles métier vérifiables. La démarche ci-dessous permet de passer progressivement du besoin à une conception cohérente.</p>
+
+<h2>Étape 1 — Délimiter le système</h2>
+<p>Définissez ce que l'application doit prendre en charge et ce qui reste à l'extérieur. Notez les utilisateurs, les systèmes externes, les objectifs et les limites du projet.</p>
+<div class="schema">
+  <div class="schema-head">Exemple : application de bibliothèque</div>
+  <table class="schema-table"><tbody>
+    <tr><td class="schema-code">Dans le système</td><td class="schema-label">Gestion des adhérents, catalogue, emprunts, retours et réservations.</td></tr>
+    <tr><td class="schema-code">À l'extérieur</td><td class="schema-label">Adhérent, bibliothécaire, service de notification par e-mail.</td></tr>
+  </tbody></table>
+</div>
+
+<h2>Étape 2 — Recueillir les règles métier</h2>
+<p>Une règle métier exprime une contrainte ou une vérité du domaine. Elle doit être claire et testable.</p>
+<ul>
+  <li>Un adhérent peut emprunter plusieurs livres.</li>
+  <li>Un exemplaire ne peut faire l'objet que d'un seul emprunt actif à la fois.</li>
+  <li>Un emprunt possède une date de début et une date limite de retour.</li>
+  <li>Seul un bibliothécaire autorisé peut enregistrer un retour.</li>
+</ul>
+<p>Évitez les phrases vagues comme « le système doit être facile ». Reformulez-les en exigences précises et vérifiables.</p>
+
+<h2>Étape 3 — Identifier les acteurs et les cas d'utilisation</h2>
+<p>Pour chaque acteur, demandez-vous quel objectif concret il souhaite atteindre avec le système. Donnez aux cas d'utilisation un verbe et un complément : « Enregistrer un emprunt », « Consulter le catalogue », « Prolonger un emprunt ».</p>
+[CODE]
+Acteurs :
+- Adhérent
+- Bibliothécaire
+- Service de notification
+
+Cas d'utilisation :
+- Consulter le catalogue
+- Réserver un livre
+- Enregistrer un emprunt
+- Enregistrer un retour
+- Envoyer une notification
+[/CODE]
+
+<h2>Étape 4 — Identifier les classes</h2>
+<p>Repérez les concepts métier importants dans les règles et les scénarios. Un nom n'est pas automatiquement une classe : vérifiez qu'il possède des informations ou un rôle propre dans le système.</p>
+<div class="schema">
+  <div class="schema-head">Classes candidates</div>
+  <table class="schema-table"><tbody>
+    <tr><td class="schema-code">Adherent</td><td class="schema-label">Identifiant, nom, adresse e-mail, statut.</td></tr>
+    <tr><td class="schema-code">Livre</td><td class="schema-label">ISBN, titre, auteur, catégorie.</td></tr>
+    <tr><td class="schema-code">Exemplaire</td><td class="schema-label">Code-barres, état, disponibilité.</td></tr>
+    <tr><td class="schema-code">Emprunt</td><td class="schema-label">Date d'emprunt, date limite, date de retour.</td></tr>
+    <tr><td class="schema-code">Reservation</td><td class="schema-label">Date de demande, statut, date d'expiration.</td></tr>
+  </tbody></table>
+</div>
+<p>La distinction entre <code>Livre</code> et <code>Exemplaire</code> est importante : un même livre peut exister en plusieurs exemplaires physiques.</p>
+
+<h2>Étape 5 — Définir les associations et multiplicités</h2>
+<p>Reliez les classes en formulant les relations sous forme de phrases. Exemple : « Un adhérent peut effectuer zéro à plusieurs emprunts ; chaque emprunt concerne exactement un adhérent. »</p>
+[CODE]
+Adherent 1 -------- 0..* Emprunt
+Emprunt  1 -------- 1      Exemplaire
+Livre    1 -------- 1..*   Exemplaire
+[/CODE]
+<p>Ces multiplicités sont un exemple de conception : adaptez-les aux règles exactes du projet, notamment si un emprunt peut concerner plusieurs exemplaires.</p>
+
+<h2>Étape 6 — Décrire les scénarios avec une séquence</h2>
+<p>Pour un scénario important, listez les participants et les messages dans l'ordre chronologique. Un scénario nominal décrit le déroulement normal ; ajoutez ensuite les alternatives et les erreurs.</p>
+[CODE]
+Adherent -> Application : demanderEmprunt(exemplaire)
+Application -> ServiceEmprunt : verifierDisponibilite()
+ServiceEmprunt -> Exemplaire : estDisponible()
+Exemplaire --> ServiceEmprunt : oui
+ServiceEmprunt -> Emprunt : creer()
+ServiceEmprunt -> Exemplaire : marquerEmprunte()
+Application --> Adherent : confirmerEmprunt()
+[/CODE]
+
+<h2>Étape 7 — Vérifier la cohérence</h2>
+<ul>
+  <li>Chaque fonctionnalité importante répond à un besoin identifié.</li>
+  <li>Les classes représentent des concepts métier et ont une responsabilité claire.</li>
+  <li>Les multiplicités respectent les règles métier.</li>
+  <li>Les messages d'une séquence correspondent à des opérations plausibles des objets.</li>
+  <li>Les états et transitions respectent le cycle de vie réel de l'objet.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice pratique</h4>
+  <p>Pour une application de gestion des inscriptions scolaires, définissez le périmètre, trois acteurs, cinq cas d'utilisation et cinq règles métier.</p>
+</div>
+<details><summary>Voir une proposition de correction</summary>
+<ul>
+  <li><strong>Périmètre :</strong> gestion des élèves, classes, inscriptions et paiements des frais.</li>
+  <li><strong>Acteurs :</strong> parent, agent de scolarité, administrateur.</li>
+  <li><strong>Cas d'utilisation :</strong> inscrire un élève, affecter un élève à une classe, consulter un dossier, enregistrer un paiement, éditer un reçu.</li>
+  <li><strong>Règles :</strong> un élève possède un dossier unique ; une inscription concerne une année scolaire ; une classe accueille plusieurs élèves ; un paiement est associé à un dossier d'inscription ; un reçu est délivré après validation du paiement.</li>
+</ul>
+<p>Plusieurs solutions sont possibles si elles respectent les règles métier énoncées.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — ÉTUDE DE CAS ET PASSAGE AU CODE
+       ============================================================ */
+    {
+      title: "Étude de cas : gestion des inscriptions scolaires",
+      content: `
+<h2>Objectif</h2>
+<p>Ce chapitre rassemble les notions du cours dans un exemple complet. Le but n'est pas de produire immédiatement du code, mais de construire un modèle compréhensible, cohérent et vérifiable.</p>
+
+<h2>1. Énoncé du problème</h2>
+<p>Un établissement souhaite informatiser les inscriptions. Le parent fournit les informations de l'élève. L'agent de scolarité vérifie le dossier, enregistre l'inscription et affecte l'élève à une classe. Le service de comptabilité enregistre les paiements et délivre les reçus.</p>
+
+<h2>2. Acteurs et objectifs</h2>
+<div class="schema">
+  <div class="schema-head">Acteurs du système</div>
+  <table class="schema-table"><tbody>
+    <tr><td class="schema-code">Parent</td><td class="schema-label">Déposer un dossier, consulter l'état de l'inscription, consulter les paiements.</td></tr>
+    <tr><td class="schema-code">Agent de scolarité</td><td class="schema-label">Vérifier les pièces, créer le dossier, affecter l'élève à une classe.</td></tr>
+    <tr><td class="schema-code">Comptable</td><td class="schema-label">Enregistrer un paiement, consulter les soldes, éditer un reçu.</td></tr>
+    <tr><td class="schema-code">Administrateur</td><td class="schema-label">Gérer les comptes, les années scolaires et les classes.</td></tr>
+  </tbody></table>
+</div>
+
+<h2>3. Cas d'utilisation principaux</h2>
+[CODE]
+Parent :
+  - Soumettre un dossier
+  - Consulter le statut du dossier
+  - Consulter les paiements
+
+Agent de scolarité :
+  - Vérifier un dossier
+  - Valider une inscription
+  - Affecter un élève à une classe
+
+Comptable :
+  - Enregistrer un paiement
+  - Consulter le solde
+  - Éditer un reçu
+
+Administrateur :
+  - Gérer les utilisateurs
+  - Ouvrir une année scolaire
+  - Gérer les classes
+[/CODE]
+<p>Un diagramme de cas d'utilisation doit montrer la frontière du système, les acteurs à l'extérieur et les cas d'utilisation à l'intérieur. Les liens acteur-cas d'utilisation représentent une participation, pas un ordre chronologique.</p>
+
+<h2>4. Règles de gestion</h2>
+<ol>
+  <li>Un élève possède un dossier d'identification.</li>
+  <li>Une inscription concerne un élève et une année scolaire.</li>
+  <li>Un élève ne peut avoir qu'une inscription active par année scolaire.</li>
+  <li>Une classe appartient à une année scolaire.</li>
+  <li>Une classe peut accueillir plusieurs élèves, dans la limite de sa capacité.</li>
+  <li>Un paiement concerne une inscription et possède un montant, une date et un mode de paiement.</li>
+  <li>Un reçu est délivré pour un paiement validé.</li>
+</ol>
+
+<h2>5. Classes et attributs</h2>
+<div class="schema">
+  <div class="schema-head">Proposition de classes métier</div>
+  <table class="schema-table"><tbody>
+    <tr><td class="schema-code">Eleve</td><td class="schema-label">id, nom, prenom, dateNaissance, matricule</td></tr>
+    <tr><td class="schema-code">Parent</td><td class="schema-label">id, nom, telephone, email</td></tr>
+    <tr><td class="schema-code">Inscription</td><td class="schema-label">id, dateInscription, statut</td></tr>
+    <tr><td class="schema-code">AnneeScolaire</td><td class="schema-label">id, libelle, dateDebut, dateFin</td></tr>
+    <tr><td class="schema-code">Classe</td><td class="schema-label">id, nom, capacite</td></tr>
+    <tr><td class="schema-code">Paiement</td><td class="schema-label">id, montant, datePaiement, mode, statut</td></tr>
+    <tr><td class="schema-code">Recu</td><td class="schema-label">numero, dateEmission</td></tr>
+  </tbody></table>
+</div>
+
+<h2>6. Associations et multiplicités</h2>
+[CODE]
+Parent          1 -------- 0..* Eleve
+Eleve           1 -------- 0..* Inscription
+AnneeScolaire   1 -------- 0..* Inscription
+Classe          1 -------- 0..* Inscription
+Inscription     1 -------- 0..* Paiement
+Paiement        1 -------- 0..1  Recu
+[/CODE]
+<p>Les multiplicités dépendent des règles retenues. Par exemple, si un reçu est systématiquement généré pour chaque paiement validé, la multiplicité entre <code>Paiement</code> et <code>Recu</code> devra être adaptée à cette règle. Le lien entre <code>Classe</code> et <code>Inscription</code> peut aussi être modélisé par une affectation distincte si l'élève peut changer de classe au cours de l'année.</p>
+
+<h2>7. Scénario : valider une inscription</h2>
+[CODE]
+Parent -> Application : soumettreDossier()
+Application -> AgentScolarite : transmettreDossier()
+AgentScolarite -> Application : verifierPieces()
+Application --> AgentScolarite : dossierComplet
+AgentScolarite -> Inscription : valider()
+Inscription -> Eleve : associerEleve()
+Inscription -> AnneeScolaire : associerAnnee()
+Application --> Parent : confirmerInscription()
+[/CODE]
+<p>Si le dossier est incomplet, le scénario alternatif retourne au parent une liste des pièces manquantes. Si la classe est complète, l'affectation doit être refusée ou une autre classe proposée.</p>
+
+<h2>8. Cycle de vie d'une inscription</h2>
+[CODE]
+Brouillon
+   |
+   | dossier soumis
+   v
+En attente de vérification
+   |                 |
+   | dossier complet| dossier incomplet
+   v                 v
+Validée          À compléter
+   |
+   | désistement / décision autorisée
+   v
+Annulée
+[/CODE]
+<p>Le diagramme d'états doit préciser les événements et les conditions qui autorisent chaque transition. Une inscription validée ne doit pas être annulée sans appliquer les règles de l'établissement.</p>
+
+<h2>9. Passage du modèle à la programmation</h2>
+<p>Une classe métier peut devenir une classe dans un langage orienté objet. Les attributs deviennent des propriétés et les opérations deviennent des méthodes. Les associations peuvent être représentées par des références ou des collections.</p>
+[CODE]
+class Eleve {
+    private int $id;
+    private string $nom;
+    private string $prenom;
+    private array $inscriptions = [];
+
+    public function __construct(
+        int $id,
+        string $nom,
+        string $prenom
+    ) {
+        $this->id = $id;
+        $this->nom = $nom;
+        $this->prenom = $prenom;
+    }
+
+    public function nomComplet(): string {
+        return $this->prenom . " " . $this->nom;
+    }
+}
+[/CODE]
+<p>Cet extrait illustre une traduction possible en PHP. Il ne constitue pas à lui seul une application complète : il manque notamment la persistance, les validations, les contrôleurs et les règles d'autorisation.</p>
+
+<h2>10. Contrôle de cohérence du modèle</h2>
+<ul>
+  <li>Un élève ne peut pas être inscrit deux fois à la même année scolaire.</li>
+  <li>La capacité maximale d'une classe doit être respectée.</li>
+  <li>Un paiement doit être positif et rattaché à une inscription existante.</li>
+  <li>Un reçu ne doit être émis qu'après validation du paiement.</li>
+  <li>Les opérations sensibles doivent être réservées aux rôles autorisés.</li>
+</ul>
+
+<div class="exo">
+  <h4>Travail de synthèse</h4>
+  <p>À partir de cette étude de cas, dessinez un diagramme de cas d'utilisation, un diagramme de classes, un diagramme de séquence pour l'enregistrement d'un paiement et un diagramme d'états pour le paiement.</p>
+</div>
+<details><summary>Éléments attendus dans la correction</summary>
+<ul>
+  <li>Les acteurs sont placés hors de la frontière du système.</li>
+  <li>Les cas d'utilisation expriment des objectifs observables.</li>
+  <li>Les classes ont des attributs pertinents et des associations nommées.</li>
+  <li>Les multiplicités sont justifiées par les règles métier.</li>
+  <li>La séquence présente les messages dans l'ordre temporel.</li>
+  <li>Le diagramme d'états présente des états, événements et transitions valides.</li>
+</ul>
+</details>
+
+<div class="note">
+  <strong>À retenir :</strong> un bon modèle n'est pas celui qui contient le plus de diagrammes. C'est celui qui explique correctement le besoin, les données, les responsabilités et les comportements du système.
+</div>
+`
+    }
+
   ]
 };
 
@@ -1357,7 +1637,7 @@ function render() {
     if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
     app.innerHTML = viewChapter(idx);
   }
-  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   DJOLO.attachCopy();
 }
 
