@@ -1,125 +1,2194 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En cours de développement — DJOLO</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dev-page {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .dev-content {
-            max-width: 550px;
-        }
-
-        .dev-icon {
-            font-size: 65px;
-            margin-bottom: 25px;
-        }
-
-        .dev-content h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            margin-bottom: 15px;
-        }
-
-        .dev-content p {
-            line-height: 1.8;
-            opacity: 0.75;
-            font-size: 16px;
-        }
-
-        .dev-loader {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 30px 0;
-        }
-
-        .dev-loader span {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: currentColor;
-            animation: loading 1s infinite alternate;
-        }
-
-        .dev-loader span:nth-child(2) {
-            animation-delay: .2s;
-        }
-
-        .dev-loader span:nth-child(3) {
-            animation-delay: .4s;
-        }
-
-        @keyframes loading {
-            from { opacity: .25; transform: translateY(0); }
-            to { opacity: 1; transform: translateY(-7px); }
-        }
-
-        .dev-footer {
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
-            opacity: .65;
-        }
-    </style>
-
-    <script>
-        setTimeout(function () {
-            window.location.href = "index.html";
-        }, 3000);
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
-
 <body>
 
-    <header>
-        <a href="index.html" class="brand">D J O L O</a>
-    </header>
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
 
-    <main class="dev-page">
-        <div class="dev-content">
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
 
-            <div class="dev-icon">⚙️</div>
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
 
-            <h1>En cours de développement</h1>
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
 
-            <p>
-                Nous travaillons actuellement à améliorer cette
-                expérience afin de vous proposer un contenu de qualité.
-                Cette page sera bientôt disponible.
-            </p>
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
 
-            <div class="dev-loader">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
 
-            <p>Redirection vers l'accueil dans quelques instants...</p>
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
 
-        </div>
-    </main>
+<main id="app"></main>
 
-    <footer class="dev-footer">
-        © DJOLO — Apprendre autrement.
-    </footer>
+<script>
+var COURSE = {
+  title: "GitHub",
+  description: "Git, dépôts, branches, pull requests, workflows collaboratifs et GitHub Pages. Maîtrisez le contrôle de version et la collaboration sur le plus grand réseau de développeurs du monde.",
+  chapters: [
 
+    /* ============================================================
+       CHAPITRE 1 — INTRODUCTION
+       ============================================================ */
+    {
+      title: "Introduction à Git et GitHub",
+      content: `
+<h2>Git vs GitHub : deux choses différentes</h2>
+<p>Beaucoup de débutants confondent Git et GitHub. Ce sont deux choses complètement distinctes :</p>
+
+<div class="schema">
+  <div class="schema-head">Git vs GitHub</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Git</span></td><td class="schema-label">Un logiciel de contrôle de version (installé localement)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">GitHub</span></td><td class="schema-label">Un site web d'hébergement de dépôts Git (cloud)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Créé en</span></td><td class="schema-label">Git : 2005 par Linus Torvalds · GitHub : 2008</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Fonctionne</span></td><td class="schema-label">Git : hors ligne · GitHub : en ligne</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Alternatives</span></td><td class="schema-label">GitHub : GitLab, Bitbucket, Codeberg</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Pensez-y : <strong>Git</strong> est le moteur, <strong>GitHub</strong> est le garage où vous garez le moteur pour le partager.</p>
+
+<h2>Qu'est-ce que Git ?</h2>
+<p><strong>Git</strong> est un <strong>système de contrôle de version distribué</strong> (DVCS). Il permet de :</p>
+<ul>
+  <li><strong>Suivre l'historique</strong> de toutes les modifications du code.</li>
+  <li><strong>Revenir en arrière</strong> à n'importe quelle version antérieure.</li>
+  <li><strong>Travailler en équipe</strong> sans se marcher sur les pieds.</li>
+  <li><strong>Expérimenter</strong> des idées sur des branches séparées.</li>
+  <li><strong>Fusionner</strong> le travail de plusieurs personnes.</li>
+</ul>
+
+<h2>Qu'est-ce que GitHub ?</h2>
+<p><strong>GitHub</strong> est la plus grande plateforme d'hébergement de dépôts Git au monde. Elle ajoute des fonctionnalités collaboratives :</p>
+<ul>
+  <li><strong>Dépôts publics et privés</strong> gratuits.</li>
+  <li><strong>Pull requests</strong> pour proposer des modifications.</li>
+  <li><strong>Issues</strong> pour discuter, signaler des bugs, proposer des idées.</li>
+  <li><strong>Actions</strong> pour l'intégration continue (CI/CD).</li>
+  <li><strong>Pages</strong> pour héberger des sites statiques.</li>
+  <li><strong>Réseau social</strong> : profils, étoiles, forks, followers.</li>
+</ul>
+
+<h2>Pourquoi apprendre Git et GitHub ?</h2>
+<ul>
+  <li><strong>Compétence indispensable</strong> : 90 % des offres d'emploi de dev mentionnent Git.</li>
+  <li><strong>Collaboration</strong> : impossible de travailler en équipe sans Git.</li>
+  <li><strong>Portfolio</strong> : GitHub est votre CV de développeur.</li>
+  <li><strong>Open source</strong> : contribuer à des projets mondiaux.</li>
+  <li><strong>Sécurité</strong> : ne jamais perdre son code, même en cas de crash disque.</li>
+</ul>
+
+<h2>Le vocabulaire essentiel</h2>
+
+<div class="schema">
+  <div class="schema-head">Termes Git/GitHub</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Repository (dépôt)</span></td><td class="schema-label">Un dossier suivi par Git</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Commit</span></td><td class="schema-label">Un instantané (snapshot) du code à un instant T</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Branch (branche)</span></td><td class="schema-label">Une ligne de développement parallèle</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Remote</span></td><td class="schema-label">Un dépôt distant (sur GitHub)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Origin</span></td><td class="schema-label">Le nom par défaut du remote principal</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Clone</span></td><td class="schema-label">Copier un dépôt distant en local</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Push</span></td><td class="schema-label">Envoyer ses commits vers le remote</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pull</span></td><td class="schema-label">Récupérer les commits du remote</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Merge</span></td><td class="schema-label">Fusionner deux branches</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Fork</span></td><td class="schema-label">Copier un dépôt d'un autre utilisateur sur son compte</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pull Request (PR)</span></td><td class="schema-label">Proposer des modifications à un dépôt</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les alternatives à GitHub</h2>
+<ul>
+  <li><strong>GitLab</strong> — concurrent direct, très utilisé en entreprise (CI/CD intégrée).</li>
+  <li><strong>Bitbucket</strong> — de Atlassian, populaire en entreprise.</li>
+  <li><strong>Codeberg</strong> — non lucratif, basé en Europe, éthique.</li>
+  <li><strong>SourceHut</strong> — minimaliste, pour les puristes.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Explique la différence entre Git et GitHub en une phrase chacun.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Git</strong> : un logiciel local qui suit l'historique de vos fichiers et permet de gérer des versions.</li>
+    <li><strong>GitHub</strong> : une plateforme en ligne qui héberge des dépôts Git et ajoute des outils de collaboration (PR, issues, actions).</li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi est-il important pour un développeur d'avoir un compte GitHub ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>C'est le <strong>CV</strong> des développeurs : les recruteurs consultent les profils GitHub.</li>
+    <li>Permet de <strong>participer à l'open source</strong>.</li>
+    <li>Héberge les <strong>projets personnels</strong> (portfolio visible).</li>
+    <li>Permet de <strong>collaborer</strong> avec d'autres développeurs.</li>
+    <li>Ouvre accès à <strong>GitHub Pages</strong> (hébergement gratuit).</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 2 — INSTALLATION ET CONFIGURATION
+       ============================================================ */
+    {
+      title: "Installation et configuration",
+      content: `
+<h2>Installer Git</h2>
+
+<h3>Sur Windows</h3>
+<ol>
+  <li>Télécharger Git sur <code>git-scm.com</code>.</li>
+  <li>Lancer l'installateur, garder les options par défaut.</li>
+  <li>Ouvrir un terminal (PowerShell ou Git Bash) et taper <code>git --version</code>.</li>
+</ol>
+
+<h3>Sur macOS</h3>
+<p>Git est souvent préinstallé. Sinon :</p>
+<pre>brew install git</pre>
+
+<h3>Sur Linux (Debian/Ubuntu)</h3>
+<pre>sudo apt update
+sudo apt install git</pre>
+
+<h2>Vérifier l'installation</h2>
+
+[CODE]
+git --version
+# → git version 2.43.0
+[/CODE]
+
+<h2>Configuration initiale</h2>
+<p>Avant de pouvoir faire des commits, il faut configurer votre identité :</p>
+
+[CODE]
+git config --global user.name "Awa Diallo"
+git config --global user.email "awa@example.com"
+[/CODE]
+
+<p>Ces informations seront associées à chaque commit que vous ferez.</p>
+
+<h2>Les autres configurations utiles</h2>
+
+[CODE]
+# Éditeur par défaut (VS Code)
+git config --global core.editor "code --wait"
+
+# Branche par défaut : main (au lieu de master)
+git config --global init.defaultBranch main
+
+# Alias pratiques
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.lg "log --oneline --graph --all"
+[/CODE]
+
+<h2>Voir sa configuration</h2>
+
+[CODE]
+# Toute la config
+git config --list
+
+# Une valeur précise
+git config user.name
+git config user.email
+[/CODE]
+
+<h2>Créer un compte GitHub</h2>
+<ol>
+  <li>Aller sur <code>github.com</code>.</li>
+  <li>Cliquer sur « Sign up ».</li>
+  <li>Choisir un nom d'utilisateur (ex. <code>awa-diallo</code>).</li>
+  <li>Utiliser une adresse email valide.</li>
+  <li>Choisir un mot de passe fort.</li>
+  <li>Vérifier l'email.</li>
+</ol>
+
+<h2>Authentification : SSH ou HTTPS</h2>
+<p>Pour envoyer du code sur GitHub, il faut s'authentifier. Deux méthodes :</p>
+
+<div class="schema">
+  <div class="schema-head">SSH vs HTTPS</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">SSH</span></td><td class="schema-label">Clé cryptographique · plus sûr, recommandé</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">HTTPS + token</span></td><td class="schema-label">Mot de passe personnel (PAT) · plus simple</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">URL SSH</span></td><td class="schema-label">git@github.com:user/repo.git</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">URL HTTPS</span></td><td class="schema-label">https://github.com/user/repo.git</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Configurer SSH (recommandé)</h2>
+
+<h3>1. Générer une clé SSH</h3>
+
+[CODE]
+ssh-keygen -t ed25519 -C "awa@example.com"
+[/CODE]
+
+<p>Appuyez sur Entrée pour accepter les valeurs par défaut. La clé est créée dans :</p>
+<ul>
+  <li><code>~/.ssh/id_ed25519</code> (clé privée — à garder secrète)</li>
+  <li><code>~/.ssh/id_ed25519.pub</code> (clé publique — à partager)</li>
+</ul>
+
+<h3>2. Copier la clé publique</h3>
+
+[CODE]
+# macOS
+pbcopy < ~/.ssh/id_ed25519.pub
+
+# Linux
+cat ~/.ssh/id_ed25519.pub | xclip -selection clipboard
+
+# Windows (Git Bash)
+cat ~/.ssh/id_ed25519.pub | clip
+[/CODE]
+
+<h3>3. Ajouter la clé sur GitHub</h3>
+<ol>
+  <li>Aller sur GitHub → Settings → SSH and GPG keys.</li>
+  <li>Cliquer sur « New SSH key ».</li>
+  <li>Coller la clé publique.</li>
+  <li>Donner un nom (ex. « MacBook Awa »).</li>
+  <li>Valider.</li>
+</ol>
+
+<h3>4. Tester la connexion</h3>
+
+[CODE]
+ssh -T git@github.com
+# → Hi awa-diallo! You've successfully authenticated...
+[/CODE]
+
+<h2>Configurer HTTPS avec token (PAT)</h2>
+<p>Si vous préférez HTTPS, GitHub exige un <strong>Personal Access Token</strong> (PAT) au lieu de votre mot de passe :</p>
+<ol>
+  <li>GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic).</li>
+  <li>Cliquer sur « Generate new token ».</li>
+  <li>Choisir une durée (ex. 90 jours).</li>
+  <li>Cocher les scopes nécessaires (au minimum <code>repo</code>).</li>
+  <li>Copier le token généré (il ne sera plus jamais visible).</li>
+</ol>
+
+<p>Quand Git demande votre mot de passe, collez le PAT à la place.</p>
+
+<h2>Configurer VS Code</h2>
+<p>VS Code intègre Git nativement :</p>
+<ul>
+  <li>Onglet « Source Control » dans la barre latérale gauche (icône de branche).</li>
+  <li>Voir les modifications, faire des commits, push/pull en un clic.</li>
+  <li>Extension recommandée : <strong>GitLens</strong> (blame, historique avancé).</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelles sont les deux configurations obligatoires avant de pouvoir faire votre premier commit ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><code>git config --global user.name "Votre Nom"</code></li>
+    <li><code>git config --global user.email "votre@email.com"</code></li>
+  </ul>
+  <p>Sans ces informations, Git refuse de créer un commit (il ne sait pas qui en est l'auteur).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle est la différence entre la clé SSH privée et la clé SSH publique ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li>La <strong>clé privée</strong> (<code>id_ed25519</code>) reste <strong>sur votre machine</strong>, ne doit JAMAIS être partagée. Elle prouve votre identité.</li>
+    <li>La <strong>clé publique</strong> (<code>id_ed25519.pub</code>) est donnée à GitHub. Elle permet de vérifier que vous êtes bien celui que vous prétendez être.</li>
+  </ul>
+  <p>C'est comme une serrure : la clé privée ouvre, la clé publique est le modèle de serrure installé chez GitHub.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi GitHub demande-t-il un token personnel (PAT) au lieu du mot de passe pour HTTPS ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que <strong>les mots de passe ne suffisent plus</strong> en sécurité : ils peuvent être volés, réutilisés, et sont difficiles à révoquer sans affecter d'autres services. Un <strong>PAT</strong> (Personal Access Token) :</p>
+  <ul>
+    <li>Peut être <strong>limité en scope</strong> (uniquement les dépôts, uniquement la lecture).</li>
+    <li>Peut être <strong>révoqué</strong> sans changer le mot de passe.</li>
+    <li>A une <strong>date d'expiration</strong> automatique.</li>
+    <li>Peut être <strong>audité</strong> (voir qui l'a utilisé, quand).</li>
+  </ul>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 3 — COMMANDES GIT ESSENTIELLES
+       ============================================================ */
+    {
+      title: "Les commandes Git essentielles",
+      content: `
+<h2>Le cycle de vie d'un fichier dans Git</h2>
+<p>Avant de manipuler Git, il faut comprendre les <strong>quatre zones</strong> dans lesquelles un fichier peut se trouver :</p>
+
+[CODE]
+┌─────────────────┐   git add   ┌──────────┐   git commit   ┌──────────┐
+│ Working Dir     │ ──────────► │ Staging  │ ─────────────► │ Local    │
+│ (vos fichiers)  │             │ Area     │                │ Repo     │
+└─────────────────┘             └──────────┘                └──────────┘
+                                                                    │
+                                                               git push
+                                                                    │
+                                                                    ▼
+                                                              ┌──────────┐
+                                                              │ Remote   │
+                                                              │ (GitHub) │
+                                                              └──────────┘
+[/CODE]
+
+<ul>
+  <li><strong>Working Directory</strong> : le dossier où vous travaillez.</li>
+  <li><strong>Staging Area</strong> (index) : la zone de préparation des commits.</li>
+  <li><strong>Local Repo</strong> : l'historique local (dans <code>.git/</code>).</li>
+  <li><strong>Remote</strong> : le dépôt distant (GitHub).</li>
+</ul>
+
+<h2>Initialiser un dépôt</h2>
+
+<h3>Créer un dépôt local</h3>
+
+[CODE]
+mkdir mon-projet
+cd mon-projet
+git init
+[/CODE]
+
+<p>Git crée un dossier caché <code>.git/</code> qui contient tout l'historique.</p>
+
+<h3>Cloner un dépôt existant</h3>
+
+[CODE]
+git clone https://github.com/user/repo.git
+# ou
+git clone git@github.com:user/repo.git
+[/CODE]
+
+<p>Le clone crée un dossier <code>repo/</code>, télécharge tous les fichiers et l'historique.</p>
+
+<h2>Les commandes du quotidien</h2>
+
+<h3>git status — voir l'état</h3>
+
+[CODE]
+git status
+# → On branch main
+# → nothing to commit, working tree clean
+[/CODE]
+
+<p>C'est la commande la plus utilisée. Elle affiche :</p>
+<ul>
+  <li>La branche courante.</li>
+  <li>Les fichiers modifiés (pas encore ajoutés).</li>
+  <li>Les fichiers en staging (prêts pour le commit).</li>
+  <li>Les fichiers non suivis (untracked).</li>
+</ul>
+
+<h3>git add — préparer un commit</h3>
+
+[CODE]
+# Ajouter un fichier
+git add index.html
+
+# Ajouter tous les fichiers modifiés
+git add .
+
+# Ajouter tous les fichiers d'un dossier
+git add src/
+
+# Ajouter uniquement les fichiers déjà suivis (pas les nouveaux)
+git add -u
+[/CODE]
+
+<h3>git commit — créer un snapshot</h3>
+
+[CODE]
+git commit -m "Ajout de la page d'accueil"
+[/CODE]
+
+<p>Le message de commit est <strong>important</strong> : il décrit ce que vous avez changé. Une bonne pratique :</p>
+<ul>
+  <li><strong>Impératif</strong> : « Ajouter » plutôt que « Ajouté ».</li>
+  <li><strong>Court</strong> : moins de 72 caractères pour le titre.</li>
+  <li><strong>Descriptif</strong> : expliquer le <em>pourquoi</em>, pas juste le <em>quoi</em>.</li>
+</ul>
+
+<h3>git log — voir l'historique</h3>
+
+[CODE]
+# Historique complet
+git log
+
+# Version compacte (une ligne par commit)
+git log --oneline
+
+# Avec graphique des branches
+git log --oneline --graph --all
+
+# Les 5 derniers commits
+git log -5
+
+# Commits d'un auteur
+git log --author="Awa"
+
+# Commits depuis une date
+git log --since="2 weeks ago"
+[/CODE]
+
+<h3>git diff — voir les différences</h3>
+
+[CODE]
+# Différences entre working dir et staging
+git diff
+
+# Différences entre staging et dernier commit
+git diff --staged
+
+# Différences pour un fichier précis
+git diff index.html
+[/CODE]
+
+<h3>git pull — récupérer les modifications</h3>
+
+[CODE]
+git pull origin main
+[/CODE]
+
+<p><code>git pull</code> = <code>git fetch</code> + <code>git merge</code>. Récupère les derniers commits du remote et les fusionne dans votre branche locale.</p>
+
+<h3>git push — envoyer ses commits</h3>
+
+[CODE]
+# Premier push (définir le remote de la branche)
+git push -u origin main
+
+# Push suivants
+git push
+[/CODE]
+
+<p>Le <code>-u</code> (upstream) lie votre branche locale à la branche distante. Après ça, un simple <code>git push</code> suffit.</p>
+
+<h2>Les fichiers .gitignore</h2>
+<p>Certains fichiers ne doivent <strong>jamais</strong> être commités :</p>
+<ul>
+  <li>Les dépendances (<code>node_modules/</code>, <code>vendor/</code>)</li>
+  <li>Les secrets (<code>.env</code>, clés API)</li>
+  <li>Les fichiers de build (<code>dist/</code>, <code>build/</code>)</li>
+  <li>Les fichiers système (<code>.DS_Store</code>, <code>Thumbs.db</code>)</li>
+  <li>Les logs (<code>*.log</code>)</li>
+</ul>
+
+<p>On les liste dans <code>.gitignore</code> à la racine du projet :</p>
+
+[CODE]
+# .gitignore
+node_modules/
+.env
+dist/
+build/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+[/CODE]
+
+<h2>Récupérer un commit antérieur</h2>
+
+<h3>git revert — annuler un commit</h3>
+
+[CODE]
+git revert abc1234
+[/CODE]
+
+<p>Crée un <strong>nouveau commit</strong> qui annule les effets du commit <code>abc1234</code>. C'est sûr : l'historique est préservé.</p>
+
+<h3>git reset — revenir en arrière</h3>
+
+[CODE]
+# Annule le dernier commit, garde les changements en staging
+git reset --soft HEAD~1
+
+# Annule le dernier commit et les changements en staging (fichiers conservés)
+git reset --mixed HEAD~1
+
+# Annule TOUT, y compris les modifications des fichiers
+git reset --hard HEAD~1
+[/CODE]
+
+<p><strong>Attention</strong> : <code>--hard</code> supprime définitivement les modifications. À utiliser avec précaution.</p>
+
+<h2>git stash — mettre de côté</h2>
+<p>Quand vous devez changer de branche mais que vous avez des modifications non commitées :</p>
+
+[CODE]
+# Mettre de côté
+git stash
+
+# Voir la liste des stash
+git stash list
+
+# Récupérer le dernier stash
+git stash pop
+
+# Récupérer sans supprimer le stash
+git stash apply
+
+# Supprimer un stash
+git stash drop
+[/CODE]
+
+<h2>Exemple de workflow complet</h2>
+
+[CODE]
+# 1. Cloner le dépôt
+git clone git@github.com:awa/mon-projet.git
+cd mon-projet
+
+# 2. Créer une branche pour une nouvelle fonctionnalité
+git checkout -b feature/contact
+
+# 3. Faire des modifications
+# (éditer des fichiers...)
+
+# 4. Vérifier l'état
+git status
+
+# 5. Ajouter les fichiers modifiés
+git add .
+
+# 6. Faire le commit
+git commit -m "Ajouter le formulaire de contact"
+
+# 7. Pousser vers GitHub
+git push -u origin feature/contact
+[/CODE]
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle est la différence entre <code>git pull</code> et <code>git fetch</code> ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><code>git fetch</code> télécharge les nouveaux commits du remote mais <strong>ne les fusionne pas</strong> dans votre branche locale. Vous voyez ce qui a changé, mais votre code reste intact.</li>
+    <li><code>git pull</code> = <code>git fetch</code> + <code>git merge</code>. Il télécharge ET fusionne automatiquement.</li>
+  </ul>
+  <p>Pour la prudence, on préfère souvent <code>git fetch</code> puis examiner avec <code>git log origin/main</code> avant de merger.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous avez fait un commit avec un message mal orthographié. Comment le corriger sans créer un nouveau commit ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Utilisez <code>git commit --amend</code> :</p>
+  [CODE]
+git commit --amend -m "Nouveau message corrigé"
+  [/CODE]
+  <p><strong>Attention</strong> : ne modifiez jamais un commit déjà poussé sur un dépôt partagé (cela réécrit l'historique et crée des conflits pour les autres).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi ne faut-il jamais commiter un fichier <code>.env</code> ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce qu'il contient des <strong>secrets</strong> (mots de passe, clés API). Une fois dans Git, il reste dans l'<strong>historique</strong> pour toujours, même si vous le supprimez plus tard. N'importe qui peut :</p>
+  <ul>
+    <li>Accéder à votre base de données.</li>
+    <li>Utiliser vos clés API (facturées à votre nom).</li>
+    <li>Prendre le contrôle de vos services.</li>
+  </ul>
+  <p>Solution : le mettre dans <code>.gitignore</code> dès le début du projet. Si déjà commité, changez immédiatement tous les secrets.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 4 — LES BRANCHES
+       ============================================================ */
+    {
+      title: "Les branches",
+      content: `
+<h2>Qu'est-ce qu'une branche ?</h2>
+<p>Une <strong>branche</strong> (branch) est une <strong>ligne de développement parallèle</strong>. Elle permet de travailler sur une nouvelle fonctionnalité ou un bug sans affecter la branche principale.</p>
+<p>C'est l'une des fonctionnalités les plus puissantes de Git : créer une branche est instantané et peu coûteux.</p>
+
+<h2>Pourquoi utiliser des branches ?</h2>
+<ul>
+  <li><strong>Isolation</strong> : développez une fonctionnalité sans casser le code principal.</li>
+  <li><strong>Expérimentation</strong> : essayez des idées, supprimez la branche si ça ne marche pas.</li>
+  <li><strong>Collaboration</strong> : plusieurs personnes travaillent en parallèle.</li>
+  <li><strong>Releases</strong> : préparez une version stable pendant que d'autres continuent à développer.</li>
+</ul>
+
+<h2>Les commandes de base</h2>
+
+<h3>Voir les branches</h3>
+
+[CODE]
+# Branches locales
+git branch
+
+# Toutes les branches (locales + distantes)
+git branch -a
+
+# Voir la branche courante (avec une étoile)
+git branch --show-current
+[/CODE]
+
+<h3>Créer une branche</h3>
+
+[CODE]
+# Créer une branche (sans basculer dessus)
+git branch feature/login
+
+# Créer ET basculer immédiatement
+git checkout -b feature/login
+
+# Ou (nouvelle syntaxe)
+git switch -c feature/login
+[/CODE]
+
+<h3>Changer de branche</h3>
+
+[CODE]
+# Ancienne syntaxe
+git checkout main
+
+# Nouvelle syntaxe (depuis Git 2.23)
+git switch main
+[/CODE]
+
+<h3>Supprimer une branche</h3>
+
+[CODE]
+# Supprimer une branche locale (fusionnée)
+git branch -d feature/login
+
+# Supprimer une branche locale (non fusionnée, force)
+git branch -D feature/login
+
+# Supprimer une branche distante
+git push origin --delete feature/login
+[/CODE]
+
+<h2>La convention de nommage</h2>
+<p>Une bonne convention de nommage facilite la lecture :</p>
+
+<div class="schema">
+  <div class="schema-head">Conventions courantes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">feature/nom</td><td class="schema-label">Nouvelle fonctionnalité · feature/login</td></tr>
+      <tr><td class="schema-code">fix/nom</td><td class="schema-label">Correction de bug · fix/typo-header</td></tr>
+      <tr><td class="schema-code">hotfix/nom</td><td class="schema-label">Correction urgente en production</td></tr>
+      <tr><td class="schema-code">release/vX.Y.Z</td><td class="schema-label">Préparation d'une version</td></tr>
+      <tr><td class="schema-code">docs/nom</td><td class="schema-label">Documentation uniquement</td></tr>
+      <tr><td class="schema-code">refactor/nom</td><td class="schema-label">Refactorisation (sans nouveau comportement)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Fusionner une branche (merge)</h2>
+
+<p>Quand votre fonctionnalité est prête, vous voulez la fusionner dans <code>main</code> :</p>
+
+[CODE]
+# 1. Se placer sur main
+git switch main
+
+# 2. Récupérer la dernière version
+git pull origin main
+
+# 3. Fusionner la branche
+git merge feature/login
+
+# 4. Pousser
+git push origin main
+[/CODE]
+
+<h3>Types de merge</h3>
+
+<div class="schema">
+  <div class="schema-head">Deux types de merge</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Fast-forward</span></td><td class="schema-label">Si main n'a pas évolué, simple avancement · linéaire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">3-way merge</span></td><td class="schema-label">Les deux branches ont divergé · crée un commit de merge</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les conflits de merge</h2>
+<p>Un <strong>conflit</strong> survient quand deux branches ont modifié <strong>les mêmes lignes</strong> d'un même fichier. Git ne peut pas choisir tout seul.</p>
+
+<p>Git marque les conflits dans les fichiers concernés :</p>
+
+[CODE]
+<<<<<<< HEAD
+const titre = "Bonjour";
+=======
+const titre = "Hello";
+>>>>>>> feature/login
+[/CODE]
+
+<p>Pour résoudre :</p>
+<ol>
+  <li>Ouvrir le fichier en conflit.</li>
+  <li>Choisir la bonne version (ou un mélange des deux).</li>
+  <li>Supprimer les marqueurs <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+  <li><code>git add fichier</code> pour marquer le conflit comme résolu.</li>
+  <li><code>git commit</code> pour finaliser le merge.</li>
+</ol>
+
+<h2>git rebase — l'alternative au merge</h2>
+<p><code>git rebase</code> rejoue vos commits sur une autre base, créant un historique <strong>linéaire</strong>.</p>
+
+[CODE]
+# Se placer sur la branche à rebaser
+git switch feature/login
+
+# Rebaser sur main
+git rebase main
+[/CODE]
+
+<h3>Merge vs Rebase</h3>
+
+<div class="schema">
+  <div class="schema-head">Comparaison</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Historique</td><td class="schema-label">Merge = avec branches · Rebase = linéaire</td></tr>
+      <tr><td class="schema-code">Sécurité</td><td class="schema-label">Merge = préserve tout · Rebase = réécrit</td></tr>
+      <tr><td class="schema-code">Usage</td><td class="schema-label">Merge sur branches partagées · Rebase en local</td></tr>
+      <tr><td class="schema-code">Conflits</td><td class="schema-label">Merge : une fois · Rebase : à chaque commit</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Règle d'or</strong> : ne jamais rebaser une branche déjà poussée sur un dépôt partagé. Cela crée des conflits pour les autres.</p>
+
+<h2>Le workflow GitHub Flow</h2>
+<p>Un workflow simple et populaire :</p>
+<ol>
+  <li>Créer une branche depuis <code>main</code> pour chaque nouvelle fonctionnalité.</li>
+  <li>Faire des commits réguliers.</li>
+  <li>Ouvrir une <strong>Pull Request</strong> sur GitHub.</li>
+  <li>Faire relire le code par un collègue.</li>
+  <li>Merger dans <code>main</code> (une fois approuvé).</li>
+  <li>Supprimer la branche.</li>
+</ol>
+
+<h2>Le workflow Git Flow</h2>
+<p>Une approche plus complexe, adaptée aux gros projets :</p>
+
+[CODE]
+main        (production, stable)
+  │
+  ├─ develop     (intégration)
+  │   ├─ feature/xxx
+  │   ├─ feature/yyy
+  │   └─ ...
+  │
+  └─ hotfix/urgent  (correction en prod)
+  │
+  └─ release/1.2.0  (préparation release)
+[/CODE]
+
+<ul>
+  <li><strong>main</strong> : code en production, toujours stable.</li>
+  <li><strong>develop</strong> : branche d'intégration des nouvelles fonctionnalités.</li>
+  <li><strong>feature/*</strong> : branches de développement par fonctionnalité.</li>
+  <li><strong>release/*</strong> : préparation d'une version.</li>
+  <li><strong>hotfix/*</strong> : corrections urgentes en production.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle commande crée une branche <code>feature/panier</code> ET bascule dessus ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+git checkout -b feature/panier
+  [/CODE]
+  <p>Ou avec la syntaxe moderne :</p>
+  [CODE]
+git switch -c feature/panier
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous voyez dans un fichier :</p>
+  [CODE]
+<<<<<<< HEAD
+let prix = 1000;
+=======
+let prix = 1200;
+>>>>>>> feature/promo
+  [/CODE]
+  <p>Que s'est-il passé ? Que faire ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Un <strong>conflit de merge</strong> s'est produit : les deux branches ont modifié la même ligne du même fichier.</p>
+  <p>Pour résoudre :</p>
+  <ol>
+    <li>Choisir la version à garder (par exemple 1200 parce que la branche <code>feature/promo</code> représente une nouvelle promotion).</li>
+    <li>Ou combiner les deux si nécessaire.</li>
+    <li>Supprimer les marqueurs <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+    <li><code>git add</code> du fichier, puis <code>git commit</code>.</li>
+  </ol>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi ne faut-il pas rebaser une branche déjà poussée sur GitHub ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que <code>git rebase</code> <strong>réécrit l'historique</strong> : les commits changent d'identifiant. Si d'autres personnes ont déjà cloné ou travaillé sur cette branche, elles auront des conflits massifs lors de leur prochain <code>pull</code>. Pour mettre à jour une branche partagée, utilisez plutôt <code>git merge</code>.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 5 — COLLABORATION SUR GITHUB
+       ============================================================ */
+    {
+      title: "Collaboration sur GitHub",
+      content: `
+<h2>Créer un dépôt sur GitHub</h2>
+
+<h3>Étape 1 : créer le dépôt</h3>
+<ol>
+  <li>Aller sur GitHub, cliquer sur le bouton « + » en haut à droite.</li>
+  <li>Choisir « New repository ».</li>
+  <li>Donner un nom (ex. <code>mon-projet</code>).</li>
+  <li>Choisir la visibilité (public ou privé).</li>
+  <li>Optionnel : initialiser avec un README, un .gitignore, une licence.</li>
+  <li>Cliquer sur « Create repository ».</li>
+</ol>
+
+<h3>Étape 2 : connecter un dépôt local</h3>
+
+<p>Deux cas de figure :</p>
+
+[CODE]
+# Cas 1 : dépôt local existant
+git remote add origin git@github.com:awa/mon-projet.git
+git push -u origin main
+
+# Cas 2 : partir du dépôt GitHub
+git clone git@github.com:awa/mon-projet.git
+cd mon-projet
+# (faire des modifications)
+git add .
+git commit -m "Premier commit"
+git push
+[/CODE]
+
+<h2>Collaborateurs</h2>
+<p>Pour ajouter un collaborateur à un dépôt :</p>
+<ol>
+  <li>Ouvrir le dépôt → Settings → Collaborators.</li>
+  <li>Cliquer sur « Add people ».</li>
+  <li>Chercher par nom d'utilisateur ou email.</li>
+  <li>Choisir le niveau d'accès (Read, Write, Admin).</li>
+</ol>
+
+<h2>Les issues</h2>
+<p>Une <strong>issue</strong> est un ticket pour :</p>
+<ul>
+  <li>Signaler un bug.</li>
+  <li>Proposer une fonctionnalité.</li>
+  <li>Poser une question.</li>
+  <li>Discuter d'un sujet.</li>
+</ul>
+
+<h3>Créer une issue</h3>
+<ol>
+  <li>Ouvrir le dépôt → onglet « Issues ».</li>
+  <li>Cliquer sur « New issue ».</li>
+  <li>Donner un titre clair.</li>
+  <li>Rédiger une description détaillée.</li>
+  <li>Ajouter des labels (bug, enhancement, documentation…).</li>
+</ol>
+
+<h3>Bien rédiger une issue</h3>
+
+[CODE]
+## Description du problème
+
+Quand je clique sur le bouton "Envoyer" du formulaire de
+contact, la page se recharge et rien ne se passe.
+
+## Étapes pour reproduire
+
+1. Aller sur /contact
+2. Remplir tous les champs
+3. Cliquer sur "Envoyer"
+4. La page se recharge au lieu d'afficher la confirmation
+
+## Comportement attendu
+
+Un message de confirmation devrait s'afficher.
+
+## Environnement
+
+- Navigateur : Chrome 120
+- OS : Windows 11
+- Version du site : 1.2.0
+[/CODE]
+
+<h2>Les Pull Requests (PR)</h2>
+<p>Une <strong>Pull Request</strong> est une demande de fusionner une branche dans une autre. C'est le cœur de la collaboration sur GitHub.</p>
+
+<h3>Workflow d'une Pull Request</h3>
+
+[CODE]
+1. Créer une branche depuis main
+   git switch -c feature/panier
+
+2. Faire des commits
+   git commit -m "Ajouter le panier"
+
+3. Pousser la branche
+   git push -u origin feature/panier
+
+4. Ouvrir une PR sur GitHub
+   → Un bouton apparaît automatiquement
+
+5. Discussion / revue / corrections
+
+6. Merger la PR
+
+7. Supprimer la branche
+[/CODE]
+
+<h3>Bien rédiger une PR</h3>
+
+[CODE]
+## Description
+
+Ajout du système de panier avec :
+- Ajout de produit au panier
+- Suppression d'un produit
+- Calcul du total
+- Persistance dans localStorage
+
+## Issue liée
+
+Closes #42
+
+## Type de changement
+
+- [x] Nouvelle fonctionnalité
+- [ ] Correction de bug
+- [ ] Refactorisation
+- [ ] Documentation
+
+## Tests effectués
+
+- [x] Testé manuellement sur Chrome
+- [x] Testé sur mobile
+- [ ] Tests unitaires ajoutés
+
+## Captures
+
+(ajouter des captures si pertinent)
+[/CODE]
+
+<h3>Closes / Fixes</h3>
+<p>Dans la description, si vous écrivez <code>Closes #42</code> ou <code>Fixes #42</code>, la PR va <strong>automatiquement fermer l'issue 42</strong> quand elle sera mergée.</p>
+
+<h2>La revue de code</h2>
+<p>Quand quelqu'un ouvre une PR, les autres peuvent :</p>
+<ul>
+  <li><strong>Commenter</strong> des lignes précises.</li>
+  <li><strong>Demander des modifications</strong> (Request changes).</li>
+  <li><strong>Approuver</strong> (Approve).</li>
+  <li><strong>Suggérer des changements</strong> directement modifiables.</li>
+</ul>
+
+<p>Une fois approuvée, on peut merger :</p>
+
+[CODE]
+Les 3 options de merge :
+- Create a merge commit
+- Squash and merge (recommandé pour les petites PR)
+- Rebase and merge
+[/CODE]
+
+<h2>Le fork : contribuer à un dépôt externe</h2>
+<p>Vous ne pouvez pas pousser directement sur le dépôt de quelqu'un d'autre. Pour contribuer, on fait un <strong>fork</strong> :</p>
+
+<ol>
+  <li><strong>Fork</strong> : copier le dépôt sur votre compte GitHub.</li>
+  <li><strong>Clone</strong> : cloner votre fork en local.</li>
+  <li><strong>Créer une branche</strong> : pour votre contribution.</li>
+  <li><strong>Commit</strong> : faire vos modifications.</li>
+  <li><strong>Push</strong> : vers votre fork.</li>
+  <li><strong>Pull Request</strong> : ouvrir une PR sur le dépôt original.</li>
+</ol>
+
+[CODE]
+# 1. Fork sur GitHub → votre compte
+
+# 2. Cloner votre fork
+git clone git@github.com:awa/projet-original.git
+cd projet-original
+
+# 3. Ajouter le dépôt original comme remote "upstream"
+git remote add upstream git@github.com:createur/projet-original.git
+
+# 4. Créer une branche
+git switch -c fix/typo-readme
+
+# 5. Modifier, commit
+git add README.md
+git commit -m "Corriger une faute de frappe"
+
+# 6. Push vers votre fork
+git push origin fix/typo-readme
+
+# 7. Ouvrir une PR sur GitHub (target : projet-original/main)
+[/CODE]
+
+<h2>Rester synchronisé avec upstream</h2>
+
+[CODE]
+# Récupérer les modifications du dépôt original
+git fetch upstream
+
+# Se placer sur main
+git switch main
+
+# Fusionner les modifications upstream
+git merge upstream/main
+
+# Pousser vers votre fork
+git push origin main
+[/CODE]
+
+<h2>Les GitHub Stars</h2>
+<p>Les <strong>étoiles</strong> (stars) sont un système de "like" pour les dépôts. Elles indiquent la popularité et permettent de :</p>
+<ul>
+  <li>Bookmarker un projet pour plus tard.</li>
+  <li>Montrer son soutien aux auteurs.</li>
+  <li>Aider à découvrir des projets (plus il y a d'étoiles, plus le projet est visible).</li>
+</ul>
+
+<h2>Les dépôts publics vs privés</h2>
+
+<div class="schema">
+  <div class="schema-head">Visibilité des dépôts</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Public</span></td><td class="schema-label">Visible par tous · peut être forké · gratuit illimité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Private</span></td><td class="schema-label">Visible par vous et vos collaborateurs seulement</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelle est la différence entre un <strong>fork</strong> et un <strong>clone</strong> ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><strong>Fork</strong> : sur GitHub, vous créez une <strong>copie du dépôt sur votre compte</strong>. Vous pouvez ensuite la modifier comme bon vous semble, sans affecter l'original.</li>
+    <li><strong>Clone</strong> : en local, vous <strong>téléchargez</strong> un dépôt (le vôtre ou celui d'un autre) sur votre machine pour travailler dessus.</li>
+  </ul>
+  <p>Pour contribuer à un projet open source : <strong>fork</strong> sur GitHub → <strong>clone</strong> en local → modifications → PR.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous voulez contribuer à un projet open source. Décrivez les étapes.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><strong>Fork</strong> le dépôt sur votre compte GitHub.</li>
+    <li><strong>Cloner</strong> votre fork en local : <code>git clone git@github.com:vous/repo.git</code>.</li>
+    <li><strong>Créer une branche</strong> dédiée : <code>git switch -c fix/bug-123</code>.</li>
+    <li><strong>Faire les modifications</strong> et les <strong>commits</strong>.</li>
+    <li><strong>Pousser</strong> la branche : <code>git push origin fix/bug-123</code>.</li>
+    <li>Ouvrir une <strong>Pull Request</strong> sur le dépôt original, depuis votre branche.</li>
+    <li>Répondre aux éventuels <strong>commentaires de revue</strong> et pousser les corrections.</li>
+    <li>Quand la PR est approuvée et mergée : supprimer la branche.</li>
+  </ol>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez une description de Pull Request professionnelle pour la correction d'un bug de connexion.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+## Description
+
+Corrige le bug qui empêchait la connexion pour les emails
+avec un signe + (ex. awa+test@example.com).
+
+## Issue liée
+
+Fixes #128
+
+## Type de changement
+
+- [x] Correction de bug
+- [ ] Nouvelle fonctionnalité
+- [ ] Refactorisation
+
+## Comment ça marche
+
+Avant : la validation email rejetait les adresses contenant "+"
+Après : la regex accepte les caractères standards RFC 5322
+
+## Tests
+
+- [x] Test manuel avec awa+test@example.com
+- [x] Test manuel avec awa@example.com
+- [x] Tests unitaires ajoutés dans auth.test.js
+  [/CODE]
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 6 — GITHUB ACTIONS (CI/CD)
+       ============================================================ */
+    {
+      title: "GitHub Actions (CI/CD)",
+      content: `
+<h2>Qu'est-ce que GitHub Actions ?</h2>
+<p><strong>GitHub Actions</strong> est le système d'intégration et de déploiement continus (CI/CD) intégré à GitHub. Il permet d'automatiser :</p>
+<ul>
+  <li><strong>Tests</strong> automatiques à chaque push.</li>
+  <li><strong>Build</strong> de l'application.</li>
+  <li><strong>Déploiement</strong> vers un serveur ou un PaaS.</li>
+  <li><strong>Linting</strong> (analyse du code).</li>
+  <li><strong>Publication</strong> de packages.</li>
+  <li>Tâches <strong>planifiées</strong> (cron).</li>
+</ul>
+
+<h2>Le vocabulaire</h2>
+
+<div class="schema">
+  <div class="schema-head">Concepts clés</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Workflow</span></td><td class="schema-label">Un fichier YAML dans .github/workflows/</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Event</span></td><td class="schema-label">Ce qui déclenche le workflow (push, PR…)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Job</span></td><td class="schema-label">Un ensemble de steps exécutés sur la même machine</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Step</span></td><td class="schema-label">Une étape dans un job (commande ou action)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Action</span></td><td class="schema-label">Composant réutilisable (checkout, setup-node…)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Runner</span></td><td class="schema-label">La machine qui exécute le workflow (ubuntu-latest…)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Ton premier workflow</h2>
+<p>Créez le fichier <code>.github/workflows/ci.yml</code> :</p>
+
+[CODE]
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lancer les tests
+        run: npm test
+[/CODE]
+
+<p>À chaque <strong>push</strong> ou <strong>pull request</strong> sur main, GitHub va :</p>
+<ol>
+  <li>Créer une machine virtuelle Ubuntu.</li>
+  <li>Télécharger votre code.</li>
+  <li>Installer Node.js 20.</li>
+  <li>Installer les dépendances (npm ci).</li>
+  <li>Lancer les tests.</li>
+</ol>
+
+<h2>Les déclencheurs (on)</h2>
+
+[CODE]
+on:
+  # Sur push
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'src/**'
+      - 'package.json'
+
+  # Sur pull request
+  pull_request:
+    branches: [ main ]
+
+  # Manuel (bouton "Run workflow")
+  workflow_dispatch:
+
+  # Planifié (cron)
+  schedule:
+    - cron: '0 0 * * *'  # tous les jours à minuit
+
+  # Sur release
+  release:
+    types: [ published ]
+[/CODE]
+
+<h2>Les jobs multiples</h2>
+
+[CODE]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run lint
+
+  build:
+    needs: [ test, lint ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run build
+[/CODE]
+
+<p><code>needs: [ test, lint ]</code> fait que le job <code>build</code> ne démarre que si <code>test</code> et <code>lint</code> réussissent.</p>
+
+<h2>Les matrices : tester sur plusieurs versions</h2>
+
+[CODE]
+jobs:
+  test:
+    runs-on: \${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+        node: [ 18, 20, 22 ]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: \${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+[/CODE]
+
+<p>Cette matrice lance <strong>9 jobs en parallèle</strong> (3 OS × 3 versions de Node).</p>
+
+<h2>Les variables d'environnement et secrets</h2>
+
+<h3>Secrets (pour les valeurs sensibles)</h3>
+<p>Dans les paramètres du dépôt : <strong>Settings → Secrets and variables → Actions</strong>.</p>
+
+[CODE]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déployer
+        env:
+          API_KEY: \${{ secrets.API_KEY }}
+        run: |
+          echo "Déploiement avec la clé..."
+          curl -H "Authorization: Bearer $API_KEY" https://api.example.com/deploy
+[/CODE]
+
+<p><strong>Attention</strong> : les secrets ne sont jamais affichés dans les logs (GitHub les masque automatiquement).</p>
+
+<h3>Variables (pour les valeurs non sensibles)</h3>
+
+[CODE]
+env:
+  NODE_ENV: production
+  APP_NAME: mon-site
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "App: \${{ env.APP_NAME }}"
+[/CODE]
+
+<h2>Les actions populaires</h2>
+
+<div class="schema">
+  <div class="schema-head">Actions essentielles</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">actions/checkout@v4</td><td class="schema-label">Récupère le code du dépôt</td></tr>
+      <tr><td class="schema-code">actions/setup-node@v4</td><td class="schema-label">Installe Node.js</td></tr>
+      <tr><td class="schema-code">actions/setup-python@v5</td><td class="schema-label">Installe Python</td></tr>
+      <tr><td class="schema-code">actions/cache@v4</td><td class="schema-label">Cache les dépendances</td></tr>
+      <tr><td class="schema-code">actions/upload-artifact@v4</td><td class="schema-label">Sauvegarde un artefact</td></tr>
+      <tr><td class="schema-code">actions/download-artifact@v4</td><td class="schema-label">Récupère un artefact</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Workflow de déploiement vers GitHub Pages</h2>
+
+[CODE]
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+[/CODE]
+
+<h2>Déploiement SSH vers un VPS</h2>
+
+[CODE]
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déployer via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: \${{ secrets.SERVER_HOST }}
+          username: \${{ secrets.SERVER_USER }}
+          key: \${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /var/www/mon-site
+            git pull origin main
+            npm install
+            npm run build
+            pm2 restart mon-site
+[/CODE]
+
+<h2>Les bonnes pratiques</h2>
+<ul>
+  <li><strong>Nommer clairement</strong> les workflows et les jobs.</li>
+  <li><strong>Utiliser des actions officielles</strong> (<code>actions/*</code>) ou vérifiées.</li>
+  <li><strong>Épingler les versions</strong> d'actions (<code>@v4</code>, pas <code>@main</code>).</li>
+  <li><strong>Mettre en cache</strong> les dépendances pour accélérer.</li>
+  <li><strong>Limiter les permissions</strong> (<code>permissions:</code>).</li>
+  <li><strong>Utiliser des secrets</strong> pour les valeurs sensibles (jamais en clair dans le YAML).</li>
+  <li><strong>Échouer vite</strong> : les jobs suivants ne doivent pas s'exécuter si un test échoue.</li>
+</ul>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Écrivez un workflow qui se déclenche sur chaque push vers main et qui lance les tests d'un projet Python.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  [CODE]
+name: Tests Python
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Lancer les tests
+        run: pytest
+  [/CODE]
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi ne met-on jamais de mots de passe dans le YAML d'un workflow ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que le fichier YAML est <strong>versionné dans Git</strong>. Si un mot de passe est dans le YAML, il est visible dans l'historique public (si le dépôt est public) ou par toute personne ayant accès au dépôt. Même si vous le supprimez plus tard, il reste dans l'historique.</p>
+  <p>Solution : utiliser les <strong>GitHub Secrets</strong> (Settings → Secrets), qui sont chiffrés, masqués dans les logs, et non visibles par les collaborateurs (sauf ceux qui ont les droits admin).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Expliquez la différence entre <code>on: push</code> et <code>on: pull_request</code>.</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><code>on: push</code> : le workflow se déclenche à chaque <strong>push sur une branche</strong>. Utile pour tester le code envoyé.</li>
+    <li><code>on: pull_request</code> : le workflow se déclenche à chaque <strong>ouverture ou mise à jour d'une Pull Request</strong>. Utile pour valider le code <em>avant</em> qu'il soit mergé.</li>
+  </ul>
+  <p>Bonne pratique : combiner les deux, avec <code>on: pull_request</code> pour valider, et <code>on: push: branches: [main]</code> pour déployer.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 7 — GITHUB PAGES
+       ============================================================ */
+    {
+      title: "GitHub Pages",
+      content: `
+<h2>Qu'est-ce que GitHub Pages ?</h2>
+<p><strong>GitHub Pages</strong> est un service gratuit d'hébergement de sites statiques (HTML, CSS, JS) directement depuis un dépôt GitHub. Parfait pour :</p>
+<ul>
+  <li>Un <strong>portfolio</strong> personnel.</li>
+  <li>La <strong>documentation</strong> d'un projet.</li>
+  <li>Un <strong>blog statique</strong> (avec Jekyll, Hugo, Astro).</li>
+  <li>Un <strong>site vitrine</strong> simple.</li>
+</ul>
+
+<h2>Les types de sites GitHub Pages</h2>
+
+<div class="schema">
+  <div class="schema-head">Types de dépôts Pages</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">User/Organization site</span></td><td class="schema-label">username.github.io · 1 par compte</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Project site</span></td><td class="schema-label">username.github.io/repo-name · 1 par dépôt</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Créer un site de projet</h2>
+
+<h3>1. Créer un dépôt avec du contenu</h3>
+<p>Créez un dépôt (public) avec au minimum un fichier <code>index.html</code> :</p>
+
+[CODE]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mon portfolio</title>
+</head>
+<body>
+  <h1>Bonjour, je suis Awa</h1>
+  <p>Développeuse web</p>
+</body>
+</html>
+[/CODE]
+
+<h3>2. Activer GitHub Pages</h3>
+<ol>
+  <li>Ouvrir le dépôt → Settings.</li>
+  <li>Dans la barre latérale gauche : « Pages ».</li>
+  <li>Dans « Source », choisir « Deploy from a branch ».</li>
+  <li>Sélectionner la branche <code>main</code> et le dossier <code>/ (root)</code>.</li>
+  <li>Cliquer sur « Save ».</li>
+</ol>
+
+<p>Après quelques minutes, votre site sera accessible à :</p>
+
+[CODE]
+https://awa.github.io/mon-projet/
+[/CODE]
+
+<h2>Créer un site utilisateur (username.github.io)</h2>
+<ol>
+  <li>Créer un dépôt nommé exactement <code>username.github.io</code> (avec votre nom d'utilisateur).</li>
+  <li>Ajouter un <code>index.html</code> à la racine.</li>
+  <li>Activer Pages dans les paramètres.</li>
+</ol>
+
+<p>Votre site sera accessible à <code>https://username.github.io/</code>.</p>
+
+<h2>Déploiement automatique avec GitHub Actions</h2>
+<p>Vous pouvez automatiser le déploiement avec un workflow (recommandé pour les sites générés) :</p>
+
+[CODE]
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v4
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - uses: actions/deploy-pages@v4
+[/CODE]
+
+<p>Dans les paramètres Pages, sélectionnez « GitHub Actions » comme source.</p>
+
+<h2>Utiliser un nom de domaine personnalisé</h2>
+<p>Vous pouvez utiliser votre propre domaine (ex. <code>monsite.com</code>) au lieu de <code>username.github.io</code> :</p>
+
+<ol>
+  <li>Dans les paramètres Pages, entrer votre domaine dans « Custom domain ».</li>
+  <li>Configurer chez votre registrar (DNS) :
+    <ul>
+      <li>Enregistrement <code>A</code> vers les IP de GitHub :
+        <code>185.199.108.153</code>, <code>185.199.109.153</code>,
+        <code>185.199.110.153</code>, <code>185.199.111.153</code></li>
+      <li>Ou <code>CNAME</code> pour <code>www</code> vers <code>username.github.io</code></li>
+    </ul>
+  </li>
+  <li>Attendre la propagation DNS (jusqu'à 24h).</li>
+  <li>Cocher « Enforce HTTPS ».</li>
+</ol>
+
+<h2>HTTPS automatique</h2>
+<p>GitHub Pages fournit automatiquement un certificat SSL via <strong>Let's Encrypt</strong>. Le site est accessible en HTTPS par défaut.</p>
+
+<h2>Les limites de GitHub Pages</h2>
+
+<div class="schema">
+  <div class="schema-head">Limites GitHub Pages</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">Taille max du site</td><td class="schema-label">1 Go</td></tr>
+      <tr><td class="schema-code">Bande passante mensuelle</td><td class="schema-label">100 Go</td></tr>
+      <tr><td class="schema-code">Builds par heure</td><td class="schema-label">10 (sur sites avec Jekyll)</td></tr>
+      <tr><td class="schema-code">Backend</td><td class="schema-label">Aucun (pas de PHP, Node, Python…)</td></tr>
+      <tr><td class="schema-code">Base de données</td><td class="schema-label">Aucune</td></tr>
+      <tr><td class="schema-code">Usage commercial</td><td class="schema-label">Déconseillé (utilisez Netlify/Vercel)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Important</strong> : GitHub Pages n'exécute que des fichiers <strong>statiques</strong>. Pas de PHP, pas de backend, pas de base de données. Pour une application dynamique, utilisez plutôt <strong>Netlify</strong>, <strong>Vercel</strong>, ou un VPS.</p>
+
+<h2>Jekyll : le générateur intégré</h2>
+<p>GitHub Pages supporte <strong>Jekyll</strong> nativement :</p>
+
+[CODE]
+_config.yml       # configuration
+_layouts/         # templates
+_includes/        # composants
+_posts/           # articles de blog (format YYYY-MM-DD-titre.md)
+/assets/          # css, js, images
+index.md          # page d'accueil
+[/CODE]
+
+<p>Pour activer Jekyll, dans <code>_config.yml</code> :</p>
+
+[CODE]
+title: Mon blog
+description: Un blog statique
+theme: minima
+[/CODE]
+
+<p>Mais aujourd'hui, on préfère souvent <strong>Hugo</strong> ou <strong>Astro</strong> (via GitHub Actions) : plus rapides, plus modernes.</p>
+
+<h2>Utiliser un générateur moderne (Hugo, Astro, Vite)</h2>
+<p>Ces générateurs produisent des fichiers statiques. On les déploie via GitHub Actions :</p>
+
+[CODE]
+name: Deploy Hugo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Build Hugo
+        run: |
+          go install github.com/gohugoio/hugo@latest
+          hugo --minify
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './public'
+
+      - uses: actions/deploy-pages@v4
+[/CODE]
+
+<h2>GitHub Pages vs Netlify vs Vercel</h2>
+
+<div class="schema">
+  <div class="schema-head">Comparaison</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code">GitHub Pages</td><td class="schema-label">Gratuit, intégré à GitHub, statique uniquement</td></tr>
+      <tr><td class="schema-code">Netlify</td><td class="schema-label">Formulaires, fonctions serverless, plus complet</td></tr>
+      <tr><td class="schema-code">Vercel</td><td class="schema-label">Idéal Next.js, rapide, CDN mondial</td></tr>
+      <tr><td class="schema-code">Cloudflare Pages</td><td class="schema-label">Gratuit illimité, CDN mondial</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Pourquoi GitHub Pages ne peut-il pas héberger une application avec base de données ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Parce que GitHub Pages ne sert que des <strong>fichiers statiques</strong> (HTML, CSS, JS, images). Il n'y a <strong>pas de serveur backend</strong> pour exécuter du PHP, Node.js ou Python, et <strong>pas de base de données</strong>. C'est un hébergement purement statique, ce qui limite les cas d'usage. Pour une application dynamique, il faut un autre hébergeur (Vercel, Netlify avec fonctions, ou un VPS).</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Vous voulez utiliser votre domaine <code>monsite.com</code> avec GitHub Pages. Quelles configurations DNS faut-il ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <p>Chez votre registrar (Namecheap, OVH, etc.) :</p>
+  <ul>
+    <li>4 enregistrements <strong>A</strong> pour <code>monsite.com</code> (apex domain) :
+      <ul>
+        <li><code>185.199.108.153</code></li>
+        <li><code>185.199.109.153</code></li>
+        <li><code>185.199.110.153</code></li>
+        <li><code>185.199.111.153</code></li>
+      </ul>
+    </li>
+    <li>1 enregistrement <strong>CNAME</strong> pour <code>www</code> → <code>username.github.io</code></li>
+  </ul>
+  <p>Puis dans les paramètres Pages : entrer <code>monsite.com</code> dans « Custom domain » et cocher « Enforce HTTPS ».</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un étudiant veut publier son portfolio fait en HTML/CSS/JS sur GitHub Pages. Quelles sont les étapes ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li>Créer un dépôt public <code>portfolio</code> sur GitHub.</li>
+    <li>Y pousser les fichiers (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>, <code>images/</code>).</li>
+    <li>Aller dans <strong>Settings → Pages</strong>.</li>
+    <li>Source : <code>main</code> branch, dossier <code>/ (root)</code>.</li>
+    <li>Cliquer sur « Save ».</li>
+    <li>Attendre 1-2 minutes.</li>
+    <li>Le site est en ligne sur <code>https://username.github.io/portfolio/</code>.</li>
+    <li>Optionnel : ajouter un domaine personnalisé ou utiliser <code>username.github.io</code> comme dépôt.</li>
+  </ol>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 8 — BONNES PRATIQUES
+       ============================================================ */
+    {
+      title: "Bonnes pratiques et workflow professionnel",
+      content: `
+<h2>Écrire de bons commits</h2>
+<p>Un commit est un message pour les autres (et pour vous dans 6 mois). Un bon message suit des règles :</p>
+
+<h3>La convention Conventional Commits</h3>
+
+[CODE]
+<type>(<scope>): <description>
+
+[corps optionnel]
+
+[pied de page optionnel]
+[/CODE]
+
+<div class="schema">
+  <div class="schema-head">Types de commits</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">feat</span></td><td class="schema-label">Nouvelle fonctionnalité</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">fix</span></td><td class="schema-label">Correction de bug</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">docs</span></td><td class="schema-label">Documentation uniquement</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">style</span></td><td class="schema-label">Formatage (pas de changement de logique)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">refactor</span></td><td class="schema-label">Refactorisation (pas de nouveau comportement)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">test</span></td><td class="schema-label">Ajout ou modification de tests</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">chore</span></td><td class="schema-label">Tâches diverses (dépendances, config…)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">perf</span></td><td class="schema-label">Amélioration de performance</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">ci</span></td><td class="schema-label">Modification CI/CD</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">build</span></td><td class="schema-label">Système de build</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Exemples</h3>
+
+[CODE]
+feat(auth): ajouter la connexion via Google
+
+fix(panier): corriger le calcul du total avec remise
+
+docs: mettre à jour le README d'installation
+
+refactor(api): déplacer les routes dans un dossier dédié
+
+chore(deps): mettre à jour Node.js vers 20
+
+perf(images): compresser les images avec WebP
+[/CODE]
+
+<h3>Les mauvais exemples</h3>
+
+[CODE]
+Fix                    ← trop vague
+Update files           ← que quoi ?
+WIP                    ← work in progress, à éviter
+asdf                   ← pas un message
+Final version          ← il n'y a jamais de version finale
+plein de choses        ← trop vague
+[/CODE]
+
+<h2>Le fichier README.md</h2>
+<p>Le <strong>README</strong> est la première chose que voit un visiteur sur votre dépôt. Il doit contenir :</p>
+
+[CODE]
+# Nom du projet
+
+Courte description en une ou deux phrases.
+
+## 🚀 Démo
+
+Lien vers la démo en ligne (si applicable).
+
+## ✨ Fonctionnalités
+
+- Fonctionnalité 1
+- Fonctionnalité 2
+- Fonctionnalité 3
+
+## 🛠️ Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+
+## 📦 Installation
+
+    git clone https://github.com/user/repo.git
+    cd repo
+    npm install
+
+## ▶️ Utilisation
+
+    npm start
+
+## 📝 Licence
+
+MIT
+[/CODE]
+
+<h3>Les badges</h3>
+<p>On peut ajouter des badges pour indiquer l'état du projet :</p>
+
+[CODE]
+![Build](https://github.com/user/repo/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-green)
+[/CODE]
+
+<h2>Le fichier CONTRIBUTING.md</h2>
+<p>Explique aux contributeurs comment participer :</p>
+
+[CODE]
+# Contribuer
+
+Merci de votre intérêt !
+
+## Comment contribuer
+
+1. Fork le projet
+2. Créer une branche (\`git switch -c feature/ma-fonctionnalite\`)
+3. Faire vos modifications
+4. Lancer les tests (\`npm test\`)
+5. Pousser votre branche
+6. Ouvrir une Pull Request
+
+## Style de code
+
+- Suivre ESLint (\`npm run lint\`)
+- Utiliser Prettier (\`npm run format\`)
+- Écrire des tests pour chaque nouvelle fonctionnalité
+
+## Signaler un bug
+
+Ouvrir une issue avec :
+- Description claire
+- Étapes pour reproduire
+- Environnement (OS, navigateur, version)
+[/CODE]
+
+<h2>Le fichier LICENSE</h2>
+<p>Choisissez une licence pour dire comment votre code peut être utilisé :</p>
+
+<div class="schema">
+  <div class="schema-head">Licences courantes</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">MIT</span></td><td class="schema-label">Très permissive · utilisation libre, vente autorisée</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Apache 2.0</span></td><td class="schema-label">Permissive + protection brevets</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">GPL v3</span></td><td class="schema-label">Copyleft · toute dérivation doit rester GPL</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">BSD</span></td><td class="schema-label">Similaire à MIT</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">CC BY-SA</span></td><td class="schema-label">Pour la documentation, contenus</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les templates d'issue et de PR</h2>
+<p>GitHub permet de créer des templates réutilisables :</p>
+
+[CODE]
+.github/
+├── ISSUE_TEMPLATE/
+│   ├── bug_report.md
+│   ├── feature_request.md
+│   └── config.yml
+├── PULL_REQUEST_TEMPLATE.md
+└── workflows/
+    └── ci.yml
+[/CODE]
+
+<h2>Structurer ses dépôts</h2>
+
+<h3>Un dépôt par projet</h3>
+<p>Ne mettez pas tous vos projets dans un seul dépôt. Chaque projet = un dépôt. Sauf cas particuliers (monorepo).</p>
+
+<h3>Nommer clairement</h3>
+
+[CODE]
+❌  projet1, test, mon-code
+✅  portfolio, gestion-bibliotheque, api-taches
+[/CODE]
+
+<h3>Utiliser des topics (tags)</h3>
+<p>Dans les paramètres du dépôt, ajoutez des topics :</p>
+
+[CODE]
+html, css, javascript, portfolio, responsive, es6
+[/CODE]
+
+<p>Cela rend votre dépôt plus visible dans les recherches GitHub.</p>
+
+<h2>Protéger la branche main</h2>
+<p>Pour éviter que n'importe qui pousse directement sur main :</p>
+<ol>
+  <li>Settings → Branches → Add rule.</li>
+  <li>Branche : <code>main</code>.</li>
+  <li>Cocher « Require a pull request before merging ».</li>
+  <li>Cocher « Require approvals » (au moins 1).</li>
+  <li>Cocher « Require status checks to pass » (CI).</li>
+  <li>Cocher « Do not allow bypassing the above settings ».</li>
+</ol>
+
+<h2>Recommandations générales</h2>
+
+<div class="schema">
+  <div class="schema-head">Bonnes pratiques essentielles</div>
+  <table class="schema-table">
+    <tbody>
+      <tr><td class="schema-code"><span class="tok-kw">Commits atomiques</span></td><td class="schema-label">Un commit = un changement logique</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Messages clairs</span></td><td class="schema-label">Impératif, descriptif, en anglais (ou convention d'équipe)</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Branches à jour</span></td><td class="schema-label">Rebaser ou merger main régulièrement</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Ne jamais forcer</span></td><td class="schema-label">git push --force sur branches partagées</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Protéger main</span></td><td class="schema-label">PR obligatoire, CI verte avant merge</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pull Request petite</span></td><td class="schema-label">Moins de 300 lignes, plus facile à relire</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Revue de code</span></td><td class="schema-label">Au moins 1 approbation avant merge</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Pas de secrets</span></td><td class="schema-label">Jamais de clés API, mots de passe dans Git</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">Documentation</span></td><td class="schema-label">README à jour à chaque changement</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Les erreurs fréquentes à éviter</h2>
+<ul>
+  <li><strong>Commit trop gros</strong> : « WIP tout le projet » → difficile à relire.</li>
+  <li><strong>Messages vagues</strong> : « update », « fix » → impossible de comprendre l'historique.</li>
+  <li><strong>Pousser des secrets</strong> : clés API, mots de passe → fuite de sécurité.</li>
+  <li><strong>Travailler sur main directement</strong> → conflits et régressions.</li>
+  <li><strong>Forcer le push sur main</strong> → écrasement du travail des autres.</li>
+  <li><strong>Ignorer les conflits</strong> → code cassé.</li>
+  <li><strong>Oublier de pull avant push</strong> → conflits au moment du push.</li>
+  <li><strong>Merger sans relire</strong> → bugs en production.</li>
+</ul>
+
+<h2>Bravo !</h2>
+<p>Tu maîtrises maintenant Git et GitHub :</p>
+<ul>
+  <li>Les <strong>commandes essentielles</strong> : status, add, commit, push, pull.</li>
+  <li>Les <strong>branches</strong> et les fusions (merge, rebase).</li>
+  <li>Les <strong>Pull Requests</strong> et la collaboration.</li>
+  <li>Les <strong>workflows</strong> et le fork.</li>
+  <li><strong>GitHub Actions</strong> (CI/CD).</li>
+  <li><strong>GitHub Pages</strong> pour héberger un site statique.</li>
+  <li>Les <strong>bonnes pratiques</strong> professionnelles.</li>
+</ul>
+<p>La suite logique : <a href="hebergement.html">Hébergement web</a> pour déployer tes projets, ou <a href="html.html">HTML</a> + <a href="css.html">CSS</a> pour construire des sites que tu pourras publier.</p>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Réécris ces messages de commit selon la convention Conventional Commits :</p>
+  <ul>
+    <li>« ajout de la page contact »</li>
+    <li>« bug corrigé »</li>
+    <li>« mise à jour dépendances »</li>
+    <li>« refonte du système de login »</li>
+  </ul>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ul>
+    <li><code>feat(contact): ajouter la page de contact</code></li>
+    <li><code>fix: corriger le bug de validation</code> (ou préciser : <code>fix(login): corriger la validation d'email</code>)</li>
+    <li><code>chore(deps): mettre à jour les dépendances</code></li>
+    <li><code>refactor(auth): refondre le système de login</code></li>
+  </ul>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Quelles sont les 5 sections minimales d'un bon README ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><strong>Nom du projet</strong> + description courte.</li>
+    <li><strong>Installation</strong> : comment cloner et installer.</li>
+    <li><strong>Utilisation</strong> : comment lancer le projet.</li>
+    <li><strong>Technologies</strong> : ce que le projet utilise.</li>
+    <li><strong>Licence</strong> (optionnel mais recommandé).</li>
+  </ol>
+  <p>Bonus : démo en ligne, captures d'écran, guide de contribution.</p>
+</details>
+
+<div class="exo">
+  <h4>Exercice</h4>
+  <p>Un développeur a accidentellement commité un fichier <code>.env</code> avec sa clé API. Que faire ?</p>
+</div>
+<details>
+  <summary>Voir la correction</summary>
+  <ol>
+    <li><strong>Révoquer immédiatement la clé</strong> dans le service concerné (Stripe, AWS, etc.). C'est la première action. La clé est compromise.</li>
+    <li><strong>Générer une nouvelle clé</strong> et la mettre dans GitHub Secrets ou en local.</li>
+    <li><strong>Purger l'historique Git</strong> pour supprimer le fichier de tous les commits antérieurs (outil <code>git filter-repo</code> ou <code>BFG Repo-Cleaner</code>).</li>
+    <li><strong>Forcer le push</strong> pour mettre à jour le dépôt distant (attention aux collaborateurs).</li>
+    <li><strong>Ajouter <code>.env</code> au .gitignore</strong> pour éviter la récidive.</li>
+    <li><strong>Créer un fichier <code>.env.example</code></strong> avec les clés vides pour documenter les variables attendues.</li>
+  </ol>
+  <p>Note : révoquer la clé est <strong>plus important</strong> que de purger l'historique. Une clé exposée doit être considérée comme publiquement compromise.</p>
+</details>
+`
+    }
+
+  ]
+};
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        DJOLO.renderContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("github");
+  render();
+});
+</script>
 </body>
 </html>
