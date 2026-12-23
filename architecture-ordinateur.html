@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet d'architecture des ordinateurs sur DJOLO.">
+<title>Architecture des ordinateurs — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+/* Mise en page du cours alignée sur le modèle natif DJOLO */
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85;color:var(--muted,#b9b5c9)}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}
+#app .content h2{margin:32px 0 14px}
+#app .content h3{margin:20px 0 8px}
+#app .content p,#app .content li{line-height:1.85}
+#app .schema,#app .exo,#app .note{margin:22px 0;padding:18px 20px;border:1px solid rgba(160,130,255,.2);border-radius:12px;background:rgba(255,255,255,.035)}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+#app .back{display:inline-block;margin-bottom:20px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:280px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4><a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Analyse et modélisation</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4><a href="reseau-informatique.html" data-key="reseau-informatique">Réseaux informatiques</a><a href="architecture-ordinateur.html" data-key="architecture-ordinateur">Architecture des ordinateurs</a>
+<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4><a href="github.html" data-key="github">Git et GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement web</a>
+<h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
+</nav>
+</aside>
+<main id="app"></main>
+<script>
+const chapters = [
+{title:"Introduction à l'architecture des ordinateurs",sections:[
+["1. Définition",`L'architecture des ordinateurs étudie l'organisation des composants matériels d'un système informatique et la manière dont ils coopèrent pour exécuter des instructions et traiter des données.`],
+["2. Matériel et logiciel",`Le matériel (hardware) désigne les éléments physiques : processeur, mémoire, carte mère, stockage et périphériques. Le logiciel (software) regroupe les programmes et systèmes qui donnent des instructions au matériel.`],
+["3. Fonction générale",`Un ordinateur reçoit des données, les traite selon des instructions, stocke éventuellement les résultats et restitue des informations à l'utilisateur.`]
+],example:"Lorsque vous saisissez un texte, le clavier transmet les caractères à l'ordinateur. Le processeur et les logiciels les traitent, la mémoire conserve temporairement les données et l'écran affiche le résultat.",exercise:"Quelle est la différence entre le matériel et le logiciel ?",correction:"Le matériel correspond aux composants physiques ; le logiciel correspond aux programmes et instructions exécutés par l'ordinateur."},
+{title:"Le modèle de von Neumann",sections:[
+["1. Principe",`Le modèle de von Neumann repose sur un ordinateur dans lequel les instructions et les données sont conservées dans une mémoire accessible au processeur.`],
+["2. Les grandes unités",`On distingue l'unité de traitement (processeur), la mémoire, les dispositifs d'entrée, les dispositifs de sortie et les mécanismes de communication entre ces éléments.`],
+["3. Cycle d'instruction",`Le processeur répète un cycle : rechercher une instruction en mémoire, la décoder, l'exécuter puis passer à l'instruction suivante, sauf modification du déroulement.`],
+["4. Limite classique",`Le partage des chemins de communication entre instructions et données peut créer un goulot d'étranglement, souvent appelé goulot d'étranglement de von Neumann.`]
+],example:"Pour additionner deux nombres, le processeur récupère l'instruction et les valeurs, effectue l'opération puis place le résultat dans un registre ou en mémoire.",exercise:"Quelles sont les trois grandes étapes du cycle d'instruction ?",correction:"Recherche (fetch), décodage (decode) et exécution (execute)."},
+{title:"Le processeur (CPU)",sections:[
+["1. Rôle du CPU",`Le processeur (Central Processing Unit) exécute les instructions des programmes et coordonne une grande partie des opérations de l'ordinateur.`],
+["2. Unité de commande",`L'unité de commande récupère et décode les instructions, puis organise les signaux qui pilotent les autres unités.`],
+["3. Unité arithmétique et logique",`L'UAL effectue les opérations arithmétiques (addition, soustraction, etc.) et logiques (ET, OU, comparaisons, etc.).`],
+["4. Registres",`Les registres sont de très petites mémoires très rapides intégrées au processeur. Ils conservent temporairement des données, adresses ou résultats nécessaires aux opérations.`]
+],example:"Lorsqu'un programme calcule 7 + 5, le processeur charge les valeurs dans des registres, l'UAL effectue l'addition et le résultat 12 est conservé pour la suite du programme.",exercise:"Quel composant du processeur réalise les opérations arithmétiques et logiques ?",correction:"L'unité arithmétique et logique (UAL ou ALU)."},
+{title:"Mémoire vive et mémoire morte",sections:[
+["1. Mémoire vive (RAM)",`La RAM conserve temporairement les programmes et données utilisés. Elle est généralement volatile : son contenu est perdu lorsque l'alimentation est coupée.`],
+["2. Mémoire morte (ROM)",`La ROM est une mémoire non volatile destinée à conserver des informations qui doivent rester disponibles sans alimentation. Dans les systèmes modernes, les mémoires flash remplissent souvent des fonctions comparables.`],
+["3. Capacité et vitesse",`La capacité indique la quantité d'informations stockables. La vitesse et la latence influencent le temps nécessaire pour accéder aux données.`],
+["4. Mémoire cache",`La mémoire cache est une mémoire rapide située dans ou près du processeur. Elle conserve des données et instructions fréquemment utilisées afin de réduire les accès à la RAM.`]
+],example:"Quand vous ouvrez un logiciel, une partie de ses données est chargée en RAM pour être rapidement accessible au processeur.",exercise:"Pourquoi dit-on que la RAM est volatile ?",correction:"Parce que son contenu est généralement perdu lorsque l'ordinateur n'est plus alimenté."},
+{title:"Les unités de stockage",sections:[
+["1. Disque dur (HDD)",`Le disque dur magnétique stocke les données sur des plateaux en rotation. Il offre souvent une grande capacité à un coût par gigaoctet intéressant, mais comporte des pièces mécaniques.`],
+["2. SSD",`Le SSD utilise de la mémoire flash sans pièces mécaniques mobiles. Il offre généralement des temps d'accès plus rapides et améliore le démarrage du système et le chargement des applications.`],
+["3. Supports amovibles",`Les clés USB, cartes mémoire et disques externes permettent de transporter, sauvegarder ou transférer des fichiers.`],
+["4. Sauvegarde",`Une sauvegarde est une copie des données permettant de les restaurer en cas de panne, perte, erreur ou attaque. Une bonne stratégie conserve des copies sur des supports ou emplacements distincts.`]
+],example:"Installer le système d'exploitation sur un SSD peut réduire le temps de démarrage par rapport à un ancien disque dur.",exercise:"Quelle est la différence essentielle entre un HDD et un SSD ?",correction:"Le HDD utilise des plateaux magnétiques mécaniques ; le SSD utilise de la mémoire flash sans pièces mobiles."},
+{title:"La carte mère et les bus",sections:[
+["1. Carte mère",`La carte mère est le circuit principal qui accueille ou relie le processeur, la mémoire, les connecteurs d'extension, les unités de stockage et les ports.`],
+["2. Chipset et contrôleurs",`Le chipset et les contrôleurs gèrent différentes communications entre les composants et les périphériques. Leur rôle précis dépend de la génération de la plateforme.`],
+["3. Bus informatique",`Un bus est un système de communication permettant le transfert d'informations entre composants. On distingue notamment les bus de données, d'adresses et de contrôle dans les descriptions classiques.`],
+["4. Connecteurs et extensions",`Les emplacements d'extension, comme PCI Express, permettent d'ajouter des cartes graphiques, cartes réseau ou autres contrôleurs. Les connecteurs SATA et M.2 servent notamment à relier des unités de stockage compatibles.`]
+],example:"Une carte graphique dédiée peut être installée dans un emplacement PCI Express de la carte mère.",exercise:"Quel est le rôle principal de la carte mère ?",correction:"Elle accueille les composants et assure leurs connexions et communications."},
+{title:"Représentation des données : binaire et unités",sections:[
+["1. Le bit et l'octet",`Le bit est la plus petite unité d'information binaire : il vaut 0 ou 1. Un octet contient 8 bits.`],
+["2. Système binaire",`Le système binaire utilise deux chiffres, 0 et 1. Chaque position représente une puissance de 2. Par exemple, 1011₂ = 8 + 0 + 2 + 1 = 11₁₀.`],
+["3. Unités de capacité",`Les capacités sont exprimées en octets et en multiples. En notation décimale, 1 kB = 1 000 octets. En notation binaire, 1 KiB = 1 024 octets.`],
+["4. Codage des caractères",`Les textes sont représentés par des codes numériques. Unicode permet de représenter les caractères de nombreuses langues ; UTF-8 est un encodage très utilisé sur le Web.`]
+],example:"Le nombre binaire 1101₂ vaut 1×8 + 1×4 + 0×2 + 1×1 = 13 en base dix.",exercise:"Convertissez 1010₂ en nombre décimal.",correction:"1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10₁₀."},
+{title:"Périphériques d'entrée et de sortie",sections:[
+["1. Périphériques d'entrée",`Ils permettent d'envoyer des informations à l'ordinateur : clavier, souris, microphone, scanner, webcam ou lecteur de code-barres.`],
+["2. Périphériques de sortie",`Ils restituent les résultats : écran, imprimante, haut-parleurs, vidéoprojecteur.`],
+["3. Périphériques d'entrée-sortie",`Certains équipements assurent les deux fonctions, comme un écran tactile, une clé USB ou une interface réseau.`],
+["4. Interfaces de connexion",`USB, HDMI, DisplayPort, Ethernet et les connexions audio sont des exemples d'interfaces. Il faut vérifier la compatibilité des ports et des périphériques.`]
+],example:"Un écran tactile est un périphérique d'entrée-sortie : il affiche des informations et détecte les actions de l'utilisateur.",exercise:"Classez le clavier, l'écran et l'écran tactile selon leur fonction.",correction:"Le clavier est un périphérique d'entrée ; l'écran classique est un périphérique de sortie ; l'écran tactile est un périphérique d'entrée-sortie."},
+{title:"Carte graphique et affichage",sections:[
+["1. Rôle du GPU",`Le processeur graphique (GPU) réalise des calculs liés à l'affichage et au traitement graphique. Il peut être intégré au processeur ou présent sur une carte graphique dédiée.`],
+["2. Mémoire vidéo",`La mémoire vidéo (VRAM) conserve notamment les textures, images et données nécessaires au rendu graphique. Sa capacité et sa bande passante peuvent influencer les performances.`],
+["3. Résolution et fréquence",`La résolution correspond au nombre de pixels affichés, par exemple 1920 × 1080. La fréquence de rafraîchissement, exprimée en hertz, indique le nombre de mises à jour de l'image par seconde.`],
+["4. Usages",`Le GPU intervient dans les jeux, la conception 3D, le montage vidéo, certains calculs scientifiques et des tâches d'intelligence artificielle.`]
+],example:"Un écran Full HD affiche 1920 pixels en largeur et 1080 pixels en hauteur.",exercise:"Que signifie une résolution de 1920 × 1080 ?",correction:"L'image comporte 1920 pixels en largeur et 1080 pixels en hauteur."},
+{title:"Alimentation, refroidissement et boîtier",sections:[
+["1. Bloc d'alimentation",`Le bloc d'alimentation (PSU) convertit le courant électrique du secteur en tensions continues adaptées aux composants. Sa puissance et sa qualité doivent correspondre à la configuration.`],
+["2. Refroidissement",`Le processeur et la carte graphique dégagent de la chaleur. Un dissipateur, un ventilateur ou un système de refroidissement liquide aide à maintenir une température de fonctionnement correcte.`],
+["3. Circulation de l'air",`Le boîtier doit permettre une circulation d'air efficace. Les entrées et sorties d'air, l'emplacement des ventilateurs et la gestion des câbles influencent le refroidissement.`],
+["4. Entretien",`Nettoyez régulièrement la poussière, vérifiez les ventilateurs et surveillez les températures. Éteignez et débranchez l'ordinateur avant toute intervention matérielle.`]
+],example:"Un ventilateur d'entrée à l'avant et un ventilateur d'extraction à l'arrière peuvent créer un flux d'air traversant le boîtier.",exercise:"Pourquoi le refroidissement est-il important ?",correction:"Il évite les températures excessives qui peuvent provoquer une baisse de performances, une instabilité ou endommager les composants."},
+{title:"BIOS, UEFI et démarrage",sections:[
+["1. Firmware",`Le firmware est un logiciel intégré à un composant matériel. Le BIOS historique et l'UEFI moderne initialisent le matériel et lancent le processus de démarrage.`],
+["2. POST",`Au démarrage, le système effectue des vérifications initiales du matériel, souvent appelées POST (Power-On Self-Test). Des erreurs peuvent être signalées par des messages ou des codes sonores selon la machine.`],
+["3. Ordre de démarrage",`L'UEFI permet de configurer l'ordre dans lequel les supports sont examinés pour trouver un système de démarrage : SSD, disque, clé USB ou réseau.`],
+["4. Secure Boot",`Secure Boot est une fonctionnalité UEFI qui aide à empêcher le lancement de certains programmes de démarrage non autorisés, selon les clés et règles configurées.`]
+],example:"Pour installer un système depuis une clé USB, on peut sélectionner cette clé dans le menu de démarrage de l'ordinateur.",exercise:"Quel est le rôle du firmware UEFI au démarrage ?",correction:"Il initialise le matériel et lance le processus permettant de charger le système d'exploitation."},
+{title:"Assembler, entretenir et diagnostiquer un ordinateur",sections:[
+["1. Préparer l'assemblage",`Vérifiez la compatibilité du processeur, de la carte mère, de la mémoire, du boîtier, de l'alimentation et du stockage. Travaillez sur une surface propre et prenez des précautions contre l'électricité statique.`],
+["2. Étapes générales",`Installez le processeur et son refroidissement, la mémoire, la carte mère, l'alimentation et le stockage. Connectez les câbles nécessaires, puis vérifiez soigneusement les branchements avant la mise sous tension.`],
+["3. Diagnostic",`En cas de panne, observez les symptômes, vérifiez l'alimentation et les connexions, testez les composants de manière méthodique et consultez les messages de diagnostic. Modifiez un seul élément à la fois.`],
+["4. Projet pratique",`Réalisez une fiche technique d'un ordinateur : modèle du processeur, quantité de RAM, type et capacité de stockage, carte graphique, carte mère et puissance de l'alimentation. Expliquez ensuite à quel usage cette configuration convient.`]
+],example:"Un ordinateur qui s'allume mais n'affiche aucune image peut avoir un problème de câble vidéo, d'écran, de mémoire ou de carte graphique. Le diagnostic doit procéder par vérifications successives.",exercise:"Citez quatre composants à vérifier avant d'assembler un ordinateur.",correction:"Par exemple : processeur, carte mère, mémoire RAM et alimentation. Il faut également vérifier la compatibilité du stockage, du boîtier et du refroidissement."}
+];
+
+var COURSE = {
+ title:"Architecture des ordinateurs",
+ description:"Comprenez le fonctionnement interne d'un ordinateur, le rôle de ses composants, le traitement des données et les échanges entre les différentes unités.",
+ chapters: chapters.map(function(ch){
+   return {
+     title: ch.title,
+     content: ch.sections.map(function(section){
+       return "<h2>"+section[0]+"</h2><p>"+section[1]+"</p>";
+     }).join("")+
+     '<div class="note"><h3>Exemple pratique</h3><p>'+ch.example+'</p></div>'+
+     '<div class="exo"><h3>Exercice</h3><p>'+ch.exercise+'</p><details><summary>Afficher la correction</summary><p>'+ch.correction+'</p></details></div>'
+   };
+ })
+};
+
+function viewSommaire(){
+ var cards=COURSE.chapters.map(function(ch,i){
+  return '<a class="card" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';
+ }).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire du cours</h2>'+cards+'</div>';
+}
+function viewChapter(index){
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1>'+ch.title+'</h1>'+ch.content+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render(){
+ var hash=location.hash.replace(/^#\/?/,"");
+ var app=document.getElementById("app");
+ if(hash==="") app.innerHTML=viewSommaire();
+ else {var idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ if(window.DJOLO&&typeof DJOLO.attachCopy==="function")DJOLO.attachCopy();
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ if(window.DJOLO){DJOLO.initDrawer();DJOLO.markActive("architecture-ordinateur");}
+ render();
+});
+</script>
+</body>
+</html>

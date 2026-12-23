@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours de mathématiques financières : pourcentages, intérêts simples et composés, actualisation, annuités, emprunts et amortissements.">
+<title>Mathématiques financières — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h2{margin:32px 0 14px}
+#app .content p,#app .content li{line-height:1.85}
+#app .content table{width:100%;border-collapse:collapse;margin:18px 0}
+#app .content th,#app .content td{border:1px solid rgba(255,255,255,.15);padding:10px;text-align:left}
+#app pre.course-code{overflow-x:auto;margin:18px 0 24px;padding:20px 22px;border:1px solid rgba(160,130,255,.22);border-left:3px solid #8060dc;border-radius:12px;background:#090914;color:#e8e5f2;font:.92rem/1.7 Consolas,Monaco,monospace;white-space:pre;tab-size:4}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:260px}#app .content table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4><a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Méthode Argile</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4><a href="reseau-informatique.html" data-key="reseau">Réseau informatique</a><a href="architecture-ordinateur.html" data-key="architecture">Architecture d'ordinateur</a>
+<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4><a href="github.html" data-key="github">GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement</a>
+<h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
+</nav></aside>
+<main id="app"></main>
+<script>
+var COURSE = {
+ title: "Mathématiques financières",
+ description: "Maîtrisez les calculs financiers utilisés dans les placements, les opérations commerciales et les emprunts : pourcentages, intérêts, actualisation, annuités et amortissements.",
+ chapters: [
+    { title: "Introduction aux mathématiques financières", content: `
+<h2>Définition</h2>
+<p>Les <strong>mathématiques financières</strong> étudient l'évolution de l'argent dans le temps. Elles servent notamment à calculer les intérêts, les placements, les emprunts, les remboursements et la valeur d'un capital à une date donnée.</p>
+<h2>Les notions fondamentales</h2>
+<ul><li><strong>Capital (C) :</strong> somme initialement placée ou empruntée.</li><li><strong>Taux (t) :</strong> rémunération ou coût exprimé en pourcentage pour une période donnée.</li><li><strong>Durée (n) :</strong> temps pendant lequel le capital est placé ou emprunté.</li><li><strong>Intérêt (I) :</strong> somme produite par un placement ou due au titre d'un emprunt.</li><li><strong>Valeur acquise (A) :</strong> capital augmenté des intérêts.</li></ul>
+<h2>Attention aux unités</h2>
+<p>Le taux et la durée doivent correspondre à la même période. Un taux annuel s'utilise avec une durée exprimée en années, sauf conversion préalable. Un taux mensuel s'utilise avec une durée en mois.</p>
+<div class="note"><strong>À retenir :</strong> un taux de 5 % s'écrit 0,05 dans une formule. Toujours identifier le capital, le taux, la durée et la périodicité avant de calculer.</div>
+<div class="exo"><h4>Exercice</h4><p>Un commerçant place 200 000 FCFA pendant un an à un taux annuel de 4 %. Identifiez le capital, le taux et la durée.</p></div>
+<details><summary>Voir la correction</summary><p>Capital : 200 000 FCFA ; taux annuel : 4 %, soit 0,04 ; durée : 1 année.</p></details>
+    ` },
+    { title: "Pourcentages et proportions", content: `
+<h2>Calculer un pourcentage</h2>
+<p>Un pourcentage représente une proportion sur 100. Pour calculer une part, on multiplie la valeur totale par le taux exprimé sous forme décimale.</p>
+<pre class="course-code"><code>Valeur de la part = Valeur totale × Taux / 100</code></pre>
+<h2>Exemple : remise commerciale</h2>
+<p>Un article coûte 50 000 FCFA. Le vendeur accorde une remise de 12 %.</p>
+<pre class="course-code"><code>Remise = 50 000 × 12 / 100
+Remise = 6 000 FCFA
+
+Prix net = 50 000 − 6 000
+Prix net = 44 000 FCFA</code></pre>
+<h2>Augmentation et diminution</h2>
+<p>Après une augmentation de t %, on multiplie par 1 + t/100. Après une diminution de t %, on multiplie par 1 − t/100.</p>
+<h2>Retrouver le taux d'évolution</h2>
+<p>Taux d'évolution = (valeur finale − valeur initiale) / valeur initiale × 100.</p>
+<div class="exo"><h4>Exercice</h4><p>Un téléphone coûte 120 000 FCFA. Son prix augmente de 5 %. Calculez le montant de l'augmentation et le nouveau prix.</p></div>
+<details><summary>Voir la correction</summary><p>Augmentation = 120 000 × 5 / 100 = 6 000 FCFA. Nouveau prix = 120 000 + 6 000 = 126 000 FCFA.</p></details>
+    ` },
+    { title: "Intérêts simples", content: `
+<h2>Principe</h2>
+<p>Avec les <strong>intérêts simples</strong>, les intérêts sont calculés uniquement sur le capital initial. Ils ne produisent pas eux-mêmes d'intérêts pendant la période étudiée.</p>
+<h2>Formule</h2>
+<pre class="course-code"><code>I = C × t × n
+A = C + I</code></pre>
+<p>Dans cette formule, C est le capital, t le taux par période et n le nombre de périodes correspondantes.</p>
+<h2>Exemple en FCFA</h2>
+<p>Un capital de 500 000 FCFA est placé pendant 8 mois au taux annuel simple de 6 %. On convertit la durée en années : 8/12.</p>
+<pre class="course-code"><code>I = 500 000 × 0,06 × (8/12)
+I = 20 000 FCFA
+
+Valeur acquise = 500 000 + 20 000
+Valeur acquise = 520 000 FCFA</code></pre>
+<h2>Durée en jours</h2>
+<p>Dans certains exercices financiers, l'année commerciale de 360 jours est utilisée ; dans d'autres, l'année civile de 365 jours. Il faut respecter la convention précisée dans l'énoncé ou le contrat.</p>
+<div class="exo"><h4>Exercice</h4><p>Calculez l'intérêt simple produit par 300 000 FCFA placés pendant 9 mois au taux annuel de 8 %.</p></div>
+<details><summary>Voir la correction</summary><p>I = 300 000 × 0,08 × 9/12 = 18 000 FCFA. La valeur acquise est donc 318 000 FCFA.</p></details>
+    ` },
+    { title: "Intérêts composés", content: `
+<h2>Principe</h2>
+<p>Avec les <strong>intérêts composés</strong>, les intérêts produits à chaque période sont ajoutés au capital et produisent à leur tour des intérêts lors des périodes suivantes.</p>
+<h2>Formules</h2>
+<pre class="course-code"><code>A = C × (1 + t)^n
+I = A − C</code></pre>
+<p>Le taux t et la durée n doivent être exprimés selon la même périodicité de capitalisation.</p>
+<h2>Exemple</h2>
+<p>On place 100 000 FCFA pendant 3 ans au taux annuel composé de 5 %.</p>
+<pre class="course-code"><code>A = 100 000 × (1 + 0,05)^3
+A = 100 000 × 1,157625
+A = 115 762,50 FCFA
+
+Intérêts = 115 762,50 − 100 000
+Intérêts = 15 762,50 FCFA</code></pre>
+<h2>Différence avec les intérêts simples</h2>
+<p>À taux et durée identiques, les intérêts composés sont généralement plus élevés lorsque plusieurs périodes se succèdent, car les intérêts sont réinvestis.</p>
+<div class="exo"><h4>Exercice</h4><p>Un capital de 200 000 FCFA est placé pendant 2 ans au taux annuel composé de 4 %. Calculez la valeur acquise.</p></div>
+<details><summary>Voir la correction</summary><p>A = 200 000 × (1,04)² = 200 000 × 1,0816 = 216 320 FCFA.</p></details>
+    ` },
+    { title: "Valeur actuelle et valeur acquise", content: `
+<h2>Valeur acquise</h2>
+<p>La valeur acquise est la valeur future d'un capital après application d'un taux pendant une durée déterminée.</p>
+<pre class="course-code"><code>En intérêts composés :
+A = C × (1 + t)^n</code></pre>
+<h2>Valeur actuelle</h2>
+<p>La valeur actuelle est le capital qu'il faut disposer aujourd'hui pour obtenir une somme future, compte tenu d'un taux d'actualisation.</p>
+<pre class="course-code"><code>C = A / (1 + t)^n</code></pre>
+<h2>Exemple</h2>
+<p>Quelle somme faut-il placer aujourd'hui pour obtenir 300 000 FCFA dans 2 ans, au taux annuel composé de 5 % ?</p>
+<pre class="course-code"><code>C = 300 000 / (1,05)^2
+C = 300 000 / 1,1025
+C ≈ 272 108,84 FCFA</code></pre>
+<h2>Pourquoi actualiser ?</h2>
+<p>Un montant disponible aujourd'hui peut être placé et produire un rendement. L'actualisation permet donc de comparer des sommes prévues à des dates différentes.</p>
+<div class="exo"><h4>Exercice</h4><p>Calculez la valeur actuelle de 500 000 FCFA à recevoir dans 3 ans, avec un taux annuel composé de 6 %.</p></div>
+<details><summary>Voir la correction</summary><p>C = 500 000 / (1,06)³ ≈ 419 807,64 FCFA.</p></details>
+    ` },
+    { title: "Escompte commercial", content: `
+<h2>Définition</h2>
+<p>L'escompte commercial est une réduction accordée lorsqu'un effet de commerce est payé avant son échéance. Dans le modèle usuel d'escompte simple, il est calculé sur la valeur nominale.</p>
+<h2>Formule</h2>
+<pre class="course-code"><code>E = V × t × n
+Valeur nette = V − E</code></pre>
+<p>V représente la valeur nominale, t le taux d'escompte par période et n la durée exprimée dans la même unité.</p>
+<h2>Exemple</h2>
+<p>Un effet de 400 000 FCFA est escompté 60 jours avant son échéance, au taux annuel de 9 %. En retenant une année commerciale de 360 jours :</p>
+<pre class="course-code"><code>E = 400 000 × 0,09 × (60/360)
+E = 6 000 FCFA
+
+Valeur nette = 400 000 − 6 000
+Valeur nette = 394 000 FCFA</code></pre>
+<p>En pratique, des commissions, frais et taxes peuvent s'ajouter. Il faut les intégrer si l'énoncé les mentionne.</p>
+<div class="exo"><h4>Exercice</h4><p>Un effet de 250 000 FCFA est escompté 45 jours avant échéance au taux annuel de 8 %, sur la base de 360 jours. Calculez l'escompte et la valeur nette, sans frais annexes.</p></div>
+<details><summary>Voir la correction</summary><p>E = 250 000 × 0,08 × 45/360 = 2 500 FCFA. Valeur nette = 250 000 − 2 500 = 247 500 FCFA.</p></details>
+    ` },
+    { title: "Annuités et versements périodiques", content: `
+<h2>Qu'est-ce qu'une annuité ?</h2>
+<p>Une annuité est un versement effectué à intervalles réguliers. Selon la périodicité, on parle aussi de mensualité, de trimestrialité ou de versement périodique.</p>
+<h2>Valeur acquise d'une suite de versements</h2>
+<p>Pour des versements égaux R effectués en fin de période, au taux i par période, pendant n périodes, la valeur acquise à la date du dernier versement est :</p>
+<pre class="course-code"><code>A = R × [((1 + i)^n − 1) / i]</code></pre>
+<p>Cette formule suppose un taux constant, des versements réguliers en fin de période et une capitalisation à chaque période.</p>
+<h2>Exemple</h2>
+<p>Une personne verse 10 000 FCFA à la fin de chaque mois pendant 12 mois. Pour un exercice simplifié avec un taux mensuel de 1 % :</p>
+<pre class="course-code"><code>A = 10 000 × [((1,01)^12 − 1) / 0,01]
+A ≈ 126 825,03 FCFA</code></pre>
+<h2>Versements en début de période</h2>
+<p>Si chaque versement est effectué au début de la période, chaque versement produit un mois d'intérêt supplémentaire par rapport à un versement en fin de période. La valeur acquise est alors multipliée par (1 + i).</p>
+<div class="exo"><h4>Exercice</h4><p>On verse 5 000 FCFA à la fin de chaque mois pendant 6 mois, au taux mensuel de 1 %. Écrivez la formule de la valeur acquise.</p></div>
+<details><summary>Voir la correction</summary><p>A = 5 000 × [((1,01)⁶ − 1) / 0,01] ≈ 30 760,75 FCFA.</p></details>
+    ` },
+    { title: "Emprunts et tableaux d'amortissement", content: `
+<h2>Définition d'un emprunt</h2>
+<p>Un emprunt est une somme mise à disposition par un prêteur et que l'emprunteur s'engage à rembourser selon des conditions convenues : durée, taux, périodicité, frais et échéances.</p>
+<h2>Vocabulaire</h2>
+<ul><li><strong>Capital restant dû :</strong> montant du capital qui n'a pas encore été remboursé.</li><li><strong>Intérêt de période :</strong> capital restant dû multiplié par le taux de la période.</li><li><strong>Amortissement :</strong> part de l'échéance qui rembourse le capital.</li><li><strong>Échéance :</strong> somme payée à chaque période, comprenant généralement intérêts et amortissement.</li></ul>
+<h2>Échéance constante</h2>
+<p>Pour un emprunt de capital C remboursé par n échéances constantes en fin de période, au taux périodique i, l'échéance théorique est :</p>
+<pre class="course-code"><code>R = C × i / [1 − (1 + i)^(-n)]</code></pre>
+<h2>Exemple de première période</h2>
+<p>Pour un emprunt de 1 000 000 FCFA au taux mensuel de 1 %, les intérêts du premier mois sont :</p>
+<pre class="course-code"><code>Intérêts = 1 000 000 × 0,01
+Intérêts = 10 000 FCFA</code></pre>
+<p>Si l'échéance est de 88 849 FCFA, l'amortissement du premier mois est 88 849 − 10 000 = 78 849 FCFA. Le capital restant dû devient 921 151 FCFA, hors frais et ajustements d'arrondi.</p>
+<div class="note"><strong>Important :</strong> les conditions réelles d'un crédit peuvent inclure assurance, commissions, taxes et modalités particulières. Le coût total ne se limite pas au taux nominal.</div>
+<div class="exo"><h4>Exercice</h4><p>Un emprunt présente un capital restant dû de 500 000 FCFA. Le taux mensuel est de 1,2 %. Calculez l'intérêt du mois.</p></div>
+<details><summary>Voir la correction</summary><p>Intérêt = 500 000 × 0,012 = 6 000 FCFA.</p></details>
+    ` },
+    { title: "Taux proportionnels et taux équivalents", content: `
+<h2>Taux proportionnels</h2>
+<p>Deux taux sont proportionnels lorsque leur rapport correspond au rapport des durées. Pour convertir un taux annuel nominal en taux mensuel proportionnel, on le divise par 12.</p>
+<pre class="course-code"><code>Taux mensuel proportionnel = Taux annuel / 12</code></pre>
+<p>Exemple : 12 % par an donne 1 % par mois en taux proportionnel.</p>
+<h2>Taux équivalents</h2>
+<p>Deux taux sont équivalents lorsqu'ils produisent la même valeur acquise sur une même durée, avec la capitalisation considérée.</p>
+<pre class="course-code"><code>i_m = (1 + i_a)^(1/12) − 1</code></pre>
+<p>Pour un taux annuel effectif de 12 %, le taux mensuel équivalent est environ 0,9489 %, et non 1 %.</p>
+<h2>Pourquoi la distinction est importante</h2>
+<p>Le taux proportionnel est une conversion arithmétique. Le taux équivalent tient compte de la capitalisation composée. Il ne faut pas les confondre lorsqu'on compare des placements ou des crédits.</p>
+<div class="exo"><h4>Exercice</h4><p>Convertissez un taux annuel nominal proportionnel de 9 % en taux mensuel. Puis indiquez la formule du taux mensuel équivalent à un taux annuel effectif de 9 %.</p></div>
+<details><summary>Voir la correction</summary><p>Taux mensuel proportionnel = 9 % / 12 = 0,75 %. Taux mensuel équivalent = (1 + 0,09)^(1/12) − 1, soit environ 0,7207 %.</p></details>
+    ` },
+    { title: "Étude de cas et révision générale", content: `
+<h2>Situation</h2>
+<p>Une entrepreneuse souhaite constituer une réserve pour renouveler le matériel de sa boutique. Elle dispose de 400 000 FCFA et envisage un placement à taux annuel composé de 4 % pendant deux ans. Elle étudie également un achat d'équipement financé par emprunt.</p>
+<h2>Partie 1 — Placement</h2>
+<pre class="course-code"><code>C = 400 000 FCFA
+t = 4 % = 0,04
+n = 2 ans
+
+A = C × (1 + t)^n
+A = 400 000 × (1,04)^2
+A = 432 640 FCFA</code></pre>
+<p>Les intérêts générés sont de 32 640 FCFA.</p>
+<h2>Partie 2 — Remise</h2>
+<p>Un équipement affiché à 250 000 FCFA bénéficie d'une remise de 8 %.</p>
+<pre class="course-code"><code>Remise = 250 000 × 8 / 100
+Remise = 20 000 FCFA
+Prix net = 230 000 FCFA</code></pre>
+<h2>Partie 3 — Intérêt d'un emprunt</h2>
+<p>Si le capital restant dû est de 230 000 FCFA et le taux mensuel de 1 %, l'intérêt de la première période est de 2 300 FCFA.</p>
+<h2>Formulaire de révision</h2>
+<table><tr><th>Notion</th><th>Formule</th></tr><tr><td>Pourcentage</td><td>Valeur × taux / 100</td></tr><tr><td>Intérêt simple</td><td>I = C × t × n</td></tr><tr><td>Valeur acquise composée</td><td>A = C × (1 + t)^n</td></tr><tr><td>Valeur actuelle</td><td>C = A / (1 + t)^n</td></tr><tr><td>Escompte simple</td><td>E = V × t × n</td></tr><tr><td>Intérêt d'une période</td><td>I = capital restant dû × taux périodique</td></tr></table>
+<div class="exo"><h4>Exercice de synthèse</h4><p>Une entreprise place 600 000 FCFA pendant 18 mois à intérêts simples au taux annuel de 5 %. Calculez les intérêts et la valeur acquise. Précisez la conversion de la durée.</p></div>
+<details><summary>Voir la correction</summary><p>18 mois = 18/12 = 1,5 année. I = 600 000 × 0,05 × 1,5 = 45 000 FCFA. Valeur acquise = 600 000 + 45 000 = 645 000 FCFA.</p></details>
+    ` }
+ ]
+};
+function viewSommaire(){
+ var cards=COURSE.chapters.map(function(ch,i){return '<a class="card" style="--i:'+i+'" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';}).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>'+cards+'</div>';
+}
+function viewChapter(index){
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1 style="margin-bottom:24px;">'+ch.title+'</h1>'+ch.content+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render(){
+ var app=document.getElementById("app");
+ var hash=location.hash.replace(/^#\/?/,"");
+ if(hash==="") app.innerHTML=viewSommaire();
+ else {var idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
+ window.scrollTo({top:0,left:0,behavior:"auto"});
+ if(window.DJOLO&&typeof DJOLO.attachCopy==="function")DJOLO.attachCopy();
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ if(window.DJOLO){if(typeof DJOLO.initDrawer==="function")DJOLO.initDrawer();if(typeof DJOLO.markActive==="function")DJOLO.markActive("math-financier");}
+ render();
+});
+</script>
+</body></html>

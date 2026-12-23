@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet de réseaux informatiques sur DJOLO.">
+<title>Réseaux informatiques — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85;color:var(--muted,#b9b5c9)}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}
+#app .content h2{margin:32px 0 14px}
+#app .content h3{margin:20px 0 8px}
+#app .content p,#app .content li{line-height:1.85}
+#app .schema,#app .exo,#app .note{margin:22px 0;padding:18px 20px;border:1px solid rgba(160,130,255,.2);border-radius:12px;background:rgba(255,255,255,.035)}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+#app .back{display:inline-block;margin-bottom:20px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:280px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4><a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Analyse et modélisation</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4><a href="reseau-informatique.html" data-key="reseau-informatique">Réseaux informatiques</a><a href="architecture-ordinateur.html" data-key="architecture-ordinateur">Architecture des ordinateurs</a>
+<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4><a href="github.html" data-key="github">Git et GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement web</a>
+<h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
+</nav>
+</aside>
+<main id="app"></main>
+<script>
+const chapters = [
+{title:"Introduction aux réseaux informatiques",sections:[
+["1. Définition",`Un réseau informatique est un ensemble d'équipements reliés entre eux afin d'échanger des données et de partager des ressources : fichiers, imprimantes, applications ou connexion Internet.`],
+["2. Les objectifs d'un réseau",`Un réseau facilite la communication, le partage de ressources, la centralisation des informations, la collaboration et l'accès à des services à distance.`],
+["3. Les composants",`Un réseau peut comprendre des ordinateurs, serveurs, smartphones, cartes réseau, câbles, points d'accès Wi-Fi, commutateurs et routeurs.`]
+],example:"Dans un établissement scolaire, les ordinateurs du secrétariat, de la direction et de la salle informatique peuvent être reliés pour partager une imprimante et accéder aux ressources communes.",exercise:"Citez trois avantages d'un réseau informatique.",correction:"Le partage de fichiers, le partage d'imprimantes et la communication entre utilisateurs, par exemple."},
+{title:"Types de réseaux : LAN, MAN et WAN",sections:[
+["1. LAN",`Le Local Area Network est un réseau local couvrant une zone limitée : maison, bureau, laboratoire ou établissement scolaire.`],
+["2. MAN",`Le Metropolitan Area Network couvre une zone urbaine ou métropolitaine. Il peut relier plusieurs réseaux locaux répartis dans une même ville.`],
+["3. WAN",`Le Wide Area Network couvre de grandes distances et relie des réseaux situés dans différentes régions ou différents pays. Internet est le plus grand exemple de réseau mondial.`],
+["4. PAN",`Le Personal Area Network est un réseau personnel de courte portée, par exemple la liaison Bluetooth entre un téléphone et des écouteurs.`]
+],example:"Le réseau d'une salle informatique est généralement un LAN. Le réseau reliant des agences situées dans plusieurs pays peut être un WAN.",exercise:"Quel type de réseau couvre généralement un bâtiment ?",correction:"Un LAN, car il couvre une zone géographique limitée."},
+{title:"Topologies et architectures réseau",sections:[
+["1. Topologie physique",`La topologie physique décrit la manière dont les équipements sont reliés. Les formes courantes sont l'étoile, le bus, l'anneau et le maillage.`],
+["2. Topologie en étoile",`Tous les équipements sont reliés à un équipement central, souvent un commutateur. Elle est simple à administrer, mais une panne du point central peut interrompre le réseau.`],
+["3. Topologie en bus et en anneau",`Dans une topologie en bus, les équipements partagent un même support principal. Dans un anneau, chaque équipement est relié à ses voisins pour former une boucle.`],
+["4. Client-serveur et pair-à-pair",`Dans une architecture client-serveur, des serveurs fournissent des services aux clients. En pair-à-pair (P2P), les équipements peuvent partager directement des ressources entre eux.`]
+],example:"Dans une entreprise, les postes peuvent être reliés à un commutateur central : c'est une topologie en étoile.",exercise:"Quelle topologie relie chaque poste à un équipement central ?",correction:"La topologie en étoile."},
+{title:"Supports et équipements de transmission",sections:[
+["1. Câble à paires torsadées",`Le câble Ethernet à paires torsadées est très utilisé dans les réseaux locaux. Les catégories de câbles déterminent notamment les performances prises en charge.`],
+["2. Fibre optique",`La fibre optique transporte les données sous forme de signaux lumineux. Elle permet des débits élevés et de longues distances, avec une bonne résistance aux perturbations électromagnétiques.`],
+["3. Wi-Fi et ondes radio",`Le Wi-Fi transmet les données sans fil. Il offre de la mobilité, mais sa qualité dépend de la distance, des obstacles, des interférences et de la configuration.`],
+["4. Équipements",`Une carte réseau permet à un appareil de se connecter. Un commutateur relie les équipements d'un réseau local. Un routeur relie plusieurs réseaux. Un point d'accès fournit une connexion Wi-Fi.`]
+],example:"Un ordinateur fixe peut être relié à un commutateur par un câble Ethernet, tandis qu'un téléphone se connecte au réseau par Wi-Fi.",exercise:"Quel support utilise la lumière pour transporter les données ?",correction:"La fibre optique."},
+{title:"Modèle OSI et modèle TCP/IP",sections:[
+["1. Le modèle OSI",`Le modèle OSI décrit la communication en sept couches : physique, liaison de données, réseau, transport, session, présentation et application.`],
+["2. Rôle des couches",`Les couches basses gèrent la transmission et l'acheminement. Les couches hautes concernent les échanges applicatifs, la représentation des données et les services utilisés par les logiciels.`],
+["3. Le modèle TCP/IP",`Le modèle TCP/IP est le modèle pratique utilisé sur Internet. Il est généralement présenté en quatre couches : accès réseau, Internet, transport et application.`],
+["4. Encapsulation",`Lors d'un envoi, chaque couche ajoute des informations de contrôle aux données. À la réception, les couches retirent ces informations pour retrouver les données d'origine.`]
+],example:"Lorsqu'un navigateur demande une page web, les données applicatives sont transportées par TCP ou UDP, acheminées grâce à IP puis transmises sur le réseau local.",exercise:"Combien de couches comporte le modèle OSI ?",correction:"Sept couches."},
+{title:"Adresses IP et masques de sous-réseau",sections:[
+["1. Adresse IP",`Une adresse IP identifie une interface réseau afin de permettre l'acheminement des paquets. IPv4 utilise 32 bits, généralement écrits sous la forme de quatre nombres séparés par des points.`],
+["2. Adresse privée et publique",`Une adresse privée est utilisée dans les réseaux internes et n'est pas directement routée sur Internet. Une adresse publique est utilisée pour l'identification sur Internet. Le routeur peut effectuer une traduction d'adresses (NAT).`],
+["3. Masque de sous-réseau",`Le masque distingue la partie réseau et la partie hôte d'une adresse IPv4. La notation CIDR utilise un préfixe, par exemple /24, qui indique le nombre de bits réservés à la partie réseau.`],
+["4. IPv6",`IPv6 utilise des adresses de 128 bits, écrites en hexadécimal. Il offre un espace d'adressage beaucoup plus vaste qu'IPv4.`]
+],example:"Dans un réseau 192.168.1.0/24, les adresses appartiennent au sous-réseau identifié par 192.168.1.0 avec un préfixe de 24 bits.",exercise:"Combien de bits comporte une adresse IPv4 ?",correction:"32 bits."},
+{title:"Protocoles et ports réseau",sections:[
+["1. Qu'est-ce qu'un protocole ?",`Un protocole est un ensemble de règles qui organise les échanges entre équipements. Il définit notamment le format des messages et les comportements attendus.`],
+["2. TCP et UDP",`TCP établit une communication fiable et ordonnée avec contrôle de réception. UDP transmet des datagrammes sans établir cette même garantie de livraison, ce qui peut réduire les délais.`],
+["3. Protocoles courants",`HTTP et HTTPS servent à consulter des sites web. DNS traduit les noms de domaine en informations d'adressage. DHCP attribue automatiquement des paramètres réseau. SMTP sert à l'envoi de courriels.`],
+["4. Notion de port",`Un port identifie un service ou une application au sein d'un équipement. Exemples courants : HTTP 80, HTTPS 443, DNS 53 et SSH 22.`]
+],example:"Quand un utilisateur ouvre un site sécurisé, son navigateur communique généralement en HTTPS sur le port 443.",exercise:"Quel protocole traduit un nom de domaine en adresse IP ?",correction:"DNS."},
+{title:"Commutation, routage et passerelle",sections:[
+["1. Commutation",`Un commutateur (switch) relie les équipements d'un réseau local. Il apprend les adresses MAC et transmet les trames vers le port approprié lorsque l'information est connue.`],
+["2. Routage",`Un routeur relie des réseaux différents et choisit une route pour acheminer les paquets IP vers leur destination.`],
+["3. Passerelle par défaut",`La passerelle par défaut est l'équipement auquel un appareil envoie les paquets destinés à des réseaux extérieurs à son réseau local.`],
+["4. Table de routage",`Une table de routage contient des informations permettant de choisir où transmettre les paquets. Les routes peuvent être configurées manuellement ou apprises dynamiquement.`]
+],example:"Un ordinateur du réseau domestique envoie les données destinées à Internet à sa passerelle par défaut, généralement le routeur de la maison.",exercise:"Quel équipement permet de relier plusieurs réseaux IP ?",correction:"Un routeur."},
+{title:"Wi-Fi et réseaux sans fil",sections:[
+["1. Fonctionnement",`Le Wi-Fi repose sur des ondes radio. Un point d'accès permet aux appareils sans fil de rejoindre un réseau local.`],
+["2. SSID et canal",`Le SSID est le nom du réseau Wi-Fi. Le canal désigne une portion de fréquences utilisée pour la communication. Le choix du canal peut limiter certaines interférences.`],
+["3. Sécurité Wi-Fi",`Il faut utiliser un mécanisme de sécurité moderne, un mot de passe robuste et maintenir le routeur à jour. Évitez les réseaux ouverts pour les échanges sensibles.`],
+["4. Bonnes pratiques",`Placez le point d'accès dans une zone dégagée, choisissez un emplacement central et utilisez un réseau invité pour isoler les appareils de visiteurs lorsque cette fonction est disponible.`]
+],example:"Dans une entreprise, un réseau Wi-Fi invité peut fournir Internet aux visiteurs sans leur donner accès aux dossiers internes.",exercise:"Que représente le SSID ?",correction:"Le nom qui identifie un réseau Wi-Fi."},
+{title:"Services réseau : DHCP, DNS et partage",sections:[
+["1. DHCP",`DHCP attribue automatiquement aux appareils des paramètres tels que l'adresse IP, le masque, la passerelle et les serveurs DNS.`],
+["2. DNS",`DNS associe les noms de domaine aux informations nécessaires pour localiser les services. Il évite aux utilisateurs de mémoriser les adresses IP.`],
+["3. Partage de ressources",`Un réseau peut partager des dossiers, imprimantes, applications et services. Les droits d'accès doivent être définis selon les utilisateurs et leurs responsabilités.`],
+["4. Serveur et client",`Un serveur fournit un service ; un client l'utilise. Un même ordinateur peut parfois jouer les deux rôles selon l'application.`]
+],example:"Lorsqu'un poste rejoint un réseau configuré avec DHCP, il peut recevoir automatiquement une adresse IP et l'adresse de la passerelle.",exercise:"Quel service attribue automatiquement une adresse IP à un poste ?",correction:"DHCP."},
+{title:"Sécurité et maintenance des réseaux",sections:[
+["1. Menaces",`Les réseaux peuvent subir des intrusions, logiciels malveillants, hameçonnage, écoutes, dénis de service et erreurs de configuration.`],
+["2. Mesures de protection",`Utilisez des mots de passe robustes, des mises à jour régulières, un pare-feu, des sauvegardes et des droits d'accès limités. Segmentez le réseau lorsque cela est pertinent.`],
+["3. Pare-feu",`Un pare-feu contrôle les communications entrantes et sortantes selon des règles. Il aide à limiter les connexions non autorisées.`],
+["4. Maintenance",`Surveillez les équipements, vérifiez les câbles et la connectivité, sauvegardez les configurations et documentez les changements.`]
+],example:"Si un poste ne peut plus accéder au réseau, vérifiez d'abord le câble ou le Wi-Fi, l'état de la carte réseau, l'adresse IP, la passerelle et la résolution DNS.",exercise:"Citez quatre mesures permettant de protéger un réseau.",correction:"Mots de passe robustes, mises à jour, pare-feu et sauvegardes régulières, par exemple."},
+{title:"Diagnostic réseau et travaux pratiques",sections:[
+["1. Outils de diagnostic",`ping teste la joignabilité d'une destination. ipconfig sous Windows (ou ip addr sous Linux) affiche les paramètres réseau. tracert sous Windows et traceroute sous Linux aident à visualiser le chemin des paquets.`],
+["2. Vérifier la connexion",`Commencez par vérifier l'alimentation des équipements, les câbles, les voyants de liaison, la connexion Wi-Fi et les paramètres IP. Testez ensuite la passerelle puis une destination externe.`],
+["3. Démarche de dépannage",`Identifiez précisément le problème, formulez une hypothèse, effectuez un test à la fois, notez les résultats, appliquez une correction puis vérifiez que le service fonctionne.`],
+["4. Atelier pratique",`Reliez deux ordinateurs à un commutateur, configurez des adresses IP compatibles dans le même sous-réseau, puis testez leur communication avec ping. Ajoutez ensuite un routeur pour simuler la communication entre deux réseaux.`]
+],example:"Sur Windows, ipconfig permet de vérifier l'adresse IPv4 et la passerelle. La commande ping 192.168.1.1 teste ensuite la communication avec cette adresse.",exercise:"Quel outil en ligne de commande permet de tester la joignabilité d'une adresse IP ?",correction:"La commande ping."}
+];
+var COURSE = {
+ title:"Réseaux informatiques",
+ description:"Découvrez comment les ordinateurs communiquent, comment les réseaux sont organisés et comment les données circulent sur Internet.",
+ chapters:chapters.map(function(ch){
+  return {title:ch.title,content:ch.sections.map(function(s){return "<h2>"+s[0]+"</h2><p>"+s[1]+"</p>";}).join("")+
+  '<div class="note"><h3>Exemple pratique</h3><p>'+ch.example+'</p></div>'+
+  '<div class="exo"><h3>Exercice</h3><p>'+ch.exercise+'</p><details><summary>Afficher la correction</summary><p>'+ch.correction+'</p></details></div>'};
+ })
+};
+function viewSommaire(){
+ var cards=COURSE.chapters.map(function(ch,i){return '<a class="card" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';}).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire du cours</h2>'+cards+'</div>';
+}
+function viewChapter(index){
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1>'+ch.title+'</h1>'+ch.content+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render(){
+ var hash=location.hash.replace(/^#\/?/,""),app=document.getElementById("app");
+ if(hash==="")app.innerHTML=viewSommaire();
+ else{var idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){if(window.DJOLO){DJOLO.initDrawer();DJOLO.markActive("reseau-informatique");}render();});
+</script>
+</body>
+</html>

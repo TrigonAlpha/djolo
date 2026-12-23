@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours de mathématiques générales sur DJOLO.">
+<title>Mathématiques générales — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85;color:var(--muted,#b9b5c9)}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+#app .chapter-sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .chapter-sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .chapter-sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}
+#app .content h2{margin:32px 0 14px}
+#app .content h3{margin:20px 0 8px}
+#app .content p,#app .content li{line-height:1.85}
+#app .note,#app .exercise{margin:22px 0;padding:18px 20px;border:1px solid rgba(160,130,255,.2);border-radius:12px;background:rgba(255,255,255,.035)}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+#app .back{display:inline-block;margin-bottom:20px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .chapter-sidebar{position:static;max-height:280px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4><a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Analyse et modélisation</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4><a href="reseau-informatique.html" data-key="reseau-informatique">Réseaux informatiques</a><a href="architecture-ordinateur.html" data-key="architecture-ordinateur">Architecture des ordinateurs</a>
+<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4><a href="github.html" data-key="github">Git et GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement web</a>
+<h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
+</nav>
+</aside>
+<main id="app"></main>
+<script>
+const chapters = [
+{
+title:"Les nombres et les opérations",
+sections:[
+["1. Les ensembles de nombres",`Les nombres sont regroupés en ensembles. Les entiers naturels (ℕ) servent à compter : 0, 1, 2, 3… Les entiers relatifs (ℤ) comprennent les nombres négatifs et positifs. Les nombres décimaux (𝔻) ont une écriture décimale finie. Les rationnels (ℚ) peuvent s'écrire sous forme de fraction. Les réels (ℝ) regroupent les rationnels et les irrationnels.`],
+["2. Les quatre opérations",`L'addition réunit des quantités, la soustraction calcule une différence, la multiplication représente une répétition ou un produit et la division partage une quantité. La division par zéro est impossible.`],
+["3. Priorités opératoires",`On effectue d'abord les calculs entre parenthèses, puis les puissances, ensuite les multiplications et divisions, enfin les additions et soustractions. À priorité égale, on calcule de gauche à droite.`]
+],
+example:"Calculer A = 8 + 3 × (10 − 6). D'abord 10 − 6 = 4, puis 3 × 4 = 12, enfin 8 + 12 = 20.",
+exercise:"Calculer : B = 24 ÷ 3 + 2 × (7 − 4).",
+correction:"Parenthèses : 7 − 4 = 3. Division : 24 ÷ 3 = 8. Multiplication : 2 × 3 = 6. Donc B = 8 + 6 = 14."
+},
+{
+title:"Fractions et nombres décimaux",
+sections:[
+["1. Définition",`Une fraction a/b représente le quotient de a par b, avec b différent de zéro. a est le numérateur et b le dénominateur.`],
+["2. Simplification",`Pour simplifier une fraction, on divise le numérateur et le dénominateur par un même diviseur commun non nul. Exemple : 18/24 = 3/4 en divisant les deux termes par 6.`],
+["3. Opérations sur les fractions",`Pour additionner ou soustraire, on utilise un dénominateur commun. Pour multiplier, on multiplie les numérateurs entre eux et les dénominateurs entre eux. Pour diviser par une fraction non nulle, on multiplie par son inverse.`]
+],
+example:"1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.",
+exercise:"Calculer et simplifier : 3/4 + 1/8.",
+correction:"3/4 = 6/8. Donc 6/8 + 1/8 = 7/8."
+},
+{
+title:"Pourcentages et proportionnalité",
+sections:[
+["1. Comprendre un pourcentage",`Un pourcentage est une proportion exprimée sur 100. Ainsi, 25 % = 25/100 = 0,25.`],
+["2. Calculer une proportion",`Pour calculer t % d'une quantité Q, on effectue Q × t/100. Exemple : 15 % de 40 000 FCFA = 40 000 × 0,15 = 6 000 FCFA.`],
+["3. Situation de proportionnalité",`Deux grandeurs sont proportionnelles lorsque l'une s'obtient en multipliant l'autre par une constante appelée coefficient de proportionnalité. Le produit en croix permet de trouver une valeur manquante.`],
+["4. Augmentations et réductions",`Une augmentation de t % revient à multiplier par 1 + t/100. Une réduction de t % revient à multiplier par 1 − t/100.`]
+],
+example:"Un article coûte 20 000 FCFA et bénéficie d'une réduction de 10 %. Réduction = 2 000 FCFA ; prix final = 18 000 FCFA.",
+exercise:"Un commerçant vend 5 cahiers à 2 500 FCFA. Quel est le prix de 8 cahiers au même tarif unitaire ?",
+correction:"Prix d'un cahier = 2 500 ÷ 5 = 500 FCFA. Pour 8 cahiers : 8 × 500 = 4 000 FCFA."
+},
+{
+title:"Puissances et racines carrées",
+sections:[
+["1. Puissances",`aⁿ signifie que a est multiplié par lui-même n fois. Par exemple, 2⁴ = 2 × 2 × 2 × 2 = 16. Pour a non nul, a⁰ = 1.`],
+["2. Règles de calcul",`aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ (a non nul) ; (aᵐ)ⁿ = aᵐⁿ ; (ab)ⁿ = aⁿbⁿ.`],
+["3. Racine carrée",`La racine carrée de a, notée √a, est le nombre positif dont le carré vaut a, lorsque a est positif ou nul. Ainsi √49 = 7.`]
+],
+example:"2³ × 2² = 2⁵ = 32. Et √81 = 9.",
+exercise:"Calculer : 3² + √64.",
+correction:"3² = 9 et √64 = 8. Le résultat est 9 + 8 = 17."
+},
+{
+title:"Expressions algébriques",
+sections:[
+["1. Lettres et expressions",`Une expression algébrique utilise des nombres, des lettres et des opérations. Les lettres représentent des nombres inconnus ou variables. Dans 3x + 5, 3 est le coefficient de x et 5 est une constante.`],
+["2. Réduire une expression",`Réduire consiste à regrouper les termes de même nature. Exemple : 4x + 2x − 3 = 6x − 3.`],
+["3. Développer",`La distributivité donne a(b + c) = ab + ac. Exemple : 3(x + 4) = 3x + 12.`],
+["4. Factoriser",`Factoriser consiste à mettre un facteur commun en évidence. Exemple : 5x + 15 = 5(x + 3).`]
+],
+example:"Réduire puis développer : 2(x + 3) + 4x = 2x + 6 + 4x = 6x + 6.",
+exercise:"Développer et réduire : 4(2x − 3) + x.",
+correction:"4(2x − 3) + x = 8x − 12 + x = 9x − 12."
+},
+{
+title:"Équations du premier degré",
+sections:[
+["1. Définition",`Une équation est une égalité contenant une inconnue. Résoudre une équation consiste à trouver les valeurs qui rendent cette égalité vraie.`],
+["2. Principe de résolution",`On peut ajouter, soustraire, multiplier ou diviser les deux membres par un même nombre (non nul pour une division) sans changer les solutions.`],
+["3. Méthode",`On regroupe les termes contenant l'inconnue d'un côté et les nombres de l'autre, puis on isole l'inconnue.`]
+],
+example:"Résoudre 3x + 5 = 20. On soustrait 5 : 3x = 15. On divise par 3 : x = 5.",
+exercise:"Résoudre : 4x − 7 = 13.",
+correction:"4x = 13 + 7 = 20, donc x = 20/4 = 5."
+},
+{
+title:"Inéquations et intervalles",
+sections:[
+["1. Définition",`Une inéquation compare deux expressions à l'aide de <, >, ≤ ou ≥. Sa solution est un ensemble de valeurs.`],
+["2. Règles",`On peut ajouter ou soustraire un même nombre aux deux membres. On peut multiplier ou diviser par un nombre positif sans changer le sens. Avec un nombre négatif, il faut inverser le sens de l'inégalité.`],
+["3. Intervalles",`L'intervalle [a ; b] contient ses deux bornes. L'intervalle ]a ; b[ ne contient ni a ni b. Les crochets ouverts indiquent qu'une borne est exclue.`]
+],
+example:"−2x < 6. En divisant par −2, on inverse le signe : x > −3.",
+exercise:"Résoudre : 2x + 4 ≥ 10.",
+correction:"2x ≥ 6, donc x ≥ 3. Ensemble solution : [3 ; +∞[."
+},
+{
+title:"Systèmes d'équations",
+sections:[
+["1. Définition",`Un système de deux équations à deux inconnues cherche un couple (x ; y) qui vérifie simultanément les deux équations.`],
+["2. Méthode par substitution",`On exprime une inconnue en fonction de l'autre dans une équation, puis on remplace cette expression dans la seconde.`],
+["3. Méthode par combinaison",`On multiplie éventuellement les équations pour obtenir des coefficients opposés, puis on additionne les équations afin d'éliminer une inconnue.`]
+],
+example:"x + y = 10 et x − y = 2. En additionnant : 2x = 12, donc x = 6. Puis y = 4.",
+exercise:"Résoudre : x + y = 9 et x − y = 3.",
+correction:"En additionnant, 2x = 12 donc x = 6. Alors y = 9 − 6 = 3. Solution : (6 ; 3)."
+},
+{
+title:"Fonctions et représentations graphiques",
+sections:[
+["1. Notion de fonction",`Une fonction associe à chaque valeur x de son domaine une unique valeur f(x). x est l'antécédent et f(x) est l'image.`],
+["2. Fonction linéaire",`Une fonction linéaire s'écrit f(x) = ax. Sa représentation graphique est une droite passant par l'origine.`],
+["3. Fonction affine",`Une fonction affine s'écrit f(x) = ax + b. a est le coefficient directeur et b l'ordonnée à l'origine.`],
+["4. Lire un graphique",`Pour lire l'image d'un nombre, on repère x sur l'axe horizontal puis on lit la hauteur correspondante. Pour trouver un antécédent, on part d'une valeur sur l'axe vertical et on rejoint la courbe.`]
+],
+example:"Si f(x) = 2x + 3, alors f(4) = 2 × 4 + 3 = 11.",
+exercise:"Soit g(x) = 5x − 2. Calculer g(3).",
+correction:"g(3) = 5 × 3 − 2 = 15 − 2 = 13."
+},
+{
+title:"Géométrie plane",
+sections:[
+["1. Périmètres",`Le périmètre est la longueur du contour d'une figure. Carré : P = 4c. Rectangle : P = 2(L + l). Cercle : P = 2πr.`],
+["2. Aires",`Carré : A = c². Rectangle : A = L × l. Triangle : A = (base × hauteur)/2. Disque : A = πr².`],
+["3. Théorème de Pythagore",`Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés : c² = a² + b².`],
+["4. Angles",`La somme des angles d'un triangle est égale à 180°. Un angle droit mesure 90° et un angle plat mesure 180°.`]
+],
+example:"Un rectangle de longueur 8 cm et de largeur 5 cm a une aire de 8 × 5 = 40 cm² et un périmètre de 2(8 + 5) = 26 cm.",
+exercise:"Un triangle rectangle a deux côtés de l'angle droit de 6 cm et 8 cm. Calculer son hypoténuse.",
+correction:"c² = 6² + 8² = 36 + 64 = 100. Donc c = √100 = 10 cm."
+},
+{
+title:"Géométrie dans l'espace et volumes",
+sections:[
+["1. Cube et pavé droit",`Cube de côté c : V = c³. Pavé droit : V = longueur × largeur × hauteur.`],
+["2. Prisme et cylindre",`Prisme droit : volume = aire de la base × hauteur. Cylindre : V = πr²h.`],
+["3. Pyramide et cône",`Pyramide : V = (aire de la base × hauteur)/3. Cône : V = (πr²h)/3.`],
+["4. Sphère",`Le volume d'une boule de rayon r est V = (4/3)πr³.`],
+["5. Unités",`Les volumes s'expriment en unités cubiques : cm³, dm³, m³. 1 dm³ = 1 litre et 1 m³ = 1 000 litres.`]
+],
+example:"Un pavé droit de 4 cm, 3 cm et 5 cm a un volume de 4 × 3 × 5 = 60 cm³.",
+exercise:"Calculer le volume d'un cube de 3 cm de côté.",
+correction:"V = 3³ = 3 × 3 × 3 = 27 cm³."
+},
+{
+title:"Statistiques et probabilités",
+sections:[
+["1. Vocabulaire statistique",`Une population est l'ensemble étudié. Un individu est un élément de cette population. Un caractère est la propriété observée. L'effectif est le nombre d'observations.`],
+["2. Moyenne",`La moyenne simple est la somme des valeurs divisée par le nombre de valeurs. Avec des effectifs, on calcule la somme des produits valeur × effectif, puis on divise par l'effectif total.`],
+["3. Médiane et étendue",`La médiane partage une série ordonnée en deux groupes de même taille. L'étendue est la différence entre la valeur maximale et la valeur minimale.`],
+["4. Probabilité",`Dans une expérience à issues équiprobables, la probabilité d'un événement A est P(A) = nombre d'issues favorables / nombre total d'issues. Une probabilité est comprise entre 0 et 1.`]
+],
+example:"Pour les notes 10, 12 et 14, la moyenne est (10 + 12 + 14)/3 = 12. Pour un dé équilibré, la probabilité d'obtenir 6 est 1/6.",
+exercise:"On considère les valeurs 4, 6, 8 et 10. Calculer la moyenne et l'étendue.",
+correction:"Moyenne = (4 + 6 + 8 + 10)/4 = 28/4 = 7. Étendue = 10 − 4 = 6."
+}
+];
+const COURSE = {
+ title:"Mathématiques générales",
+ description:"Maîtrisez les notions essentielles de mathématiques : calcul numérique, fractions, pourcentages, équations, fonctions, géométrie, statistiques et probabilités.",
+ chapters:chapters.map(function(ch){
+  return {title:ch.title,content:ch.sections.map(function(s){return "<h2>"+s[0]+"</h2><p>"+s[1]+"</p>";}).join("")+
+  '<div class="note"><h3>Exemple pratique</h3><p>'+ch.example+'</p></div>'+
+  '<div class="exercise"><h3>Exercice</h3><p>'+ch.exercise+'</p><details><summary>Afficher la correction</summary><p>'+ch.correction+'</p></details></div>'};
+ })
+};
+function viewSommaire(){
+ const cards=COURSE.chapters.map(function(ch,i){return '<a class="card" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';}).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire du cours</h2>'+cards+'</div>';
+}
+function viewChapter(index){
+ const ch=COURSE.chapters[index];
+ const sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
+ const prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ const next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="chapter-sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1>'+ch.title+'</h1>'+ch.content+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render(){
+ const hash=location.hash.replace(/^#\/?/,"");
+ const app=document.getElementById("app");
+ if(hash==="")app.innerHTML=viewSommaire();
+ else{let idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ if(window.DJOLO){DJOLO.initDrawer();DJOLO.markActive("math-general");}
+ render();
+});
+</script>
+</body>
+</html>

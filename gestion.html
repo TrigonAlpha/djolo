@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours de gestion : entreprise, organisation, management, ressources humaines, budget, comptabilité et contrôle de gestion.">
+<title>Gestion — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h2{margin:32px 0 14px}
+#app .content p,#app .content li{line-height:1.85}
+#app .content table{width:100%;border-collapse:collapse;margin:18px 0;display:table;overflow-x:auto}
+#app .content th,#app .content td{border:1px solid rgba(255,255,255,.15);padding:10px;text-align:left}
+#app pre.course-code{overflow-x:auto;margin:18px 0 24px;padding:20px 22px;border:1px solid rgba(160,130,255,.22);border-left:3px solid #8060dc;border-radius:12px;background:#090914;color:#e8e5f2;font:.92rem/1.7 Consolas,Monaco,monospace;white-space:pre;tab-size:4}
+#app pre.course-code code{font:inherit;color:inherit}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:260px}#app .content table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a>
+<a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4>
+<a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+<a href="python.html" data-key="python">Python</a>
+<a href="javascript.html" data-key="javascript">JavaScript</a>
+<a href="c.html" data-key="c">Langage C</a>
+<a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4>
+<a href="html.html" data-key="html">HTML</a>
+<a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4>
+<a href="merise.html" data-key="merise">MERISE</a>
+<a href="argile.html" data-key="argile">Méthode Argile</a>
+<a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+<a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4>
+<a href="reseau-informatique.html" data-key="reseau">Réseau informatique</a>
+<a href="architecture-ordinateur.html" data-key="architecture">Architecture d'ordinateur</a>
+<h4>Gestion et mathématiques</h4>
+<a href="gestion.html" data-key="gestion">Gestion</a>
+<a href="math-financier.html" data-key="math-financier">Mathématiques financières</a>
+<a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4>
+<a href="github.html" data-key="github">GitHub</a>
+<a href="hebergement.html" data-key="hebergement">Hébergement</a>
+<h4>Culture générale</h4>
+<a href="economie.html" data-key="economie">Économie</a>
+<a href="droit.html" data-key="droit">Droit</a>
+</nav>
+</aside>
+<main id="app"></main>
+<script>
+var COURSE = {
+  title: "Gestion",
+  description: "Découvrez les principes essentiels de la gestion d'une organisation : planification, management, ressources humaines, finances et contrôle des résultats.",
+  chapters: [
+    {
+      title: "Introduction à la gestion",
+      content: `
+<h2>Qu'est-ce que la gestion ?</h2>
+<p>La <strong>gestion</strong> regroupe les méthodes et les décisions qui permettent d'organiser les ressources d'une organisation afin d'atteindre ses objectifs. Elle concerne les entreprises, les associations, les administrations et les projets.</p>
+<h2>Les ressources d'une organisation</h2>
+<ul><li><strong>Humaines :</strong> salariés, responsables, compétences et savoir-faire.</li><li><strong>Financières :</strong> argent disponible, capitaux, crédits et recettes.</li><li><strong>Matérielles :</strong> locaux, machines, véhicules et fournitures.</li><li><strong>Informationnelles :</strong> données, documents, logiciels et connaissances.</li><li><strong>Technologiques :</strong> équipements numériques et systèmes informatiques.</li></ul>
+<h2>Les objectifs de la gestion</h2>
+<p>Une bonne gestion vise notamment l'efficacité (atteindre les objectifs), l'efficience (utiliser les ressources avec maîtrise), la rentabilité, la qualité et la continuité des activités.</p>
+<h2>Exemple pratique</h2>
+<p>Une petite boutique d'Abidjan doit acheter son stock, payer son loyer, organiser le travail et satisfaire ses clients. La gestion consiste à coordonner ces activités et à suivre les résultats.</p>
+<div class="exo"><h4>Exercice</h4><p>Citez quatre ressources nécessaires au fonctionnement d'un salon de coiffure et donnez un exemple pour chacune.</p></div>
+<details><summary>Voir la correction</summary><p>Ressources humaines : coiffeurs ; financières : trésorerie ; matérielles : fauteuils et séchoirs ; informationnelles : fichier clients et tarifs. On peut également citer les ressources technologiques, comme un logiciel de réservation.</p></details>
+      `
+    },
+    {
+      title: "L'entreprise et son environnement",
+      content: `
+<h2>Définition de l'entreprise</h2>
+<p>Une entreprise est une organisation qui combine des ressources pour produire des biens ou fournir des services, généralement dans le but de répondre à une demande et de réaliser un résultat économique.</p>
+<h2>Les classifications courantes</h2>
+<ul><li><strong>Selon l'activité :</strong> entreprise commerciale, industrielle ou de services.</li><li><strong>Selon la taille :</strong> très petite entreprise, petite et moyenne entreprise, grande entreprise. Les seuils dépendent des règles du pays.</li><li><strong>Selon la propriété :</strong> entreprise privée, publique ou à participation mixte.</li></ul>
+<h2>L'environnement de l'entreprise</h2>
+<p>L'environnement comprend les acteurs et facteurs qui influencent l'activité : clients, fournisseurs, concurrents, banques, État, réglementation, évolution technologique et situation économique.</p>
+<h2>Analyse SWOT</h2>
+<table><tr><th>Éléments internes</th><th>Éléments externes</th></tr><tr><td>Forces : compétences, bonne réputation</td><td>Opportunités : nouveau marché, demande croissante</td></tr><tr><td>Faiblesses : faible trésorerie, matériel limité</td><td>Menaces : concurrence, hausse des coûts</td></tr></table>
+<div class="exo"><h4>Exercice</h4><p>Une boulangerie possède une clientèle fidèle, mais son four tombe souvent en panne. Un nouveau quartier résidentiel se construit à proximité et une autre boulangerie ouvre dans la rue. Classez ces quatre éléments dans une analyse SWOT.</p></div>
+<details><summary>Voir la correction</summary><p>Force : clientèle fidèle. Faiblesse : four peu fiable. Opportunité : nouveau quartier résidentiel. Menace : arrivée d'un concurrent.</p></details>
+      `
+    },
+    {
+      title: "Les fonctions de l'entreprise",
+      content: `
+<h2>Les principales fonctions</h2>
+<ul><li><strong>Direction :</strong> définit les objectifs et prend les décisions majeures.</li><li><strong>Production :</strong> réalise les biens ou services.</li><li><strong>Commerciale et marketing :</strong> étudie le marché, attire les clients et vend.</li><li><strong>Finance et comptabilité :</strong> suit les ressources financières et les opérations.</li><li><strong>Ressources humaines :</strong> recrute, forme et accompagne le personnel.</li><li><strong>Approvisionnement et logistique :</strong> achète, stocke et distribue les biens.</li><li><strong>Système d'information :</strong> gère les outils et les données utiles à l'activité.</li></ul>
+<h2>La coordination</h2>
+<p>Les fonctions sont interdépendantes. Par exemple, le service commercial transmet les prévisions de vente à la production, qui communique ses besoins au service des achats.</p>
+<h2>Exemple</h2>
+<p>Pour lancer une nouvelle boisson, l'entreprise doit étudier la demande, acheter les matières premières, organiser la production, fixer un prix, communiquer et suivre les ventes.</p>
+<div class="exo"><h4>Exercice</h4><p>Associez chaque tâche à une fonction : recruter un caissier, négocier l'achat de marchandises, établir un budget, promouvoir un produit.</p></div>
+<details><summary>Voir la correction</summary><p>Recruter un caissier : ressources humaines. Négocier les marchandises : approvisionnement. Établir un budget : finance/contrôle de gestion. Promouvoir un produit : marketing et commercial.</p></details>
+      `
+    },
+    {
+      title: "Planification et fixation des objectifs",
+      content: `
+<h2>Pourquoi planifier ?</h2>
+<p>La planification consiste à définir les résultats attendus, les actions à réaliser, les moyens nécessaires et les délais. Elle aide à anticiper les difficultés et à coordonner les efforts.</p>
+<h2>Les niveaux de planification</h2>
+<ul><li><strong>Stratégique :</strong> orientations à long terme de l'organisation.</li><li><strong>Tactique :</strong> plans des services ou départements pour appliquer la stratégie.</li><li><strong>Opérationnelle :</strong> tâches concrètes à réaliser au quotidien.</li></ul>
+<h2>La méthode SMART</h2>
+<p>Un objectif SMART est spécifique, mesurable, atteignable, pertinent et défini dans le temps.</p>
+<p>Objectif vague : « augmenter les ventes ». Objectif SMART : « augmenter de 10 % les ventes mensuelles du magasin avant la fin du prochain trimestre, par rapport à la moyenne des trois derniers mois ».</p>
+<h2>Plan d'action</h2>
+<table><tr><th>Action</th><th>Responsable</th><th>Échéance</th><th>Indicateur</th></tr><tr><td>Former les vendeurs</td><td>Responsable commercial</td><td>Fin du mois</td><td>Équipe formée</td></tr><tr><td>Présenter une offre</td><td>Marketing</td><td>Semaine 2</td><td>Nombre de commandes</td></tr></table>
+<div class="exo"><h4>Exercice</h4><p>Transformez l'objectif « améliorer l'accueil des clients » en objectif SMART.</p></div>
+<details><summary>Voir la correction</summary><p>Exemple : « Former les cinq agents d'accueil à la prise en charge des clients et atteindre au moins 90 % de satisfaction dans le questionnaire distribué à la fin du prochain trimestre. »</p></details>
+      `
+    },
+    {
+      title: "Organisation et management",
+      content: `
+<h2>Qu'est-ce que l'organisation ?</h2>
+<p>Organiser consiste à répartir les missions, les responsabilités et les ressources afin que le travail soit réalisé de manière coordonnée.</p>
+<h2>Structures organisationnelles</h2>
+<ul><li><strong>Structure hiérarchique :</strong> chaque salarié dépend d'un responsable clairement identifié.</li><li><strong>Structure fonctionnelle :</strong> l'autorité est répartie selon les domaines de spécialité.</li><li><strong>Structure hiérarchico-fonctionnelle :</strong> combine une ligne hiérarchique et des fonctions de conseil.</li><li><strong>Structure par projet :</strong> des personnes de plusieurs services travaillent temporairement sur un projet.</li></ul>
+<h2>Le rôle du manager</h2>
+<p>Le manager fixe des objectifs, répartit les tâches, motive l'équipe, facilite la communication, accompagne les collaborateurs et contrôle les résultats.</p>
+<h2>Styles de management</h2>
+<p>Le management peut être directif, persuasif, participatif ou délégatif. Le style adapté dépend de la situation, des compétences de l'équipe et du niveau d'autonomie nécessaire.</p>
+<div class="note"><strong>À retenir :</strong> déléguer une tâche ne signifie pas abandonner le suivi. Il faut préciser le résultat attendu, les moyens, les limites et les échéances.</div>
+<div class="exo"><h4>Exercice</h4><p>Dans une équipe de six personnes, un responsable veut recueillir les propositions de chacun avant de choisir une nouvelle méthode de travail. Quel style de management utilise-t-il ?</p></div>
+<details><summary>Voir la correction</summary><p>Il adopte principalement un management participatif, car il associe les membres de l'équipe à la réflexion et à la décision.</p></details>
+      `
+    },
+    {
+      title: "Prise de décision et résolution de problèmes",
+      content: `
+<h2>Les étapes d'une décision</h2>
+<ol><li>Identifier précisément le problème ou l'opportunité.</li><li>Recueillir des informations fiables.</li><li>Définir plusieurs solutions possibles.</li><li>Comparer les avantages, coûts et risques.</li><li>Choisir une solution et désigner les responsables.</li><li>Mettre en œuvre la décision.</li><li>Évaluer les résultats et corriger si nécessaire.</li></ol>
+<h2>Décisions selon leur portée</h2>
+<ul><li><strong>Stratégiques :</strong> engagent l'organisation sur le long terme.</li><li><strong>Tactiques :</strong> concernent l'organisation des moyens.</li><li><strong>Opérationnelles :</strong> concernent les activités courantes.</li></ul>
+<h2>Outils d'aide à la décision</h2>
+<p>On peut utiliser une matrice avantages/inconvénients, une analyse des coûts, une matrice de risques, des données de vente ou une consultation des personnes concernées.</p>
+<h2>Exemple</h2>
+<p>Une boutique hésite entre acheter un nouvel équipement ou réparer l'ancien. Elle compare le coût, la durée de vie, les interruptions d'activité et la capacité de financement avant de décider.</p>
+<div class="exo"><h4>Exercice</h4><p>Un service reçoit régulièrement des plaintes pour des retards. Donnez quatre étapes à suivre avant de choisir une solution.</p></div>
+<details><summary>Voir la correction</summary><p>Mesurer les retards et identifier leurs causes ; recueillir les informations auprès des clients et employés ; proposer plusieurs solutions (réorganisation, formation, outil de suivi) ; comparer les coûts et effets attendus avant de choisir.</p></details>
+      `
+    },
+    {
+      title: "Gestion des ressources humaines",
+      content: `
+<h2>Définition</h2>
+<p>La gestion des ressources humaines (GRH) regroupe les activités liées aux personnes qui travaillent dans une organisation : recrutement, intégration, formation, rémunération, évaluation et conditions de travail.</p>
+<h2>Le processus de recrutement</h2>
+<ol><li>Identifier le besoin et définir le poste.</li><li>Rédiger une offre claire.</li><li>Recevoir et examiner les candidatures.</li><li>Évaluer les compétences et conduire les entretiens.</li><li>Choisir le candidat et organiser son intégration.</li></ol>
+<h2>Formation et évaluation</h2>
+<p>La formation permet de développer les compétences. L'évaluation aide à faire le point sur les objectifs, les résultats, les difficultés et les besoins d'accompagnement.</p>
+<h2>Motivation et climat de travail</h2>
+<p>La motivation peut être soutenue par une rémunération équitable, la reconnaissance, l'autonomie, les perspectives d'évolution, la formation et un environnement de travail respectueux.</p>
+<div class="exo"><h4>Exercice</h4><p>Une entreprise recrute un assistant administratif. Citez cinq étapes utiles entre l'identification du besoin et la prise de poste.</p></div>
+<details><summary>Voir la correction</summary><p>Définir les missions et compétences ; publier l'offre ; sélectionner les candidatures ; réaliser les entretiens et vérifications utiles ; choisir le candidat puis préparer son accueil et son intégration.</p></details>
+      `
+    },
+    {
+      title: "Gestion financière et budget",
+      content: `
+<h2>Notions financières essentielles</h2>
+<p>La gestion financière consiste à prévoir, obtenir et utiliser les ressources financières nécessaires à l'activité. Elle permet de suivre les recettes, les dépenses, les investissements et la trésorerie.</p>
+<h2>Le budget</h2>
+<p>Un budget est une prévision chiffrée des recettes et des dépenses pour une période déterminée.</p>
+[CODE]
+Budget prévisionnel :
+Recettes prévues       1 200 000 FCFA
+Dépenses prévues         950 000 FCFA
+Solde prévisionnel       250 000 FCFA
+[/CODE]
+<h2>Résultat simplifié</h2>
+<p>Dans une présentation élémentaire, le résultat est égal aux produits moins les charges. Un résultat positif correspond à un bénéfice ; un résultat négatif correspond à une perte. La trésorerie, elle, mesure les disponibilités et les flux de liquidités : elle ne se confond pas avec le résultat comptable.</p>
+[CODE]
+Produits : 2 500 000 FCFA
+Charges  : 1 900 000 FCFA
+Résultat :   600 000 FCFA
+[/CODE]
+<h2>Suivre la trésorerie</h2>
+<p>Un plan de trésorerie prévoit les encaissements et décaissements par période. Il aide à repérer les moments où l'entreprise risque de manquer de liquidités.</p>
+<div class="exo"><h4>Exercice</h4><p>Une entreprise prévoit 850 000 FCFA de recettes et 620 000 FCFA de dépenses sur un mois. Calculez son solde prévisionnel. Peut-on conclure que ce montant est nécessairement égal à la trésorerie disponible en fin de mois ?</p></div>
+<details><summary>Voir la correction</summary><p>Solde prévisionnel : 850 000 − 620 000 = 230 000 FCFA. Non : les dates réelles d'encaissement et de paiement, les soldes antérieurs et les autres mouvements de trésorerie doivent aussi être pris en compte.</p></details>
+      `
+    },
+    {
+      title: "Comptabilité et documents de gestion",
+      content: `
+<h2>À quoi sert la comptabilité ?</h2>
+<p>La comptabilité enregistre et classe les opérations d'une organisation afin de produire une information financière utile à la gestion et aux obligations légales.</p>
+<h2>Quelques documents importants</h2>
+<ul><li><strong>Facture :</strong> document qui détaille une vente ou une prestation et les sommes dues.</li><li><strong>Reçu :</strong> preuve qu'un paiement a été effectué.</li><li><strong>Bon de commande :</strong> formalise une demande d'achat.</li><li><strong>Bon de livraison :</strong> accompagne ou atteste la livraison de marchandises.</li><li><strong>Journal comptable :</strong> enregistre les opérations dans l'ordre chronologique.</li><li><strong>Grand livre :</strong> regroupe les mouvements par compte.</li><li><strong>Balance :</strong> récapitule les soldes des comptes.</li></ul>
+<h2>Le bilan et le compte de résultat</h2>
+<p>Le <strong>bilan</strong> présente le patrimoine à une date donnée : ce que l'organisation possède (actif) et les ressources qui financent ce patrimoine (passif). Le <strong>compte de résultat</strong> récapitule les produits et les charges sur une période.</p>
+<h2>Équilibre fondamental du bilan</h2>
+[CODE]
+ACTIF = PASSIF
+[/CODE]
+<p>Dans les référentiels comptables, la présentation détaillée et les règles applicables dépendent du cadre comptable en vigueur, notamment du SYSCOHADA en Côte d'Ivoire.</p>
+<div class="exo"><h4>Exercice</h4><p>Indiquez si chaque document sert principalement à justifier une vente, une commande ou une livraison : facture, bon de commande, bon de livraison.</p></div>
+<details><summary>Voir la correction</summary><p>Facture : détaille la vente et la somme due. Bon de commande : formalise la commande. Bon de livraison : accompagne ou atteste la remise des biens.</p></details>
+      `
+    },
+    {
+      title: "Indicateurs, contrôle et tableau de bord",
+      content: `
+<h2>Pourquoi mesurer les résultats ?</h2>
+<p>Le contrôle de gestion compare les objectifs aux résultats afin de comprendre les écarts et d'aider les responsables à prendre des mesures correctives.</p>
+<h2>Les indicateurs de performance</h2>
+<ul><li><strong>Chiffre d'affaires :</strong> montant des ventes réalisées sur une période.</li><li><strong>Marge :</strong> différence entre un prix de vente et un coût défini selon le calcul retenu.</li><li><strong>Taux de satisfaction :</strong> part des clients satisfaits selon une méthode de mesure donnée.</li><li><strong>Taux de réalisation :</strong> résultat obtenu comparé à l'objectif.</li><li><strong>Taux d'absentéisme :</strong> mesure des absences selon une formule et une période définies.</li></ul>
+<h2>Calcul d'un taux de réalisation</h2>
+[CODE]
+Objectif de ventes : 5 000 000 FCFA
+Ventes réalisées  : 4 500 000 FCFA
+
+Taux = (Réalisé / Objectif) x 100
+Taux = (4 500 000 / 5 000 000) x 100
+Taux = 90 %
+[/CODE]
+<h2>Construire un tableau de bord</h2>
+<p>Un tableau de bord doit présenter quelques indicateurs pertinents, leur objectif, leur valeur actuelle, leur évolution et les actions décidées. Il doit être simple à lire et mis à jour régulièrement.</p>
+<div class="exo"><h4>Exercice</h4><p>Une équipe avait pour objectif de traiter 200 dossiers et en a traité 170. Calculez le taux de réalisation et l'écart en nombre de dossiers.</p></div>
+<details><summary>Voir la correction</summary><p>Taux de réalisation : (170 / 200) × 100 = 85 %. Écart : 170 − 200 = −30 dossiers. L'équipe est en dessous de l'objectif de 30 dossiers.</p></details>
+      `
+    },
+    {
+      title: "Étude de cas : gérer une petite boutique",
+      content: `
+<h2>Présentation du cas</h2>
+<p>Une petite boutique de quartier vend des produits alimentaires. Son responsable souhaite mieux organiser les achats, les ventes et la trésorerie.</p>
+<h2>Diagnostic</h2>
+<ul><li>Les stocks ne sont pas toujours suivis.</li><li>Les achats sont parfois effectués sans comparer les fournisseurs.</li><li>Les recettes quotidiennes ne sont pas systématiquement consignées.</li><li>Le responsable ne connaît pas précisément les produits les plus vendus.</li></ul>
+<h2>Plan d'amélioration</h2>
+<ol><li>Créer une fiche de stock pour chaque produit.</li><li>Enregistrer chaque vente et chaque dépense.</li><li>Comparer les prix, la qualité et les délais des fournisseurs.</li><li>Établir un budget mensuel et un suivi de trésorerie.</li><li>Analyser les ventes chaque semaine.</li><li>Définir des seuils de réapprovisionnement.</li></ol>
+<h2>Exemple de suivi de stock</h2>
+<table><tr><th>Produit</th><th>Stock initial</th><th>Entrées</th><th>Sorties</th><th>Stock final</th></tr><tr><td>Riz</td><td>30 sacs</td><td>10</td><td>12</td><td>28 sacs</td></tr><tr><td>Huile</td><td>40 bidons</td><td>15</td><td>18</td><td>37 bidons</td></tr></table>
+<p>Stock final = stock initial + entrées − sorties.</p>
+<div class="exo"><h4>Travail d'application</h4><p>La boutique commence la semaine avec 25 cartons de lait, reçoit 12 cartons et en vend 17. Calculez le stock final. Proposez deux indicateurs pour suivre l'activité.</p></div>
+<details><summary>Voir la correction</summary><p>Stock final = 25 + 12 − 17 = 20 cartons. Indicateurs possibles : chiffre d'affaires hebdomadaire, quantité vendue par produit, marge commerciale, taux de rupture ou niveau de stock.</p></details>
+      `
+    }
+  ]
+};
+
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p></a>';
+  }).join("");
+  return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1><p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' + cards + '</div>';
+}
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' + (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+  var prev = index > 0 ? '<a href="#/' + (index - 1) + '">← Précédent</a>' : '<span></span>';
+  var next = index < COURSE.chapters.length - 1 ? '<a href="#/' + (index + 1) + '">Suivant →</a>' : '<span></span>';
+  return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader">' +
+    '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside><div class="content">' +
+    '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' + formatCourseContent(ch.content) +
+    '<div class="nav-row">' + prev + next + '</div></div></div></div>';
+}
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+  if (hash === "") app.innerHTML = viewSommaire();
+  else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  if (window.DJOLO && typeof DJOLO.attachCopy === "function") DJOLO.attachCopy();
+}
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.DJOLO) {
+    if (typeof DJOLO.initDrawer === "function") DJOLO.initDrawer();
+    if (typeof DJOLO.markActive === "function") DJOLO.markActive("gestion");
+  }
+  render();
+});
+</script>
+</body>
+</html>
