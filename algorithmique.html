@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours d'algorithmique et compilateur pédagogique DJOLO pour écrire, exécuter et tester des algorithmes.">
+<title>Algorithmique — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:900px;line-height:1.85}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(35,168,92,.5)}
+#app .reader{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(35,168,92,.16);color:#7ee0a4}
+#app .content{min-width:0;line-height:1.8}
+#app .content h2{margin:32px 0 14px}
+#app .content p,#app .content li{line-height:1.85}
+#app pre.course-code{overflow-x:auto;margin:18px 0 24px;padding:20px 22px;border:1px solid rgba(35,168,92,.25);border-left:3px solid #23a85c;border-radius:12px;background:#090d0a;color:#e8f4eb;font:.92rem/1.7 Consolas,monospace;white-space:pre;tab-size:4}
+#app .note,#app .exo{margin:22px 0;padding:16px 18px;border-radius:12px;background:rgba(35,168,92,.08);border:1px solid rgba(35,168,92,.2)}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+#app .compiler{margin:28px 0;padding:22px;border:1px solid rgba(35,168,92,.25);border-radius:18px;background:#101712}\n#app .algo-advanced-link{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:10px;background:#188447;color:#fff;text-decoration:none;font-weight:700}\n#app .algo-advanced-link{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:10px;background:#188447;color:#fff;text-decoration:none;font-weight:700}
+#app .compiler-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#app .compiler-head h2{margin:0!important}
+#app .compiler-badge{font-size:.78rem;padding:5px 10px;border-radius:30px;background:rgba(35,168,92,.15);color:#83e4a7}
+#app .compiler-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+#app .compiler button,#app .compiler select{border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:10px 14px;background:#1b2820;color:#f4fff6;cursor:pointer}
+#app .compiler button.run{background:#188447;border-color:#188447;font-weight:700}
+#app .compiler button:hover{filter:brightness(1.15)}
+#app .compiler-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:14px}
+#app .editor-label{display:block;margin:0 0 8px;color:#b7c9bb;font-size:.86rem}
+#app #algoCode{width:100%;min-height:390px;resize:vertical;padding:17px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:14px/1.65 Consolas,monospace;tab-size:4;outline:none}
+#app #algoCode:focus{border-color:#23a85c;box-shadow:0 0 0 3px rgba(35,168,92,.13)}
+#app .console{min-height:390px;padding:15px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow:auto}
+#app .console .error{color:#ff9292}
+#app .console .success{color:#8ce7a7}
+#app .console .muted{color:#829486}
+#app .compiler-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#9eb0a2;font-size:.82rem}
+#app .examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#app .examples button{font-size:.82rem;padding:7px 10px}
+#app .compiler-help{font-size:.9rem;color:#b9c9bd;margin:12px 0 0}
+#app .practice{padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;margin:16px 0}
+#app .practice summary{cursor:pointer;font-weight:700}
+@media(max-width:850px){#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:260px}#app .compiler-grid{grid-template-columns:1fr}}
+@media(max-width:600px){#app .view{padding:26px 15px 55px}#app .compiler{padding:14px}#app #algoCode,#app .console{min-height:300px}}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="brand">D J O L O</a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+ <nav class="drawer-nav">
+  <a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+  <h4>Programmation</h4><a href="algorithmique.html" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+  <h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+  <h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Méthode Argile</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+  <h4>Web et outils</h4><a href="github.html" data-key="github">GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement</a>
+ </nav>
+</aside>
+<main id="app"></main>
+
+<script>
+var COURSE={
+ title:"Bases de l'algorithmique",
+ description:"Apprenez à analyser un problème, construire une solution logique et écrire des algorithmes structurés. Le compilateur pédagogique intégré permet d'exécuter vos propres exercices directement dans le navigateur, sans serveur ni base de données.",
+ chapters:[
+ {title:"Découvrir l'algorithmique",content:`
+ <h2>1. Définition</h2><p>L'algorithmique est l'étude des méthodes permettant de résoudre un problème en suivant une suite finie et ordonnée d'instructions. Un algorithme décrit une solution indépendamment du langage de programmation utilisé.</p>
+ <h2>2. Les étapes de résolution</h2><ol><li>Comprendre le problème et identifier les données disponibles.</li><li>Déterminer le résultat attendu.</li><li>Construire une suite d'étapes logiques.</li><li>Tester l'algorithme avec plusieurs valeurs.</li><li>Traduire la solution dans un langage de programmation.</li></ol>
+ <h2>3. Exemple : calculer une somme</h2>[CODE]
+ALGORITHME SommeDeuxNombres
+VARIABLES
+    a, b, somme : REEL
+DEBUT
+    ECRIRE "Entrez le premier nombre :"
+    LIRE a
+    ECRIRE "Entrez le deuxième nombre :"
+    LIRE b
+    somme <- a + b
+    ECRIRE "La somme vaut : ", somme
+FIN
+[/CODE]
+ <div class="note"><strong>À retenir :</strong> un algorithme est une méthode de résolution. Il doit être clair, ordonné, fini et produire le résultat attendu.</div>
+ <div class="exo"><h4>Exercice</h4><p>Écrivez un algorithme qui demande le prénom d'une personne puis affiche un message de bienvenue.</p></div>`},
+ {title:"Variables, constantes et types",content:`
+ <h2>1. Les variables</h2><p>Une variable est un espace mémoire identifié par un nom. Sa valeur peut évoluer pendant l'exécution.</p>[CODE]
+VARIABLES
+    age : ENTIER
+    nom : CHAINE
+    moyenne : REEL
+    admis : BOOLEEN
+[/CODE]
+ <h2>2. Les principaux types</h2><ul><li><strong>ENTIER :</strong> nombres sans partie décimale.</li><li><strong>REEL :</strong> nombres décimaux.</li><li><strong>CHAINE :</strong> texte entre guillemets.</li><li><strong>BOOLEEN :</strong> VRAI ou FAUX.</li></ul>
+ <h2>3. Affectation et constantes</h2><p>L'opérateur <code>&lt;-</code> affecte une valeur à une variable. Une constante représente une valeur qui ne doit pas changer.</p>[CODE]
+CONSTANTE
+    TAUX = 0.18
+VARIABLES
+    prix, taxe : REEL
+DEBUT
+    prix <- 10000
+    taxe <- prix * TAUX
+    ECRIRE taxe
+FIN
+[/CODE]
+ <div class="note">Dans le compilateur DJOLO, les déclarations de variables sont facultatives : une variable peut être créée lors de sa première affectation.</div>
+ <div class="exo"><h4>Exercice</h4><p>Déclarez le nom, l'âge et la moyenne d'un élève, puis affichez ces trois informations.</p></div>`},
+ {title:"Les opérateurs",content:`
+ <h2>1. Opérateurs arithmétiques</h2><p><code>+</code> addition, <code>-</code> soustraction, <code>*</code> multiplication, <code>/</code> division, <code>MOD</code> reste de division et <code>^</code> puissance.</p>
+ <h2>2. Opérateurs de comparaison</h2><p><code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> et <code>&gt;=</code> permettent de comparer des valeurs.</p>
+ <h2>3. Opérateurs logiques</h2><p><code>ET</code>, <code>OU</code> et <code>NON</code> combinent ou inversent des conditions.</p>[CODE]
+ALGORITHME Calculs
+VARIABLES
+    a, b : REEL
+DEBUT
+    a <- 17
+    b <- 5
+    ECRIRE a + b
+    ECRIRE a MOD b
+    ECRIRE a ^ 2
+    ECRIRE a > b ET b > 0
+FIN
+[/CODE]
+ <div class="exo"><h4>Exercice</h4><p>Demandez deux nombres et affichez leur somme, leur différence, leur produit et leur quotient. Gérez le cas où le deuxième nombre vaut zéro.</p></div>`},
+ {title:"Lire et afficher des données",content:`
+ <h2>1. L'instruction ECRIRE</h2><p><code>ECRIRE</code> affiche un ou plusieurs résultats. Les éléments séparés par une virgule sont affichés sur la même ligne.</p>
+ <h2>2. L'instruction LIRE</h2><p><code>LIRE</code> récupère une valeur saisie par l'utilisateur. Le compilateur ouvre une demande de saisie pendant l'exécution.</p>[CODE]
+ALGORITHME Identite
+VARIABLES
+    nom : CHAINE
+    age : ENTIER
+DEBUT
+    ECRIRE "Quel est votre nom ?"
+    LIRE nom
+    ECRIRE "Quel âge avez-vous ?"
+    LIRE age
+    ECRIRE "Bonjour ", nom
+    ECRIRE "Vous avez ", age, " ans."
+FIN
+[/CODE]
+ <div class="note">Pour tester LIRE, cliquez sur Exécuter puis saisissez la valeur demandée dans la boîte de dialogue du navigateur.</div>
+ <div class="exo"><h4>Exercice</h4><p>Écrivez un algorithme qui demande la longueur et la largeur d'un rectangle puis affiche son périmètre et sa surface.</p></div>`},
+ {title:"Les conditions",content:`
+ <h2>1. Condition SI / SINON</h2><p>Une condition permet d'exécuter des instructions différentes selon qu'une expression est vraie ou fausse.</p>[CODE]
+ALGORITHME Parite
+VARIABLES
+    nombre : ENTIER
+DEBUT
+    ECRIRE "Entrez un nombre :"
+    LIRE nombre
+    SI nombre MOD 2 = 0 ALORS
+        ECRIRE "Le nombre est pair"
+    SINON
+        ECRIRE "Le nombre est impair"
+    FINSI
+FIN
+[/CODE]
+ <h2>2. Conditions multiples</h2>[CODE]
+SI moyenne >= 10 ALORS
+    ECRIRE "Admis"
+SINON
+    SI moyenne >= 8 ALORS
+        ECRIRE "Rattrapage"
+    SINON
+        ECRIRE "Ajourné"
+    FINSI
+FINSI
+[/CODE]
+ <h2>3. Conditions composées</h2>[CODE]
+SI age >= 18 ET age <= 35 ALORS
+    ECRIRE "Tranche ciblée"
+FINSI
+[/CODE]
+ <div class="exo"><h4>Exercice</h4><p>Demandez l'âge d'une personne et affichez « Mineur » si l'âge est inférieur à 18, sinon « Majeur ».</p></div>`},
+ {title:"Les boucles",content:`
+ <h2>1. Boucle TANTQUE</h2><p>Elle répète un bloc tant que la condition reste vraie. Il faut faire évoluer les variables utilisées dans la condition pour éviter une boucle infinie.</p>[CODE]
+i <- 1
+TANTQUE i <= 5 FAIRE
+    ECRIRE i
+    i <- i + 1
+FINTANTQUE
+[/CODE]
+ <h2>2. Boucle POUR</h2><p>Elle est adaptée lorsqu'on connaît le nombre de répétitions.</p>[CODE]
+POUR i DE 1 A 5 FAIRE
+    ECRIRE "Tour numéro ", i
+FINPOUR
+[/CODE]
+ <h2>3. Boucle REPETER / JUSQUA</h2><p>Le bloc s'exécute au moins une fois, puis la condition d'arrêt est vérifiée.</p>[CODE]
+REPETER
+    ECRIRE "Saisissez un nombre positif :"
+    LIRE n
+JUSQUA n > 0
+[/CODE]
+ <div class="exo"><h4>Exercice</h4><p>Écrivez un algorithme qui affiche les nombres de 1 à 10 puis calcule leur somme.</p></div>`},
+ {title:"Tableaux, fonctions et méthode de résolution",content:`
+ <h2>1. Les tableaux</h2><p>Un tableau regroupe plusieurs valeurs accessibles par un indice. Dans ce premier compilateur, les tableaux peuvent être manipulés comme des listes avec les fonctions de base montrées ci-dessous.</p>[CODE]
+nombres <- [12, 8, 15, 4]
+ECRIRE nombres[0]
+ECRIRE LONGUEUR(nombres)
+[/CODE]
+ <h2>2. Les fonctions prédéfinies</h2><ul><li><code>LONGUEUR(texte_ou_tableau)</code> : nombre d'éléments.</li><li><code>ABS(x)</code> : valeur absolue.</li><li><code>ARRONDIR(x)</code> : arrondi à l'entier le plus proche.</li><li><code>RACINE(x)</code> : racine carrée.</li><li><code>PUISSANCE(a,b)</code> : puissance.</li><li><code>MIN(a,b)</code> et <code>MAX(a,b)</code>.</li></ul>
+ <h2>3. Méthode de résolution</h2><ol><li>Identifier les entrées.</li><li>Définir les traitements.</li><li>Identifier les sorties.</li><li>Écrire le pseudo-code.</li><li>Tester les cas normaux, limites et erreurs.</li></ol>
+ [CODE]
+ALGORITHME Moyenne
+VARIABLES
+    a, b, c, moyenne : REEL
+DEBUT
+    LIRE a
+    LIRE b
+    LIRE c
+    moyenne <- (a + b + c) / 3
+    ECRIRE "Moyenne : ", moyenne
+FIN
+[/CODE]
+ <div class="note"><strong>Pour pratiquer :</strong> utilisez le compilateur complet DJOLO pour tester des algorithmes avec fonctions, procédures, tableaux, matrices, récursivité et structures de contrôle avancées.</div>`}
+ ]
+};
+
+function formatCourseContent(html){
+ return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g,function(_,code){
+  var escaped=code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return '<pre class="course-code"><code>'+escaped.trim()+'</code></pre>';
+ });
+}
+function viewSommaire(){
+ var cards=COURSE.chapters.map(function(ch,i){return '<a class="card" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';}).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p>'+cards+
+ '<section class="compiler"><div class="compiler-head"><h2>Passer à la pratique</h2><span class="compiler-badge">Version avancée</span></div><p>Accédez à un espace indépendant pour écrire, exécuter et tester des algorithmes complexes.</p><a class="algo-advanced-link" href="compilateur-algorithmique.html">Ouvrir le compilateur complet →</a></section></div>';
+}
+function viewChapter(index){
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'<a href="compilateur-algorithmique.html">Compilateur complet →</a></aside><div class="content"><h1>'+ch.title+'</h1>'+formatCourseContent(ch.content)+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function compilerMarkup(){
+ return '<div class="examples"><button type="button" data-example="hello">Message</button><button type="button" data-example="condition">Condition</button><button type="button" data-example="loop">Boucle</button><button type="button" data-example="input">Saisie</button><button type="button" data-example="array">Tableau</button></div>'+
+ '<div class="compiler-grid"><div><label class="editor-label" for="algoCode">Éditeur de pseudo-code</label><textarea id="algoCode" spellcheck="false" aria-label="Éditeur algorithmique"></textarea><div class="compiler-toolbar"><button class="run" id="runAlgo">▶ Exécuter</button><button id="clearAlgo">Effacer</button><button id="resetAlgo">Réinitialiser</button></div></div><div><label class="editor-label">Console de résultats</label><div class="console" id="algoOutput" aria-live="polite"><span class="muted">Les résultats de votre algorithme apparaîtront ici.</span></div></div></div>'+
+ '<div class="compiler-foot"><span id="algoStatus">Prêt à exécuter</span><span>Langage : pseudo-code DJOLO</span></div><p class="compiler-help">Mots-clés : ALGORITHME, VARIABLES, DEBUT, FIN, LIRE, ECRIRE, SI, SINON, FINSI, TANTQUE, POUR, REPETER. Utilisez <strong>&lt;-</strong> pour affecter une valeur.</p>';
+}
+var EXAMPLES={
+ hello:'ALGORITHME Bonjour\nDEBUT\n    ECRIRE "Bienvenue sur DJOLO !"\n    ECRIRE "Mon premier algorithme fonctionne."\nFIN',
+ condition:'ALGORITHME Admission\nVARIABLES\n    moyenne : REEL\nDEBUT\n    moyenne <- 14\n    SI moyenne >= 10 ALORS\n        ECRIRE "Admis"\n    SINON\n        ECRIRE "Ajourné"\n    FINSI\nFIN',
+ loop:'ALGORITHME Somme\nVARIABLES\n    i, total : ENTIER\nDEBUT\n    total <- 0\n    POUR i DE 1 A 10 FAIRE\n        total <- total + i\n    FINPOUR\n    ECRIRE "Somme de 1 à 10 : ", total\nFIN',
+ input:'ALGORITHME Identite\nVARIABLES\n    nom : CHAINE\n    age : ENTIER\nDEBUT\n    LIRE nom\n    LIRE age\n    ECRIRE "Bonjour ", nom, " — vous avez ", age, " ans."\nFIN',
+ array:'ALGORITHME Tableau\nVARIABLES\n    nombres : TABLEAU\nDEBUT\n    nombres <- [12, 8, 15, 4]\n    ECRIRE "Premier élément : ", nombres[0]\n    ECRIRE "Nombre de valeurs : ", LONGUEUR(nombres)\n    ECRIRE "Maximum : ", MAX(12, 8)\nFIN'
+};
+function algoError(message,line){var e=new Error(message);e.line=line||0;return e;}
+function tokenizeLines(source){
+ return source.replace(/\r/g,"").split("\n").map(function(raw,i){return {text:raw.trim(),line:i+1};}).filter(function(x){return x.text&&!x.text.startsWith("//")&&!x.text.startsWith("#");});
+}
+function cleanExpr(expr){
+ return expr.replace(/<>/g,"!=").replace(/\bET\b/gi,"&&").replace(/\bOU\b/gi,"||").replace(/\bNON\b/gi,"!").replace(/\bVRAI\b/gi,"true").replace(/\bFAUX\b/gi,"false").replace(/\bMOD\b/gi,"%").replace(/\bDIV\b/gi,"/").replace(/\^/g,"**").replace(/(?<![<>=!])=(?!=)/g,"==").replace(/\bET\b/gi,"&&").replace(/\bPUISSANCE\s*\(/gi,"Math.pow(").replace(/\bRACINE\s*\(/gi,"Math.sqrt(").replace(/\bABS\s*\(/gi,"Math.abs(").replace(/\bARRONDIR\s*\(/gi,"Math.round(").replace(/\bMIN\s*\(/gi,"Math.min(").replace(/\bMAX\s*\(/gi,"Math.max(").replace(/\bLONGUEUR\s*\(/gi,"__len(").replace(/\bET\b/gi,"&&").replace(/\bOU\b/gi,"||").replace(/\bNON\b/gi,"!");
+}
+function evalExpr(expr,env,line){
+ var js=cleanExpr(expr);
+ try{
+  var keys=Object.keys(env), vals=keys.map(function(k){return env[k];});
+  var fn=Function.apply(null,keys.concat(["__len","return ("+js+");"]));
+  return fn.apply(null,vals.concat([function(v){return v==null?0:v.length;}]));
+ }catch(e){throw algoError("Expression invalide (« "+expr+" »). "+e.message,line);}
+}
+function splitValues(s){
+ var out=[],buf="",quote="",depth=0;
+ for(var i=0;i<s.length;i++){var c=s[i];if(quote){buf+=c;if(c===quote&&s[i-1]!=="\\")quote="";continue;}
+ if(c==='"'||c==="'"){quote=c;buf+=c;continue;}if(c==="("||c==="[")depth++;if(c===")"||c==="]")depth--;
+ if(c===","&&depth===0){out.push(buf.trim());buf="";}else buf+=c;}
+ if(buf.trim())out.push(buf.trim());return out;
+}
+function parseProgram(lines){
+ var pos=0;
+ function peek(){return lines[pos]||{text:"",line:lines.length};}
+ function take(){return lines[pos++];}
+ function block(stops){
+  var nodes=[];
+  while(pos<lines.length){
+   var row=peek(),s=row.text,u=s.toUpperCase();
+   if(stops.indexOf(u.split(/\s+/)[0])>=0||stops.indexOf(u)>=0)return nodes;
+   if(/^ALGORITHME\b|^VARIABLES$|^CONSTANTES$|^CONSTANTE$|^DEBUT$|^FIN$|^\/\/|^#/.test(u)){take();continue;}
+   if(/^[A-Z_][A-Z0-9_, \t]*\s*:\s*(ENTIER|REEL|CHAINE|CARACTERE|BOOLEEN|TABLEAU)\b/i.test(s)){take();continue;}
+   var constantLine=s.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+   if(constantLine){take();nodes.push({type:"assign",target:constantLine[1],expr:constantLine[2],line:row.line});continue;}
+   if(/^SI\b/.test(u)){
+    take();var cond=s.replace(/^SI\s+/i,"").replace(/\s+ALORS\s*$/i,"");
+    var yes=block(["SINON","FINSI"]);var no=[];
+    if(/^SINON$/i.test(peek().text)){take();no=block(["FINSI"]);}
+    if(!/^FINSI$/i.test(peek().text))throw algoError("FINSI manquant.",row.line);take();
+    nodes.push({type:"if",cond:cond,yes:yes,no:no,line:row.line});continue;
+   }
+   if(/^TANTQUE\b/.test(u)){
+    take();var wc=s.replace(/^TANTQUE\s+/i,"").replace(/\s+FAIRE\s*$/i,"");
+    var wb=block(["FINTANTQUE"]);if(!/^FINTANTQUE$/i.test(peek().text))throw algoError("FINTANTQUE manquant.",row.line);take();
+    nodes.push({type:"while",cond:wc,body:wb,line:row.line});continue;
+   }
+   if(/^POUR\b/.test(u)){
+    take();var m=s.match(/^POUR\s+([A-Za-z_]\w*)\s+DE\s+(.+?)\s+A\s+(.+?)(?:\s+PAS\s+(.+?))?\s+FAIRE$/i);
+    if(!m)throw algoError("Syntaxe POUR incorrecte. Exemple : POUR i DE 1 A 5 FAIRE",row.line);
+    var pb=block(["FINPOUR"]);if(!/^FINPOUR$/i.test(peek().text))throw algoError("FINPOUR manquant.",row.line);take();
+    nodes.push({type:"for",name:m[1],start:m[2],end:m[3],step:m[4]||"1",body:pb,line:row.line});continue;
+   }
+   if(/^REPETER$/i.test(s)){
+    take();var rb=block(["JUSQUA"]);if(!/^JUSQUA\b/i.test(peek().text))throw algoError("JUSQUA manquant après REPETER.",row.line);
+    var until=take().text.replace(/^JUSQUA\s*/i,"");nodes.push({type:"repeat",body:rb,cond:until,line:row.line});continue;
+   }
+   if(/^ECRIRE\b/i.test(s)){take();nodes.push({type:"write",args:splitValues(s.replace(/^ECRIRE\s*/i,"")),line:row.line});continue;}
+   if(/^LIRE\b/i.test(s)){take();nodes.push({type:"read",name:s.replace(/^LIRE\s*/i,"").trim(),line:row.line});continue;}
+   var assign=s.match(/^([A-Za-z_]\w*(?:\s*\[[^\]]+\])?)\s*(<-|←|:=)\s*(.+)$/);
+   if(assign){take();nodes.push({type:"assign",target:assign[1],expr:assign[3],line:row.line});continue;}
+   if(/^FIN(ALGORITHME)?$/i.test(s)){take();continue;}
+   throw algoError("Instruction non reconnue : "+s,row.line);
+  }
+  return nodes;
+ }
+ var ast=block([]);
+ return ast;
+}
+async function executeAlgo(source){
+ var lines=tokenizeLines(source);if(!lines.length)throw algoError("L'éditeur est vide.");
+ var ast=parseProgram(lines),env={},output=[],steps=0;
+ function log(v){output.push(v===undefined?"undefined":String(v));}
+ async function run(nodes){
+  for(var n of nodes){
+   if(++steps>10000)throw algoError("Limite de sécurité atteinte : trop d'instructions (boucle probablement infinie).",n.line);
+   if(n.type==="write"){log(n.args.map(function(a){return evalExpr(a,env,n.line);}).join(" "));}
+   else if(n.type==="read"){
+    if(!/^[A-Za-z_]\w*$/.test(n.name))throw algoError("Nom de variable invalide dans LIRE.",n.line);
+    var answer=prompt("DJOLO — Valeur pour « "+n.name+" » :");if(answer===null)throw algoError("Exécution interrompue par l'utilisateur.",n.line);
+    var v=answer.trim();if(v==="VRAI"||v.toLowerCase()==="true")env[n.name]=true;else if(v==="FAUX"||v.toLowerCase()==="false")env[n.name]=false;else if(v!==""&&!isNaN(Number(v)))env[n.name]=Number(v);else env[n.name]=answer;
+   }
+   else if(n.type==="assign"){
+    var ix=n.target.match(/^([A-Za-z_]\w*)\s*\[(.+)\]$/),value=evalExpr(n.expr,env,n.line);
+    if(ix){var arr=env[ix[1]];if(!Array.isArray(arr))throw algoError(ix[1]+" n'est pas un tableau.",n.line);var index=Number(evalExpr(ix[2],env,n.line));if(!Number.isInteger(index)||index<0||index>=arr.length)throw algoError("Indice de tableau hors limites.",n.line);arr[index]=value;}
+    else env[n.target]=value;
+   }
+   else if(n.type==="if"){await run(evalExpr(n.cond,env,n.line)?n.yes:n.no);}
+   else if(n.type==="while"){var guard=0;while(evalExpr(n.cond,env,n.line)){if(++guard>5000)throw algoError("Boucle TANTQUE trop longue.",n.line);await run(n.body);}}
+   else if(n.type==="for"){
+    var start=Number(evalExpr(n.start,env,n.line)),end=Number(evalExpr(n.end,env,n.line)),step=Number(evalExpr(n.step,env,n.line));
+    if(!Number.isFinite(start)||!Number.isFinite(end)||!Number.isFinite(step)||step===0)throw algoError("Bornes ou pas de boucle POUR invalides.",n.line);
+    for(env[n.name]=start;step>0?env[n.name]<=end:env[n.name]>=end;env[n.name]+=step){if(++steps>10000)throw algoError("Limite de sécurité atteinte dans POUR.",n.line);await run(n.body);}
+   }
+   else if(n.type==="repeat"){var guard2=0;do{if(++guard2>5000)throw algoError("Boucle REPETER trop longue.",n.line);await run(n.body);}while(!evalExpr(n.cond,env,n.line));}
+  }
+ }
+ await run(ast);
+ return {output:output,env:env,steps:steps};
+}
+function showOutput(lines,kind){
+ var el=document.getElementById("algoOutput");if(!el)return;
+ el.innerHTML=lines.map(function(x){return '<div class="'+(kind||"")+'">'+escapeHTML(x)+'</div>';}).join("")||'<span class="muted">Aucune sortie.</span>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bindCompiler(){
+ var editor=document.getElementById("algoCode");if(!editor)return;
+ editor.value=EXAMPLES.hello;
+ document.getElementById("runAlgo").onclick=async function(){
+  var status=document.getElementById("algoStatus");status.textContent="Exécution en cours…";
+  showOutput(["▶ Exécution démarrée…"],"muted");
+  try{var result=await executeAlgo(editor.value);showOutput(result.output.concat(["","✓ Exécution terminée — "+result.steps+" instruction(s) traitée(s).","Variables : "+JSON.stringify(result.env)]),"success");status.textContent="Exécution réussie";}
+  catch(e){showOutput(["✕ Erreur"+(e.line?" à la ligne "+e.line:"")+" : "+e.message],"error");status.textContent="Erreur d'exécution";}
+ };
+ document.getElementById("clearAlgo").onclick=function(){editor.value="";showOutput(["Console effacée."],"muted");document.getElementById("algoStatus").textContent="Éditeur effacé";};
+ document.getElementById("resetAlgo").onclick=function(){editor.value=EXAMPLES.hello;showOutput(["Éditeur réinitialisé."],"muted");document.getElementById("algoStatus").textContent="Prêt à exécuter";};
+ document.querySelectorAll("[data-example]").forEach(function(b){b.onclick=function(){editor.value=EXAMPLES[b.dataset.example];document.getElementById("algoStatus").textContent="Exemple chargé : "+b.textContent;};});
+ editor.addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();var a=editor.selectionStart,z=editor.selectionEnd;editor.setRangeText("    ",a,z,"end");}});
+}
+function render(){
+ var app=document.getElementById("app"),hash=location.hash.replace(/^#\/?/,"");
+ if(hash==="atelier"){location.href="compilateur-algorithmique.html";return;}
+ else if(hash===""){app.innerHTML=viewSommaire();}
+ else{var idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
+ if(window.DJOLO&&typeof DJOLO.attachCopy==="function")DJOLO.attachCopy();
+ bindCompiler();
+ window.scrollTo({top:0,left:0,behavior:"auto"});
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ if(window.DJOLO){if(typeof DJOLO.initDrawer==="function")DJOLO.initDrawer();if(typeof DJOLO.markActive==="function")DJOLO.markActive("algorithmique");}
+ render();
+});
+</script>
+</body>
+</html>

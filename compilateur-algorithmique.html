@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compilateur avancé d'algorithmique DJOLO : fonctions, procédures, tableaux, matrices et récursivité.">
+<title>Compilateur algorithmique complet — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#algoApp{max-width:1450px;margin:auto;padding:30px 24px 70px}
+#algoApp .topline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#algoApp .back{color:#7ee0a4;text-decoration:none}
+#algoApp .intro{max-width:950px;line-height:1.8;color:var(--text-muted,#aab7ad)}
+#algoApp .badge{display:inline-block;padding:6px 11px;border-radius:30px;background:rgba(35,168,92,.15);color:#83e4a7;font-size:.8rem}
+#algoApp .panel{margin:20px 0;padding:18px;border:1px solid rgba(35,168,92,.25);border-radius:16px;background:#101712}
+#algoApp .toolbar,#algoApp .examples{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#algoApp button,#algoApp select{padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:#1b2820;color:#f4fff6;cursor:pointer}
+#algoApp button.primary{background:#188447;border-color:#188447;font-weight:700}
+#algoApp button:hover{filter:brightness(1.15)}
+#algoApp .workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:15px}
+#algoApp label{display:block;margin:0 0 8px;color:#b7c9bb;font-size:.88rem}
+#algoApp textarea{width:100%;min-height:560px;resize:vertical;padding:17px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:14px/1.65 Consolas,monospace;tab-size:4;outline:none}
+#algoApp textarea:focus{border-color:#23a85c;box-shadow:0 0 0 3px rgba(35,168,92,.13)}
+#algoApp .console{min-height:300px;max-height:560px;overflow:auto;padding:15px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#algoApp .console .error{color:#ff9292} #algoApp .console .success{color:#8ce7a7} #algoApp .console .muted{color:#829486}
+#algoApp .helpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#algoApp .helpgrid article{padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.025)}
+#algoApp pre{overflow:auto;padding:12px;border-radius:8px;background:#080e0a;color:#d7f5df;font:12px/1.6 Consolas,monospace}
+#algoApp .status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9eb0a2;font-size:.82rem;margin-top:10px}
+@media(max-width:900px){#algoApp .workspace{grid-template-columns:1fr}#algoApp textarea{min-height:390px}}
+@media(max-width:650px){#algoApp{padding:22px 14px 50px}#algoApp .helpgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="brand">D J O L O</a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+ <nav class="drawer-nav">
+  <a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+  <h4>Programmation</h4><a href="algorithmique.html" data-key="algorithmique">Algorithmique</a><a href="compilateur-algorithmique.html" data-key="compiler">Compilateur complet</a>
+  <a href="python.html" data-key="python">Python</a><a href="javascript.html" data-key="javascript">JavaScript</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+  <h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+  <h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Méthode Argile</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+  <h4>Web et outils</h4><a href="github.html" data-key="github">GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement</a>
+ </nav>
+</aside>
+
+<main id="algoApp">
+ <div class="topline"><a class="back" href="algorithmique.html">← Retour au cours d'algorithmique</a><span class="badge">Moteur avancé · navigateur</span></div>
+ <h1>Compilateur algorithmique complet</h1>
+ <p class="intro">Un atelier autonome pour concevoir, exécuter et tester des algorithmes. Le langage DJOLO prend en charge les fonctions, procédures, paramètres, retours, récursivité, tableaux, matrices, conditions, sélections et boucles. Aucune base de données ni installation n'est nécessaire.</p>
+
+ <section class="panel">
+  <div class="examples">
+   <button data-sample="function">Fonction et paramètres</button><button data-sample="procedure">Procédure</button>
+   <button data-sample="matrix">Matrice</button><button data-sample="recursion">Récursivité</button>
+   <button data-sample="sort">Tri par sélection</button><button data-sample="switch">SELON / CAS</button>
+  </div>
+  <div class="toolbar">
+   <button class="primary" id="run">▶ Exécuter</button><button id="clear">Effacer</button><button id="reset">Réinitialiser</button>
+   <button id="copy">Copier le code</button><button id="download">Télécharger .algo</button>
+   <label style="display:flex;align-items:center;gap:8px;margin:0 0 0 auto"><input type="checkbox" id="showVars" checked> Afficher les variables</label>
+  </div>
+  <div class="workspace">
+   <div><label for="editor">Éditeur — pseudo-code français</label><textarea id="editor" spellcheck="false" aria-label="Éditeur de pseudo-code"></textarea></div>
+   <div><label>Console d'exécution</label><div id="output" class="console" aria-live="polite"><span class="muted">Chargez un exemple ou écrivez un algorithme, puis cliquez sur Exécuter.</span></div>
+    <div class="status"><span id="status">Prêt</span><span id="steps">0 instruction</span></div>
+   </div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Langage pris en charge</h2>
+  <div class="helpgrid">
+   <article><strong>Structures</strong><p>SI / SINON, SELON / CAS, TANTQUE, POUR / PAS, REPETER / JUSQUA.</p></article>
+   <article><strong>Modularité</strong><p>FONCTION, PROCEDURE, paramètres, RETOURNER, APPELER et récursivité.</p></article>
+   <article><strong>Données</strong><p>ENTIER, REEL, CHAINE, BOOLEEN, tableaux 1D, matrices 2D et indices.</p></article>
+   <article><strong>Opérateurs</strong><p>+, -, *, /, DIV, MOD, ^, =, <>, <, >, <=, >=, ET, OU, NON.</p></article>
+   <article><strong>Entrées / sorties</strong><p>ECRIRE, LIRE. Les saisies sont demandées pendant l'exécution.</p></article>
+   <article><strong>Fonctions intégrées</strong><p>ABS, RACINE, ARRONDIR, PUISSANCE, MIN, MAX, LONGUEUR, MAJUSCULE, MINUSCULE.</p></article>
+  </div>
+  <h3>Exemple de fonction</h3>
+  <pre>FONCTION Carre(n : REEL) : REEL
+DEBUT
+    RETOURNER n * n
+FINFONCTION
+
+ALGORITHME Test
+DEBUT
+    ECRIRE Carre(5)
+FIN</pre>
+  <p class="intro">Les programmes s'exécutent localement dans le navigateur. Des limites de sécurité encadrent le nombre d'instructions et la profondeur de récursivité. Ce moteur interprète le pseudo-code DJOLO : il ne compile pas directement en langage machine.</p>
+ </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const samples={
+function:`FONCTION Puissance(base : REEL, exposant : ENTIER) : REEL
+VARIABLES
+    resultat, i : REEL
+DEBUT
+    resultat <- 1
+    POUR i DE 1 A exposant
+        resultat <- resultat * base
+    FINPOUR
+    RETOURNER resultat
+FINFONCTION
+
+ALGORITHME TestFonction
+DEBUT
+    ECRIRE "2 puissance 5 = ", Puissance(2, 5)
+FIN`,
+procedure:`PROCEDURE AfficherLigne(texte : CHAINE, nombre : ENTIER)
+DEBUT
+    POUR i DE 1 A nombre
+        ECRIRE texte
+    FINPOUR
+FINPROCEDURE
+
+ALGORITHME TestProcedure
+DEBUT
+    APPELER AfficherLigne("DJOLO", 3)
+FIN`,
+matrix:`ALGORITHME Matrice
+VARIABLES
+    m, i, j, total : TABLEAU
+DEBUT
+    m <- [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+    total <- 0
+    POUR i DE 0 A 2
+        POUR j DE 0 A 2
+            total <- total + m[i][j]
+        FINPOUR
+    FINPOUR
+    ECRIRE "Somme de la matrice : ", total
+    ECRIRE "Élément ligne 2 colonne 3 : ", m[1][2]
+FIN`,
+recursion:`FONCTION Factorielle(n : ENTIER) : ENTIER
+DEBUT
+    SI n <= 1 ALORS
+        RETOURNER 1
+    FINSI
+    RETOURNER n * Factorielle(n - 1)
+FINFONCTION
+
+ALGORITHME TestRecursivite
+DEBUT
+    ECRIRE "Factorielle de 5 : ", Factorielle(5)
+FIN`,
+sort:`ALGORITHME TriSelection
+VARIABLES
+    t, i, j, minIndex, temp : TABLEAU
+DEBUT
+    t <- [8, 3, 6, 1, 9, 2]
+    POUR i DE 0 A LONGUEUR(t) - 2
+        minIndex <- i
+        POUR j DE i + 1 A LONGUEUR(t) - 1
+            SI t[j] < t[minIndex] ALORS
+                minIndex <- j
+            FINSI
+        FINPOUR
+        temp <- t[i]
+        t[i] <- t[minIndex]
+        t[minIndex] <- temp
+    FINPOUR
+    ECRIRE "Tableau trié : ", t
+FIN`,
+switch:`ALGORITHME JourSemaine
+VARIABLES
+    jour : ENTIER
+DEBUT
+    jour <- 3
+    SELON jour
+        CAS 1
+            ECRIRE "Lundi"
+        CAS 2
+            ECRIRE "Mardi"
+        CAS 3
+            ECRIRE "Mercredi"
+        AUTRECAS
+            ECRIRE "Jour non reconnu"
+    FINSELON
+FIN`
+};
+const editor=$("editor"), output=$("output");
+editor.value=samples.function;
+const err=(msg,line)=>{const e=new Error(msg);e.line=line||0;return e;};
+function linesOf(src){return src.replace(/\r/g,"").split("\n").map((s,i)=>({s:s.trim(),line:i+1})).filter(x=>x.s&&!x.s.startsWith("//")&&!x.s.startsWith("#"));}
+function splitArgs(s){
+ let out=[],buf="",q="",depth=0;
+ for(let i=0;i<s.length;i++){let c=s[i];if(q){buf+=c;if(c===q&&s[i-1]!=="\\")q="";continue;}
+ if(c==='"'||c==="'"){q=c;buf+=c;continue;}if("([".includes(c))depth++;if(")]".includes(c))depth--;
+ if(c===","&&depth===0){out.push(buf.trim());buf="";}else buf+=c;}
+ if(buf.trim())out.push(buf.trim());return out;
+}
+function cleanExpr(s){
+ return s.replace(/<>/g,"!=").replace(/\bET\b/gi,"&&").replace(/\bOU\b/gi,"||").replace(/\bNON\b/gi,"!").replace(/\bVRAI\b/gi,"true").replace(/\bFAUX\b/gi,"false").replace(/\bMOD\b/gi,"%").replace(/\bDIV\b/gi,"/").replace(/\^/g,"**").replace(/(?<![<>=!])=(?!=)/g,"==").replace(/\bPUISSANCE\s*\(/gi,"Math.pow(").replace(/\bRACINE\s*\(/gi,"Math.sqrt(").replace(/\bABS\s*\(/gi,"Math.abs(").replace(/\bARRONDIR\s*\(/gi,"Math.round(").replace(/\bMIN\s*\(/gi,"Math.min(").replace(/\bMAX\s*\(/gi,"Math.max(").replace(/\bLONGUEUR\s*\(/gi,"__len(").replace(/\bMAJUSCULE\s*\(/gi,"__upper(").replace(/\bMINUSCULE\s*\(/gi,"__lower(");
+}
+function evalExpr(expr,env,line){
+ const js=cleanExpr(expr);
+ if(!/^[\w\s\d"'()+\-*/%.,[\]<>!=&|?:]*$/.test(js))throw err("Caractère interdit dans l'expression.",line);
+ const keys=Object.keys(env), vals=keys.map(k=>env[k]);
+ try{
+  const fn=Function(...keys,"__len","__upper","__lower",'"use strict"; return ('+js+');');
+  return fn(...vals,v=>v==null?0:v.length??v.size??0,v=>String(v).toUpperCase(),v=>String(v).toLowerCase());
+ }catch(e){throw err("Expression invalide (« "+expr+" ») : "+e.message,line);}
+}
+function parse(src){
+ const L=linesOf(src);let p=0,functions={},procedures={};
+ const peek=()=>L[p]||{s:"",line:L.length+1};
+ const take=()=>L[p++];
+ function block(stops){
+  const nodes=[];
+  while(p<L.length){
+   const row=peek(),s=row.s,u=s.toUpperCase(),first=u.split(/\s+/)[0];
+   if(stops.includes(first)||stops.includes(u))break;
+   let m;
+   if((m=s.match(/^FONCTION\s+([A-Za-z_]\w*)\s*\((.*?)\)\s*(?::\s*\w+)?$/i))){
+    take();const body=block(["FINFONCTION"]);if(!/^FINFONCTION$/i.test(peek().s))throw err("FINFONCTION manquant.",row.line);take();
+    functions[m[1].toUpperCase()]={params:splitArgs(m[2]).map(x=>x.split(":")[0].trim()),body,line:row.line};continue;
+   }
+   if((m=s.match(/^PROCEDURE\s+([A-Za-z_]\w*)\s*\((.*?)\)$/i))){
+    take();const body=block(["FINPROCEDURE"]);if(!/^FINPROCEDURE$/i.test(peek().s))throw err("FINPROCEDURE manquant.",row.line);take();
+    procedures[m[1].toUpperCase()]={params:splitArgs(m[2]).map(x=>x.split(":")[0].trim()),body,line:row.line};continue;
+   }
+   if(/^ALGORITHME\b|^VARIABLES$|^CONSTANTES?$|^DEBUT$|^FIN(ALGORITHME)?$/i.test(s)||/^[\w, ]+\s*:\s*(ENTIER|REEL|CHAINE|CARACTERE|BOOLEEN|TABLEAU)\b/i.test(s)){take();continue;}
+   if((m=s.match(/^SI\s+(.+?)\s+ALORS$/i))){take();const yes=block(["SINON","FINSI"]);let no=[];if(/^SINON$/i.test(peek().s)){take();no=block(["FINSI"]);}if(!/^FINSI$/i.test(peek().s))throw err("FINSI manquant.",row.line);take();nodes.push({t:"if",c:m[1],yes,no,line:row.line});continue;}
+   if((m=s.match(/^TANTQUE\s+(.+?)(?:\s+FAIRE)?$/i))){take();const b=block(["FINTANTQUE"]);if(!/^FINTANTQUE$/i.test(peek().s))throw err("FINTANTQUE manquant.",row.line);take();nodes.push({t:"while",c:m[1],b,line:row.line});continue;}
+   if((m=s.match(/^POUR\s+([A-Za-z_]\w*)\s+DE\s+(.+?)\s+A\s+(.+?)(?:\s+PAS\s+(.+?))?(?:\s+FAIRE)?$/i))){take();const b=block(["FINPOUR"]);if(!/^FINPOUR$/i.test(peek().s))throw err("FINPOUR manquant.",row.line);take();nodes.push({t:"for",name:m[1],a:m[2],z:m[3],step:m[4]||"1",b,line:row.line});continue;}
+   if(/^REPETER$/i.test(s)){take();const b=block(["JUSQUA"]);if(!/^JUSQUA\b/i.test(peek().s))throw err("JUSQUA manquant.",row.line);const c=take().s.replace(/^JUSQUA\s*/i,"");nodes.push({t:"repeat",b,c,line:row.line});continue;}
+   if((m=s.match(/^SELON\s+(.+)$/i))){take();const cases=[];let fallback=[];while(p<L.length&&!/^FINSELON$/i.test(peek().s)){let cr=take();let cm=cr.s.match(/^CAS\s+(.+)$/i);if(/^AUTRECAS$/i.test(cr.s)||/^AUTRE\s+CAS$/i.test(cr.s)){fallback=block(["FINSELON"]);break;}if(!cm)throw err("CAS ou AUTRECAS attendu.",cr.line);let cb=block(["CAS","AUTRECAS","AUTRE","FINSELON"]);cases.push({v:cm[1],b:cb});}if(!/^FINSELON$/i.test(peek().s))throw err("FINSELON manquant.",row.line);take();nodes.push({t:"switch",v:m[1],cases,fallback,line:row.line});continue;}
+   if((m=s.match(/^ECRIRE\s*(.*)$/i))){take();nodes.push({t:"write",a:splitArgs(m[1]),line:row.line});continue;}
+   if((m=s.match(/^LIRE\s+([A-Za-z_]\w*)$/i))){take();nodes.push({t:"read",name:m[1],line:row.line});continue;}
+   if((m=s.match(/^RETOURNER\s+(.+)$/i))){take();nodes.push({t:"return",v:m[1],line:row.line});continue;}
+   if((m=s.match(/^APPELER\s+([A-Za-z_]\w*)\s*\((.*?)\)$/i))){take();nodes.push({t:"call",name:m[1],args:splitArgs(m[2]),line:row.line});continue;}
+   if((m=s.match(/^([A-Za-z_]\w*(?:\s*\[[^\]]+\])*)\s*(<-|←|:=)\s*(.+)$/))){take();nodes.push({t:"assign",target:m[1].replace(/\s/g,""),v:m[3],line:row.line});continue;}
+   throw err("Instruction non reconnue : "+s,row.line);
+  }
+  return nodes;
+ }
+ const ast=block([]);return {ast,functions,procedures};
+}
+async function execute(src){
+ const program=parse(src),env={},logs=[];let steps=0,depth=0;
+ const log=v=>logs.push(typeof v==="object"&&v!==null?JSON.stringify(v):String(v));
+ async function invoke(name,args,line,isProc=false){
+  const table=isProc?program.procedures:program.functions,fn=table[name.toUpperCase()];
+  if(!fn)throw err((isProc?"Procédure":"Fonction")+" inconnue : "+name,line);
+  if(args.length!==fn.params.length)throw err(name+" attend "+fn.params.length+" paramètre(s).",line);
+  if(++depth>100)throw err("Profondeur maximale de récursivité dépassée.",line);
+  const local=Object.assign({},env);fn.params.forEach((p,i)=>local[p]=args[i]);
+  try{const r=await run(fn.body,local);if(!isProc&&!r?.returned)throw err("La fonction "+name+" doit retourner une valeur.",fn.line);return r?.value;}
+  finally{depth--;}
+ }
+ async function run(nodes,scope){
+  for(const n of nodes){
+   if(++steps>30000)throw err("Limite de sécurité : 30 000 instructions dépassées.",n.line);
+   if(n.t==="write")log(n.a.map(x=>evalExpr(x,scope,n.line)).join(" "));
+   else if(n.t==="read"){const a=prompt("DJOLO — Valeur pour "+n.name);if(a===null)throw err("Saisie annulée.",n.line);scope[n.name]=a.trim()!==""&&!isNaN(Number(a))?Number(a):a;}
+   else if(n.t==="assign"){
+    const v=evalExpr(n.v,scope,n.line),parts=[...n.target.matchAll(/\[([^\]]+)\]/g)];
+    const name=n.target.split("[")[0];if(!parts.length)scope[name]=v;
+    else{let ref=scope[name];if(!Array.isArray(ref))throw err(name+" n'est pas un tableau.",n.line);for(let i=0;i<parts.length-1;i++)ref=ref[Number(evalExpr(parts[i][1],scope,n.line))];const ix=Number(evalExpr(parts.at(-1)[1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)throw err("Indice hors limites.",n.line);ref[ix]=v;}
+   }else if(n.t==="if"){const r=await run(evalExpr(n.c,scope,n.line)?n.yes:n.no,scope);if(r?.returned)return r;}
+   else if(n.t==="while"){let g=0;while(evalExpr(n.c,scope,n.line)){if(++g>10000)throw err("Boucle TANTQUE trop longue.",n.line);const r=await run(n.b,scope);if(r?.returned)return r;}}
+   else if(n.t==="for"){let a=Number(evalExpr(n.a,scope,n.line)),z=Number(evalExpr(n.z,scope,n.line)),st=Number(evalExpr(n.step,scope,n.line));if(!Number.isFinite(a+z+st)||st===0)throw err("Bornes ou pas POUR invalides.",n.line);for(scope[n.name]=a;st>0?scope[n.name]<=z:scope[n.name]>=z;scope[n.name]+=st){const r=await run(n.b,scope);if(r?.returned)return r;}}
+   else if(n.t==="repeat"){let g=0;do{if(++g>10000)throw err("Boucle REPETER trop longue.",n.line);const r=await run(n.b,scope);if(r?.returned)return r;}while(!evalExpr(n.c,scope,n.line));}
+   else if(n.t==="switch"){const val=evalExpr(n.v,scope,n.line);let chosen=n.fallback;for(const c of n.cases){if(evalExpr(c.v,scope,n.line)===val){chosen=c.b;break;}}const r=await run(chosen,scope);if(r?.returned)return r;}
+   else if(n.t==="return")return {returned:true,value:evalExpr(n.v,scope,n.line)};
+   else if(n.t==="call"){const args=n.args.map(x=>evalExpr(x,scope,n.line));await invoke(n.name,args,n.line,true);}
+  }
+  return null;
+ }
+ // Add user functions as callable names in the expression environment.
+ const originalEval=evalExpr;
+ function evalWithFunctions(expr,scope,line){
+  let transformed=expr.replace(/\b([A-Za-z_]\w*)\s*\(([^()]*)\)/g,(whole,name,argstr)=>{
+   const key=name.toUpperCase();if(!program.functions[key])return whole;
+   const args=splitArgs(argstr).map(x=>originalEval(x,scope,line));
+   // Function calls are evaluated asynchronously by the interpreter; expression-level calls use a synchronous evaluator below.
+   return whole;
+  });
+  return originalEval(transformed,scope,line);
+ }
+ // For expressions containing user functions, evaluate through a restricted async expression substitution.
+ async function value(expr,scope,line){
+  let text=expr,pattern=/([A-Za-z_]\w*)\s*\(([^()]*)\)/g,match,guard=0;
+  while((match=pattern.exec(text))!==null&&guard++<100){
+   if(program.functions[match[1].toUpperCase()]){
+    const args=splitArgs(match[2]).map(x=>evalExpr(x,scope,line));
+    const result=await invoke(match[1],args,line,false);
+    text=text.slice(0,match.index)+JSON.stringify(result)+text.slice(match.index+match[0].length);
+    pattern.lastIndex=0;
+   }
+  }
+  return evalExpr(text,scope,line);
+ }
+ // Async-capable expression evaluator used by instruction execution.
+ const syncRun=run;
+ async function runAdvanced(nodes,scope){
+  for(const n of nodes){
+   if(++steps>30000)throw err("Limite de sécurité : 30 000 instructions dépassées.",n.line);
+   if(n.t==="write")log((await Promise.all(n.a.map(x=>value(x,scope,n.line)))).join(" "));
+   else if(n.t==="read"){const a=prompt("DJOLO — Valeur pour "+n.name);if(a===null)throw err("Saisie annulée.",n.line);scope[n.name]=a.trim()!==""&&!isNaN(Number(a))?Number(a):a;}
+   else if(n.t==="assign"){
+    const v=await value(n.v,scope,n.line),parts=[...n.target.matchAll(/\[([^\]]+)\]/g)],name=n.target.split("[")[0];
+    if(!parts.length)scope[name]=v;else{let ref=scope[name];for(let i=0;i<parts.length-1;i++)ref=ref[Number(await value(parts[i][1],scope,n.line))];const ix=Number(await value(parts.at(-1)[1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)throw err("Indice hors limites.",n.line);ref[ix]=v;}
+   }else if(n.t==="if"){const r=await runAdvanced(await value(n.c,scope,n.line)?n.yes:n.no,scope);if(r?.returned)return r;}
+   else if(n.t==="while"){let g=0;while(await value(n.c,scope,n.line)){if(++g>10000)throw err("Boucle TANTQUE trop longue.",n.line);const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}}
+   else if(n.t==="for"){let a=Number(await value(n.a,scope,n.line)),z=Number(await value(n.z,scope,n.line)),st=Number(await value(n.step,scope,n.line));if(!Number.isFinite(a+z+st)||st===0)throw err("Bornes ou pas POUR invalides.",n.line);for(scope[n.name]=a;st>0?scope[n.name]<=z:scope[n.name]>=z;scope[n.name]+=st){const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}}
+   else if(n.t==="repeat"){let g=0;do{if(++g>10000)throw err("Boucle REPETER trop longue.",n.line);const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}while(!(await value(n.c,scope,n.line)));}
+   else if(n.t==="switch"){const v=await value(n.v,scope,n.line);let b=n.fallback;for(const c of n.cases)if(await value(c.v,scope,n.line)===v){b=c.b;break;}const r=await runAdvanced(b,scope);if(r?.returned)return r;}
+   else if(n.t==="return")return {returned:true,value:await value(n.v,scope,n.line)};
+   else if(n.t==="call")await invoke(n.name,await Promise.all(n.args.map(x=>value(x,scope,n.line))),n.line,true);
+  }return null;
+ }
+ // Route function body execution through the async evaluator too.
+ const invokeOriginal=invoke;
+ // Rebind function invocation so nested function bodies support every advanced instruction.
+ invoke = async function(name,args,line,isProc=false){
+  const table=isProc?program.procedures:program.functions,fn=table[name.toUpperCase()];
+  if(!fn)throw err((isProc?"Procédure":"Fonction")+" inconnue : "+name,line);
+  if(args.length!==fn.params.length)throw err(name+" attend "+fn.params.length+" paramètre(s).",line);
+  if(++depth>100)throw err("Profondeur maximale de récursivité dépassée.",line);
+  const local=Object.assign({},env);fn.params.forEach((p,i)=>local[p]=args[i]);
+  try{const r=await runAdvanced(fn.body,local);if(!isProc&&!r?.returned)throw err("La fonction "+name+" doit retourner une valeur.",fn.line);return r?.value;}
+  finally{depth--;}
+ };
+ const result=await runAdvanced(program.ast,env);
+ return {logs,env,steps,functions:Object.keys(program.functions).length,procedures:Object.keys(program.procedures).length};
+}
+function escape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function show(items,kind=""){output.innerHTML=items.map(x=>'<div class="'+kind+'">'+escape(x)+'</div>').join("")||'<span class="muted">Aucune sortie.</span>';}
+$("run").onclick=async()=>{
+ $("status").textContent="Exécution…";$("steps").textContent="Analyse du programme";show(["▶ Analyse et exécution…"],"muted");
+ try{const r=await execute(editor.value);let lines=r.logs.slice();lines.push("","✓ Terminé : "+r.steps+" instruction(s).","Fonctions : "+r.functions+" | Procédures : "+r.procedures);if($("showVars").checked)lines.push("Variables : "+JSON.stringify(r.env));show(lines,"success");$("status").textContent="Exécution réussie";$("steps").textContent=r.steps+" instructions";}
+ catch(e){show(["✕ "+(e.line?"Ligne "+e.line+" — ":"")+e.message],"error");$("status").textContent="Erreur";$("steps").textContent="Exécution interrompue";}
+};
+$("clear").onclick=()=>{editor.value="";show(["Éditeur effacé."],"muted");$("status").textContent="Éditeur vide";};
+$("reset").onclick=()=>{editor.value=samples.function;show(["Exemple initial restauré."],"muted");$("status").textContent="Prêt";};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);show(["Code copié dans le presse-papiers."],"success");}catch(e){show(["Copie impossible dans ce navigateur."],"error");}};
+$("download").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([editor.value],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="mon-algorithme.algo";a.click();URL.revokeObjectURL(url);};
+document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{editor.value=samples[b.dataset.sample];$("status").textContent="Exemple chargé";});
+editor.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");}});
+if(window.DJOLO){DJOLO.initDrawer?.();DJOLO.markActive?.("compiler");}
+})();
+</script>
+</body>
+</html>
