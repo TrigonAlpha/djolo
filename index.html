@@ -50,6 +50,24 @@
     <a href="math-financier.html" data-key="math-financier">Mathématiques financières</a>
     <a href="math-general.html" data-key="math-general">Mathématiques générales</a>
 
+    <h4>Data Science &amp; Intelligence artificielle</h4>
+    <a href="index.html#/parcours-data-science" data-key="parcours-data-science">Parcours Data Science &amp; IA</a>
+    <a href="probabilites.html" data-key="probabilites">Probabilités</a>
+    <a href="statistiques-avancees.html" data-key="statistiques-avancees">Statistiques avancées</a>
+    <a href="numpy.html" data-key="numpy">NumPy</a>
+    <a href="pandas.html" data-key="pandas">Pandas</a>
+    <a href="visualisation-donnees.html" data-key="visualisation-donnees">Nettoyage et visualisation</a>
+    <a href="machine-learning.html" data-key="machine-learning">Machine Learning</a>
+    <a href="evaluation-modeles.html" data-key="evaluation-modeles">Évaluation des modèles</a>
+    <a href="deep-learning.html" data-key="deep-learning">Deep Learning</a>
+    <a href="nlp.html" data-key="nlp">NLP et traitement du langage</a>
+    <a href="reseaux-neurones.html" data-key="reseaux-neurones">Réseaux de neurones</a>
+    <a href="projets-data.html" data-key="projets-data">Projets Data Science</a>
+    <a href="api-data.html" data-key="api-data">API pour la Data</a>
+    <a href="docker.html" data-key="docker">Docker</a>
+    <a href="cloud-data.html" data-key="cloud-data">Cloud</a>
+    <a href="mlops.html" data-key="mlops">MLOps</a>
+
     <h4>Web et outils</h4>
     <a href="github.html" data-key="github">GitHub</a>
     <a href="hebergement.html" data-key="hebergement">Hébergement</a>
@@ -126,7 +144,70 @@ var ALL_COURSES = [
 
   { id: "math-general", title: "Mathématiques générales",
     description: "Calcul numérique, fractions, puissances, équations, fonctions, géométrie, statistiques et probabilités.",
-    chapters: 12, href: "math-general.html", category: "Gestion et mathématiques" },
+    chapters: 24, href: "math-general.html", category: "Gestion et mathématiques" },
+
+  /* Les cours déjà présents sont réutilisés par des liens dans le parcours :
+     Python, Mathématiques générales, SQL et GitHub ne sont pas recréés. */
+
+  { id: "probabilites", title: "Probabilités",
+    description: "Événements, probabilités conditionnelles, théorème de Bayes et variables aléatoires.",
+    chapters: 10, href: "probabilites.html", category: "Phase 1 — Fondations" },
+
+  { id: "statistiques-avancees", title: "Statistiques avancées",
+    description: "Échantillonnage, estimation, intervalles de confiance, tests d'hypothèses et régression.",
+    chapters: 12, href: "statistiques-avancees.html", category: "Phase 1 — Fondations" },
+
+  { id: "numpy", title: "NumPy",
+    description: "Calcul scientifique en Python, tableaux multidimensionnels, opérations vectorisées et algèbre numérique.",
+    chapters: 9, href: "numpy.html", category: "Phase 2 — Analyse des données" },
+
+  { id: "pandas", title: "Pandas",
+    description: "Séries, DataFrames, importation, exploration, transformation et manipulation de données.",
+    chapters: 10, href: "pandas.html", category: "Phase 2 — Analyse des données" },
+
+  { id: "visualisation-donnees", title: "Nettoyage et visualisation des données",
+    description: "Qualité des données, valeurs manquantes, doublons, exploration et visualisations avec Python.",
+    chapters: 10, href: "visualisation-donnees.html", category: "Phase 2 — Analyse des données" },
+
+  { id: "machine-learning", title: "Machine Learning",
+    description: "Apprentissage supervisé et non supervisé, régression, classification, clustering et pipelines.",
+    chapters: 14, href: "machine-learning.html", category: "Phase 3 — Data Science" },
+
+  { id: "evaluation-modeles", title: "Évaluation des modèles",
+    description: "Découpage des données, validation croisée, métriques, surapprentissage et comparaison des modèles.",
+    chapters: 9, href: "evaluation-modeles.html", category: "Phase 3 — Data Science" },
+
+  { id: "deep-learning", title: "Deep Learning",
+    description: "Apprentissage profond, architectures, optimisation, entraînement et régularisation des réseaux.",
+    chapters: 12, href: "deep-learning.html", category: "Phase 4 — Intelligence artificielle" },
+
+  { id: "nlp", title: "NLP et traitement du langage",
+    description: "Prétraitement de texte, tokenisation, représentations vectorielles et modèles de langage.",
+    chapters: 10, href: "nlp.html", category: "Phase 4 — Intelligence artificielle" },
+
+  { id: "reseaux-neurones", title: "Réseaux de neurones",
+    description: "Neurones artificiels, couches, fonctions d'activation, rétropropagation et entraînement.",
+    chapters: 10, href: "reseaux-neurones.html", category: "Phase 4 — Intelligence artificielle" },
+
+  { id: "projets-data", title: "Projets Data Science",
+    description: "Études de cas complètes : collecte, analyse, modélisation, interprétation et présentation des résultats.",
+    chapters: 8, href: "projets-data.html", category: "Phase 5 — Professionnalisation" },
+
+  { id: "api-data", title: "API pour la Data",
+    description: "Consommer, concevoir et documenter des API pour collecter et exposer des données et des modèles.",
+    chapters: 8, href: "api-data.html", category: "Phase 5 — Professionnalisation" },
+
+  { id: "docker", title: "Docker",
+    description: "Images, conteneurs, Dockerfile, volumes, réseaux et préparation des applications au déploiement.",
+    chapters: 8, href: "docker.html", category: "Phase 5 — Professionnalisation" },
+
+  { id: "cloud-data", title: "Cloud pour la Data",
+    description: "Stockage, calcul, services cloud, déploiement et notions d'architecture de données.",
+    chapters: 8, href: "cloud-data.html", category: "Phase 5 — Professionnalisation" },
+
+  { id: "mlops", title: "MLOps",
+    description: "Suivi des expériences, versionnement des données et modèles, automatisation, surveillance et maintenance.",
+    chapters: 10, href: "mlops.html", category: "Phase 5 — Professionnalisation" },
 
   { id: "github", title: "GitHub",
     description: "Git, dépôts, branches, pull requests, travail collaboratif et GitHub Pages.",
@@ -145,6 +226,68 @@ var ALL_COURSES = [
     chapters: 8, href: "droit.html", category: "Culture générale" }
 ];
 
+var DATA_PHASES = [
+  {
+    id: "phase-1",
+    title: "Phase 1 — Fondations",
+    objective: "Comprendre et calculer.",
+    intro: "Construire les bases mathématiques et statistiques nécessaires à l'analyse des données.",
+    courses: [
+      { title: "Mathématiques générales", href: "math-general.html", existing: true },
+      { title: "Probabilités", href: "probabilites.html" },
+      { title: "Statistiques avancées", href: "statistiques-avancees.html" },
+      { title: "Python", href: "python.html", existing: true }
+    ]
+  },
+  {
+    id: "phase-2",
+    title: "Phase 2 — Analyse des données",
+    objective: "Transformer des données brutes en informations.",
+    intro: "Apprendre à extraire, préparer, manipuler et représenter des données.",
+    courses: [
+      { title: "SQL", href: "sql.html", existing: true },
+      { title: "NumPy", href: "numpy.html" },
+      { title: "Pandas", href: "pandas.html" },
+      { title: "Nettoyage et visualisation", href: "visualisation-donnees.html" }
+    ]
+  },
+  {
+    id: "phase-3",
+    title: "Phase 3 — Data Science",
+    objective: "Construire des modèles prédictifs.",
+    intro: "Approfondir les méthodes statistiques et apprendre à entraîner des modèles fiables.",
+    courses: [
+      { title: "Machine Learning", href: "machine-learning.html" },
+      { title: "Évaluation des modèles", href: "evaluation-modeles.html" }
+    ]
+  },
+  {
+    id: "phase-4",
+    title: "Phase 4 — Intelligence artificielle",
+    objective: "Développer des modèles plus complexes.",
+    intro: "Découvrir les réseaux de neurones, l'apprentissage profond et le traitement automatique du langage.",
+    courses: [
+      { title: "Deep Learning", href: "deep-learning.html" },
+      { title: "NLP et traitement du langage", href: "nlp.html" },
+      { title: "Réseaux de neurones", href: "reseaux-neurones.html" }
+    ]
+  },
+  {
+    id: "phase-5",
+    title: "Phase 5 — Professionnalisation",
+    objective: "Passer de l'apprentissage à la mise en production.",
+    intro: "Réaliser des projets et apprendre à versionner, déployer et maintenir des solutions Data et IA.",
+    courses: [
+      { title: "Projets Data Science", href: "projets-data.html" },
+      { title: "Git et GitHub", href: "github.html", existing: true },
+      { title: "API pour la Data", href: "api-data.html" },
+      { title: "Docker", href: "docker.html" },
+      { title: "Cloud pour la Data", href: "cloud-data.html" },
+      { title: "MLOps", href: "mlops.html" }
+    ]
+  }
+];
+
 function viewHome() {
   var categories = {};
   ALL_COURSES.forEach(function(c) {
@@ -157,6 +300,7 @@ function viewHome() {
     '<h1>Apprendre à coder,<br>chapitre par chapitre.</h1>' +
     '<p class="lead">DJOLO est une bibliothèque pédagogique en ligne. Choisissez un cours et avancez à votre rythme.</p>' +
     '<a href="#/cours" class="btn">Voir tous les cours</a>' +
+    '<a href="#/parcours-data-science" class="btn" style="margin-left:10px;">Parcours Data Science &amp; IA</a>' +
     '<div style="margin-top:60px;">';
 
   Object.keys(categories).forEach(function(cat) {
@@ -172,6 +316,33 @@ function viewHome() {
   });
 
   html += '</div></div>';
+  return html;
+}
+
+function viewDataSciencePath() {
+  var html = '<div class="view">' +
+    '<a href="#/" class="back">← Accueil</a>' +
+    '<h1>Parcours Data Science &amp; Intelligence artificielle</h1>' +
+    '<p class="lead">Un parcours progressif en cinq phases, des fondations jusqu&#39;à la mise en production de modèles.</p>';
+
+  DATA_PHASES.forEach(function(phase, index) {
+    var links = phase.courses.map(function(course) {
+      return '<a class="card" href="' + course.href + '">' +
+        '<h3>' + course.title + '</h3>' +
+        '<p>' + (course.existing ? 'Cours déjà disponible dans DJOLO : poursuivre ce cours sans le recréer.' : 'Nouveau cours du parcours Data Science &amp; IA.') + '</p>' +
+        '<div class="meta">' + (course.existing ? 'Cours existant' : 'Nouveau cours') + '</div>' +
+      '</a>';
+    }).join("");
+
+    html += '<section id="' + phase.id + '" style="margin-top:48px;">' +
+      '<h2 style="font-size:1.5rem;margin-bottom:10px;">' + phase.title + '</h2>' +
+      '<p>' + phase.intro + '</p>' +
+      '<p><strong>Objectif :</strong> ' + phase.objective + '</p>' +
+      '<div style="margin-top:20px;">' + links + '</div>' +
+    '</section>';
+  });
+
+  html += '</div>';
   return html;
 }
 
@@ -200,6 +371,9 @@ function render() {
   if (parts[0] === "cours") {
     app.innerHTML = viewLibrary();
     DJOLO.markActive("library");
+  } else if (parts[0] === "parcours-data-science") {
+    app.innerHTML = viewDataSciencePath();
+    DJOLO.markActive("parcours-data-science");
   } else {
     app.innerHTML = viewHome();
     DJOLO.markActive("home");

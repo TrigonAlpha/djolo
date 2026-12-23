@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours complet de Machine Learning : concepts, algorithmes, évaluation et exercices corrigés.">
+  <title>Machine Learning — DJOLO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ml-course{max-width:1100px;margin:0 auto;padding:28px 20px 70px;color:var(--text,#222)}
+    .ml-hero{padding:30px;border-radius:18px;background:linear-gradient(135deg,#145c35,#1d8b4a);color:#fff;margin-bottom:24px}
+    .ml-hero h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 12px}
+    .ml-hero p{max-width:760px;line-height:1.7;margin:0}
+    .ml-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .ml-meta span{background:#ffffff20;border:1px solid #ffffff50;padding:7px 11px;border-radius:30px;font-size:.9rem}
+    .ml-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+    .ml-toc,.ml-panel{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px}
+    .ml-toc{padding:18px;position:sticky;top:20px;max-height:75vh;overflow:auto}
+    .ml-toc h2{font-size:1.05rem;margin:0 0 12px}
+    .ml-toc a{display:block;text-decoration:none;color:inherit;padding:8px 10px;border-radius:8px;font-size:.9rem}
+    .ml-toc a:hover{background:#e8f5ec;color:#176b39}
+    .ml-content{min-width:0}
+    .ml-panel{padding:24px;margin-bottom:18px;scroll-margin-top:20px}
+    .ml-panel h2{color:#1d8b4a;margin-top:0;font-size:1.45rem}
+    .ml-panel h3{margin:22px 0 8px;font-size:1.08rem}
+    .ml-panel p,.ml-panel li{line-height:1.75}
+    .ml-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17221b;color:#e9f5ec;padding:16px;border-radius:10px;overflow-x:auto}
+    .ml-note{border-left:4px solid #1d8b4a;background:#eef8f0;padding:12px 15px;border-radius:7px;margin:16px 0;line-height:1.65}
+    .ml-exercise{background:#f7f9f7;border:1px solid #dce9df;padding:16px;border-radius:10px;margin-top:16px}
+    .ml-exercise summary{cursor:pointer;font-weight:700;color:#176b39}
+    .ml-progress{height:7px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:10px 0 20px}
+    .ml-progress span{display:block;height:100%;width:0;background:#1d8b4a;transition:width .2s}
+    @media(max-width:760px){.ml-layout{grid-template-columns:1fr}.ml-toc{position:static;max-height:260px}.ml-panel{padding:18px}.ml-course{padding:18px 12px 50px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html">DJOLO</a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="document.body.classList.toggle('drawer-open')">☰</button>
+  </div>
+</header>
+<main class="ml-course">
+  <section class="ml-hero">
+    <h1>Machine Learning</h1>
+    <p>Apprenez à créer des modèles capables d’identifier des tendances, de faire des prédictions et d’aider à la prise de décision à partir des données.</p>
+    <div class="ml-meta"><span>12 chapitres</span><span>Niveau : intermédiaire</span><span>Python recommandé</span></div>
+  </section>
+  <div class="ml-progress" aria-label="Progression du cours"><span id="progressBar"></span></div>
+  <div class="ml-layout">
+    <aside class="ml-toc">
+      <h2>Sommaire du cours</h2>
+      <nav id="toc">
+        <a href="#ch1">1. Introduction</a><a href="#ch2">2. Préparer les données</a><a href="#ch3">3. Apprentissage supervisé</a><a href="#ch4">4. Régression linéaire</a><a href="#ch5">5. Classification</a><a href="#ch6">6. Arbres de décision</a><a href="#ch7">7. Apprentissage non supervisé</a><a href="#ch8">8. Clustering K-means</a><a href="#ch9">9. Surapprentissage</a><a href="#ch10">10. Évaluer un modèle</a><a href="#ch11">11. Pipeline avec Scikit-learn</a><a href="#ch12">12. Projet pratique</a>
+      </nav>
+    </aside>
+    <div class="ml-content">
+      <section class="ml-panel" id="ch1"><h2>Chapitre 1 — Introduction au Machine Learning</h2>
+        <p>Le <strong>Machine Learning</strong> (apprentissage automatique) est une branche de l’intelligence artificielle qui permet à un ordinateur d’apprendre des relations à partir d’exemples, plutôt que de recevoir une règle précise pour chaque situation.</p>
+        <h3>Exemple concret</h3><p>Une entreprise de livraison possède l’historique de ses commandes. En étudiant la distance, l’heure, la météo et la durée des livraisons passées, un modèle peut estimer le temps nécessaire pour une nouvelle commande.</p>
+        <h3>Les trois grandes familles</h3><ul><li><strong>Supervisé :</strong> les exemples comportent une réponse connue (prix, catégorie, durée).</li><li><strong>Non supervisé :</strong> les données ne comportent pas de réponse ; le modèle cherche des groupes ou des structures.</li><li><strong>Par renforcement :</strong> un agent apprend à agir grâce à des récompenses et des pénalités.</li></ul>
+        <div class="ml-note">Un modèle apprend à partir des données d’entraînement. Il doit ensuite être testé sur des données qu’il n’a jamais vues.</div>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Une banque veut prédire si une demande de crédit sera acceptée à partir d’anciens dossiers déjà étiquetés « accepté » ou « refusé ». <strong>Réponse :</strong> apprentissage supervisé, car les résultats attendus sont connus dans les données historiques.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch2"><h2>Chapitre 2 — Préparer les données</h2>
+        <p>La qualité des données influence directement la qualité des prédictions. La préparation consiste à corriger les erreurs, traiter les valeurs manquantes, transformer les variables et séparer les données.</p>
+        <h3>Les principales étapes</h3><ol><li>Collecter les données depuis des fichiers, bases SQL ou API.</li><li>Explorer les colonnes, les types et les valeurs.</li><li>Traiter les doublons et les valeurs manquantes.</li><li>Convertir les catégories en nombres si nécessaire.</li><li>Diviser les données en ensembles d’entraînement et de test.</li></ol>
+        <pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv("ventes.csv")
+print(df.head())
+print(df.info())
+
+X = df[["surface", "chambres", "distance_centre"]]
+y = df["prix"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)</code></pre>
+        <p><code>X</code> contient les variables explicatives (caractéristiques) et <code>y</code> la valeur à prédire, appelée cible.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Un fichier contient 1 000 lignes. Avec <code>test_size=0.2</code>, on obtient 800 lignes pour l’entraînement et 200 pour le test, si aucune ligne n’est retirée.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch3"><h2>Chapitre 3 — L’apprentissage supervisé</h2>
+        <p>Dans l’apprentissage supervisé, chaque observation possède des caractéristiques et une réponse connue. Le modèle apprend à relier les deux.</p>
+        <h3>Deux tâches principales</h3><ul><li><strong>Régression :</strong> prédire une quantité numérique, par exemple le prix d’un logement ou le chiffre d’affaires.</li><li><strong>Classification :</strong> prédire une classe, par exemple « spam » ou « non spam ».</li></ul>
+        <p>Le modèle ajuste ses paramètres sur les exemples d’entraînement en cherchant à réduire une fonction de perte. Il faut éviter de lui fournir des informations qui révèlent directement la réponse.</p>
+        <div class="ml-note">Exemple ivoirien : prédire le montant des ventes d’une boutique à partir du jour, du type de produit, du prix et des promotions.</div>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Prédire le nombre de sacs de riz vendus demain est une <strong>régression</strong>. Prédire si un commentaire est positif ou négatif est une <strong>classification</strong>.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch4"><h2>Chapitre 4 — La régression linéaire</h2>
+        <p>La régression linéaire cherche à représenter la relation entre une ou plusieurs variables explicatives et une valeur numérique.</p>
+        <h3>Formule simple</h3><p><strong>y = ax + b</strong>, où <em>x</em> est la variable d’entrée, <em>y</em> la prédiction, <em>a</em> la pente et <em>b</em> l’ordonnée à l’origine.</p>
+        <p>Exemple : on cherche à estimer le prix d’un logement selon sa superficie. Le modèle apprend les coefficients à partir des logements dont le prix est connu.</p>
+        <pre><code>from sklearn.linear_model import LinearRegression
+
+modele = LinearRegression()
+modele.fit(X_train, y_train)
+
+predictions = modele.predict(X_test)
+print(predictions[:5])</code></pre>
+        <p>La régression linéaire est simple et interprétable, mais elle ne convient pas à toutes les relations, notamment lorsque celles-ci sont fortement non linéaires.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Avec le modèle <strong>y = 500x + 20 000</strong>, pour x = 10, la prédiction est 500 × 10 + 20 000 = <strong>25 000</strong>.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch5"><h2>Chapitre 5 — La classification</h2>
+        <p>La classification attribue une catégorie à une observation. Les classes peuvent être binaires (deux possibilités) ou multiples.</p>
+        <h3>Exemples d’algorithmes</h3><ul><li>Régression logistique : estime la probabilité d’appartenir à une classe.</li><li>K plus proches voisins (KNN) : compare une observation à ses voisins.</li><li>Arbre de décision : applique une suite de règles.</li><li>Forêt aléatoire : combine plusieurs arbres.</li></ul>
+        <pre><code>from sklearn.linear_model import LogisticRegression
+
+modele = LogisticRegression(max_iter=1000)
+modele.fit(X_train, y_train)
+classes = modele.predict(X_test)</code></pre>
+        <p>Le seuil de décision, souvent fixé à 0,5, peut être adapté selon le coût des faux positifs et des faux négatifs.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Identifier les transactions potentiellement frauduleuses est une classification si la cible est « fraude » ou « normale ».</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch6"><h2>Chapitre 6 — Les arbres de décision</h2>
+        <p>Un arbre de décision divise progressivement les données en groupes en posant des questions sur les caractéristiques. Chaque branche représente une décision et chaque feuille donne une prédiction.</p>
+        <h3>Avantages et limites</h3><ul><li>Facile à expliquer et à visualiser.</li><li>Peut traiter des relations non linéaires.</li><li>Un arbre trop profond peut mémoriser les données d’entraînement et mal généraliser.</li></ul>
+        <pre><code>from sklearn.tree import DecisionTreeClassifier
+
+modele = DecisionTreeClassifier(
+    max_depth=4,
+    random_state=42
+)
+modele.fit(X_train, y_train)</code></pre>
+        <p>Le paramètre <code>max_depth</code> limite la profondeur de l’arbre. D’autres paramètres, comme <code>min_samples_leaf</code>, permettent aussi de contrôler sa complexité.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Un arbre qui décide d’accorder un prêt peut poser successivement des questions sur le revenu, les charges et l’historique de remboursement. Chaque chemin mène à une décision.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch7"><h2>Chapitre 7 — L’apprentissage non supervisé</h2>
+        <p>L’apprentissage non supervisé exploite des données sans étiquettes de réponse. Il sert notamment à découvrir des groupes, des profils ou des structures cachées.</p>
+        <h3>Techniques courantes</h3><ul><li><strong>Clustering :</strong> regrouper des observations similaires.</li><li><strong>Réduction de dimension :</strong> représenter les données avec moins de variables.</li><li><strong>Détection d’anomalies :</strong> repérer des observations inhabituelles.</li></ul>
+        <p>Exemple : une boutique peut regrouper ses clients selon leurs habitudes d’achat sans connaître à l’avance les catégories de clients.</p>
+        <div class="ml-note">Les groupes trouvés par un algorithme ne sont pas automatiquement des catégories utiles. Il faut les interpréter avec le contexte métier.</div>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Regrouper des clients selon la fréquence et le montant de leurs achats, sans étiquette préalable, relève de l’apprentissage non supervisé.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch8"><h2>Chapitre 8 — Le clustering avec K-means</h2>
+        <p>K-means répartit les observations en <em>K</em> groupes en rapprochant chaque observation du centre du groupe le plus proche. Il met ensuite à jour les centres et répète l’opération.</p>
+        <h3>Étapes générales</h3><ol><li>Choisir le nombre de groupes K.</li><li>Initialiser K centres.</li><li>Affecter chaque observation au centre le plus proche.</li><li>Recalculer les centres des groupes.</li><li>Répéter jusqu’à stabilisation.</li></ol>
+        <pre><code>from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+modele = KMeans(n_clusters=3, random_state=42, n_init=10)
+groupes = modele.fit_predict(X_scaled)</code></pre>
+        <p>La standardisation est importante lorsque les variables utilisent des échelles très différentes. Le choix de K peut être étudié avec la méthode du coude ou le score de silhouette.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Avec <code>n_clusters=3</code>, K-means cherche à former trois groupes. Cela ne signifie pas que trois groupes sont forcément le meilleur choix : il faut analyser les résultats.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch9"><h2>Chapitre 9 — Surapprentissage et sous-apprentissage</h2>
+        <p>Le <strong>surapprentissage</strong> (overfitting) apparaît lorsqu’un modèle s’adapte trop précisément aux données d’entraînement et fonctionne moins bien sur de nouvelles données.</p>
+        <p>Le <strong>sous-apprentissage</strong> (underfitting) apparaît lorsqu’un modèle est trop simple pour apprendre correctement les relations présentes dans les données.</p>
+        <h3>Comment limiter ces problèmes ?</h3><ul><li>Utiliser une séparation entraînement, validation et test.</li><li>Limiter la complexité du modèle.</li><li>Collecter davantage de données représentatives.</li><li>Appliquer une régularisation.</li><li>Utiliser la validation croisée pour comparer les réglages.</li></ul>
+        <div class="ml-note">Un bon modèle ne doit pas seulement réussir sur les exemples qu’il a mémorisés : il doit aussi généraliser à des cas nouveaux.</div>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Un modèle affiche 99 % de précision sur l’entraînement mais 62 % sur le test. Cet écart important peut signaler un surapprentissage.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch10"><h2>Chapitre 10 — Évaluer un modèle</h2>
+        <p>L’évaluation mesure la capacité du modèle à produire des résultats utiles sur des données non utilisées pendant son entraînement.</p>
+        <h3>Pour une régression</h3><ul><li><strong>MAE :</strong> moyenne des erreurs absolues.</li><li><strong>MSE :</strong> moyenne des erreurs au carré.</li><li><strong>RMSE :</strong> racine carrée de la MSE, exprimée dans l’unité de la cible.</li><li><strong>R² :</strong> mesure la part de variabilité expliquée par le modèle, selon le jeu de données utilisé.</li></ul>
+        <h3>Pour une classification</h3><ul><li><strong>Accuracy :</strong> proportion de prédictions correctes.</li><li><strong>Précision :</strong> parmi les prédictions positives, part réellement positive.</li><li><strong>Rappel :</strong> parmi les cas réellement positifs, part détectée.</li><li><strong>F1-score :</strong> moyenne harmonique de la précision et du rappel.</li></ul>
+        <pre><code>from sklearn.metrics import accuracy_score, classification_report
+
+pred = modele.predict(X_test)
+print("Accuracy :", accuracy_score(y_test, pred))
+print(classification_report(y_test, pred))</code></pre>
+        <p>Le choix de la métrique dépend du problème. Pour détecter une maladie ou une fraude, le rappel peut être aussi important que l’accuracy.</p>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Sur 100 observations, 90 sont correctement classées. L’accuracy est de 90 %. Cela ne suffit pas à juger le modèle si les classes sont très déséquilibrées.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch11"><h2>Chapitre 11 — Construire un pipeline avec Scikit-learn</h2>
+        <p>Un pipeline regroupe les étapes de transformation et d’apprentissage dans un seul objet. Il aide à éviter les erreurs de préparation et les fuites de données.</p>
+        <pre><code>from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipeline = Pipeline([
+    ("imputation", SimpleImputer(strategy="median")),
+    ("normalisation", StandardScaler()),
+    ("modele", LogisticRegression(max_iter=1000))
+])
+
+pipeline.fit(X_train, y_train)
+predictions = pipeline.predict(X_test)</code></pre>
+        <p>Les transformations sont apprises sur les données d’entraînement au moment de <code>fit</code>, puis appliquées aux données de test avec les mêmes paramètres.</p>
+        <h3>Bonnes pratiques</h3><ul><li>Ne jamais ajuster le prétraitement sur le jeu de test.</li><li>Conserver une trace des variables et des paramètres.</li><li>Comparer plusieurs modèles avec une même méthode d’évaluation.</li><li>Vérifier les biais et les conséquences des erreurs.</li></ul>
+        <div class="ml-exercise"><details><summary>Exercice corrigé</summary><p>Pourquoi utiliser un pipeline ? Pour enchaîner les transformations et le modèle de façon reproductible, et limiter les fuites d’information entre entraînement et test.</p></details></div>
+      </section>
+      <section class="ml-panel" id="ch12"><h2>Chapitre 12 — Projet pratique : prédire les ventes d’une boutique</h2>
+        <p>Vous travaillez pour une boutique à Abidjan. Vous disposez d’un historique contenant la date, le type de produit, le prix, la quantité vendue et le montant des promotions. L’objectif est d’estimer les ventes futures.</p>
+        <h3>Plan du projet</h3><ol><li>Rassembler les historiques de vente et vérifier leur fiabilité.</li><li>Explorer les tendances par produit, jour et période.</li><li>Définir la cible : par exemple, la quantité vendue le jour suivant.</li><li>Créer les variables explicatives sans utiliser d’information future.</li><li>Séparer les données dans l’ordre chronologique pour respecter le temps.</li><li>Construire un modèle de référence, puis tester une régression ou un autre algorithme adapté.</li><li>Comparer les prédictions aux ventes réelles avec MAE ou RMSE.</li><li>Documenter les limites et présenter les résultats à l’équipe.</li></ol>
+        <div class="ml-note"><strong>Attention :</strong> pour une prévision temporelle, une séparation aléatoire peut entraîner une fuite du futur vers le passé. Il faut généralement entraîner sur les périodes anciennes et tester sur une période plus récente.</div>
+        <div class="ml-exercise"><details><summary>Exercice final corrigé — démarche attendue</summary><p>La cible est la quantité vendue. Les variables peuvent inclure le jour de la semaine, le produit, le prix et les promotions connues à la date de prévision. On entraîne sur les anciennes dates, on teste sur les dates ultérieures, puis on compare les erreurs à une prévision de référence simple. Il n’existe pas de score attendu sans disposer du jeu de données réel.</p></details></div>
+      </section>
+      <section class="ml-panel"><h2>Conclusion</h2><p>Vous connaissez maintenant les bases du Machine Learning : préparation des données, régression, classification, clustering, évaluation et pipelines. La prochaine étape consiste à pratiquer sur des jeux de données réels et à approfondir l’évaluation des modèles.</p><p><strong>Conseil :</strong> maîtrisez Python, NumPy et Pandas avant de multiplier les algorithmes. La préparation et la compréhension des données sont au cœur d’un projet réussi.</p></section>
+    </div>
+  </div>
+</main>
+<script>
+  // Navigation du sommaire et progression de lecture.
+  const sections = [...document.querySelectorAll('.ml-content > .ml-panel[id]')];
+  const bar = document.getElementById('progressBar');
+  function updateProgress() {
+    const read = sections.filter(section => section.getBoundingClientRect().bottom < window.innerHeight * 0.85).length;
+    bar.style.width = (sections.length ? read / sections.length * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+</body>
+</html>
