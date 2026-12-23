@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours complet sur les réseaux de neurones artificiels : neurones, couches, entraînement, rétropropagation et applications.">
+  <title>DJOLO — Réseaux de neurones</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--green:#1d8b4a;--green-dark:#145c35;--green-light:#eaf6ee;--ink:#202820;--muted:#647067;--line:#dce8df}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f8f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+    .header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #173d2410}
+    .header-content{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--green-dark);text-decoration:none}
+    .brand span{color:var(--green)}
+    .header-actions{display:flex;align-items:center;gap:14px}
+    .header-actions a{color:var(--green-dark);text-decoration:none;font-weight:700}
+    .menu-toggle{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:8px;font-size:17px;cursor:pointer}
+    .page{max-width:1200px;margin:28px auto;padding:0 22px}
+    .hero{background:linear-gradient(120deg,var(--green-dark),var(--green));color:#fff;border-radius:18px;padding:34px;margin-bottom:26px}
+    .hero .eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:700;opacity:.85}
+    .hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:10px 0}
+    .hero p{max-width:800px;margin:0;color:#effaf1}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .hero-meta span{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:6px 12px;font-size:13px}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+    .sidebar{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+    .sidebar h2{font-size:17px;margin:0 0 12px;color:var(--green-dark)}
+    .sidebar a{display:block;color:#46544a;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:13px;line-height:1.4}
+    .sidebar a:hover,.sidebar a.active{background:var(--green-light);color:var(--green-dark);font-weight:700}
+    .progress-wrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .progress{height:7px;background:#e8eee9;border-radius:10px;overflow:hidden;margin-top:7px}
+    .progress-bar{height:100%;width:0;background:var(--green);transition:width .2s}
+    .content{min-width:0}
+    .intro,.chapter,.resources{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px}
+    .intro h2,.chapter h2,.resources h2{color:var(--green-dark);margin-top:0;line-height:1.3}
+    .chapter{scroll-margin-top:95px}
+    .chapter-number{display:inline-block;color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+    h3{color:#28583a;margin:22px 0 8px;font-size:18px}
+    p{margin:9px 0}
+    ul,ol{padding-left:23px}
+    li{margin:5px 0}
+    .note,.example,.warning{padding:14px 16px;border-radius:9px;margin:14px 0}
+    .note{background:var(--green-light);border-left:4px solid var(--green)}
+    .example{background:#f3f6f3;border-left:4px solid #82988a}
+    .warning{background:#fff7e8;border-left:4px solid #d69b31}
+    pre{background:#17231b;color:#e9f4eb;padding:17px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.55}
+    code{font-family:Consolas,monospace}
+    :not(pre)>code{background:#edf3ee;color:#205b37;padding:2px 5px;border-radius:4px}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+    th{background:var(--green-light);color:var(--green-dark)}
+    details{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:12px 0}
+    summary{cursor:pointer;font-weight:700;color:var(--green-dark)}
+    .top-link{color:var(--green);font-weight:700;text-decoration:none}
+    .tag{display:inline-block;background:var(--green-light);color:var(--green-dark);border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+    footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.header-actions a{display:none}}
+    @media(max-width:560px){.page{padding:0 12px;margin:16px auto}.hero{padding:24px 20px}.intro,.chapter,.resources{padding:19px}.header-content{padding:10px 14px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <a class="brand" href="index.html">DJOLO<span>.</span></a>
+    <div class="header-actions">
+      <a href="index.html">Retour aux cours</a>
+      <button class="menu-toggle" type="button" aria-label="Afficher le sommaire" onclick="document.getElementById('sommaire').scrollIntoView({behavior:'smooth'})">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <section class="hero">
+    <div class="eyebrow">Parcours Data Science & Intelligence artificielle</div>
+    <h1>Réseaux de neurones artificiels</h1>
+    <p>Comprenez comment les réseaux de neurones apprennent à partir des données : neurones artificiels, couches, fonctions d'activation, propagation, rétropropagation et applications pratiques avec Python.</p>
+    <div class="hero-meta">
+      <span>12 chapitres</span><span>Niveau : débutant à intermédiaire</span><span>Python</span><span>Exercices corrigés</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sommaire">
+      <h2>Sommaire du cours</h2>
+      <nav id="chapter-list">
+        <a href="#ch1">1. Introduction aux réseaux</a>
+        <a href="#ch2">2. Le neurone artificiel</a>
+        <a href="#ch3">3. Les couches et architectures</a>
+        <a href="#ch4">4. Fonctions d'activation</a>
+        <a href="#ch5">5. Propagation avant</a>
+        <a href="#ch6">6. Fonction de perte</a>
+        <a href="#ch7">7. Rétropropagation</a>
+        <a href="#ch8">8. Optimisation et entraînement</a>
+        <a href="#ch9">9. Préparer les données</a>
+        <a href="#ch10">10. Construire un réseau avec Keras</a>
+        <a href="#ch11">11. Surapprentissage et régularisation</a>
+        <a href="#ch12">12. Projet pratique et évaluation</a>
+      </nav>
+      <div class="progress-wrap">Progression de lecture <strong id="progress-text">0 %</strong><div class="progress"><div class="progress-bar" id="progress-bar"></div></div></div>
+    </aside>
+
+    <main class="content">
+      <section class="intro">
+        <h2>Objectifs pédagogiques</h2>
+        <p>À la fin de ce cours, vous serez capable de :</p>
+        <ul>
+          <li>expliquer le fonctionnement général d'un réseau de neurones artificiels ;</li>
+          <li>identifier les neurones, les poids, les biais et les fonctions d'activation ;</li>
+          <li>comprendre la propagation avant et la rétropropagation ;</li>
+          <li>préparer un jeu de données pour entraîner un réseau ;</li>
+          <li>construire et évaluer un modèle simple avec Python et Keras.</li>
+        </ul>
+        <div class="note"><strong>Prérequis :</strong> bases de Python, notions d'algèbre (vecteurs, matrices) et premières notions de machine learning. Les exemples utilisent TensorFlow/Keras ; leur installation peut nécessiter un environnement compatible.</div>
+      </section>
+
+      <section class="chapter" id="ch1">
+        <span class="chapter-number">Chapitre 01</span>
+        <h2>Introduction aux réseaux de neurones</h2>
+        <p>Un <strong>réseau de neurones artificiels</strong> est un modèle informatique composé d'unités de calcul reliées entre elles. Il apprend des relations à partir d'exemples en ajustant progressivement des paramètres appelés poids et biais.</p>
+        <h3>Pourquoi les utiliser ?</h3>
+        <ul>
+          <li>reconnaître des images et des objets ;</li>
+          <li>analyser des textes et des sons ;</li>
+          <li>faire des prévisions à partir de données ;</li>
+          <li>détecter des anomalies ;</li>
+          <li>classer des observations complexes.</li>
+        </ul>
+        <h3>Inspiration biologique</h3>
+        <p>Le vocabulaire des réseaux artificiels s'inspire du système nerveux : neurones, connexions et signaux. Il s'agit toutefois d'une abstraction mathématique et informatique, pas d'une reproduction fidèle du cerveau humain.</p>
+        <div class="example"><strong>Exemple :</strong> un réseau peut apprendre à distinguer des photos de chiens et de chats en observant de nombreuses images accompagnées de leurs catégories.</div>
+      </section>
+
+      <section class="chapter" id="ch2">
+        <span class="chapter-number">Chapitre 02</span>
+        <h2>Le neurone artificiel</h2>
+        <p>Un neurone artificiel reçoit des valeurs numériques, leur applique des poids, ajoute un biais, puis transmet le résultat à une fonction d'activation.</p>
+        <h3>Formule générale</h3>
+        <p>Pour les entrées \(x_1, x_2, \ldots, x_n\), les poids \(w_1, w_2, \ldots, w_n\) et le biais \(b\) :</p>
+        <p><strong>z = w₁x₁ + w₂x₂ + … + wₙxₙ + b</strong></p>
+        <p>La sortie est ensuite calculée par <strong>a = f(z)</strong>, où <code>f</code> est la fonction d'activation.</p>
+        <h3>Rôle des éléments</h3>
+        <table><tr><th>Élément</th><th>Rôle</th></tr>
+          <tr><td>Entrée (x)</td><td>Information fournie au neurone.</td></tr>
+          <tr><td>Poids (w)</td><td>Importance attribuée à chaque entrée.</td></tr>
+          <tr><td>Biais (b)</td><td>Paramètre qui déplace le seuil de calcul.</td></tr>
+          <tr><td>Activation (f)</td><td>Transforme la somme en sortie du neurone.</td></tr>
+        </table>
+        <h3>Calcul avec Python</h3>
+        <pre><code>entrees = [2, 3]
+poids = [0.5, 0.8]
+biais = 0.2
+
+z = sum(x * w for x, w in zip(entrees, poids)) + biais
+print("Somme pondérée :", z)</code></pre>
+        <div class="example">Calcul : (2 × 0,5) + (3 × 0,8) + 0,2 = <strong>3,6</strong>. La fonction d'activation transforme ensuite cette valeur.</div>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> calculez z avec x₁ = 4, x₂ = 2, w₁ = 0,3, w₂ = 0,5 et b = 0,1.</p>
+          <p><strong>Correction :</strong> z = (4 × 0,3) + (2 × 0,5) + 0,1 = 1,3.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch3">
+        <span class="chapter-number">Chapitre 03</span>
+        <h2>Les couches et les architectures</h2>
+        <p>Un réseau est généralement organisé en couches. Chaque couche contient plusieurs neurones qui transforment les informations reçues.</p>
+        <ul>
+          <li><strong>Couche d'entrée :</strong> reçoit les caractéristiques des données.</li>
+          <li><strong>Couches cachées :</strong> apprennent des représentations intermédiaires.</li>
+          <li><strong>Couche de sortie :</strong> produit la prédiction finale.</li>
+        </ul>
+        <h3>Exemple d'architecture</h3>
+        <pre><code>Entrée : 4 caractéristiques
+        ↓
+Couche cachée : 16 neurones
+        ↓
+Couche cachée : 8 neurones
+        ↓
+Sortie : 1 neurone (classification binaire)</code></pre>
+        <h3>Quelques architectures connues</h3>
+        <table><tr><th>Architecture</th><th>Usage fréquent</th></tr>
+          <tr><td>Perceptron multicouche (MLP)</td><td>Données tabulaires et classification générale.</td></tr>
+          <tr><td>Réseau convolutionnel (CNN)</td><td>Images et données structurées en grille.</td></tr>
+          <tr><td>Réseau récurrent (RNN)</td><td>Séquences et séries temporelles.</td></tr>
+          <tr><td>Transformer</td><td>Langage, séquences et nombreuses autres tâches.</td></tr>
+        </table>
+        <div class="note">Le choix de l'architecture dépend du type de données, de la quantité d'exemples, de l'objectif et des ressources disponibles.</div>
+      </section>
+
+      <section class="chapter" id="ch4">
+        <span class="chapter-number">Chapitre 04</span>
+        <h2>Les fonctions d'activation</h2>
+        <p>Une fonction d'activation transforme la somme pondérée calculée par un neurone. Elle permet notamment d'introduire des relations non linéaires dans le réseau.</p>
+        <h3>Fonctions courantes</h3>
+        <table><tr><th>Fonction</th><th>Caractéristique</th><th>Utilisation fréquente</th></tr>
+          <tr><td>ReLU</td><td>Renvoie 0 pour les valeurs négatives, sinon la valeur reçue.</td><td>Couches cachées.</td></tr>
+          <tr><td>Sigmoid</td><td>Produit une valeur entre 0 et 1.</td><td>Sortie binaire.</td></tr>
+          <tr><td>Tanh</td><td>Produit une valeur entre -1 et 1.</td><td>Certains réseaux récurrents.</td></tr>
+          <tr><td>Softmax</td><td>Transforme des scores en distribution de probabilités.</td><td>Classification multiclasse.</td></tr>
+        </table>
+        <h3>Exemples en Python</h3>
+        <pre><code>def relu(x):
+    return max(0, x)
+
+def sigmoid(x):
+    import math
+    return 1 / (1 + math.exp(-x))
+
+print(relu(-2))       # 0
+print(relu(3))        # 3
+print(sigmoid(0))     # 0.5</code></pre>
+        <div class="warning">La fonction choisie doit correspondre à la tâche et à la fonction de perte. Une mauvaise association peut rendre l'apprentissage difficile ou produire des sorties mal interprétées.</div>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> quelle activation est couramment utilisée dans les couches cachées d'un MLP ?</p>
+          <p><strong>Réponse :</strong> ReLU est un choix courant, même si d'autres fonctions peuvent être pertinentes selon le modèle.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch5">
+        <span class="chapter-number">Chapitre 05</span>
+        <h2>La propagation avant (forward propagation)</h2>
+        <p>La propagation avant consiste à faire circuler les données de la couche d'entrée vers la couche de sortie. Chaque couche applique ses calculs pour produire une prédiction.</p>
+        <h3>Étapes</h3>
+        <ol><li>Le réseau reçoit les caractéristiques d'une observation.</li><li>Chaque neurone calcule une somme pondérée et applique une activation.</li><li>Les sorties deviennent les entrées de la couche suivante.</li><li>La dernière couche produit la prédiction.</li></ol>
+        <h3>Petit exemple</h3>
+        <pre><code>import numpy as np
+
+x = np.array([2.0, 3.0])
+w = np.array([0.5, 0.8])
+b = 0.2
+
+z = np.dot(x, w) + b
+a = max(0, z)  # ReLU
+
+print("Sortie du neurone :", a)</code></pre>
+        <p>Dans un vrai réseau, cette opération est répétée pour chaque neurone et chaque couche. Les bibliothèques de deep learning effectuent ces calculs efficacement.</p>
+        <div class="note">La propagation avant calcule une prédiction ; elle ne met pas encore à jour les poids. Leur mise à jour intervient pendant l'entraînement.</div>
+      </section>
+
+      <section class="chapter" id="ch6">
+        <span class="chapter-number">Chapitre 06</span>
+        <h2>La fonction de perte</h2>
+        <p>La fonction de perte mesure l'écart entre la prédiction du réseau et la réponse attendue. L'entraînement cherche à réduire cette erreur.</p>
+        <h3>Fonctions fréquentes</h3>
+        <table><tr><th>Fonction</th><th>Problème</th><th>Principe</th></tr>
+          <tr><td>Mean Squared Error (MSE)</td><td>Régression</td><td>Moyenne des carrés des écarts.</td></tr>
+          <tr><td>Binary Crossentropy</td><td>Classification binaire</td><td>Pénalise les probabilités incorrectes.</td></tr>
+          <tr><td>Categorical Crossentropy</td><td>Classification multiclasse</td><td>Compare les distributions de classes.</td></tr>
+        </table>
+        <h3>Calcul simple du MSE</h3>
+        <pre><code>attendu = [3, 5, 2]
+predit = [2.5, 4.0, 2.5]
+
+erreurs = [(a - p) ** 2 for a, p in zip(attendu, predit)]
+mse = sum(erreurs) / len(erreurs)
+
+print("MSE :", mse)</code></pre>
+        <div class="example">Plus le MSE est faible, plus les prédictions sont proches des valeurs attendues sur les observations considérées. Il faut toutefois évaluer aussi les performances sur des données non utilisées pour l'entraînement.</div>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> les valeurs attendues sont [2, 4] et les prédictions [1, 5]. Calculez le MSE.</p>
+          <p><strong>Correction :</strong> ((2−1)² + (4−5)²) / 2 = (1 + 1) / 2 = <strong>1</strong>.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch7">
+        <span class="chapter-number">Chapitre 07</span>
+        <h2>La rétropropagation (backpropagation)</h2>
+        <p>La rétropropagation est une méthode qui calcule comment la perte varie lorsque les paramètres du réseau changent. Elle utilise la règle de dérivation en chaîne pour transmettre les gradients depuis la sortie vers les couches précédentes.</p>
+        <h3>Processus simplifié</h3>
+        <ol><li>Effectuer une propagation avant.</li><li>Calculer la perte.</li><li>Calculer les gradients de la perte par rapport aux paramètres.</li><li>Utiliser ces gradients pour mettre à jour les poids et les biais.</li><li>Répéter le processus sur les données d'entraînement.</li></ol>
+        <h3>Idée de mise à jour</h3>
+        <p><strong>Nouveau poids = ancien poids − taux d'apprentissage × gradient</strong></p>
+        <pre><code>poids = 0.8
+taux_apprentissage = 0.1
+gradient = 0.5
+
+nouveau_poids = poids - taux_apprentissage * gradient
+print(nouveau_poids)  # 0.75</code></pre>
+        <div class="note">La rétropropagation calcule les gradients ; un algorithme d'optimisation comme SGD ou Adam utilise ensuite ces gradients pour modifier les paramètres.</div>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> poids = 0,6, taux = 0,05 et gradient = 0,2. Quelle est la nouvelle valeur ?</p>
+          <p><strong>Correction :</strong> 0,6 − (0,05 × 0,2) = <strong>0,59</strong>.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch8">
+        <span class="chapter-number">Chapitre 08</span>
+        <h2>Optimisation et entraînement</h2>
+        <p>L'optimiseur détermine comment les paramètres sont mis à jour à partir des gradients. L'entraînement répète ces mises à jour afin de réduire la fonction de perte.</p>
+        <h3>Notions importantes</h3>
+        <ul>
+          <li><strong>Epoch :</strong> un passage complet sur l'ensemble d'entraînement.</li>
+          <li><strong>Batch :</strong> groupe d'exemples traité avant une mise à jour.</li>
+          <li><strong>Learning rate :</strong> taille des mises à jour des paramètres.</li>
+          <li><strong>Validation :</strong> mesure des performances sur des données séparées de l'entraînement.</li>
+        </ul>
+        <h3>Optimiseurs courants</h3>
+        <table><tr><th>Optimiseur</th><th>Description</th></tr>
+          <tr><td>SGD</td><td>Descente de gradient stochastique ; simple et largement utilisée.</td></tr>
+          <tr><td>Momentum</td><td>Ajoute une accumulation des mises à jour précédentes.</td></tr>
+          <tr><td>Adam</td><td>Adapte les taux de mise à jour à partir de moyennes des gradients.</td></tr>
+        </table>
+        <pre><code>modele.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Exemple d'entraînement :
+# historique = modele.fit(
+#     X_train, y_train,
+#     epochs=20,
+#     batch_size=32,
+#     validation_split=0.2
+# )</code></pre>
+        <div class="warning">Un taux d'apprentissage trop élevé peut empêcher la convergence ; un taux trop faible peut rendre l'entraînement très lent. Il faut expérimenter et suivre les résultats de validation.</div>
+      </section>
+
+      <section class="chapter" id="ch9">
+        <span class="chapter-number">Chapitre 09</span>
+        <h2>Préparer les données</h2>
+        <p>La qualité des données influence fortement la qualité du réseau. Avant l'entraînement, il faut comprendre les variables, traiter les valeurs manquantes et préparer les caractéristiques.</p>
+        <h3>Étapes de préparation</h3>
+        <ol><li>Examiner les colonnes et les types de données.</li><li>Corriger ou traiter les valeurs manquantes.</li><li>Encoder les variables catégorielles si nécessaire.</li><li>Normaliser ou standardiser les variables numériques.</li><li>Séparer les données en ensembles d'entraînement, de validation et de test.</li></ol>
+        <h3>Standardisation avec scikit-learn</h3>
+        <pre><code>from sklearn.preprocessing import StandardScaler
+
+X_train = [[150, 2], [180, 3], [120, 1]]
+X_test = [[160, 2]]
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+print(X_train_scaled)</code></pre>
+        <div class="note"><strong>Règle essentielle :</strong> ajuster le scaler uniquement sur les données d'entraînement, puis appliquer sa transformation aux données de validation et de test. Cela évite une fuite d'information.</div>
+        <h3>Pourquoi normaliser ?</h3>
+        <p>Des variables ayant des échelles très différentes peuvent compliquer l'optimisation. La mise à l'échelle peut faciliter l'apprentissage, selon le modèle et les données.</p>
+      </section>
+
+      <section class="chapter" id="ch10">
+        <span class="chapter-number">Chapitre 10</span>
+        <h2>Construire un réseau avec Keras</h2>
+        <p>Keras fournit une interface de haut niveau pour construire, entraîner et évaluer des réseaux de neurones. L'exemple suivant crée un classificateur binaire à partir de données numériques.</p>
+        <h3>Installation</h3>
+        <pre><code>python -m pip install tensorflow scikit-learn</code></pre>
+        <h3>Exemple complet</h3>
+        <pre><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+# Données de démonstration
+X, y = make_moons(n_samples=1000, noise=0.20, random_state=42)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Construction du réseau
+modele = keras.Sequential([
+    layers.Input(shape=(2,)),
+    layers.Dense(16, activation="relu"),
+    layers.Dense(8, activation="relu"),
+    layers.Dense(1, activation="sigmoid")
+])
+
+modele.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Entraînement
+modele.fit(
+    X_train, y_train,
+    epochs=30,
+    batch_size=32,
+    validation_split=0.2,
+    verbose=1
+)
+
+# Évaluation sur les données de test
+perte, precision = modele.evaluate(X_test, y_test, verbose=0)
+print("Perte :", perte)
+print("Accuracy :", precision)</code></pre>
+        <p>Le jeu <code>make_moons</code> génère des données artificielles en deux classes. Il sert ici à illustrer le fonctionnement d'un réseau, sans représenter un problème métier réel.</p>
+        <div class="example"><strong>À observer :</strong> la perte d'entraînement et celle de validation au fil des epochs. Une amélioration de l'entraînement accompagnée d'une dégradation de la validation peut signaler un surapprentissage.</div>
+      </section>
+
+      <section class="chapter" id="ch11">
+        <span class="chapter-number">Chapitre 11</span>
+        <h2>Surapprentissage et régularisation</h2>
+        <p>Un modèle est en surapprentissage (overfitting) lorsqu'il apprend trop précisément les exemples d'entraînement et généralise mal sur de nouvelles données.</p>
+        <h3>Signes possibles</h3>
+        <ul><li>la performance sur l'entraînement continue de s'améliorer ;</li><li>la performance sur la validation stagne ou diminue ;</li><li>l'écart entre les résultats d'entraînement et de validation devient important.</li></ul>
+        <h3>Techniques de prévention</h3>
+        <table><tr><th>Technique</th><th>Principe</th></tr>
+          <tr><td>Early stopping</td><td>Arrêter l'entraînement lorsque la validation ne s'améliore plus.</td></tr>
+          <tr><td>Dropout</td><td>Désactiver aléatoirement certaines unités pendant l'entraînement.</td></tr>
+          <tr><td>L1 / L2</td><td>Ajouter une pénalité sur les paramètres du modèle.</td></tr>
+          <tr><td>Plus de données</td><td>Enrichir les exemples d'apprentissage.</td></tr>
+          <tr><td>Data augmentation</td><td>Créer des variantes réalistes des données, lorsque cela est pertinent.</td></tr>
+        </table>
+        <h3>Exemple d'early stopping</h3>
+        <pre><code>from tensorflow.keras.callbacks import EarlyStopping
+
+arret = EarlyStopping(
+    monitor="val_loss",
+    patience=5,
+    restore_best_weights=True
+)
+
+# modele.fit(..., validation_split=0.2, callbacks=[arret])</code></pre>
+        <div class="note">Un modèle plus complexe n'est pas toujours meilleur. Il faut rechercher un équilibre entre capacité d'apprentissage, qualité des données, coût de calcul et généralisation.</div>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Situation :</strong> l'accuracy d'entraînement augmente tandis que celle de validation diminue. Quel problème suspecter ?</p>
+          <p><strong>Réponse :</strong> un surapprentissage. On peut examiner les données, réduire la complexité, utiliser la régularisation ou arrêter plus tôt l'entraînement.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch12">
+        <span class="chapter-number">Chapitre 12</span>
+        <h2>Projet pratique et évaluation</h2>
+        <p>Pour consolider les notions, réalisez un projet de classification simple. Exemple : prédire si une demande d'assistance doit être traitée en priorité à partir de caractéristiques structurées et correctement anonymisées.</p>
+        <h3>Plan de réalisation</h3>
+        <ol><li>Définir clairement la cible à prédire et son utilité.</li><li>Constituer un jeu de données représentatif et documenté.</li><li>Nettoyer les données et préparer les variables.</li><li>Créer des ensembles d'entraînement, validation et test.</li><li>Construire un réseau simple et choisir une fonction de perte adaptée.</li><li>Entraîner le modèle en surveillant les résultats de validation.</li><li>Évaluer le modèle et analyser ses erreurs.</li><li>Documenter les limites et les risques d'utilisation.</li></ol>
+        <h3>Mesures d'évaluation</h3>
+        <ul>
+          <li><strong>Accuracy :</strong> proportion de prédictions correctes.</li>
+          <li><strong>Précision :</strong> parmi les prédictions positives, proportion réellement positive.</li>
+          <li><strong>Rappel :</strong> parmi les cas réellement positifs, proportion détectée.</li>
+          <li><strong>F1-score :</strong> moyenne harmonique de la précision et du rappel.</li>
+          <li><strong>Matrice de confusion :</strong> détail des classes réelles et prédites.</li>
+        </ul>
+        <h3>Questions d'évaluation</h3>
+        <details><summary>1. Quel est le rôle des poids dans un neurone artificiel ?</summary><p>Ils déterminent l'influence de chaque entrée dans le calcul du neurone et sont ajustés pendant l'apprentissage.</p></details>
+        <details><summary>2. Quelle est la différence entre propagation avant et rétropropagation ?</summary><p>La propagation avant calcule les sorties du réseau. La rétropropagation calcule les gradients de la perte par rapport aux paramètres.</p></details>
+        <details><summary>3. À quoi sert une fonction de perte ?</summary><p>Elle quantifie l'écart entre les prédictions et les valeurs attendues afin de guider l'apprentissage.</p></details>
+        <details><summary>4. Qu'est-ce qu'une epoch ?</summary><p>Un passage complet sur l'ensemble des données d'entraînement.</p></details>
+        <details><summary>5. Comment reconnaître un surapprentissage ?</summary><p>Lorsque le modèle obtient de bons résultats sur les données d'entraînement mais des résultats sensiblement moins bons sur les données de validation ou de test.</p></details>
+        <div class="note"><strong>Projet à rendre :</strong> un notebook Python comprenant la description du problème, la préparation des données, l'architecture du réseau, l'entraînement, les métriques, l'analyse des erreurs et une conclusion sur les limites du modèle.</div>
+      </section>
+
+      <section class="resources">
+        <h2>Fiche de révision</h2>
+        <p><span class="tag">Neurone artificiel</span><span class="tag">Poids et biais</span><span class="tag">Couches</span><span class="tag">ReLU</span><span class="tag">Sigmoid</span><span class="tag">Propagation avant</span><span class="tag">Fonction de perte</span><span class="tag">Rétropropagation</span><span class="tag">Optimiseur</span><span class="tag">Epoch</span><span class="tag">Keras</span><span class="tag">Régularisation</span></p>
+        <h3>Conseil de progression</h3>
+        <p>Commencez par reproduire les calculs d'un neurone à la main, puis entraînez un petit réseau sur un jeu de données de démonstration. Modifiez une seule configuration à la fois et comparez les résultats de validation.</p>
+        <p><a class="top-link" href="#sommaire">Retour au sommaire ↑</a></p>
+      </section>
+    </main>
+  </div>
+</div>
+<footer>DJOLO — Apprendre, pratiquer et progresser.</footer>
+<script>
+  const sections = [...document.querySelectorAll('.chapter')];
+  const links = [...document.querySelectorAll('#chapter-list a')];
+  const bar = document.getElementById('progress-bar');
+  const text = document.getElementById('progress-text');
+
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
+    bar.style.width = value + '%';
+    text.textContent = value + ' %';
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top < 150) current = section;
+    });
+    links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+</body>
+</html>

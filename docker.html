@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet sur Docker : comprendre les conteneurs, créer des images, utiliser Docker Compose et déployer des applications.">
+<title>Docker — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view { max-width:1240px; margin:0 auto; padding:42px 28px 80px; }
+#app .lead { max-width:850px; line-height:1.85; }
+#app .card { display:block; margin:12px 0; padding:20px 22px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); text-decoration:none; transition:.2s ease; }
+#app .card:hover { transform:translateY(-2px); border-color:rgba(160,130,255,.45); background:rgba(255,255,255,.06); }
+#app .reader { display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
+#app .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding:18px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); }
+#app .sidebar a { display:block; padding:9px 10px; margin:3px 0; border-radius:8px; text-decoration:none; line-height:1.45; }
+#app .sidebar a.active { background:rgba(130,95,255,.18); color:#c9b8ff; }
+#app .content { min-width:0; line-height:1.8; }
+#app .content h2 { margin:32px 0 14px; }
+#app .content p, #app .content li { line-height:1.85; }
+#app pre.course-code { overflow-x:auto; margin:18px 0 24px; padding:20px 22px; border:1px solid rgba(160,130,255,.22); border-left:3px solid #8060dc; border-radius:12px; background:#090914; color:#e8e5f2; font:.92rem/1.7 Consolas,Monaco,monospace; white-space:pre; tab-size:4; }
+#app pre.course-code code { font:inherit; color:inherit; }
+#app .schema, #app .exo, #app .note { margin:22px 0; }
+#app .nav-row { display:flex; justify-content:space-between; gap:16px; margin-top:40px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+#app .nav-row a { padding:11px 16px; border:1px solid rgba(255,255,255,.14); border-radius:9px; text-decoration:none; }
+@media(max-width:800px) { #app .view {padding:28px 16px 60px;} #app .reader {grid-template-columns:1fr;} #app .sidebar {position:static; max-height:260px;} }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+    <a href="docker.html" data-key="docker">Docker</a>
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+<main id="app"></main>
+<script>
+var COURSE = {
+ title:"Docker",
+ description:"Apprenez à utiliser Docker pour créer, exécuter et distribuer des applications dans des conteneurs. Découvrez les images, les volumes, les réseaux, les Dockerfiles, Docker Compose et les bonnes pratiques pour développer et déployer des projets fiables.",
+ chapters:[
+ {title:"Découvrir Docker et la conteneurisation",content:`
+<h2>1. Qu'est-ce que Docker ?</h2>
+<p><strong>Docker</strong> est une plateforme qui permet de construire, distribuer et exécuter des applications dans des <strong>conteneurs</strong>. Un conteneur rassemble une application et les éléments nécessaires à son fonctionnement : bibliothèques, dépendances et configuration.</p>
+<p>L'objectif est de rendre l'exécution plus prévisible entre les environnements de développement, de test et de production.</p>
+<h2>2. Le problème que Docker cherche à résoudre</h2>
+<p>Une application peut fonctionner sur l'ordinateur d'un développeur et échouer sur un autre ordinateur à cause d'une différence de version de PHP, de Python, d'une bibliothèque ou d'une configuration. Docker aide à réduire ces écarts en décrivant l'environnement d'exécution.</p>
+<h2>3. Machine virtuelle et conteneur</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Machine virtuelle</td><td class="schema-label">Virtualise une machine complète avec son propre système d'exploitation invité.</td></tr>
+<tr><td class="schema-code">Conteneur</td><td class="schema-label">Isole des processus et partage le noyau du système hôte.</td></tr>
+</tbody></table>
+<p>Les conteneurs sont généralement plus légers et démarrent plus rapidement que des machines virtuelles complètes. Ils ne remplacent cependant pas tous les usages de la virtualisation.</p>
+<h2>4. Image et conteneur</h2>
+<ul><li><strong>Image :</strong> modèle immuable contenant le système de fichiers et les instructions nécessaires à l'application.</li><li><strong>Conteneur :</strong> instance en cours d'exécution créée à partir d'une image.</li></ul>
+<div class="note"><strong>À retenir :</strong> une image est le modèle ; un conteneur est une instance de ce modèle. Docker facilite la reproduction d'un environnement applicatif.</div>
+<div class="exo"><h4>Exercice 1</h4><p>Expliquez avec vos propres mots la différence entre une image Docker et un conteneur.</p></div>
+<details><summary>Voir la correction</summary><p>Une image est un modèle qui contient l'application et son environnement. Un conteneur est une instance créée à partir de cette image et qui peut être exécutée.</p></details>
+`},
+ {title:"Installer Docker et vérifier son fonctionnement",content:`
+<h2>1. Les composants principaux</h2>
+<p>Docker utilise plusieurs composants qui travaillent ensemble :</p>
+<ul><li><strong>Docker Engine :</strong> moteur qui construit et exécute les conteneurs.</li><li><strong>Docker CLI :</strong> interface en ligne de commande utilisée pour envoyer des instructions au moteur.</li><li><strong>Docker daemon :</strong> service qui gère les images, conteneurs, réseaux et volumes.</li><li><strong>Docker Hub :</strong> registre en ligne permettant de partager et récupérer des images.</li></ul>
+<h2>2. Installer Docker Desktop</h2>
+<p>Sur Windows et macOS, Docker Desktop fournit une interface et les composants nécessaires. Sur Linux, Docker Engine peut être installé selon la distribution. Téléchargez toujours Docker depuis le site officiel et suivez les instructions adaptées à votre système.</p>
+<h2>3. Vérifier l'installation</h2>
+<p>Ouvrez un terminal ou PowerShell et exécutez :</p>
+[CODE]
+docker --version
+docker version
+docker info
+[/CODE]
+<p>La première commande affiche la version du client. La commande <code>docker version</code> présente les informations du client et du serveur, tandis que <code>docker info</code> affiche la configuration du moteur.</p>
+<h2>4. Lancer un premier conteneur</h2>
+[CODE]
+docker run hello-world
+[/CODE]
+<p>Docker recherche l'image <code>hello-world</code> localement. Si elle n'est pas disponible, il la récupère depuis un registre, puis crée et exécute un conteneur qui affiche un message de confirmation.</p>
+<h2>5. Comprendre la commande run</h2>
+[CODE]
+docker run [options] IMAGE [commande]
+[/CODE]
+<p>La commande <code>run</code> crée un nouveau conteneur à partir d'une image et le démarre. Pour relancer un conteneur déjà créé, on utilise plutôt <code>docker start</code>.</p>
+<div class="exo"><h4>Exercice pratique</h4><p>Exécutez <code>docker --version</code>, puis lancez le conteneur <code>hello-world</code>. Quelle différence observez-vous entre les deux commandes ?</p></div>
+<details><summary>Voir la correction</summary><p><code>docker --version</code> affiche la version du client Docker. <code>docker run hello-world</code> exécute un conteneur et affiche un message produit par celui-ci.</p></details>
+`},
+ {title:"Manipuler les images Docker",content:`
+<h2>1. Rechercher une image</h2>
+<p>Les images peuvent être publiées sur Docker Hub ou sur un autre registre. La commande suivante recherche des images correspondant à un nom :</p>
+[CODE]
+docker search nginx
+[/CODE]
+<h2>2. Télécharger une image</h2>
+[CODE]
+docker pull nginx
+[/CODE]
+<p><code>pull</code> télécharge une image sans créer automatiquement un conteneur. Il est préférable de préciser une version lorsque l'on souhaite reproduire un environnement.</p>
+[CODE]
+docker pull nginx:1.27
+[/CODE]
+<h2>3. Lister les images locales</h2>
+[CODE]
+docker images
+docker image ls
+[/CODE]
+<p>Ces commandes affichent les images présentes sur la machine, avec leur dépôt, leur étiquette, leur identifiant et leur taille.</p>
+<h2>4. Supprimer une image</h2>
+[CODE]
+docker image rm nginx:1.27
+[/CODE]
+<p>Une image utilisée par un conteneur existant peut ne pas être supprimable tant que ce conteneur la référence. Vérifiez les dépendances avant de supprimer des ressources.</p>
+<h2>5. Comprendre les tags</h2>
+<p>Un tag identifie une variante ou une version d'une image, par exemple <code>nginx:1.27</code>. Le tag <code>latest</code> ne signifie pas nécessairement « la version la plus récente disponible » dans tous les contextes : il s'agit simplement d'un tag conventionnel.</p>
+<div class="note"><strong>Bonne pratique :</strong> pour les projets importants, choisissez des versions explicites et maîtrisez les mises à jour des images.</div>
+<div class="exo"><h4>Exercice</h4><p>Écrivez les commandes pour télécharger l'image officielle Python, afficher les images locales puis supprimer l'image Python si elle n'est plus utilisée.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+docker pull python:3.12
+docker images
+docker image rm python:3.12
+[/CODE]</details>
+`},
+ {title:"Créer et gérer des conteneurs",content:`
+<h2>1. Créer un conteneur interactif</h2>
+[CODE]
+docker run -it ubuntu:24.04 bash
+[/CODE]
+<p>Les options <code>-i</code> et <code>-t</code> permettent respectivement de garder l'entrée standard ouverte et d'utiliser un terminal interactif. La commande <code>bash</code> est exécutée dans le conteneur.</p>
+<h2>2. Exécuter un conteneur en arrière-plan</h2>
+[CODE]
+docker run -d --name mon-nginx -p 8080:80 nginx
+[/CODE]
+<ul><li><code>-d</code> : exécution en arrière-plan.</li><li><code>--name</code> : nom du conteneur.</li><li><code>-p 8080:80</code> : associe le port 8080 de la machine au port 80 du conteneur.</li></ul>
+<p>Après cette commande, ouvrez <code>http://localhost:8080</code> dans votre navigateur pour accéder au serveur web, si le conteneur démarre correctement.</p>
+<h2>3. Lister les conteneurs</h2>
+[CODE]
+docker ps
+docker ps -a
+[/CODE]
+<p><code>docker ps</code> affiche les conteneurs actifs. L'option <code>-a</code> inclut aussi les conteneurs arrêtés.</p>
+<h2>4. Arrêter, démarrer et redémarrer</h2>
+[CODE]
+docker stop mon-nginx
+docker start mon-nginx
+docker restart mon-nginx
+[/CODE]
+<h2>5. Consulter les journaux et entrer dans un conteneur</h2>
+[CODE]
+docker logs mon-nginx
+docker logs -f mon-nginx
+docker exec -it mon-nginx sh
+[/CODE]
+<p><code>logs -f</code> suit les nouveaux messages. <code>exec</code> exécute une commande dans un conteneur déjà démarré.</p>
+<h2>6. Supprimer un conteneur</h2>
+[CODE]
+docker stop mon-nginx
+docker rm mon-nginx
+[/CODE]
+<p>On arrête généralement un conteneur avant de le supprimer. L'option <code>-f</code> force l'arrêt et la suppression : utilisez-la avec prudence.</p>
+<div class="exo"><h4>Exercice pratique</h4><p>Lancez un serveur Nginx nommé <code>site-test</code>, accessible sur le port 8081 de votre ordinateur. Affichez son état, consultez ses journaux puis arrêtez-le.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+docker run -d --name site-test -p 8081:80 nginx
+docker ps
+docker logs site-test
+docker stop site-test
+[/CODE]</details>
+`},
+ {title:"Construire une image avec un Dockerfile",content:`
+<h2>1. Qu'est-ce qu'un Dockerfile ?</h2>
+<p>Un <strong>Dockerfile</strong> est un fichier texte qui décrit les étapes de construction d'une image Docker. Il permet d'automatiser la préparation de l'environnement d'une application.</p>
+<h2>2. Les instructions courantes</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">FROM</td><td class="schema-label">Définit l'image de base.</td></tr>
+<tr><td class="schema-code">WORKDIR</td><td class="schema-label">Définit le répertoire de travail.</td></tr>
+<tr><td class="schema-code">COPY</td><td class="schema-label">Copie des fichiers depuis le contexte de construction.</td></tr>
+<tr><td class="schema-code">RUN</td><td class="schema-label">Exécute une commande pendant la construction.</td></tr>
+<tr><td class="schema-code">EXPOSE</td><td class="schema-label">Documente le port utilisé par l'application.</td></tr>
+<tr><td class="schema-code">CMD</td><td class="schema-label">Définit la commande par défaut du conteneur.</td></tr>
+</tbody></table>
+<h2>3. Exemple avec une application Python</h2>
+<p>Créez un dossier contenant ces deux fichiers.</p>
+[CODE]
+# app.py
+print("Bienvenue dans mon application Docker !")
+[/CODE]
+<p>Créez ensuite un fichier nommé <code>Dockerfile</code> :</p>
+[CODE]
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+[/CODE]
+<h2>4. Construire l'image</h2>
+[CODE]
+docker build -t mon-application:1.0 .
+[/CODE]
+<p><code>-t</code> attribue un nom et un tag à l'image. Le point final indique que le dossier courant est le contexte de construction.</p>
+<h2>5. Exécuter l'image créée</h2>
+[CODE]
+docker run --rm mon-application:1.0
+[/CODE]
+<p><code>--rm</code> demande la suppression automatique du conteneur lorsqu'il se termine. L'image reste disponible.</p>
+<h2>6. Organiser le projet</h2>
+[CODE]
+mon-projet/
+├── Dockerfile
+└── app.py
+[/CODE]
+<div class="note"><strong>À retenir :</strong> le Dockerfile décrit comment construire une image. La commande <code>docker build</code> fabrique cette image, puis <code>docker run</code> permet de l'exécuter.</div>
+<div class="exo"><h4>Exercice</h4><p>Modifiez le programme Python pour afficher « Formation Docker - DJOLO », reconstruisez l'image avec le tag <code>formation:1.0</code> puis exécutez-la.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+# app.py
+print("Formation Docker - DJOLO")
+
+# Terminal
+docker build -t formation:1.0 .
+docker run --rm formation:1.0
+[/CODE]</details>
+`},
+ {title:"Volumes et persistance des données",content:`
+<h2>1. Pourquoi utiliser un volume ?</h2>
+<p>Le système de fichiers d'un conteneur est lié à son cycle de vie. Pour conserver des données indépendamment de la suppression ou du remplacement d'un conteneur, Docker propose notamment les volumes et les montages de répertoires.</p>
+<h2>2. Créer un volume</h2>
+[CODE]
+docker volume create donnees-site
+docker volume ls
+docker volume inspect donnees-site
+[/CODE]
+<h2>3. Monter un volume dans un conteneur</h2>
+[CODE]
+docker run -d --name serveur \
+  -p 8080:80 \
+  -v donnees-site:/usr/share/nginx/html \
+  nginx
+[/CODE]
+<p>Le volume nommé <code>donnees-site</code> est monté dans le répertoire web de Nginx. Les fichiers écrits dans cet emplacement sont conservés dans le volume.</p>
+<h2>4. Montage d'un dossier de la machine</h2>
+<p>Un bind mount relie un chemin de la machine hôte à un chemin du conteneur. Il est pratique en développement pour voir les modifications du code sans reconstruire l'image à chaque changement.</p>
+[CODE]
+docker run --rm -it \
+  -v "$PWD":/app \
+  -w /app \
+  python:3.12-slim \
+  python app.py
+[/CODE]
+<p>La syntaxe du chemin peut varier selon le système et le terminal utilisé. Sous PowerShell ou Windows, adaptez le chemin au format de votre environnement.</p>
+<h2>5. Supprimer un volume</h2>
+[CODE]
+docker volume rm donnees-site
+[/CODE]
+<p>Un volume utilisé par un conteneur ne peut généralement pas être supprimé. Vérifiez d'abord que les données ne sont plus nécessaires.</p>
+<div class="note"><strong>Attention :</strong> un volume n'est pas une sauvegarde. Pour protéger des données importantes, prévoyez une stratégie de sauvegarde et de restauration.</div>
+<div class="exo"><h4>Exercice</h4><p>Créez un volume nommé <code>documents</code>, affichez la liste des volumes et expliquez pourquoi il est utile de séparer les données du cycle de vie d'un conteneur.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+docker volume create documents
+docker volume ls
+[/CODE]<p>Le volume conserve les données même si le conteneur qui l'utilise est supprimé, sous réserve de ne pas supprimer également le volume.</p></details>
+`},
+ {title:"Réseaux Docker et communication entre conteneurs",content:`
+<h2>1. Pourquoi créer un réseau ?</h2>
+<p>Une application est souvent composée de plusieurs services : serveur web, API, base de données ou cache. Les réseaux Docker permettent à ces conteneurs de communiquer de manière organisée.</p>
+<h2>2. Lister et créer un réseau</h2>
+[CODE]
+docker network ls
+docker network create reseau-projet
+docker network inspect reseau-projet
+[/CODE]
+<h2>3. Connecter un conteneur à un réseau</h2>
+[CODE]
+docker run -d --name web \
+  --network reseau-projet nginx
+[/CODE]
+<p>Un autre conteneur connecté au même réseau peut joindre le service en utilisant son nom de conteneur comme nom d'hôte, lorsque le réseau et la configuration le permettent.</p>
+<h2>4. Exemple avec deux conteneurs</h2>
+[CODE]
+docker run -d --name web \
+  --network reseau-projet nginx
+
+docker run --rm --network reseau-projet \
+  busybox ping -c 3 web
+[/CODE]
+<p>Le second conteneur effectue un test de résolution et de communication vers le conteneur nommé <code>web</code>. La disponibilité de l'outil <code>ping</code> dépend de l'image utilisée.</p>
+<h2>5. Publier un port vers l'extérieur</h2>
+[CODE]
+docker run -d --name site \
+  --network reseau-projet \
+  -p 8080:80 nginx
+[/CODE]
+<p>La publication d'un port rend un service accessible depuis la machine hôte ou le réseau selon l'adresse d'écoute et le pare-feu. Les conteneurs d'un même réseau peuvent souvent communiquer sans publier leurs ports vers l'hôte.</p>
+<h2>6. Supprimer un réseau</h2>
+[CODE]
+docker network rm reseau-projet
+[/CODE]
+<p>Déconnectez ou supprimez les conteneurs qui utilisent le réseau avant de le supprimer.</p>
+<div class="exo"><h4>Exercice pratique</h4><p>Créez un réseau appelé <code>formation</code>, lancez un conteneur Nginx nommé <code>serveur-web</code> sur ce réseau et vérifiez les informations du réseau.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+docker network create formation
+docker run -d --name serveur-web --network formation nginx
+docker network inspect formation
+[/CODE]</details>
+`},
+ {title:"Docker Compose : gérer plusieurs services",content:`
+<h2>1. Qu'est-ce que Docker Compose ?</h2>
+<p><strong>Docker Compose</strong> permet de décrire et de gérer une application composée de plusieurs services à partir d'un fichier YAML, généralement nommé <code>compose.yaml</code>.</p>
+<p>Au lieu de lancer chaque conteneur avec une longue commande, on décrit les services, leurs ports, volumes, variables et réseaux dans un seul fichier.</p>
+<h2>2. Exemple simple avec un serveur web</h2>
+<p>Créez un fichier <code>compose.yaml</code> :</p>
+[CODE]
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+[/CODE]
+<h2>3. Démarrer et arrêter les services</h2>
+[CODE]
+docker compose up -d
+docker compose ps
+docker compose logs
+docker compose down
+[/CODE]
+<p><code>up -d</code> crée et démarre les services en arrière-plan. <code>down</code> arrête et supprime les conteneurs et le réseau créés par Compose. Les volumes nommés ne sont pas supprimés par défaut.</p>
+<h2>4. Exemple avec une application et une base de données</h2>
+<p>Voici un exemple pédagogique d'une application web utilisant un service MySQL. Les identifiants sont fictifs et ne doivent pas être réutilisés en production.</p>
+[CODE]
+services:
+  web:
+    image: php:8.3-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: boutique
+      MYSQL_USER: utilisateur
+      MYSQL_PASSWORD: motdepasse_dev
+      MYSQL_ROOT_PASSWORD: root_dev
+    volumes:
+      - donnees_mysql:/var/lib/mysql
+
+volumes:
+  donnees_mysql:
+[/CODE]
+<p><code>depends_on</code> définit un ordre de démarrage, mais ne garantit pas à lui seul que la base de données est prête à accepter des connexions. Une application réelle doit gérer les tentatives de connexion et la disponibilité du service.</p>
+<h2>5. Variables d'environnement et fichier .env</h2>
+<p>Les valeurs configurables peuvent être placées dans un fichier <code>.env</code>. Ne versionnez jamais des secrets réels dans un dépôt public. Utilisez des mécanismes de gestion des secrets adaptés à la production.</p>
+<div class="note"><strong>À retenir :</strong> Compose simplifie le démarrage, l'arrêt et la configuration de plusieurs services avec un fichier déclaratif.</div>
+<div class="exo"><h4>Exercice</h4><p>Écrivez un fichier Compose qui lance Nginx sur le port 8090 et nommez le service <code>web</code>.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+services:
+  web:
+    image: nginx:1.27
+    ports:
+      - "8090:80"
+[/CODE]</details>
+`},
+ {title:"Dockeriser une application PHP",content:`
+<h2>1. Préparer le projet</h2>
+<p>Nous allons créer une petite application PHP exécutée avec Apache dans un conteneur. Organisez le dossier ainsi :</p>
+[CODE]
+projet-php/
+├── Dockerfile
+└── index.php
+[/CODE]
+<h2>2. Créer le fichier PHP</h2>
+[CODE]
+<?php
+echo "<h1>Bienvenue sur DJOLO</h1>";
+echo "<p>Mon application PHP fonctionne avec Docker.</p>";
+[/CODE]
+<h2>3. Créer le Dockerfile</h2>
+[CODE]
+FROM php:8.3-apache
+WORKDIR /var/www/html
+COPY index.php .
+EXPOSE 80
+[/CODE]
+<p>L'image de base fournit PHP et Apache. <code>COPY</code> place le fichier dans le répertoire servi par Apache. <code>EXPOSE</code> documente le port utilisé par le service.</p>
+<h2>4. Construire et démarrer l'application</h2>
+[CODE]
+docker build -t djolo-php:1.0 .
+docker run -d --name djolo-site -p 8080:80 djolo-php:1.0
+[/CODE]
+<p>Ouvrez <code>http://localhost:8080</code> dans le navigateur. Si tout fonctionne, le message de la page PHP s'affiche.</p>
+<h2>5. Modifier le code pendant le développement</h2>
+<p>Pour éviter de reconstruire l'image à chaque modification, vous pouvez monter le dossier du projet dans le conteneur :</p>
+[CODE]
+docker run -d --name djolo-dev \
+  -p 8080:80 \
+  -v "$PWD":/var/www/html \
+  php:8.3-apache
+[/CODE]
+<p>Cette méthode est adaptée au développement local. En production, préparez une image contrôlée et évitez de monter tout le code depuis un dossier modifiable de l'hôte.</p>
+<h2>6. Nettoyer le projet</h2>
+[CODE]
+docker stop djolo-site
+docker rm djolo-site
+docker image rm djolo-php:1.0
+[/CODE]
+<div class="exo"><h4>Exercice pratique</h4><p>Ajoutez un titre « Mon premier site PHP » et un paragraphe présentant votre projet. Reconstruisez l'image sous le nom <code>mon-site-php:1.0</code> et testez-la sur le port 8082.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+docker build -t mon-site-php:1.0 .
+docker run -d --name mon-site-test -p 8082:80 mon-site-php:1.0
+[/CODE]<p>Le fichier <code>index.php</code> doit contenir le titre et le paragraphe demandés.</p></details>
+`},
+ {title:"Sécurité et bonnes pratiques Docker",content:`
+<h2>1. Utiliser des images fiables</h2>
+<p>Privilégiez les images officielles ou provenant de sources vérifiées. Lisez leur documentation, choisissez une version adaptée et mettez-les à jour régulièrement.</p>
+<h2>2. Éviter d'exécuter inutilement en root</h2>
+<p>Un processus exécuté avec des privilèges élevés peut augmenter les conséquences d'une faille. Lorsque l'image et l'application le permettent, créez un utilisateur dédié non privilégié.</p>
+[CODE]
+FROM python:3.12-slim
+WORKDIR /app
+RUN useradd --create-home appuser
+COPY --chown=appuser:appuser app.py .
+USER appuser
+CMD ["python", "app.py"]
+[/CODE]
+<h2>3. Ne pas intégrer les secrets dans l'image</h2>
+<p>Évitez d'écrire des mots de passe, clés API ou jetons directement dans le Dockerfile ou dans les fichiers copiés dans l'image. Utilisez des variables d'environnement pour les paramètres et un gestionnaire de secrets adapté pour les secrets sensibles.</p>
+<h2>4. Réduire la taille des images</h2>
+<ul><li>Choisissez une image de base adaptée et raisonnablement légère.</li><li>Installez uniquement les dépendances nécessaires.</li><li>Supprimez les fichiers temporaires créés pendant la construction.</li><li>Utilisez un fichier <code>.dockerignore</code> pour exclure les éléments inutiles du contexte.</li></ul>
+<h2>5. Exemple de fichier .dockerignore</h2>
+[CODE]
+.git
+.env
+node_modules
+vendor
+*.log
+.DS_Store
+[/CODE]
+<p>Adaptez ce fichier à votre projet. N'excluez pas des dépendances nécessaires à la construction de l'image.</p>
+<h2>6. Surveiller les conteneurs</h2>
+[CODE]
+docker stats
+docker logs nom-conteneur
+docker inspect nom-conteneur
+[/CODE]
+<p>Surveillez la consommation des ressources, les journaux et l'état des services. En production, ajoutez une stratégie de sauvegarde, de mise à jour et de supervision.</p>
+<h2>7. Nettoyer avec prudence</h2>
+[CODE]
+docker container prune
+docker image prune
+docker system df
+[/CODE]
+<p>Les commandes de nettoyage peuvent supprimer des ressources inutilisées. Vérifiez toujours ce qui sera supprimé et conservez les volumes contenant des données importantes.</p>
+<div class="note"><strong>Règle essentielle :</strong> un conteneur n'est pas automatiquement sécurisé parce qu'il est isolé. La sécurité dépend aussi des images, des privilèges, des secrets, des mises à jour et de la configuration du système.</div>
+<div class="exo"><h4>Exercice de réflexion</h4><p>Citez quatre précautions à prendre avant de déployer une application Docker en production.</p></div>
+<details><summary>Voir la correction</summary><p>Utiliser des images fiables et à jour, éviter les privilèges root inutiles, protéger les secrets, limiter les composants installés, sauvegarder les données et surveiller les journaux et les ressources.</p></details>
+`},
+ {title:"Déployer et maintenir une application conteneurisée",content:`
+<h2>1. Préparer une image pour le déploiement</h2>
+<p>Avant de déployer une application, construisez une image reproductible, testez-la et identifiez-la avec un tag explicite.</p>
+[CODE]
+docker build -t djolo-app:1.0 .
+docker images
+[/CODE]
+<h2>2. Publier une image dans un registre</h2>
+<p>Un registre permet de stocker et partager des images. Exemple avec un compte Docker Hub :</p>
+[CODE]
+docker login
+docker tag djolo-app:1.0 MON_COMPTE/djolo-app:1.0
+docker push MON_COMPTE/djolo-app:1.0
+[/CODE]
+<p>Remplacez <code>MON_COMPTE</code> par votre espace de nom réel. Ne partagez jamais votre mot de passe ou votre jeton d'accès.</p>
+<h2>3. Récupérer et exécuter l'image sur un serveur</h2>
+[CODE]
+docker pull MON_COMPTE/djolo-app:1.0
+docker run -d --name djolo-app -p 8080:80 MON_COMPTE/djolo-app:1.0
+[/CODE]
+<p>Le serveur doit disposer de Docker et être configuré correctement. L'accès réseau, le pare-feu, le nom de domaine, HTTPS et les variables de configuration doivent être traités séparément.</p>
+<h2>4. Mettre à jour une application</h2>
+<ol><li>Construire une nouvelle version de l'image.</li><li>La tester dans un environnement de préproduction.</li><li>Publier l'image avec un nouveau tag.</li><li>Récupérer la nouvelle image sur le serveur.</li><li>Remplacer le conteneur selon une procédure maîtrisée.</li><li>Vérifier le fonctionnement et prévoir un retour arrière.</li></ol>
+<h2>5. Sauvegarder les données</h2>
+<p>Les données importantes doivent être stockées dans des volumes ou dans un service de stockage adapté, puis sauvegardées régulièrement. Testez la restauration : une sauvegarde non vérifiée peut être inutilisable.</p>
+<h2>6. Docker et intégration continue</h2>
+<p>Dans un pipeline CI/CD, Docker peut servir à construire une image après chaque modification du code, exécuter des tests, publier l'image et déclencher un déploiement contrôlé. Les accès au registre et au serveur doivent être protégés.</p>
+<div class="note"><strong>À retenir :</strong> déployer ne consiste pas seulement à lancer <code>docker run</code>. Il faut aussi gérer les configurations, les données, la sécurité, les mises à jour et la surveillance.</div>
+<div class="exo"><h4>Exercice</h4><p>Décrivez les grandes étapes nécessaires pour partager une image Docker avec un autre développeur.</p></div>
+<details><summary>Voir la correction</summary><p>Construire et tester l'image, lui attribuer un tag, se connecter au registre, envoyer l'image avec <code>docker push</code>, puis permettre à l'autre développeur de la récupérer avec <code>docker pull</code>.</p></details>
+`},
+ {title:"Projet pratique : conteneuriser une petite application",content:`
+<h2>Objectif du projet</h2>
+<p>Vous allez préparer une petite application web et la lancer avec Docker Compose. Le projet utilise PHP avec Apache et un service MySQL. Il permet de réviser les Dockerfiles, les conteneurs, les ports, les volumes et Compose.</p>
+<h2>1. Organiser les fichiers</h2>
+[CODE]
+bibliotheque-docker/
+├── compose.yaml
+├── Dockerfile
+└── site/
+    └── index.php
+[/CODE]
+<h2>2. Créer la page PHP</h2>
+[CODE]
+<?php
+$formations = ["HTML", "CSS", "PHP", "Docker"];
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bibliothèque DJOLO</title>
+</head>
+<body>
+    <h1>Bibliothèque DJOLO</h1>
+    <p>Mon premier projet conteneurisé.</p>
+    <h2>Formations disponibles</h2>
+    <ul>
+        <?php foreach ($formations as $formation): ?>
+            <li><?= htmlspecialchars($formation) ?></li>
+        <?php endforeach; ?>
+    </ul>
+</body>
+</html>
+[/CODE]
+<h2>3. Créer le Dockerfile</h2>
+[CODE]
+FROM php:8.3-apache
+WORKDIR /var/www/html
+COPY site/ .
+EXPOSE 80
+[/CODE]
+<h2>4. Créer le fichier Compose</h2>
+[CODE]
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: bibliotheque
+      MYSQL_USER: djolo
+      MYSQL_PASSWORD: dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+    volumes:
+      - donnees:/var/lib/mysql
+
+volumes:
+  donnees:
+[/CODE]
+<p>Les mots de passe ci-dessus sont uniquement des exemples de développement. Pour un vrai déploiement, utilisez des secrets et une configuration sécurisée. L'application de cet exercice affiche une page PHP ; la connexion à MySQL n'est pas encore programmée.</p>
+<h2>5. Construire et démarrer le projet</h2>
+[CODE]
+docker compose up -d --build
+docker compose ps
+[/CODE]
+<p>Ouvrez <code>http://localhost:8080</code>. La page doit présenter le titre et la liste des formations.</p>
+<h2>6. Consulter les journaux et arrêter le projet</h2>
+[CODE]
+docker compose logs
+docker compose down
+[/CODE]
+<p>Les données du volume nommé sont conservées après <code>docker compose down</code>. Pour supprimer aussi les volumes, Compose propose l'option <code>-v</code> : ne l'utilisez que si vous souhaitez réellement effacer les données.</p>
+<h2>7. Travail demandé</h2>
+<ol><li>Ajoutez deux formations à la liste PHP.</li><li>Modifiez le titre de la page.</li><li>Changez le port publié de 8080 à 8090.</li><li>Reconstruisez et relancez les services.</li><li>Affichez les journaux des services.</li><li>Expliquez le rôle du volume MySQL.</li></ol>
+<h2>8. Grille d'auto-évaluation</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Dockerfile</td><td class="schema-label">L'image PHP/Apache est construite correctement.</td></tr>
+<tr><td class="schema-code">Compose</td><td class="schema-label">Les services web et db sont décrits.</td></tr>
+<tr><td class="schema-code">Ports</td><td class="schema-label">La page est accessible depuis le navigateur.</td></tr>
+<tr><td class="schema-code">Volume</td><td class="schema-label">Les données de la base sont stockées dans un volume.</td></tr>
+<tr><td class="schema-code">Commandes</td><td class="schema-label">Les services peuvent être démarrés, inspectés et arrêtés.</td></tr>
+</tbody></table>
+<div class="note"><strong>Important :</strong> ce projet est un exercice local. Avant toute mise en production, ajoutez la connexion réelle à la base, la gestion des secrets, les contrôles de sécurité, les sauvegardes et HTTPS.</div>
+`},
+ {title:"Révision générale et évaluation finale",content:`
+<h2>1. Fiche de révision</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Image</td><td class="schema-label">Modèle utilisé pour créer des conteneurs.</td></tr>
+<tr><td class="schema-code">Conteneur</td><td class="schema-label">Instance isolée créée à partir d'une image.</td></tr>
+<tr><td class="schema-code">Dockerfile</td><td class="schema-label">Fichier qui décrit la construction d'une image.</td></tr>
+<tr><td class="schema-code">docker build</td><td class="schema-label">Construit une image à partir d'un contexte.</td></tr>
+<tr><td class="schema-code">docker run</td><td class="schema-label">Crée et démarre un nouveau conteneur.</td></tr>
+<tr><td class="schema-code">Volume</td><td class="schema-label">Stockage persistant géré par Docker.</td></tr>
+<tr><td class="schema-code">Réseau</td><td class="schema-label">Permet la communication entre conteneurs.</td></tr>
+<tr><td class="schema-code">Compose</td><td class="schema-label">Décrit et gère une application multi-services.</td></tr>
+<tr><td class="schema-code">Registre</td><td class="schema-label">Stocke et distribue des images.</td></tr>
+</tbody></table>
+<h2>2. Questions de compréhension</h2>
+<div class="exo"><h4>Question 1</h4><p>Quelle est la différence entre une image et un conteneur ?</p></div>
+<details><summary>Voir la correction</summary><p>L'image est le modèle ; le conteneur est une instance de ce modèle en cours d'exécution ou arrêtée.</p></details>
+<div class="exo"><h4>Question 2</h4><p>À quoi sert un Dockerfile ?</p></div>
+<details><summary>Voir la correction</summary><p>Il décrit les instructions nécessaires pour construire une image Docker.</p></details>
+<div class="exo"><h4>Question 3</h4><p>Quelle commande affiche les conteneurs actifs ?</p></div>
+<details><summary>Voir la correction</summary><p><code>docker ps</code>.</p></details>
+<div class="exo"><h4>Question 4</h4><p>Pourquoi utilise-t-on un volume Docker ?</p></div>
+<details><summary>Voir la correction</summary><p>Pour conserver des données indépendamment du cycle de vie d'un conteneur.</p></details>
+<div class="exo"><h4>Question 5</h4><p>Quel est l'intérêt de Docker Compose ?</p></div>
+<details><summary>Voir la correction</summary><p>Décrire et gérer plusieurs services d'une application avec un fichier de configuration unique.</p></details>
+<h2>3. Évaluation pratique</h2>
+<p>Créez un projet qui exécute une application web dans un conteneur. Le projet doit contenir :</p>
+<ol><li>Un fichier Dockerfile basé sur une image officielle.</li><li>Une page d'accueil affichant le nom de votre application.</li><li>Une image construite avec un tag explicite.</li><li>Un conteneur nommé et accessible depuis un port local.</li><li>Un fichier Compose qui démarre le service.</li><li>Un volume si votre application utilise des données à conserver.</li></ol>
+<h2>4. Critères de réussite</h2>
+<ul><li>L'image se construit sans erreur.</li><li>Le conteneur démarre et reste dans l'état attendu.</li><li>La page est accessible depuis le navigateur.</li><li>Les journaux peuvent être consultés.</li><li>Les données persistantes sont séparées du conteneur.</li><li>Les fichiers de configuration ne contiennent pas de secrets réels.</li></ul>
+<h2>5. Pour aller plus loin</h2>
+<p>Après ce cours, approfondissez les sujets suivants :</p>
+<ol><li><strong>Linux :</strong> processus, permissions, fichiers et réseau.</li><li><strong>Administration système :</strong> services, journaux, pare-feu et supervision.</li><li><strong>CI/CD :</strong> automatisation des tests et des constructions d'images.</li><li><strong>Orchestration :</strong> découverte de Kubernetes pour gérer des applications conteneurisées à grande échelle.</li></ol>
+<div class="note"><strong>Fin du cours Docker.</strong> Vous savez maintenant comprendre les conteneurs, construire des images, gérer les données et les réseaux, et orchestrer plusieurs services avec Docker Compose. La maîtrise vient avec la réalisation de projets pratiques.</div>
+`}
+ ]
+};
+
+function formatCourseContent(html) {
+ return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+  var escaped = code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return '<pre class="course-code"><code>'+escaped.trim()+'</code></pre>';
+ });
+}
+function viewSommaire() {
+ var cards=COURSE.chapters.map(function(ch,i){
+  return '<a class="card" style="--i:'+i+'" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';
+ }).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>'+cards+'</div>';
+}
+function viewChapter(index) {
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){
+  return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';
+ }).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1 style="margin-bottom:24px;">'+ch.title+'</h1>'+formatCourseContent(ch.content)+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render() {
+ var app=document.getElementById("app");
+ var hash=location.hash.replace(/^#\/?/,"");
+ if(hash==="") app.innerHTML=viewSommaire();
+ else {
+  var idx=parseInt(hash,10);
+  if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length) idx=0;
+  app.innerHTML=viewChapter(idx);
+ }
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ DJOLO.attachCopy();
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ DJOLO.initDrawer();
+ DJOLO.markActive("docker");
+ render();
+});
+</script>
+</body>
+</html>

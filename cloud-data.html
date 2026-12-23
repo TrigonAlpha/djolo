@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet sur le Cloud Data : stockage, bases de données cloud, entrepôts de données, traitements distribués, sécurité et déploiement.">
+<title>Cloud Data — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view { max-width:1240px; margin:0 auto; padding:42px 28px 80px; }
+#app .lead { max-width:850px; line-height:1.85; }
+#app .card { display:block; margin:12px 0; padding:20px 22px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); text-decoration:none; transition:.2s ease; }
+#app .card:hover { transform:translateY(-2px); border-color:rgba(160,130,255,.45); background:rgba(255,255,255,.06); }
+#app .reader { display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
+#app .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding:18px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); }
+#app .sidebar a { display:block; padding:9px 10px; margin:3px 0; border-radius:8px; text-decoration:none; line-height:1.45; }
+#app .sidebar a.active { background:rgba(130,95,255,.18); color:#c9b8ff; }
+#app .content { min-width:0; line-height:1.8; }
+#app .content h2 { margin:32px 0 14px; }
+#app .content p, #app .content li { line-height:1.85; }
+#app pre.course-code { overflow-x:auto; margin:18px 0 24px; padding:20px 22px; border:1px solid rgba(160,130,255,.22); border-left:3px solid #8060dc; border-radius:12px; background:#090914; color:#e8e5f2; font:.92rem/1.7 Consolas,Monaco,monospace; white-space:pre; tab-size:4; }
+#app pre.course-code code { font:inherit; color:inherit; }
+#app .schema, #app .exo, #app .note { margin:22px 0; }
+#app .nav-row { display:flex; justify-content:space-between; gap:16px; margin-top:40px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+#app .nav-row a { padding:11px 16px; border:1px solid rgba(255,255,255,.14); border-radius:9px; text-decoration:none; }
+@media(max-width:800px) { #app .view {padding:28px 16px 60px;} #app .reader {grid-template-columns:1fr;} #app .sidebar {position:static; max-height:260px;} }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+    <a href="docker.html" data-key="docker">Docker</a>
+    <a href="cloud-data.html" data-key="cloud-data">Cloud Data</a>
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+<main id="app"></main>
+<script>
+var COURSE = {
+ title:"Cloud Data",
+ description:"Découvrez comment stocker, traiter, organiser et exploiter des données dans le cloud. Ce cours présente les modèles de services cloud, le stockage objet, les bases de données managées, les entrepôts de données, les pipelines ETL/ELT, la sécurité, les coûts et la réalisation d'un projet pratique.",
+ chapters:[
+ {title:"Comprendre le Cloud Data",content:`
+<h2>1. Qu'est-ce que le Cloud Data ?</h2>
+<p><strong>Cloud Data</strong> désigne l'utilisation de services informatiques hébergés dans le cloud pour stocker, déplacer, transformer, analyser et exploiter des données. Au lieu de gérer toute l'infrastructure sur ses propres serveurs, une organisation utilise des ressources accessibles à travers un réseau, généralement Internet.</p>
+<p>Ces services peuvent inclure du stockage de fichiers, des bases de données, des entrepôts de données, des outils de traitement et des plateformes d'analyse.</p>
+<h2>2. Pourquoi utiliser le cloud pour les données ?</h2>
+<ul><li><strong>Évolutivité :</strong> adapter les ressources à la quantité de données et à la charge.</li><li><strong>Disponibilité :</strong> accéder aux services depuis différents environnements.</li><li><strong>Services managés :</strong> déléguer certaines tâches d'administration au fournisseur.</li><li><strong>Collaboration :</strong> faciliter le partage contrôlé des données entre équipes.</li><li><strong>Souplesse :</strong> expérimenter sans acheter immédiatement des serveurs physiques.</li></ul>
+<h2>3. Exemple concret</h2>
+<p>Une boutique en ligne reçoit chaque jour des commandes. Elle peut stocker les factures et images dans un stockage cloud, enregistrer les commandes dans une base de données managée, puis envoyer les ventes vers un entrepôt de données pour analyser les produits les plus vendus.</p>
+<h2>4. Cloud public, privé et hybride</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Cloud public</td><td class="schema-label">Infrastructure proposée à plusieurs clients par un fournisseur, avec des ressources logiquement séparées.</td></tr>
+<tr><td class="schema-code">Cloud privé</td><td class="schema-label">Environnement cloud réservé à une organisation.</td></tr>
+<tr><td class="schema-code">Cloud hybride</td><td class="schema-label">Combinaison de ressources privées et publiques.</td></tr>
+<tr><td class="schema-code">Multicloud</td><td class="schema-label">Utilisation de plusieurs fournisseurs cloud.</td></tr>
+</tbody></table>
+<div class="note"><strong>À retenir :</strong> le Cloud Data ne désigne pas un seul logiciel. C'est un ensemble de services et de pratiques permettant de gérer le cycle de vie des données dans une infrastructure cloud.</div>
+<div class="exo"><h4>Exercice 1</h4><p>Une entreprise veut sauvegarder ses documents, gérer ses clients et analyser ses ventes. Donnez trois types de services cloud qui pourraient répondre à ces besoins.</p></div>
+<details><summary>Voir la correction</summary><p>Un stockage objet pour les documents, une base de données managée pour les informations clients et un entrepôt de données ou un service analytique pour étudier les ventes.</p></details>
+`},
+ {title:"Les modèles de services cloud",content:`
+<h2>1. Infrastructure as a Service (IaaS)</h2>
+<p>L'<strong>IaaS</strong> fournit des ressources d'infrastructure à la demande : machines virtuelles, réseaux, disques et capacités de calcul. Le client garde une responsabilité importante sur le système d'exploitation, les applications et les données.</p>
+<p>Exemple : créer une machine virtuelle Linux pour héberger un traitement de données.</p>
+<h2>2. Platform as a Service (PaaS)</h2>
+<p>Le <strong>PaaS</strong> fournit une plateforme gérée pour développer et exécuter des applications. Le fournisseur prend en charge une partie de l'infrastructure et de l'administration technique.</p>
+<p>Exemple : déployer une API sans administrer directement le serveur physique ou le système d'exploitation.</p>
+<h2>3. Software as a Service (SaaS)</h2>
+<p>Le <strong>SaaS</strong> donne accès à une application prête à l'emploi, souvent depuis un navigateur. L'utilisateur configure et utilise le service sans gérer son infrastructure interne.</p>
+<h2>4. Comparaison des responsabilités</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">IaaS</td><td class="schema-label">Le fournisseur gère l'infrastructure physique ; le client gère notamment le système, les applications et les données.</td></tr>
+<tr><td class="schema-code">PaaS</td><td class="schema-label">Le fournisseur gère aussi une grande partie de la plateforme ; le client se concentre sur le code et les données.</td></tr>
+<tr><td class="schema-code">SaaS</td><td class="schema-label">Le fournisseur exploite l'application ; le client utilise le service et gère ses paramètres et ses données selon les possibilités offertes.</td></tr>
+</tbody></table>
+<h2>5. Le modèle serverless</h2>
+<p>Le terme <strong>serverless</strong> signifie que le développeur n'administre pas directement les serveurs d'exécution. Les ressources sont généralement allouées automatiquement en fonction des événements ou des requêtes. Des serveurs existent toujours en arrière-plan.</p>
+<h2>6. Choisir un modèle</h2>
+<ul><li>Choisissez IaaS si vous avez besoin de contrôler fortement l'environnement système.</li><li>Choisissez PaaS si vous voulez développer sans administrer une grande partie de l'infrastructure.</li><li>Choisissez SaaS si un logiciel existant répond déjà à votre besoin.</li><li>Étudiez le serverless pour des traitements déclenchés par des événements ou une charge variable.</li></ul>
+<div class="exo"><h4>Exercice</h4><p>Associez chaque besoin à un modèle : utiliser un logiciel de messagerie en ligne, administrer une machine virtuelle, déployer une application sur une plateforme gérée.</p></div>
+<details><summary>Voir la correction</summary><p>Logiciel de messagerie : SaaS. Machine virtuelle administrée par l'entreprise : IaaS. Déploiement sur une plateforme gérée : PaaS.</p></details>
+`},
+ {title:"Stockage des données dans le cloud",content:`
+<h2>1. Les grandes catégories de stockage</h2>
+<p>Les fournisseurs cloud proposent plusieurs modes de stockage. Le choix dépend du type de données, de la fréquence d'accès, des performances attendues et du coût.</p>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Stockage objet</td><td class="schema-label">Conserve des objets identifiés par des clés, adaptés aux images, vidéos, sauvegardes et fichiers volumineux.</td></tr>
+<tr><td class="schema-code">Stockage bloc</td><td class="schema-label">Fournit des volumes de stockage utilisables par des machines virtuelles ou des applications.</td></tr>
+<tr><td class="schema-code">Stockage fichier</td><td class="schema-label">Expose une arborescence de fichiers et de dossiers partagée.</td></tr>
+</tbody></table>
+<h2>2. Comprendre le stockage objet</h2>
+<p>Dans un stockage objet, les données sont enregistrées sous forme d'objets contenant un contenu, des métadonnées et un identifiant. Les objets sont généralement regroupés dans des conteneurs appelés buckets ou compartiments selon le fournisseur.</p>
+<p>Exemples d'utilisation : photos de produits, documents PDF, archives, exports CSV et fichiers de sauvegarde.</p>
+<h2>3. Exemple d'organisation</h2>
+[CODE]
+boutique-data/
+├── images-produits/
+│   ├── produit-001.jpg
+│   └── produit-002.jpg
+├── factures/
+│   ├── facture-2026-001.pdf
+│   └── facture-2026-002.pdf
+└── exports/
+    └── ventes-2026.csv
+[/CODE]
+<p>Cette représentation illustre une organisation logique. Dans un stockage objet, les chemins peuvent être des préfixes de clés plutôt que de véritables dossiers.</p>
+<h2>4. Classes de stockage</h2>
+<p>Certains fournisseurs proposent différentes classes selon la fréquence d'accès : stockage fréquent, stockage peu consulté ou archivage. Les classes moins coûteuses peuvent entraîner des frais de récupération ou des délais d'accès.</p>
+<h2>5. Durabilité et disponibilité</h2>
+<p>La durabilité décrit la capacité du service à préserver les données dans le temps. La disponibilité mesure la capacité à accéder au service. Ces notions sont différentes et doivent être vérifiées dans les engagements du fournisseur.</p>
+<h2>6. Bonnes pratiques</h2>
+<ul><li>Définir une politique de conservation.</li><li>Protéger les compartiments par des règles d'accès strictes.</li><li>Activer le versionnage lorsque cela est pertinent.</li><li>Chiffrer les données sensibles.</li><li>Prévoir des sauvegardes et tester la restauration.</li></ul>
+<div class="exo"><h4>Exercice</h4><p>Une entreprise doit conserver des photos de produits, une base de données transactionnelle et des archives rarement consultées. Quel type de stockage choisir pour chaque usage ?</p></div>
+<details><summary>Voir la correction</summary><p>Stockage objet pour les photos et les archives, avec une classe adaptée à la fréquence d'accès. Une base de données ou un stockage bloc adapté à son moteur pour les données transactionnelles.</p></details>
+`},
+ {title:"Bases de données cloud",content:`
+<h2>1. Qu'est-ce qu'une base de données managée ?</h2>
+<p>Une base de données cloud managée est un service dans lequel le fournisseur prend en charge une partie des opérations techniques : installation du moteur, maintenance, mises à jour, sauvegardes ou réplication, selon le service choisi.</p>
+<p>L'organisation reste responsable de la modélisation, de la qualité des données, des droits applicatifs et de la configuration de sécurité qui lui incombe.</p>
+<h2>2. Bases relationnelles</h2>
+<p>Les bases relationnelles organisent les données dans des tables reliées par des clés. Elles utilisent généralement SQL et conviennent notamment aux applications transactionnelles qui nécessitent des relations et des contraintes structurées.</p>
+<p>Exemples de moteurs : PostgreSQL, MySQL et SQL Server. Ils peuvent être proposés sous forme de services managés selon le fournisseur.</p>
+<h2>3. Bases NoSQL</h2>
+<p>Les bases NoSQL regroupent plusieurs modèles de données :</p>
+<ul><li><strong>Document :</strong> documents structurés, souvent au format JSON.</li><li><strong>Clé-valeur :</strong> association rapide entre une clé et une valeur.</li><li><strong>Colonnes :</strong> organisation adaptée à certains traitements distribués.</li><li><strong>Graphe :</strong> représentation des relations entre entités.</li></ul>
+<h2>4. Exemple de données relationnelles</h2>
+[CODE]
+CREATE TABLE clients (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100),
+    ville VARCHAR(80)
+);
+
+CREATE TABLE commandes (
+    id INT PRIMARY KEY,
+    client_id INT,
+    montant DECIMAL(10,2),
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+[/CODE]
+<p>Cette structure relie chaque commande à un client. Le moteur SQL et la configuration de la base assurent le respect des contraintes définies.</p>
+<h2>5. Réplication et haute disponibilité</h2>
+<p>La réplication consiste à maintenir des copies de données sur plusieurs instances ou zones. Elle peut améliorer la disponibilité ou les performances de lecture. Elle ne remplace pas une sauvegarde : une suppression ou une corruption peut aussi être répliquée.</p>
+<h2>6. Sauvegardes et restauration</h2>
+<p>Vérifiez la fréquence des sauvegardes automatiques, la durée de conservation, les possibilités de restauration à un instant donné et les coûts associés. Testez régulièrement une restauration dans un environnement distinct.</p>
+<div class="note"><strong>À retenir :</strong> une base managée réduit certaines tâches d'administration, mais ne dispense pas de concevoir correctement les données, de gérer les accès et de tester les sauvegardes.</div>
+<div class="exo"><h4>Exercice</h4><p>Pour une application de gestion des commandes, expliquez pourquoi une base relationnelle peut être adaptée. Donnez un cas où une base NoSQL pourrait être intéressante.</p></div>
+<details><summary>Voir la correction</summary><p>Une base relationnelle permet de représenter les clients, commandes et produits avec des relations et des contraintes. Une base NoSQL peut être intéressante pour des documents au schéma flexible, des événements ou des accès clé-valeur à grande échelle.</p></details>
+`},
+ {title:"Data Warehouse et Data Lake",content:`
+<h2>1. Qu'est-ce qu'un Data Warehouse ?</h2>
+<p>Un <strong>Data Warehouse</strong>, ou entrepôt de données, est un système conçu pour regrouper des données organisées et préparées à des fins d'analyse et de décision. Il permet notamment d'exécuter des requêtes analytiques sur de grands volumes de données.</p>
+<h2>2. Qu'est-ce qu'un Data Lake ?</h2>
+<p>Un <strong>Data Lake</strong> est un espace de stockage centralisé qui peut accueillir des données de formats variés : fichiers CSV, JSON, journaux, images, données semi-structurées ou données brutes.</p>
+<h2>3. Différences principales</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Data Warehouse</td><td class="schema-label">Données généralement structurées et préparées pour des analyses définies.</td></tr>
+<tr><td class="schema-code">Data Lake</td><td class="schema-label">Données de formats variés, parfois brutes, conservées pour plusieurs usages.</td></tr>
+<tr><td class="schema-code">Lakehouse</td><td class="schema-label">Architecture qui cherche à combiner la flexibilité d'un lac et certaines fonctions de gestion analytique d'un entrepôt.</td></tr>
+</tbody></table>
+<h2>4. Exemple d'architecture analytique</h2>
+[CODE]
+Sources :
+- Site e-commerce
+- Application mobile
+- Fichiers CSV
+- Outil de gestion
+
+        |
+        v
+
+Zone de stockage (Data Lake)
+        |
+        v
+
+Nettoyage et transformation
+        |
+        v
+
+Entrepôt de données
+        |
+        v
+
+Tableaux de bord et rapports
+[/CODE]
+<h2>5. Modéliser un entrepôt</h2>
+<p>Une modélisation courante repose sur une table de faits qui contient des mesures, reliée à des tables de dimensions qui décrivent les axes d'analyse.</p>
+<ul><li><strong>Table de faits :</strong> ventes, quantités, montants, remises.</li><li><strong>Dimension temps :</strong> jour, mois, trimestre, année.</li><li><strong>Dimension produit :</strong> référence, catégorie, marque.</li><li><strong>Dimension client :</strong> identifiant, ville, segment.</li></ul>
+<h2>6. Exemple de question analytique</h2>
+<p>« Quel est le chiffre d'affaires par catégorie de produit et par mois ? » Cette question nécessite de relier les ventes aux dimensions produit et temps, puis d'agréger les montants.</p>
+<div class="exo"><h4>Exercice</h4><p>Une société reçoit des fichiers CSV, des photos et des commandes structurées. Indiquez quelles données pourraient être placées dans un Data Lake et lesquelles alimenteraient un Data Warehouse.</p></div>
+<details><summary>Voir la correction</summary><p>Les CSV bruts, photos et exports variés peuvent être conservés dans un Data Lake. Les commandes nettoyées et organisées selon un modèle analytique peuvent alimenter un Data Warehouse.</p></details>
+`},
+ {title:"ETL, ELT et pipelines de données",content:`
+<h2>1. Qu'est-ce qu'un pipeline de données ?</h2>
+<p>Un pipeline de données est une suite d'étapes automatisées qui récupèrent des données, les déplacent, les contrôlent et les préparent pour leur utilisation. Il peut être déclenché à heure fixe, à l'arrivée d'un fichier ou par un événement.</p>
+<h2>2. Comprendre ETL</h2>
+<p><strong>ETL</strong> signifie Extract, Transform, Load :</p>
+<ol><li><strong>Extract :</strong> extraire les données depuis une ou plusieurs sources.</li><li><strong>Transform :</strong> nettoyer, corriger et mettre en forme les données.</li><li><strong>Load :</strong> charger les données transformées dans la destination.</li></ol>
+<h2>3. Comprendre ELT</h2>
+<p><strong>ELT</strong> signifie Extract, Load, Transform. Les données sont d'abord chargées dans la plateforme cible, puis transformées à l'intérieur de celle-ci. Cette approche est fréquente dans les environnements analytiques cloud.</p>
+<h2>4. Exemple de pipeline de ventes</h2>
+[CODE]
+1. Lire les fichiers ventes.csv
+2. Vérifier les colonnes obligatoires
+3. Convertir les dates
+4. Contrôler les montants
+5. Écarter ou signaler les lignes invalides
+6. Charger les données propres
+7. Produire un rapport mensuel
+[/CODE]
+<h2>5. Exemple simple avec Python et Pandas</h2>
+[CODE]
+import pandas as pd
+
+ventes = pd.read_csv("ventes.csv")
+
+ventes["date"] = pd.to_datetime(
+    ventes["date"],
+    errors="coerce"
+)
+
+ventes["montant"] = pd.to_numeric(
+    ventes["montant"],
+    errors="coerce"
+)
+
+ventes_propres = ventes.dropna(
+    subset=["date", "montant"]
+)
+
+resume = ventes_propres.groupby(
+    ventes_propres["date"].dt.month
+)["montant"].sum()
+
+print(resume)
+[/CODE]
+<p>Ce script illustre une transformation locale. Dans un vrai pipeline, il faut aussi gérer les erreurs, les doublons, les journaux, les volumes importants et les reprises après échec.</p>
+<h2>6. Orchestration</h2>
+<p>Un outil d'orchestration organise l'exécution des tâches, leurs dépendances, leurs horaires, leurs tentatives et leur suivi. Il aide à savoir quelle étape a échoué et à relancer le traitement correctement.</p>
+<h2>7. Qualité des données</h2>
+<ul><li>Vérifier les champs obligatoires.</li><li>Détecter les doublons.</li><li>Contrôler les types et formats.</li><li>Repérer les valeurs incohérentes.</li><li>Mesurer le taux de données manquantes.</li><li>Tracer les corrections effectuées.</li></ul>
+<div class="exo"><h4>Exercice pratique</h4><p>Décrivez les étapes d'un pipeline qui reçoit chaque soir un fichier de commandes et met à jour un rapport des ventes.</p></div>
+<details><summary>Voir la correction</summary><p>Récupérer le fichier, vérifier son format, valider les colonnes, nettoyer les valeurs, détecter les doublons, charger les données dans la zone analytique, recalculer les indicateurs et signaler toute erreur.</p></details>
+`},
+ {title:"Traitement distribué et calcul dans le cloud",content:`
+<h2>1. Pourquoi traiter les données en parallèle ?</h2>
+<p>Lorsque les données deviennent volumineuses, un seul ordinateur peut manquer de mémoire ou de puissance de calcul. Le traitement distribué répartit les données et les opérations entre plusieurs machines.</p>
+<h2>2. Notions essentielles</h2>
+<ul><li><strong>Nœud :</strong> machine participant au traitement.</li><li><strong>Cluster :</strong> ensemble de machines travaillant ensemble.</li><li><strong>Partition :</strong> portion d'un jeu de données.</li><li><strong>Parallélisme :</strong> exécution simultanée de plusieurs tâches.</li><li><strong> tolérance aux pannes :</strong> capacité à continuer ou reprendre le travail après certaines défaillances.</li></ul>
+<h2>3. Présentation de MapReduce</h2>
+<p>MapReduce est un modèle de traitement distribué. La phase Map transforme les éléments en paires clé-valeur ; la phase Reduce regroupe les valeurs associées à une même clé pour produire un résultat.</p>
+<h2>4. Exemple : compter les ventes par ville</h2>
+[CODE]
+Données :
+Abidjan, 12000
+Bouaké, 8000
+Abidjan, 15000
+Bouaké, 5000
+
+Map :
+(Abidjan, 12000)
+(Bouaké, 8000)
+(Abidjan, 15000)
+(Bouaké, 5000)
+
+Reduce :
+Abidjan -> 27000
+Bouaké  -> 13000
+[/CODE]
+<h2>5. Apache Spark</h2>
+<p><strong>Apache Spark</strong> est un moteur de traitement distribué utilisé pour l'analyse de données, les transformations, le traitement par lots et certains traitements en continu. Il peut être exécuté sur une infrastructure cloud.</p>
+<h2>6. Exemple PySpark</h2>
+[CODE]
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import sum
+
+spark = (
+    SparkSession.builder
+    .appName("AnalyseVentes")
+    .getOrCreate()
+)
+
+ventes = spark.read.csv(
+    "ventes.csv",
+    header=True,
+    inferSchema=True
+)
+
+resultat = (
+    ventes.groupBy("ville")
+    .agg(sum("montant").alias("total"))
+)
+
+resultat.show()
+spark.stop()
+[/CODE]
+<p>Ce code suppose que l'environnement Spark est installé et que le fichier est accessible au moteur. Dans un cluster cloud, le chemin peut pointer vers un stockage distribué.</p>
+<h2>7. Quand utiliser un traitement distribué ?</h2>
+<p>Il est utile lorsque le volume, la complexité ou la fréquence des traitements dépasse les capacités d'une solution locale. Pour de petits fichiers, un script Python ou SQL simple peut être plus économique et plus facile à maintenir.</p>
+<div class="exo"><h4>Exercice</h4><p>Expliquez pourquoi un calcul distribué peut accélérer l'analyse d'un très grand fichier de transactions. Donnez également une limite possible.</p></div>
+<details><summary>Voir la correction</summary><p>Le calcul distribué répartit les données et les tâches entre plusieurs machines. Il peut réduire le temps de traitement, mais nécessite une infrastructure, des échanges réseau et une administration supplémentaires ; il n'est pas toujours rentable pour de petits volumes.</p></details>
+`},
+ {title:"Sécurité, gouvernance et conformité des données",content:`
+<h2>1. Le modèle de responsabilité partagée</h2>
+<p>Dans le cloud, la sécurité est une responsabilité partagée entre le fournisseur et le client. Le fournisseur protège notamment l'infrastructure qu'il exploite. Le client reste responsable de nombreux choix : comptes, permissions, configurations, classification et utilisation des données.</p>
+<h2>2. Gestion des identités et des accès</h2>
+<p>La gestion des identités et des accès, souvent appelée IAM, permet de définir qui peut accéder à quelles ressources et quelles actions sont autorisées.</p>
+<ul><li>Donner uniquement les permissions nécessaires.</li><li>Éviter les comptes partagés.</li><li>Activer l'authentification multifacteur lorsque disponible.</li><li>Réviser régulièrement les droits.</li><li>Supprimer les accès qui ne sont plus nécessaires.</li></ul>
+<h2>3. Chiffrement</h2>
+<p>Le chiffrement protège les données contre une lecture non autorisée :</p>
+<ul><li><strong>En transit :</strong> pendant le transfert, par exemple avec TLS/HTTPS.</li><li><strong>Au repos :</strong> lorsqu'elles sont stockées sur un support ou dans un service.</li></ul>
+<p>La gestion des clés de chiffrement doit être contrôlée : accès, rotation, sauvegarde et séparation des responsabilités.</p>
+<h2>4. Classification et gouvernance</h2>
+<p>La gouvernance définit les règles permettant de comprendre, protéger et utiliser les données de façon cohérente. Une organisation peut distinguer les données publiques, internes, confidentielles et sensibles.</p>
+<h2>5. Traçabilité et audit</h2>
+<p>Les journaux d'audit permettent de suivre les connexions, les changements de configuration et les accès aux ressources. Ils facilitent la détection d'activités inhabituelles et les enquêtes après incident.</p>
+<h2>6. Protection des données personnelles</h2>
+<p>Les organisations doivent identifier les obligations légales applicables à leurs activités et aux pays concernés. Elles doivent notamment limiter les données collectées, définir les finalités, contrôler les accès et organiser les durées de conservation.</p>
+<h2>7. Liste de contrôle</h2>
+<ul><li>Les ressources ne sont pas accessibles publiquement par défaut.</li><li>Les permissions sont limitées au besoin réel.</li><li>Les secrets ne sont pas stockés dans le code source.</li><li>Les données sensibles sont protégées.</li><li>Les journaux et alertes sont configurés.</li><li>Les sauvegardes sont testées.</li></ul>
+<div class="note"><strong>Attention :</strong> un service cloud n'est pas sécurisé automatiquement par le seul fait qu'il est fourni par un grand fournisseur. Une mauvaise configuration peut exposer des données.</div>
+<div class="exo"><h4>Exercice de réflexion</h4><p>Une entreprise stocke des informations personnelles dans un compartiment cloud accessible publiquement. Identifiez trois risques et proposez trois mesures correctives.</p></div>
+<details><summary>Voir la correction</summary><p>Risques : divulgation des informations, usurpation ou fraude, non-respect des obligations applicables. Mesures : retirer l'accès public, appliquer des permissions minimales, chiffrer les données, auditer les accès et mettre en place une politique de conservation.</p></details>
+`},
+ {title:"Coûts, performances et choix d'un fournisseur cloud",content:`
+<h2>1. Comprendre la facturation cloud</h2>
+<p>Les services cloud sont souvent facturés selon la consommation. Les coûts peuvent dépendre du volume de stockage, des opérations, du calcul, de la mémoire, du trafic réseau, des sauvegardes et des transferts de données.</p>
+<h2>2. Principaux postes de dépenses</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Stockage</td><td class="schema-label">Volume conservé, classe choisie et durée de conservation.</td></tr>
+<tr><td class="schema-code">Calcul</td><td class="schema-label">Durée d'utilisation et capacité des ressources de traitement.</td></tr>
+<tr><td class="schema-code">Requêtes</td><td class="schema-label">Nombre et type d'opérations effectuées sur certains services.</td></tr>
+<tr><td class="schema-code">Réseau</td><td class="schema-label">Transferts de données, notamment certaines sorties vers Internet.</td></tr>
+<tr><td class="schema-code">Services gérés</td><td class="schema-label">Options de haute disponibilité, sauvegardes et capacités supplémentaires.</td></tr>
+</tbody></table>
+<h2>3. Exemple de calcul simplifié</h2>
+<p>Supposons qu'une entreprise conserve 200 Go de fichiers et exécute un traitement pendant 10 heures. Pour estimer le coût, elle doit relever les tarifs unitaires réels du fournisseur : prix du stockage par Go et par période, prix de calcul par heure, opérations et transferts éventuels.</p>
+[CODE]
+Coût estimé =
+  coût du stockage
++ coût du calcul
++ coût des opérations
++ coût des transferts
++ options supplémentaires
+[/CODE]
+<p>Les prix varient selon le fournisseur, la région, le service et la date. Utilisez toujours le calculateur officiel du fournisseur pour obtenir une estimation actualisée.</p>
+<h2>4. Optimiser les coûts</h2>
+<ul><li>Supprimer les ressources inutilisées.</li><li>Choisir une classe de stockage adaptée.</li><li>Compresser les données lorsque cela est pertinent.</li><li>Planifier les traitements plutôt que laisser des ressources tourner inutilement.</li><li>Définir des alertes de budget.</li><li>Surveiller les transferts de données.</li></ul>
+<h2>5. Performance et latence</h2>
+<p>La performance dépend notamment de la région choisie, de la taille des ressources, du réseau, du moteur de stockage et de la façon dont les requêtes sont écrites. Une architecture doit être testée avec des charges représentatives.</p>
+<h2>6. Choisir un fournisseur</h2>
+<p>Comparez les services disponibles, les régions, les garanties de service, les outils de sécurité, les coûts, le support, les possibilités d'export et les compétences disponibles dans l'équipe. Les grands fournisseurs proposent des familles de services comparables, mais les fonctionnalités et tarifs ne sont pas identiques.</p>
+<div class="exo"><h4>Exercice</h4><p>Une équipe laisse une machine de traitement allumée toute la journée alors qu'elle n'est utilisée que deux heures. Proposez deux solutions pour réduire les coûts.</p></div>
+<details><summary>Voir la correction</summary><p>Arrêter la machine en dehors des périodes de traitement et utiliser une solution à la demande ou serverless si le besoin s'y prête. Il faut également vérifier que le temps de démarrage et les contraintes techniques restent acceptables.</p></details>
+`},
+ {title:"Projet pratique : construire une petite chaîne Cloud Data",content:`
+<h2>Objectif du projet</h2>
+<p>Vous allez concevoir une chaîne de données pour une boutique fictive située à Abidjan. Elle reçoit un fichier CSV de ventes, le conserve dans un espace de stockage, le nettoie avec Python et prépare un résumé exploitable pour un tableau de bord.</p>
+<p>Le projet est réalisé localement à des fins pédagogiques. Il représente les étapes d'une architecture cloud ; il ne crée pas automatiquement de compte ou de ressource chez un fournisseur cloud.</p>
+<h2>1. Préparer le dossier</h2>
+[CODE]
+cloud-data-djolo/
+├── data/
+│   └── ventes.csv
+├── output/
+└── traitement.py
+[/CODE]
+<h2>2. Créer un fichier de ventes</h2>
+[CODE]
+date,ville,produit,quantite,prix_unitaire
+2026-01-05,Abidjan,Ordinateur,2,350000
+2026-01-06,Bouake,Clavier,5,12000
+2026-01-07,Abidjan,Souris,10,5000
+2026-01-08,Yamoussoukro,Ecran,3,95000
+2026-01-09,Abidjan,Clavier,4,12000
+[/CODE]
+<h2>3. Installer les dépendances</h2>
+<p>Dans un terminal, installez Python si nécessaire, puis Pandas :</p>
+[CODE]
+python -m pip install pandas
+[/CODE]
+<h2>4. Créer le traitement Python</h2>
+[CODE]
+import pandas as pd
+from pathlib import Path
+
+source = Path("data/ventes.csv")
+destination = Path("output")
+
+destination.mkdir(exist_ok=True)
+
+ventes = pd.read_csv(source)
+
+ventes["quantite"] = pd.to_numeric(
+    ventes["quantite"], errors="coerce"
+)
+ventes["prix_unitaire"] = pd.to_numeric(
+    ventes["prix_unitaire"], errors="coerce"
+)
+
+ventes["date"] = pd.to_datetime(
+    ventes["date"], errors="coerce"
+)
+
+ventes = ventes.dropna(
+    subset=["date", "quantite", "prix_unitaire"]
+)
+
+ventes["chiffre_affaires"] = (
+    ventes["quantite"] * ventes["prix_unitaire"]
+)
+
+resume = (
+    ventes.groupby("ville")["chiffre_affaires"]
+    .sum()
+    .reset_index()
+)
+
+resume.to_csv(
+    destination / "ventes_par_ville.csv",
+    index=False
+)
+
+print(resume)
+[/CODE]
+<h2>5. Exécuter le traitement</h2>
+[CODE]
+python traitement.py
+[/CODE]
+<p>Le fichier <code>output/ventes_par_ville.csv</code> contient le chiffre d'affaires total par ville. Vérifiez le contenu et comparez les résultats avec les données d'entrée.</p>
+<h2>6. Faire le lien avec une architecture cloud</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Source</td><td class="schema-label">Fichier CSV exporté par le système de vente.</td></tr>
+<tr><td class="schema-code">Stockage cloud</td><td class="schema-label">Conservation du fichier brut dans un stockage objet.</td></tr>
+<tr><td class="schema-code">Traitement</td><td class="schema-label">Nettoyage et calculs réalisés par un service de traitement ou un script planifié.</td></tr>
+<tr><td class="schema-code">Destination analytique</td><td class="schema-label">Chargement du résultat dans une base analytique ou un entrepôt.</td></tr>
+<tr><td class="schema-code">Visualisation</td><td class="schema-label">Tableau de bord présentant le chiffre d'affaires par ville.</td></tr>
+</tbody></table>
+<h2>7. Travail demandé</h2>
+<ol><li>Ajoutez deux lignes au fichier CSV.</li><li>Ajoutez une colonne de catégorie de produit.</li><li>Calculez le chiffre d'affaires par produit.</li><li>Repérez les lignes contenant une valeur manquante ou incorrecte.</li><li>Proposez une règle de nommage des fichiers importés chaque jour.</li><li>Décrivez comment vous protégeriez les fichiers dans un stockage cloud.</li></ol>
+<h2>8. Critères de réussite</h2>
+<ul><li>Le fichier source est correctement lu.</li><li>Les dates et les montants sont contrôlés.</li><li>Le chiffre d'affaires est calculé correctement.</li><li>Le résultat est exporté dans un fichier exploitable.</li><li>Les étapes d'une architecture cloud sont clairement identifiées.</li><li>Les mesures de sécurité et de sauvegarde sont proposées.</li></ul>
+<div class="note"><strong>Important :</strong> avant une mise en production, ajoutez la gestion des erreurs, la journalisation, le contrôle des accès, le chiffrement, les sauvegardes et la surveillance des coûts.</div>
+`},
+ {title:"Révision générale et évaluation finale",content:`
+<h2>1. Fiche de révision</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Cloud Data</td><td class="schema-label">Gestion des données à l'aide de services cloud.</td></tr>
+<tr><td class="schema-code">IaaS</td><td class="schema-label">Ressources d'infrastructure à la demande.</td></tr>
+<tr><td class="schema-code">PaaS</td><td class="schema-label">Plateforme gérée pour développer et exécuter des applications.</td></tr>
+<tr><td class="schema-code">SaaS</td><td class="schema-label">Application accessible en tant que service.</td></tr>
+<tr><td class="schema-code">Stockage objet</td><td class="schema-label">Stockage de fichiers sous forme d'objets identifiés par des clés.</td></tr>
+<tr><td class="schema-code">Base managée</td><td class="schema-label">Base de données dont certaines tâches techniques sont prises en charge par le fournisseur.</td></tr>
+<tr><td class="schema-code">Data Lake</td><td class="schema-label">Espace de stockage de données de formats variés.</td></tr>
+<tr><td class="schema-code">Data Warehouse</td><td class="schema-label">Entrepôt structuré pour l'analyse.</td></tr>
+<tr><td class="schema-code">ETL / ELT</td><td class="schema-label">Méthodes d'extraction, de chargement et de transformation des données.</td></tr>
+<tr><td class="schema-code">IAM</td><td class="schema-label">Gestion des identités et des permissions.</td></tr>
+</tbody></table>
+<h2>2. Questions de compréhension</h2>
+<div class="exo"><h4>Question 1</h4><p>Quelle est la différence entre un Data Lake et un Data Warehouse ?</p></div>
+<details><summary>Voir la correction</summary><p>Un Data Lake peut conserver des données variées, parfois brutes. Un Data Warehouse contient généralement des données préparées et organisées pour les analyses.</p></details>
+<div class="exo"><h4>Question 2</h4><p>Que signifie ETL ?</p></div>
+<details><summary>Voir la correction</summary><p>Extract, Transform, Load : extraire les données, les transformer puis les charger dans la destination.</p></details>
+<div class="exo"><h4>Question 3</h4><p>Pourquoi une sauvegarde ne remplace-t-elle pas la réplication ?</p></div>
+<details><summary>Voir la correction</summary><p>La réplication maintient des copies pour la disponibilité ou les performances, mais peut reproduire une suppression ou une corruption. Une sauvegarde permet de restaurer un état antérieur.</p></details>
+<div class="exo"><h4>Question 4</h4><p>Donnez deux responsabilités qui restent généralement à la charge du client dans le cloud.</p></div>
+<details><summary>Voir la correction</summary><p>La gestion des permissions et des identités, la classification des données, la configuration des accès, la protection des secrets ou la qualité des données.</p></details>
+<div class="exo"><h4>Question 5</h4><p>Citez trois éléments pouvant influencer la facture d'un service cloud.</p></div>
+<details><summary>Voir la correction</summary><p>Le volume de stockage, la durée d'utilisation des ressources de calcul, les requêtes, les transferts réseau et les options de sauvegarde ou de haute disponibilité.</p></details>
+<h2>3. Évaluation pratique finale</h2>
+<p>Concevez une architecture Cloud Data pour une entreprise qui vend des produits dans plusieurs villes. Elle doit :</p>
+<ol><li>Collecter des données depuis son application de vente.</li><li>Conserver les fichiers bruts.</li><li>Nettoyer et transformer les données.</li><li>Stocker les données préparées pour l'analyse.</li><li>Produire un tableau de bord par ville, produit et période.</li><li>Protéger les données et contrôler les accès.</li><li>Surveiller les performances et les coûts.</li></ol>
+<h2>4. Critères d'évaluation</h2>
+<ul><li>Les services proposés correspondent aux besoins.</li><li>Le chemin des données est clairement expliqué.</li><li>Les étapes ETL ou ELT sont identifiées.</li><li>La sécurité et la gouvernance sont prises en compte.</li><li>Les sauvegardes et la restauration sont prévues.</li><li>Les coûts et la supervision sont abordés.</li></ul>
+<h2>5. Pour aller plus loin</h2>
+<p>Pour approfondir le Cloud Data, étudiez les bases de Linux, SQL, Python, les réseaux, les architectures distribuées, les outils d'orchestration et les plateformes cloud. Entraînez-vous d'abord sur des jeux de données non sensibles et surveillez les coûts lorsque vous utilisez des services payants.</p>
+<div class="note"><strong>Fin du cours Cloud Data.</strong> Vous connaissez maintenant les principaux concepts du stockage et du traitement des données dans le cloud. La prochaine étape consiste à réaliser des projets complets et à approfondir un fournisseur et ses services selon vos objectifs.</div>
+`}
+ ]
+};
+
+function formatCourseContent(html) {
+ return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+  var escaped = code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return '<pre class="course-code"><code>'+escaped.trim()+'</code></pre>';
+ });
+}
+function viewSommaire() {
+ var cards=COURSE.chapters.map(function(ch,i){
+  return '<a class="card" style="--i:'+i+'" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';
+ }).join("");
+ return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>'+cards+'</div>';
+}
+function viewChapter(index) {
+ var ch=COURSE.chapters[index];
+ var sidebar=COURSE.chapters.map(function(c,i){
+  return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';
+ }).join("");
+ var prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
+ var next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
+ return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1 style="margin-bottom:24px;">'+ch.title+'</h1>'+formatCourseContent(ch.content)+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+}
+function render() {
+ var app=document.getElementById("app");
+ var hash=location.hash.replace(/^#\/?/,"");
+ if(hash==="") app.innerHTML=viewSommaire();
+ else {
+  var idx=parseInt(hash,10);
+  if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length) idx=0;
+  app.innerHTML=viewChapter(idx);
+ }
+ window.scrollTo({top:0,left:0,behavior:"instant"});
+ DJOLO.attachCopy();
+}
+window.addEventListener("hashchange",render);
+document.addEventListener("DOMContentLoaded",function(){
+ DJOLO.initDrawer();
+ DJOLO.markActive("cloud-data");
+ render();
+});
+</script>
+</body>
+</html>

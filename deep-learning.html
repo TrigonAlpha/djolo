@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours DJOLO de Deep Learning : réseaux de neurones, entraînement, CNN, RNN et applications.">
+<title>Deep Learning — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.dl-course{max-width:1100px;margin:0 auto;padding:28px 20px 70px;color:var(--text,#222)}
+.dl-hero{padding:30px;border-radius:18px;background:linear-gradient(135deg,#145c35,#1d8b4a);color:#fff;margin-bottom:24px}
+.dl-hero h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 12px}.dl-hero p{max-width:780px;line-height:1.7;margin:0}
+.dl-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.dl-meta span{background:#ffffff20;border:1px solid #ffffff50;padding:7px 11px;border-radius:30px;font-size:.9rem}
+.dl-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.dl-toc,.dl-panel{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px}
+.dl-toc{padding:18px;position:sticky;top:20px;max-height:75vh;overflow:auto}.dl-toc h2{font-size:1.05rem;margin:0 0 12px}
+.dl-toc a{display:block;text-decoration:none;color:inherit;padding:8px 10px;border-radius:8px;font-size:.9rem}.dl-toc a:hover{background:#e8f5ec;color:#176b39}
+.dl-content{min-width:0}.dl-panel{padding:24px;margin-bottom:18px;scroll-margin-top:20px}
+.dl-panel h2{color:#1d8b4a;margin-top:0;font-size:1.4rem}.dl-panel h3{margin:22px 0 8px;font-size:1.08rem}
+.dl-panel p,.dl-panel li{line-height:1.75}.dl-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17221b;color:#e9f5ec;padding:16px;border-radius:10px;overflow-x:auto}
+.dl-note{border-left:4px solid #1d8b4a;background:#eef8f0;padding:12px 15px;border-radius:7px;margin:16px 0;line-height:1.65}
+.dl-exercise{background:#f7f9f7;border:1px solid #dce9df;padding:16px;border-radius:10px;margin-top:16px}.dl-exercise summary{cursor:pointer;font-weight:700;color:#176b39}
+.dl-progress{height:7px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:10px 0 20px}.dl-progress span{display:block;height:100%;width:0;background:#1d8b4a;transition:width .2s}
+@media(max-width:760px){.dl-layout{grid-template-columns:1fr}.dl-toc{position:static;max-height:260px}.dl-panel{padding:18px}.dl-course{padding:18px 12px 50px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-content">
+<a class="logo" href="index.html">DJOLO</a>
+<button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="document.body.classList.toggle('drawer-open')">☰</button>
+</div></header>
+<main class="dl-course">
+<section class="dl-hero"><h1>Deep Learning</h1>
+<p>Découvrez l'apprentissage profond et apprenez comment les réseaux de neurones peuvent reconnaître des images, comprendre du texte et traiter des données complexes.</p>
+<div class="dl-meta"><span>12 chapitres</span><span>Niveau : avancé</span><span>Python recommandé</span></div></section>
+<div class="dl-progress" aria-label="Progression de lecture"><span id="progressBar"></span></div>
+<div class="dl-layout">
+<aside class="dl-toc"><h2>Sommaire du cours</h2><nav>
+<a href="#ch1">1. Introduction au Deep Learning</a><a href="#ch2">2. Neurone artificiel</a><a href="#ch3">3. Réseau de neurones</a><a href="#ch4">4. Fonctions d'activation</a><a href="#ch5">5. Propagation avant</a><a href="#ch6">6. Fonction de perte</a><a href="#ch7">7. Rétropropagation</a><a href="#ch8">8. Optimisation</a><a href="#ch9">9. Entraîner un réseau</a><a href="#ch10">10. Réseaux convolutifs</a><a href="#ch11">11. Séquences et modèles récurrents</a><a href="#ch12">12. Projet pratique</a>
+</nav></aside>
+<div class="dl-content">
+<section class="dl-panel" id="ch1"><h2>Chapitre 1 — Introduction au Deep Learning</h2>
+<p>Le <strong>Deep Learning</strong>, ou apprentissage profond, est une famille de méthodes du Machine Learning fondées sur des réseaux de neurones comportant plusieurs couches. Ces couches apprennent progressivement des représentations utiles à partir des données.</p>
+<h3>Machine Learning et Deep Learning</h3><p>Dans une méthode classique, le développeur peut devoir définir manuellement des caractéristiques pertinentes. En Deep Learning, le réseau apprend souvent lui-même une partie de ces caractéristiques à partir d'exemples, à condition de disposer de données et de ressources suffisantes.</p>
+<h3>Applications</h3><ul><li>Reconnaissance d'images et de visages.</li><li>Reconnaissance vocale et transcription audio.</li><li>Traduction automatique et assistants conversationnels.</li><li>Détection d'anomalies dans l'industrie.</li><li>Analyse d'images médicales ou satellitaires.</li></ul>
+<div class="dl-note">Le Deep Learning n'est pas toujours le meilleur choix : pour un petit tableau de données, un modèle classique peut être plus rapide, moins coûteux et tout aussi performant.</div>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Une application doit reconnaître des objets sur des photographies. Un réseau profond, notamment convolutif, peut apprendre des motifs visuels à partir d'images annotées. Il s'agit d'une application possible du Deep Learning.</p></details></div></section>
+
+<section class="dl-panel" id="ch2"><h2>Chapitre 2 — Le neurone artificiel</h2>
+<p>Un neurone artificiel reçoit plusieurs entrées numériques, leur associe des poids, ajoute un biais puis applique une fonction d'activation.</p>
+<p><strong>z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b</strong>, puis <strong>a = f(z)</strong>.</p>
+<ul><li><strong>Entrées (x) :</strong> informations transmises au neurone.</li><li><strong>Poids (w) :</strong> paramètres qui déterminent l'importance des entrées.</li><li><strong>Biais (b) :</strong> paramètre additionnel ajusté pendant l'apprentissage.</li><li><strong>Activation (f) :</strong> transformation appliquée au résultat.</li></ul>
+<p>Les poids et biais sont appris à partir des données. Ils ne sont pas choisis définitivement à la main.</p>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Avec x₁=2, x₂=3, w₁=0,5, w₂=1 et b=1, on obtient z=(2×0,5)+(3×1)+1=5. Si l'activation est ReLU, la sortie vaut max(0,5)=5.</p></details></div></section>
+
+<section class="dl-panel" id="ch3"><h2>Chapitre 3 — Le réseau de neurones</h2>
+<p>Un réseau de neurones relie plusieurs neurones organisés en couches.</p>
+<ul><li><strong>Couche d'entrée :</strong> reçoit les données.</li><li><strong>Couches cachées :</strong> apprennent des représentations intermédiaires.</li><li><strong>Couche de sortie :</strong> produit la prédiction.</li></ul>
+<p>Un réseau dense (fully connected) relie chaque neurone d'une couche à tous les neurones de la couche suivante. Le nombre de couches et de neurones dépend du problème et doit être choisi expérimentalement.</p>
+<h3>Exemple</h3><p>Pour classer une image de 28 × 28 pixels aplatie, le réseau reçoit 784 valeurs. Une couche de sortie à 10 neurones peut représenter les dix chiffres de 0 à 9.</p>
+<div class="dl-note">Ajouter toujours plus de couches ne garantit pas un meilleur résultat. Un réseau trop grand peut coûter cher et surapprendre.</div>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Dans un réseau composé d'une couche d'entrée, de deux couches cachées et d'une couche de sortie, il y a quatre couches au total si l'on compte la couche d'entrée.</p></details></div></section>
+
+<section class="dl-panel" id="ch4"><h2>Chapitre 4 — Les fonctions d'activation</h2>
+<p>Sans fonctions d'activation non linéaires, l'empilement de couches linéaires reste équivalent à une transformation linéaire. Les activations permettent au réseau d'apprendre des relations plus complexes.</p>
+<ul><li><strong>ReLU :</strong> f(x)=max(0,x). Courante dans les couches cachées.</li><li><strong>Sigmoid :</strong> produit une valeur entre 0 et 1, utile notamment pour une sortie binaire.</li><li><strong>Tanh :</strong> produit une valeur entre -1 et 1.</li><li><strong>Softmax :</strong> transforme des scores en probabilités qui totalisent 1, souvent pour une classification multiclasse.</li></ul>
+<pre><code>import numpy as np
+
+def relu(x):
+    return np.maximum(0, x)
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+print(relu(np.array([-2, 0, 3])))
+print(sigmoid(np.array([0.0])))</code></pre>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>ReLU appliquée à [-3, 0, 2] donne [0, 0, 2]. Elle remplace les valeurs négatives par zéro et conserve les valeurs positives.</p></details></div></section>
+
+<section class="dl-panel" id="ch5"><h2>Chapitre 5 — La propagation avant</h2>
+<p>La propagation avant (forward propagation) consiste à faire circuler les données de la couche d'entrée vers la couche de sortie. Chaque couche calcule une combinaison pondérée, ajoute un biais et applique son activation.</p>
+<h3>Étapes</h3><ol><li>Transmettre les données d'entrée.</li><li>Calculer les valeurs de la première couche cachée.</li><li>Appliquer la fonction d'activation.</li><li>Répéter pour les autres couches.</li><li>Obtenir la sortie prédite.</li></ol>
+<p>La prédiction est ensuite comparée à la réponse attendue pour calculer une erreur. Cette erreur guidera l'ajustement des paramètres.</p>
+<div class="dl-note">La propagation avant calcule une prédiction ; elle ne met pas, à elle seule, les poids à jour.</div>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Si un réseau reçoit les caractéristiques d'un logement et renvoie 25 000 000 FCFA, cette valeur est sa prédiction. On la compare au prix connu pour mesurer l'erreur.</p></details></div></section>
+
+<section class="dl-panel" id="ch6"><h2>Chapitre 6 — La fonction de perte</h2>
+<p>La fonction de perte (loss) mesure l'écart entre les prédictions du réseau et les valeurs attendues. L'entraînement cherche à minimiser cette perte.</p>
+<ul><li><strong>Mean Squared Error (MSE) :</strong> courante pour les problèmes de régression.</li><li><strong>Binary Crossentropy :</strong> courante pour la classification binaire avec une sortie probabiliste.</li><li><strong>Categorical Crossentropy :</strong> courante pour la classification multiclasse avec une sortie softmax.</li></ul>
+<p>Le choix de la perte dépend de la tâche, de la représentation des étiquettes et de la couche de sortie.</p>
+<pre><code># Exemples de pertes dans Keras
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)</code></pre>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Pour prédire le prix d'une maison, la sortie est numérique : une perte de régression comme MSE peut convenir. Pour distinguer trois catégories de produits, une perte de classification multiclasse peut convenir.</p></details></div></section>
+
+<section class="dl-panel" id="ch7"><h2>Chapitre 7 — La rétropropagation</h2>
+<p>La rétropropagation (backpropagation) calcule comment la perte varie par rapport aux poids et biais du réseau. Elle utilise la règle de dérivation en chaîne pour transmettre les gradients depuis la sortie vers les couches précédentes.</p>
+<h3>Processus général</h3><ol><li>Effectuer une propagation avant.</li><li>Calculer la fonction de perte.</li><li>Calculer les gradients des paramètres.</li><li>Transmettre ces gradients vers les couches précédentes.</li><li>Utiliser un optimiseur pour mettre à jour les paramètres.</li></ol>
+<p>La rétropropagation calcule les gradients ; l'optimiseur utilise ces gradients pour modifier les poids.</p>
+<div class="dl-note">Un gradient indique dans quelle direction et avec quelle sensibilité la perte varie lorsque l'on modifie un paramètre.</div>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Si la perte augmente lorsque le poids augmente légèrement, le gradient associé est positif dans cette zone. Une descente de gradient tendra donc à diminuer ce poids.</p></details></div></section>
+
+<section class="dl-panel" id="ch8"><h2>Chapitre 8 — Les méthodes d'optimisation</h2>
+<p>Un optimiseur met à jour les paramètres à partir des gradients calculés pendant la rétropropagation.</p>
+<ul><li><strong>Descente de gradient :</strong> met à jour les paramètres dans la direction opposée au gradient.</li><li><strong>SGD :</strong> utilise des exemples ou petits lots pour estimer le gradient.</li><li><strong>Momentum :</strong> ajoute une accumulation des mises à jour précédentes.</li><li><strong>RMSprop :</strong> adapte les mises à jour selon une moyenne des gradients au carré.</li><li><strong>Adam :</strong> combine des estimations de moyenne et de variance des gradients.</li></ul>
+<p>Le taux d'apprentissage (learning rate) contrôle l'ampleur des mises à jour. Trop élevé, il peut rendre l'entraînement instable ; trop faible, il peut le ralentir.</p>
+<pre><code>model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)</code></pre>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Un taux d'apprentissage trop élevé peut faire dépasser régulièrement une zone de faible perte. Il faut essayer une valeur plus faible et observer les courbes d'entraînement.</p></details></div></section>
+
+<section class="dl-panel" id="ch9"><h2>Chapitre 9 — Entraîner un réseau de neurones</h2>
+<p>L'entraînement consiste à répéter les étapes de propagation avant, calcul de la perte, rétropropagation et mise à jour des paramètres.</p>
+<h3>Notions importantes</h3><ul><li><strong>Epoch :</strong> un passage complet sur les données d'entraînement.</li><li><strong>Batch :</strong> petit groupe d'exemples traité avant une mise à jour.</li><li><strong>Validation :</strong> données utilisées pour suivre la généralisation pendant l'entraînement.</li><li><strong>Early stopping :</strong> arrêt lorsque la performance de validation cesse de s'améliorer selon un critère choisi.</li></ul>
+<pre><code>from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(20,)),
+    layers.Dense(64, activation="relu"),
+    layers.Dense(32, activation="relu"),
+    layers.Dense(1, activation="sigmoid")
+])
+
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+history = model.fit(
+    X_train, y_train,
+    validation_data=(X_valid, y_valid),
+    epochs=30,
+    batch_size=32
+)</code></pre>
+<p>Dans cet exemple, le réseau réalise une classification binaire à partir de 20 caractéristiques. Les données doivent être préparées et séparées avant l'entraînement.</p>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Avec 1 000 exemples et un batch_size de 100, une epoch comporte environ 10 lots, donc environ 10 mises à jour si tous les exemples sont utilisés.</p></details></div></section>
+
+<section class="dl-panel" id="ch10"><h2>Chapitre 10 — Les réseaux convolutifs (CNN)</h2>
+<p>Les réseaux convolutifs (Convolutional Neural Networks ou CNN) sont particulièrement adaptés aux images. Ils utilisent des filtres qui parcourent l'image pour détecter des motifs locaux.</p>
+<h3>Composants courants</h3><ul><li><strong>Convolution :</strong> extrait des caractéristiques visuelles.</li><li><strong>Activation :</strong> introduit une non-linéarité.</li><li><strong>Pooling :</strong> réduit les dimensions spatiales et conserve des informations importantes.</li><li><strong>Flatten ou Global Average Pooling :</strong> transforme les cartes de caractéristiques pour la classification.</li><li><strong>Dense :</strong> réalise la décision finale.</li></ul>
+<pre><code>from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(64, 64, 3)),
+    layers.Conv2D(32, 3, activation="relu"),
+    layers.MaxPooling2D(),
+    layers.Conv2D(64, 3, activation="relu"),
+    layers.MaxPooling2D(),
+    layers.GlobalAveragePooling2D(),
+    layers.Dense(3, activation="softmax")
+])</code></pre>
+<p>Ce réseau est un exemple pédagogique pour classer des images de trois catégories. Il faut adapter les dimensions, les données et les paramètres au projet réel.</p>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Pour reconnaître des fruits sur des photos, un CNN peut apprendre des motifs comme les contours, les textures et les formes. Il nécessite un ensemble d'images représentatives et des étiquettes fiables.</p></details></div></section>
+
+<section class="dl-panel" id="ch11"><h2>Chapitre 11 — Séquences et modèles récurrents</h2>
+<p>Certains problèmes utilisent des données ordonnées : texte, audio, séries temporelles ou historiques de capteurs. L'ordre des éléments porte une information importante.</p>
+<ul><li><strong>RNN :</strong> réseau récurrent qui traite une séquence en conservant un état lié aux éléments précédents.</li><li><strong>LSTM :</strong> variante conçue pour mieux conserver des dépendances sur des séquences plus longues.</li><li><strong>GRU :</strong> autre variante récurrente, souvent plus simple que LSTM.</li><li><strong>Transformers :</strong> architectures fondées notamment sur le mécanisme d'attention, largement utilisées pour le langage et d'autres types de séquences.</li></ul>
+<p>Les RNN classiques peuvent rencontrer des difficultés avec des dépendances longues. Les LSTM et GRU ont été conçus pour mieux gérer certains de ces problèmes.</p>
+<pre><code>from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(30, 5)),
+    layers.LSTM(32),
+    layers.Dense(1)
+])</code></pre>
+<p>Dans cet exemple, chaque séquence contient 30 pas de temps et 5 caractéristiques par pas. La sortie est une valeur numérique.</p>
+<div class="dl-exercise"><details><summary>Exercice corrigé</summary><p>Pour prévoir la demande quotidienne d'un produit à partir des ventes des 30 derniers jours, on peut étudier un modèle séquentiel. La séparation entraînement/test doit respecter l'ordre chronologique.</p></details></div></section>
+
+<section class="dl-panel" id="ch12"><h2>Chapitre 12 — Projet pratique : classification d'images</h2>
+<p>Vous souhaitez développer un outil capable de reconnaître trois catégories d'objets photographiés. Le projet suit un processus complet, de la collecte des images à l'évaluation.</p>
+<h3>Étapes du projet</h3><ol><li>Définir les trois catégories et le besoin précis.</li><li>Collecter des images variées, autorisées et représentatives.</li><li>Vérifier les étiquettes et retirer les images inutilisables.</li><li>Créer des ensembles d'entraînement, de validation et de test distincts.</li><li>Redimensionner et normaliser les images.</li><li>Construire un CNN simple ou utiliser un modèle pré-entraîné adapté.</li><li>Entraîner le modèle en surveillant la perte et les scores de validation.</li><li>Évaluer sur le jeu de test avec accuracy, matrice de confusion et métriques par classe.</li><li>Analyser les erreurs et documenter les limites.</li></ol>
+<pre><code># Exemple de préparation d'un lot d'images avec Keras
+train_ds = keras.utils.image_dataset_from_directory(
+    "images/train",
+    image_size=(64, 64),
+    batch_size=32,
+    label_mode="int"
+)
+
+valid_ds = keras.utils.image_dataset_from_directory(
+    "images/validation",
+    image_size=(64, 64),
+    batch_size=32,
+    label_mode="int"
+)</code></pre>
+<div class="dl-note"><strong>Important :</strong> les images d'une même scène ou d'une même personne ne doivent pas se retrouver à la fois dans l'entraînement et le test si cela crée une fuite. Le jeu de test doit représenter de nouvelles situations.</div>
+<div class="dl-exercise"><details><summary>Exercice final corrigé — démarche attendue</summary><p>Le projet doit produire un modèle qui classe les images dans les trois catégories. On vérifie d'abord que les données sont équilibrées et correctement étiquetées, puis on évalue chaque catégorie séparément. Sans images réelles, aucun taux de réussite ne peut être annoncé.</p></details></div></section>
+
+<section class="dl-panel"><h2>Conclusion</h2>
+<p>Vous avez découvert les principes du Deep Learning : neurones artificiels, couches, fonctions d'activation, propagation avant, perte, rétropropagation, optimisation et principales architectures.</p>
+<p><strong>Pour progresser :</strong> consolidez Python, NumPy et Pandas, réalisez plusieurs petits projets et apprenez à évaluer rigoureusement les modèles avant de les déployer.</p></section>
+</div></div></main>
+<script>
+const sections=[...document.querySelectorAll('.dl-content > .dl-panel[id]')];
+const bar=document.getElementById('progressBar');
+function updateProgress(){
+  const read=sections.filter(section=>section.getBoundingClientRect().bottom<window.innerHeight*.85).length;
+  bar.style.width=(sections.length?read/sections.length*100:0)+'%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+updateProgress();
+</script>
+</body>
+</html>

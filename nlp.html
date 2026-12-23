@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours complet de traitement automatique du langage naturel (NLP) sur DJOLO.">
+  <title>DJOLO — Traitement automatique du langage naturel (NLP)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--green:#1d8b4a;--green-dark:#145c35;--green-light:#eaf6ee;--ink:#202820;--muted:#647067;--line:#dce8df}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f8f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+    .header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #173d2410}
+    .header-content{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--green-dark);text-decoration:none}
+    .brand span{color:var(--green)}
+    .header-actions{display:flex;align-items:center;gap:14px}
+    .header-actions a{color:var(--green-dark);text-decoration:none;font-weight:700}
+    .menu-toggle{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:8px;font-size:17px;cursor:pointer}
+    .page{max-width:1200px;margin:28px auto;padding:0 22px}
+    .hero{background:linear-gradient(120deg,var(--green-dark),var(--green));color:#fff;border-radius:18px;padding:34px;margin-bottom:26px}
+    .hero .eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:700;opacity:.85}
+    .hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:10px 0}
+    .hero p{max-width:800px;margin:0;color:#effaf1}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .hero-meta span{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:6px 12px;font-size:13px}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+    .sidebar{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+    .sidebar h2{font-size:17px;margin:0 0 12px;color:var(--green-dark)}
+    .sidebar a{display:block;color:#46544a;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:13px;line-height:1.4}
+    .sidebar a:hover,.sidebar a.active{background:var(--green-light);color:var(--green-dark);font-weight:700}
+    .progress-wrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .progress{height:7px;background:#e8eee9;border-radius:10px;overflow:hidden;margin-top:7px}
+    .progress-bar{height:100%;width:0;background:var(--green);transition:width .2s}
+    .content{min-width:0}
+    .intro,.chapter,.resources{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px}
+    .intro h2,.chapter h2,.resources h2{color:var(--green-dark);margin-top:0;line-height:1.3}
+    .chapter{scroll-margin-top:95px}
+    .chapter-number{display:inline-block;color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+    h3{color:#28583a;margin:22px 0 8px;font-size:18px}
+    p{margin:9px 0}
+    ul,ol{padding-left:23px}
+    li{margin:5px 0}
+    .note,.example,.warning{padding:14px 16px;border-radius:9px;margin:14px 0}
+    .note{background:var(--green-light);border-left:4px solid var(--green)}
+    .example{background:#f3f6f3;border-left:4px solid #82988a}
+    .warning{background:#fff7e8;border-left:4px solid #d69b31}
+    pre{background:#17231b;color:#e9f4eb;padding:17px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.55}
+    code{font-family:Consolas,monospace}
+    :not(pre)>code{background:#edf3ee;color:#205b37;padding:2px 5px;border-radius:4px}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+    th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+    th{background:var(--green-light);color:var(--green-dark)}
+    details{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:12px 0}
+    summary{cursor:pointer;font-weight:700;color:var(--green-dark)}
+    .chapter-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+    .chapter-nav a,.top-link{color:var(--green);font-weight:700;text-decoration:none}
+    .tag{display:inline-block;background:var(--green-light);color:var(--green-dark);border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+    footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.header-actions a{display:none}}
+    @media(max-width:560px){.page{padding:0 12px;margin:16px auto}.hero{padding:24px 20px}.intro,.chapter,.resources{padding:19px}.header-content{padding:10px 14px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <a class="brand" href="index.html">DJOLO<span>.</span></a>
+    <div class="header-actions">
+      <a href="index.html">Retour aux cours</a>
+      <button class="menu-toggle" type="button" aria-label="Afficher le sommaire" onclick="document.getElementById('sommaire').scrollIntoView({behavior:'smooth'})">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <section class="hero">
+    <div class="eyebrow">Parcours Data Science & Intelligence artificielle</div>
+    <h1>Traitement automatique du langage naturel (NLP)</h1>
+    <p>Apprenez à préparer, analyser et faire comprendre le langage humain aux ordinateurs, depuis les premières opérations sur un texte jusqu'aux modèles modernes de traitement du langage.</p>
+    <div class="hero-meta">
+      <span>12 chapitres</span><span>Niveau : débutant à intermédiaire</span><span>Python</span><span>Exercices corrigés</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sommaire">
+      <h2>Sommaire du cours</h2>
+      <nav id="chapter-list">
+        <a href="#ch1">1. Découvrir le NLP</a>
+        <a href="#ch2">2. Préparer un environnement Python</a>
+        <a href="#ch3">3. Nettoyer et normaliser un texte</a>
+        <a href="#ch4">4. Tokenisation et segmentation</a>
+        <a href="#ch5">5. Racines et lemmatisation</a>
+        <a href="#ch6">6. Représenter les textes</a>
+        <a href="#ch7">7. Fréquences et TF-IDF</a>
+        <a href="#ch8">8. Classification de textes</a>
+        <a href="#ch9">9. Analyse des sentiments</a>
+        <a href="#ch10">10. Reconnaissance d'entités</a>
+        <a href="#ch11">11. Embeddings et Transformers</a>
+        <a href="#ch12">12. Projet pratique et évaluation</a>
+      </nav>
+      <div class="progress-wrap">Progression de lecture <strong id="progress-text">0 %</strong><div class="progress"><div class="progress-bar" id="progress-bar"></div></div></div>
+    </aside>
+
+    <main class="content">
+      <section class="intro">
+        <h2>Objectifs pédagogiques</h2>
+        <p>À la fin de ce cours, vous serez capable de :</p>
+        <ul>
+          <li>expliquer le rôle du NLP et identifier ses principales applications ;</li>
+          <li>nettoyer un corpus de textes et le transformer en données exploitables ;</li>
+          <li>comprendre la tokenisation, la lemmatisation et les représentations numériques ;</li>
+          <li>construire un premier modèle de classification de textes avec Python ;</li>
+          <li>évaluer les résultats d'un modèle et reconnaître ses limites.</li>
+        </ul>
+        <div class="note"><strong>Prérequis :</strong> savoir utiliser les bases de Python (variables, listes, fonctions) et connaître les notions élémentaires de statistiques. Les exemples utilisent des textes en français ; certains outils peuvent nécessiter le téléchargement de modèles linguistiques.</div>
+      </section>
+
+      <section class="chapter" id="ch1">
+        <span class="chapter-number">Chapitre 01</span>
+        <h2>Découvrir le traitement automatique du langage naturel</h2>
+        <p>Le <strong>Natural Language Processing (NLP)</strong>, ou traitement automatique du langage naturel, est un domaine de l'intelligence artificielle qui permet aux ordinateurs de traiter et d'analyser des langues humaines comme le français, l'anglais ou le baoulé.</p>
+        <h3>Pourquoi le NLP est-il utile ?</h3>
+        <ul>
+          <li>Comprendre une question posée à un assistant virtuel.</li>
+          <li>Classer automatiquement des courriels ou des réclamations.</li>
+          <li>Détecter le sentiment exprimé dans un commentaire.</li>
+          <li>Traduire, résumer ou rechercher des informations dans des documents.</li>
+          <li>Extraire des noms, des lieux, des dates ou des organisations d'un texte.</li>
+        </ul>
+        <h3>Exemples concrets</h3>
+        <table><tr><th>Application</th><th>Entrée</th><th>Résultat attendu</th></tr>
+          <tr><td>Assistant conversationnel</td><td>« Où se trouve mon colis ? »</td><td>Identifier la demande et répondre.</td></tr>
+          <tr><td>Analyse d'avis</td><td>« Le service est excellent. »</td><td>Sentiment probablement positif.</td></tr>
+          <tr><td>Extraction d'informations</td><td>« Awa travaille à Abidjan. »</td><td>Personne : Awa ; lieu : Abidjan.</td></tr>
+        </table>
+        <div class="note"><strong>À retenir :</strong> un ordinateur ne comprend pas naturellement les mots comme un être humain. Le NLP utilise des règles, des statistiques et des modèles appris à partir de données.</div>
+      </section>
+
+      <section class="chapter" id="ch2">
+        <span class="chapter-number">Chapitre 02</span>
+        <h2>Préparer un environnement Python</h2>
+        <p>Python possède plusieurs bibliothèques adaptées au NLP. Pour débuter, <code>re</code> permet de manipuler du texte, tandis que <code>scikit-learn</code> fournit des outils de vectorisation et de classification. <code>spaCy</code> et <code>NLTK</code> proposent des fonctions linguistiques plus avancées.</p>
+        <h3>Installation</h3>
+        <pre><code>python -m pip install scikit-learn spacy nltk
+python -m spacy download fr_core_news_sm</code></pre>
+        <p>La commande de téléchargement installe un petit modèle français de spaCy. Une connexion Internet est nécessaire lors de cette installation.</p>
+        <h3>Premier texte en Python</h3>
+        <pre><code>texte = "Le traitement du langage aide les ordinateurs à analyser les textes."
+
+print(texte)
+print("Nombre de caractères :", len(texte))
+print("Nombre de mots :", len(texte.split()))</code></pre>
+        <div class="example"><strong>Résultat :</strong> le programme affiche le texte, son nombre de caractères et une première estimation du nombre de mots. La méthode <code>split()</code> est simple, mais elle ne gère pas tous les cas de ponctuation ou de segmentation.</div>
+      </section>
+
+      <section class="chapter" id="ch3">
+        <span class="chapter-number">Chapitre 03</span>
+        <h2>Nettoyer et normaliser un texte</h2>
+        <p>Les textes collectés peuvent contenir des liens, des balises HTML, des espaces répétés, des caractères inutiles ou des écritures différentes d'un même mot. Le nettoyage prépare les données avant leur analyse.</p>
+        <h3>Opérations courantes</h3>
+        <ul>
+          <li>uniformiser la casse avec <code>lower()</code> ;</li>
+          <li>retirer ou remplacer les URL et les balises HTML ;</li>
+          <li>normaliser les espaces ;</li>
+          <li>traiter les caractères spéciaux selon le besoin du projet ;</li>
+          <li>conserver les éléments utiles, comme les négations ou les signes de ponctuation pertinents.</li>
+        </ul>
+        <pre><code>import re
+
+def nettoyer(texte):
+    texte = texte.lower()
+    texte = re.sub(r"https?://\S+", " ", texte)
+    texte = re.sub(r"<[^>]+>", " ", texte)
+    texte = re.sub(r"\s+", " ", texte)
+    return texte.strip()
+
+message = "BONJOUR ! Consultez https://exemple.ci   pour les détails."
+print(nettoyer(message))</code></pre>
+        <div class="warning"><strong>Attention :</strong> supprimer tous les signes ou tous les mots courts peut dégrader le sens. Par exemple, retirer « ne » ou « pas » peut inverser le sentiment d'une phrase.</div>
+        <h3>Exercice corrigé</h3>
+        <details><summary>Nettoyer une phrase contenant des espaces multiples</summary>
+          <p><strong>Consigne :</strong> transformer « Bonjour     à tous ! » en « bonjour à tous ! ».</p>
+          <pre><code>import re
+
+phrase = "Bonjour     à tous !"
+resultat = re.sub(r"\s+", " ", phrase.lower()).strip()
+print(resultat)</code></pre>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch4">
+        <span class="chapter-number">Chapitre 04</span>
+        <h2>Tokenisation et segmentation</h2>
+        <p>La tokenisation consiste à découper un texte en unités appelées <strong>tokens</strong>. Ces unités peuvent être des mots, des signes de ponctuation ou des sous-mots. La segmentation peut aussi séparer un document en phrases.</p>
+        <h3>Découpage simple</h3>
+        <pre><code>phrase = "Les élèves apprennent le langage naturel."
+mots = phrase.lower().replace(".", "").split()
+
+print(mots)
+# ['les', 'élèves', 'apprennent', 'le', 'langage', 'naturel']</code></pre>
+        <h3>Tokenisation avec spaCy</h3>
+        <pre><code>import spacy
+
+nlp = spacy.load("fr_core_news_sm")
+doc = nlp("Les élèves apprennent le langage naturel.")
+
+for token in doc:
+    print(token.text, token.pos_)</code></pre>
+        <p>spaCy peut fournir le texte de chaque token ainsi que sa catégorie grammaticale, par exemple nom, verbe ou adjectif.</p>
+        <div class="note">La tokenisation dépend de la langue et de la tâche. Les contractions, les apostrophes, les nombres et les mots composés demandent parfois un traitement particulier.</div>
+        <details><summary>Exercice corrigé : compter les mots</summary>
+          <pre><code>texte = "DJOLO propose des cours en ligne."
+tokens = texte.replace(".", "").split()
+print("Nombre de tokens :", len(tokens))</code></pre>
+          <p>Le résultat est <strong>6 tokens</strong> avec ce découpage simple.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch5">
+        <span class="chapter-number">Chapitre 05</span>
+        <h2>Racines et lemmatisation</h2>
+        <p>Les mots peuvent apparaître sous plusieurs formes : « manger », « mange », « mangeons », « mangé ». Le NLP peut réduire ces variantes afin de mieux regrouper les informations.</p>
+        <h3>Racinisation (stemming)</h3>
+        <p>La racinisation retire certains suffixes pour obtenir une forme simplifiée. Le résultat n'est pas toujours un mot correct du dictionnaire.</p>
+        <h3>Lemmatisation</h3>
+        <p>La lemmatisation cherche la forme canonique d'un mot en tenant compte, dans les outils avancés, de sa catégorie grammaticale et de son contexte.</p>
+        <pre><code>import spacy
+
+nlp = spacy.load("fr_core_news_sm")
+doc = nlp("Les étudiantes étudient et les étudiants ont étudié.")
+
+for token in doc:
+    if not token.is_punct and not token.is_space:
+        print(token.text, "→", token.lemma_)</code></pre>
+        <table><tr><th>Forme rencontrée</th><th>Lemme attendu (selon le contexte)</th></tr>
+          <tr><td>mangeons</td><td>manger</td></tr><tr><td>étudiait</td><td>étudier</td></tr><tr><td>voitures</td><td>voiture</td></tr>
+        </table>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> pourquoi « voitures » et « voiture » peuvent-ils être ramenés au même lemme ?</p>
+          <p><strong>Réponse :</strong> parce qu'ils représentent le même nom au singulier et au pluriel. La lemmatisation aide à regrouper ces variantes dans l'analyse.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch6">
+        <span class="chapter-number">Chapitre 06</span>
+        <h2>Représenter les textes sous forme numérique</h2>
+        <p>Les algorithmes de machine learning travaillent principalement avec des nombres. Il faut donc transformer les textes en vecteurs numériques. Cette opération est appelée <strong>vectorisation</strong>.</p>
+        <h3>Bag of Words</h3>
+        <p>Le modèle Bag of Words représente un document par le nombre d'occurrences de chaque mot du vocabulaire. Il ne tient généralement pas compte de l'ordre des mots.</p>
+        <pre><code>from sklearn.feature_extraction.text import CountVectorizer
+
+documents = [
+    "J'aime apprendre Python",
+    "Python aide à analyser les données",
+    "J'aime analyser les données"
+]
+
+vectoriseur = CountVectorizer()
+matrice = vectoriseur.fit_transform(documents)
+
+print(vectoriseur.get_feature_names_out())
+print(matrice.toarray())</code></pre>
+        <h3>Limites</h3>
+        <ul><li>Le sens et l'ordre des mots sont peu représentés.</li><li>Le vocabulaire peut devenir très volumineux.</li><li>Deux mots proches par leur sens restent deux caractéristiques distinctes.</li></ul>
+        <div class="note">Bag of Words est une méthode de départ utile pour comprendre la représentation des textes et construire des modèles simples.</div>
+      </section>
+
+      <section class="chapter" id="ch7">
+        <span class="chapter-number">Chapitre 07</span>
+        <h2>Fréquences de mots et TF-IDF</h2>
+        <p>Un mot très fréquent dans tous les documents n'est pas nécessairement utile pour distinguer les documents. TF-IDF donne davantage de poids aux mots fréquents dans un document mais moins répandus dans l'ensemble du corpus.</p>
+        <ul>
+          <li><strong>TF (Term Frequency) :</strong> fréquence d'un terme dans un document.</li>
+          <li><strong>IDF (Inverse Document Frequency) :</strong> mesure qui réduit le poids des termes présents dans beaucoup de documents.</li>
+          <li><strong>TF-IDF :</strong> combinaison de ces deux informations.</li>
+        </ul>
+        <pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+
+documents = [
+    "Le cours de Python présente les bases",
+    "Python permet de traiter les données",
+    "Les données peuvent être visualisées"
+]
+
+vectoriseur = TfidfVectorizer()
+X = vectoriseur.fit_transform(documents)
+
+print(vectoriseur.get_feature_names_out())
+print(X.toarray().round(2))</code></pre>
+        <h3>Quand utiliser TF-IDF ?</h3>
+        <p>Cette représentation est souvent efficace pour la recherche de documents, la classification de textes et la création de modèles de référence. Elle ne comprend toutefois pas réellement le sens des phrases.</p>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> pourquoi le mot « le » reçoit-il souvent un poids faible dans un corpus français ?</p>
+          <p><strong>Réponse :</strong> parce qu'il apparaît dans un grand nombre de documents et aide donc peu à distinguer un document des autres.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch8">
+        <span class="chapter-number">Chapitre 08</span>
+        <h2>Classification automatique de textes</h2>
+        <p>La classification consiste à attribuer une catégorie à un texte. Exemples : classer une demande comme « inscription », « paiement » ou « assistance », ou identifier un message comme indésirable.</p>
+        <h3>Étapes d'un projet</h3>
+        <ol><li>Collecter des textes et leurs catégories correctes.</li><li>Séparer les données d'entraînement et de test.</li><li>Transformer les textes en vecteurs.</li><li>Entraîner un algorithme.</li><li>Évaluer ses prédictions sur des données non utilisées pour l'entraînement.</li></ol>
+        <h3>Exemple avec scikit-learn</h3>
+        <pre><code>from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+textes = [
+    "Je souhaite payer mes frais scolaires",
+    "Comment régler les frais d'inscription ?",
+    "Je ne peux pas ouvrir mon compte",
+    "J'ai oublié mon mot de passe",
+    "Je veux connaître les horaires des cours",
+    "À quelle heure commence le cours ?"
+]
+categories = [
+    "paiement", "paiement",
+    "assistance", "assistance",
+    "information", "information"
+]
+
+modele = Pipeline([
+    ("tfidf", TfidfVectorizer()),
+    ("classification", LogisticRegression(max_iter=1000))
+])
+
+modele.fit(textes, categories)
+
+message = ["J'ai un problème avec mon compte"]
+print(modele.predict(message)[0])</code></pre>
+        <div class="warning"><strong>Limite de l'exemple :</strong> le jeu de données est très petit et construit pour l'apprentissage. Un modèle destiné à être utilisé réellement doit être entraîné et testé sur un corpus beaucoup plus grand, varié et représentatif.</div>
+      </section>
+
+      <section class="chapter" id="ch9">
+        <span class="chapter-number">Chapitre 09</span>
+        <h2>Analyse des sentiments</h2>
+        <p>L'analyse des sentiments cherche à déterminer l'opinion ou l'émotion exprimée dans un texte. Dans une première approche, on classe les avis en positifs, négatifs ou neutres.</p>
+        <h3>Exemples</h3>
+        <table><tr><th>Commentaire</th><th>Classe possible</th></tr>
+          <tr><td>« Le cours est clair et très utile. »</td><td>Positif</td></tr>
+          <tr><td>« Je n'arrive pas à accéder à la plateforme. »</td><td>Négatif ou insatisfaction</td></tr>
+          <tr><td>« Le cours commence à 8 heures. »</td><td>Neutre</td></tr>
+        </table>
+        <h3>Créer un classificateur simple</h3>
+        <pre><code>from sklearn.pipeline import make_pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+avis = [
+    "Très bon cours, je suis satisfait",
+    "Excellent service et explications claires",
+    "Le cours est mauvais et incomplet",
+    "Je suis déçu par cette formation",
+    "La séance commence demain matin",
+    "Le document contient dix pages"
+]
+labels = ["positif", "positif", "negatif", "negatif", "neutre", "neutre"]
+
+analyse = make_pipeline(
+    TfidfVectorizer(),
+    LogisticRegression(max_iter=1000)
+)
+analyse.fit(avis, labels)
+
+print(analyse.predict(["Les explications sont excellentes"]))</code></pre>
+        <p>Un système réel doit tenir compte du contexte, de l'ironie, des expressions locales et des négations. Une phrase positive en apparence peut être sarcastique.</p>
+        <details><summary>Exercice corrigé</summary>
+          <p><strong>Question :</strong> pourquoi « Ce n'est pas mauvais » est-il difficile à analyser avec une simple liste de mots positifs et négatifs ?</p>
+          <p><strong>Réponse :</strong> parce que la négation modifie le sens de l'expression. Il faut analyser les relations entre les mots et leur contexte.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch10">
+        <span class="chapter-number">Chapitre 10</span>
+        <h2>Reconnaissance d'entités nommées</h2>
+        <p>La reconnaissance d'entités nommées (NER) consiste à repérer certaines informations dans un texte : personnes, lieux, organisations, dates, montants ou autres catégories définies par un modèle.</p>
+        <h3>Exemple avec spaCy</h3>
+        <pre><code>import spacy
+
+nlp = spacy.load("fr_core_news_sm")
+texte = "Awa se rend à Abidjan le 12 janvier pour visiter une entreprise."
+doc = nlp(texte)
+
+for entite in doc.ents:
+    print(entite.text, entite.label_)</code></pre>
+        <h3>Applications</h3>
+        <ul><li>Extraire les noms de villes dans des demandes de réservation.</li><li>Identifier les dates dans des courriers administratifs.</li><li>Repérer les organisations dans des articles.</li><li>Préparer automatiquement des informations pour un moteur de recherche.</li></ul>
+        <div class="note">La qualité de la reconnaissance dépend du modèle, de la langue, du domaine et de la façon dont les textes sont écrits. Les noms locaux ou moins fréquents peuvent être mal identifiés.</div>
+      </section>
+
+      <section class="chapter" id="ch11">
+        <span class="chapter-number">Chapitre 11</span>
+        <h2>Embeddings et Transformers</h2>
+        <p>Les embeddings représentent les mots, les phrases ou les documents par des vecteurs denses. Contrairement aux représentations simples, ils peuvent rapprocher des éléments qui ont des sens similaires.</p>
+        <h3>Embeddings</h3>
+        <p>Un embedding est une liste de nombres apprise par un modèle. Dans un espace vectoriel, des mots utilisés dans des contextes proches peuvent avoir des représentations proches. Cette proximité dépend des données et de la méthode d'entraînement.</p>
+        <h3>Transformers</h3>
+        <p>Les Transformers sont une architecture de réseaux de neurones qui utilise notamment un mécanisme d'attention. Celui-ci aide le modèle à tenir compte des relations entre les éléments d'une séquence.</p>
+        <ul>
+          <li><strong>Encodeur :</strong> transforme une séquence en représentations contextualisées.</li>
+          <li><strong>Décodeur :</strong> produit une séquence, par exemple du texte généré.</li>
+          <li><strong>Encodeur-décodeur :</strong> associe compréhension d'une entrée et génération d'une sortie.</li>
+        </ul>
+        <h3>Exemples d'usages</h3>
+        <p>Les modèles de type Transformer sont utilisés pour la traduction, le résumé, la recherche sémantique, la réponse aux questions et les assistants conversationnels.</p>
+        <div class="warning"><strong>À savoir :</strong> un modèle de langage peut produire une réponse fluide mais incorrecte. Il faut vérifier les informations, respecter la confidentialité des données et tester les résultats avant tout usage professionnel.</div>
+      </section>
+
+      <section class="chapter" id="ch12">
+        <span class="chapter-number">Chapitre 12</span>
+        <h2>Projet pratique : classer les demandes des apprenants</h2>
+        <p>Vous allez concevoir un petit système qui classe des messages adressés à une plateforme de formation en trois catégories : inscription, technique et information.</p>
+        <h3>Étape 1 — Préparer les données</h3>
+        <pre><code>messages = [
+    "Je veux m'inscrire à la formation Python",
+    "Comment créer mon compte ?",
+    "La vidéo du cours ne se charge pas",
+    "Le site affiche une page blanche",
+    "Quels sont les horaires de formation ?",
+    "Combien de temps dure le cours ?"
+]
+
+categories = [
+    "inscription", "inscription",
+    "technique", "technique",
+    "information", "information"
+]</code></pre>
+        <h3>Étape 2 — Entraîner et tester</h3>
+        <pre><code>from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+
+X_train, X_test, y_train, y_test = train_test_split(
+    messages, categories,
+    test_size=0.33,
+    random_state=42,
+    stratify=categories
+)
+
+modele = make_pipeline(
+    TfidfVectorizer(),
+    LogisticRegression(max_iter=1000)
+)
+
+modele.fit(X_train, y_train)
+predictions = modele.predict(X_test)
+
+print(classification_report(y_test, predictions, zero_division=0))</code></pre>
+        <div class="warning"><strong>Important :</strong> cet exemple contient très peu de messages. Le score obtenu ne permet pas de conclure qu'un système serait fiable en production. Pour un projet sérieux, constituez un corpus plus large, vérifiez la répartition des classes et prévoyez une validation indépendante.</div>
+        <h3>Étape 3 — Tester un nouveau message</h3>
+        <pre><code>nouveau_message = ["Je n'arrive pas à ouvrir la leçon de statistiques."]
+categorie = modele.predict(nouveau_message)[0]
+
+print("Catégorie détectée :", categorie)</code></pre>
+        <h3>Améliorations possibles</h3>
+        <ul>
+          <li>collecter davantage de messages représentatifs ;</li>
+          <li>ajouter des exemples rédigés avec différentes formulations ;</li>
+          <li>mesurer précision, rappel et F1-score pour chaque classe ;</li>
+          <li>étudier les erreurs de classification ;</li>
+          <li>protéger les données personnelles présentes dans les messages.</li>
+        </ul>
+        <details><summary>Exercice final corrigé : citer les étapes d'un projet NLP</summary>
+          <ol>
+            <li>Définir le problème et les catégories attendues.</li>
+            <li>Collecter et annoter les textes.</li>
+            <li>Nettoyer et préparer les données.</li>
+            <li>Transformer les textes en représentations numériques.</li>
+            <li>Entraîner un modèle sur les données d'apprentissage.</li>
+            <li>Évaluer le modèle sur des données séparées.</li>
+            <li>Analyser les erreurs, améliorer et documenter le système.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="resources">
+        <h2>Fiche de révision</h2>
+        <p>Les notions essentielles à maîtriser :</p>
+        <p><span class="tag">NLP</span><span class="tag">Nettoyage</span><span class="tag">Tokenisation</span><span class="tag">Lemmatisation</span><span class="tag">Bag of Words</span><span class="tag">TF-IDF</span><span class="tag">Classification</span><span class="tag">Sentiment</span><span class="tag">NER</span><span class="tag">Embeddings</span><span class="tag">Transformers</span></p>
+        <h3>Questions de révision</h3>
+        <details><summary>1. Quelle est la différence entre tokenisation et lemmatisation ?</summary><p>La tokenisation découpe un texte en unités. La lemmatisation ramène un mot à sa forme canonique.</p></details>
+        <details><summary>2. À quoi sert TF-IDF ?</summary><p>À pondérer les termes selon leur importance dans un document par rapport à l'ensemble du corpus.</p></details>
+        <details><summary>3. Pourquoi séparer les données d'entraînement et de test ?</summary><p>Pour évaluer le modèle sur des exemples qu'il n'a pas utilisés pendant son apprentissage et mieux estimer sa capacité de généralisation.</p></details>
+        <details><summary>4. Quelle est une limite des modèles NLP ?</summary><p>Ils peuvent mal interpréter le contexte, les ambiguïtés, l'ironie, les langues peu représentées ou des formulations inhabituelles.</p></details>
+        <div class="note"><strong>Conseil :</strong> réalisez le projet final avec vos propres exemples de messages, puis comparez les résultats de plusieurs modèles. Un bon projet NLP repose autant sur la qualité des données que sur le choix de l'algorithme.</div>
+        <p><a class="top-link" href="#sommaire">Retour au sommaire ↑</a></p>
+      </section>
+    </main>
+  </div>
+</div>
+<footer>DJOLO — Apprendre, pratiquer et progresser.</footer>
+<script>
+  const sections = [...document.querySelectorAll('.chapter')];
+  const links = [...document.querySelectorAll('#chapter-list a')];
+  const bar = document.getElementById('progress-bar');
+  const text = document.getElementById('progress-text');
+
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
+    bar.style.width = value + '%';
+    text.textContent = value + ' %';
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top < 150) current = section;
+    });
+    links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+</body>
+</html>

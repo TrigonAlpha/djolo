@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours DJOLO de réalisation de projets Data Science : cadrage, collecte, nettoyage, analyse, modélisation et déploiement.">
+  <title>DJOLO — Projets Data Science</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{--green:#1d8b4a;--green-dark:#145c35;--green-light:#eaf6ee;--ink:#202820;--muted:#647067;--line:#dce8df}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f6f8f6;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+    .header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #173d2410}
+    .header-content{max-width:1200px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--green-dark);text-decoration:none}.brand span{color:var(--green)}
+    .header-actions{display:flex;align-items:center;gap:14px}.header-actions a{color:var(--green-dark);text-decoration:none;font-weight:700}
+    .menu-toggle{border:0;background:var(--green);color:white;padding:10px 14px;border-radius:8px;font-size:17px;cursor:pointer}
+    .page{max-width:1200px;margin:28px auto;padding:0 22px}
+    .hero{background:linear-gradient(120deg,var(--green-dark),var(--green));color:#fff;border-radius:18px;padding:36px;margin-bottom:26px}
+    .hero .eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:12px;font-weight:700;opacity:.88}
+    .hero h1{font-size:clamp(28px,4vw,43px);line-height:1.2;margin:10px 0}
+    .hero p{max-width:830px;margin:0;color:#effaf1}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hero-meta span{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:6px 12px;font-size:13px}
+    .layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;align-items:start}
+    .sidebar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+    .sidebar h2{font-size:17px;margin:0 0 12px;color:var(--green-dark)}
+    .sidebar a{display:block;color:#46544a;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:13px;line-height:1.4}
+    .sidebar a:hover,.sidebar a.active{background:var(--green-light);color:var(--green-dark);font-weight:700}
+    .progress-wrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .progress{height:7px;background:#e8eee9;border-radius:10px;overflow:hidden;margin-top:7px}.progress-bar{height:100%;width:0;background:var(--green);transition:width .2s}
+    .content{min-width:0}.intro,.chapter,.resources{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:18px}
+    .intro h2,.chapter h2,.resources h2{color:var(--green-dark);margin-top:0;line-height:1.3}
+    .chapter{scroll-margin-top:95px}.chapter-number{display:inline-block;color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+    h3{color:#28583a;margin:22px 0 8px;font-size:18px}p{margin:9px 0}ul,ol{padding-left:23px}li{margin:5px 0}
+    .note,.example,.warning{padding:14px 16px;border-radius:9px;margin:14px 0}.note{background:var(--green-light);border-left:4px solid var(--green)}.example{background:#f3f6f3;border-left:4px solid #82988a}.warning{background:#fff7e8;border-left:4px solid #d69b31}
+    pre{background:#17231b;color:#e9f4eb;padding:17px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.6}code{font-family:Consolas,monospace}:not(pre)>code{background:#edf3ee;color:#205b37;padding:2px 5px;border-radius:4px}
+    table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--green-light);color:var(--green-dark)}
+    details{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--green-dark)}
+    .top-link{color:var(--green);font-weight:700;text-decoration:none}.tag{display:inline-block;background:var(--green-light);color:var(--green-dark);border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+    footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.header-actions a{display:none}}
+    @media(max-width:560px){.page{padding:0 12px;margin:16px auto}.hero{padding:24px 20px}.intro,.chapter,.resources{padding:19px}.header-content{padding:10px 14px}}
+  </style>
+</head>
+<body>
+<header class="header"><div class="header-content">
+  <a class="brand" href="index.html">DJOLO<span>.</span></a>
+  <div class="header-actions"><a href="index.html">Retour aux cours</a><button class="menu-toggle" type="button" aria-label="Afficher le sommaire" onclick="document.getElementById('sommaire').scrollIntoView({behavior:'smooth'})">☰</button></div>
+</div></header>
+
+<div class="page">
+  <section class="hero">
+    <div class="eyebrow">Parcours Data Science & Intelligence artificielle</div>
+    <h1>Réalisation de projets Data Science</h1>
+    <p>Apprenez à conduire un projet Data Science de bout en bout : transformer une question métier en problème mesurable, collecter et préparer les données, explorer, construire un modèle, évaluer les résultats et présenter une solution exploitable.</p>
+    <div class="hero-meta"><span>14 modules pédagogiques</span><span>Débutant à intermédiaire</span><span>Python · Pandas · Scikit-learn</span><span>Projet fil rouge</span></div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" id="sommaire">
+      <h2>Sommaire du cours</h2>
+      <nav id="chapter-list">
+        <a href="#ch1">1. Comprendre un projet Data</a><a href="#ch2">2. Cadrer le besoin</a>
+        <a href="#ch3">3. Trouver et collecter les données</a><a href="#ch4">4. Organiser son environnement</a>
+        <a href="#ch5">5. Explorer les données</a><a href="#ch6">6. Nettoyer et préparer</a>
+        <a href="#ch7">7. Visualiser et raconter</a><a href="#ch8">8. Construire une baseline</a>
+        <a href="#ch9">9. Entraîner un modèle</a><a href="#ch10">10. Évaluer correctement</a>
+        <a href="#ch11">11. Interpréter et documenter</a><a href="#ch12">12. Déployer et surveiller</a>
+        <a href="#ch13">13. Projet fil rouge complet</a><a href="#ch14">14. Portfolio et présentation</a>
+      </nav>
+      <div class="progress-wrap">Progression de lecture <strong id="progress-text">0 %</strong><div class="progress"><div class="progress-bar" id="progress-bar"></div></div></div>
+    </aside>
+
+    <main class="content">
+      <section class="intro">
+        <h2>Ce que vous allez apprendre</h2>
+        <ul>
+          <li>organiser un projet à partir d'un problème réel et d'objectifs mesurables ;</li>
+          <li>identifier des sources de données et vérifier leur qualité ;</li>
+          <li>utiliser Python, Pandas, Matplotlib et Scikit-learn ;</li>
+          <li>construire un modèle de référence, l'améliorer et mesurer ses performances ;</li>
+          <li>communiquer les résultats et préparer une mise en production responsable.</li>
+        </ul>
+        <div class="note"><strong>Prérequis :</strong> bases de Python, notions de statistiques descriptives et familiarité avec les tableaux de données. Les exemples peuvent être exécutés dans Jupyter Notebook, Google Colab ou un environnement Python local.</div>
+        <h3>Outils du parcours</h3>
+        <p><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Scikit-learn</span><span class="tag">Git</span></p>
+      </section>
+
+      <section class="chapter" id="ch1">
+        <span class="chapter-number">Module 01</span><h2>Comprendre un projet Data Science</h2>
+        <p>La Data Science associe statistiques, programmation, connaissance métier et communication pour tirer des informations utiles des données. Un projet ne consiste pas seulement à entraîner un algorithme : il doit répondre à une question précise.</p>
+        <h3>Exemples de projets</h3>
+        <table><tr><th>Contexte</th><th>Question</th><th>Type de travail</th></tr>
+          <tr><td>Commerce</td><td>Quels produits sont les plus demandés ?</td><td>Analyse descriptive et prévision.</td></tr>
+          <tr><td>Éducation</td><td>Quels facteurs sont associés aux absences ?</td><td>Analyse exploratoire.</td></tr>
+          <tr><td>Transport</td><td>Comment évolue le volume des trajets ?</td><td>Série temporelle.</td></tr>
+          <tr><td>Service client</td><td>Comment classer les demandes reçues ?</td><td>Classification de textes.</td></tr>
+        </table>
+        <h3>Cycle de vie d'un projet</h3>
+        <ol><li>Comprendre le besoin.</li><li>Collecter les données.</li><li>Explorer et préparer les données.</li><li>Construire une solution simple.</li><li>Entraîner et évaluer.</li><li>Présenter, déployer et surveiller.</li></ol>
+        <div class="note">Un projet réussi n'est pas forcément celui qui utilise le modèle le plus complexe. C'est celui qui répond correctement au besoin, avec des résultats vérifiables et des limites clairement expliquées.</div>
+      </section>
+
+      <section class="chapter" id="ch2">
+        <span class="chapter-number">Module 02</span><h2>Cadrer le besoin et définir les objectifs</h2>
+        <p>Avant de chercher des données, reformulez le besoin en une question à laquelle l'analyse pourra répondre. Identifiez les personnes concernées, la décision à éclairer et les contraintes du projet.</p>
+        <h3>Les questions de cadrage</h3>
+        <ul><li>Quel problème cherche-t-on à résoudre ?</li><li>Qui utilisera les résultats ?</li><li>Quelle décision sera prise grâce à l'analyse ?</li><li>Quelles données sont disponibles et autorisées ?</li><li>Comment saura-t-on que le projet est utile ?</li></ul>
+        <h3>Définir des indicateurs mesurables</h3>
+        <p>Un objectif vague comme « améliorer le service » doit être précisé. Par exemple : réduire le délai moyen de traitement des demandes, tout en surveillant le taux de demandes mal classées.</p>
+        <table><tr><th>Élément</th><th>Exemple</th></tr><tr><td>Problème</td><td>Les demandes reçues sont difficiles à trier manuellement.</td></tr><tr><td>Objectif</td><td>Proposer une catégorie probable pour chaque demande.</td></tr><tr><td>Indicateur</td><td>F1-score par catégorie et temps de traitement.</td></tr><tr><td>Limite</td><td>Un agent valide la catégorie avant toute décision importante.</td></tr></table>
+        <div class="example"><strong>Livrable :</strong> une fiche de cadrage d'une page avec contexte, question, objectifs, utilisateurs, données nécessaires, indicateurs, risques et calendrier.</div>
+        <details><summary>Exercice corrigé</summary><p><strong>Situation :</strong> une boutique veut « vendre plus ». Quelle question Data Science pourrait-elle poser ?</p><p><strong>Correction possible :</strong> « Quels produits et périodes sont associés aux ventes les plus élevées, et peut-on prévoir la demande du mois prochain à partir de l'historique disponible ? » Cette formulation est analysable et peut être associée à des indicateurs.</p></details>
+      </section>
+
+      <section class="chapter" id="ch3">
+        <span class="chapter-number">Module 03</span><h2>Trouver et collecter les données</h2>
+        <p>Les données peuvent provenir de fichiers CSV ou Excel, de bases de données, d'API, de formulaires, de journaux applicatifs ou de jeux de données publics. La source doit être adaptée à la question du projet.</p>
+        <h3>Vérifier une source</h3>
+        <ul><li>origine et propriétaire des données ;</li><li>date de collecte et fréquence de mise à jour ;</li><li>définitions des colonnes et unités ;</li><li>conditions d'accès et droit d'utilisation ;</li><li>présence de données personnelles ou confidentielles.</li></ul>
+        <h3>Charger un fichier CSV</h3>
+        <pre><code>import pandas as pd
+
+df = pd.read_csv("ventes.csv")
+print(df.head())
+print(df.shape)
+print(df.columns)</code></pre>
+        <h3>Charger un fichier Excel</h3>
+        <pre><code>df = pd.read_excel("ventes.xlsx", sheet_name=0)
+print(df.head())</code></pre>
+        <div class="warning"><strong>Respect des données :</strong> ne collectez pas des informations personnelles sans base légitime et autorisation appropriée. Limitez les données au strict nécessaire, contrôlez les accès et anonymisez ou pseudonymisez lorsque cela convient.</div>
+        <h3>Documenter la collecte</h3>
+        <p>Conservez un petit dictionnaire de données : nom de la variable, signification, type, unité, source, date et éventuelles valeurs manquantes.</p>
+      </section>
+
+      <section class="chapter" id="ch4">
+        <span class="chapter-number">Module 04</span><h2>Organiser son environnement de travail</h2>
+        <p>Une organisation claire facilite la reproduction du projet, le travail en équipe et la correction des erreurs.</p>
+        <h3>Structure de dossiers conseillée</h3>
+        <pre><code>projet-data/
+├── data/
+│   ├── raw/             # données originales, non modifiées
+│   └── processed/       # données préparées
+├── notebooks/           # analyses exploratoires
+├── src/                 # fonctions et scripts Python
+├── reports/             # graphiques et rapport final
+├── models/              # modèles entraînés
+├── tests/               # tests du code
+├── requirements.txt
+└── README.md</code></pre>
+        <h3>Créer un environnement</h3>
+        <pre><code>python -m venv .venv
+
+# Windows
+.venv\\Scripts\\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+python -m pip install pandas numpy matplotlib seaborn scikit-learn jupyter</code></pre>
+        <h3>Vérifier les bibliothèques</h3>
+        <pre><code>import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import sklearn
+
+print("Pandas :", pd.__version__)
+print("NumPy :", np.__version__)
+print("Scikit-learn :", sklearn.__version__)</code></pre>
+        <div class="note">Conservez les données originales dans <code>data/raw/</code>. Ne modifiez pas cette copie : créez des versions préparées séparées afin de pouvoir refaire les traitements.</div>
+      </section>
+
+      <section class="chapter" id="ch5">
+        <span class="chapter-number">Module 05</span><h2>Explorer les données (EDA)</h2>
+        <p>L'analyse exploratoire des données, ou EDA, permet de comprendre leur structure avant de construire un modèle. Elle aide à repérer les erreurs, les valeurs atypiques, les déséquilibres et les relations possibles entre variables.</p>
+        <h3>Premiers contrôles avec Pandas</h3>
+        <pre><code>import pandas as pd
+
+df = pd.read_csv("ventes.csv")
+
+print(df.head())
+print(df.shape)
+print(df.info())
+print(df.describe(include="all"))
+print(df.isna().sum())</code></pre>
+        <h3>Questions à se poser</h3>
+        <ul><li>Combien de lignes et de colonnes contient le jeu de données ?</li><li>Quelles colonnes sont numériques, textuelles ou temporelles ?</li><li>Existe-t-il des doublons ?</li><li>Les valeurs sont-elles plausibles ?</li><li>Les catégories sont-elles équilibrées ?</li></ul>
+        <h3>Examiner les valeurs d'une catégorie</h3>
+        <pre><code>print(df["categorie"].value_counts(dropna=False))</code></pre>
+        <h3>Repérer les doublons</h3>
+        <pre><code>print("Doublons :", df.duplicated().sum())</code></pre>
+        <div class="example"><strong>Exemple :</strong> si un tableau de ventes contient une quantité négative, il faut vérifier s'il s'agit d'un retour, d'une correction ou d'une erreur de saisie. Il ne faut pas supprimer automatiquement cette ligne.</div>
+        <details><summary>Exercice corrigé</summary><p><strong>Question :</strong> pourquoi utiliser <code>df.info()</code> avant une analyse ?</p><p><strong>Réponse :</strong> pour examiner les types de colonnes, le nombre de valeurs non nulles et la structure générale du tableau. Cela aide à repérer les colonnes mal typées et les valeurs manquantes.</p></details>
+      </section>
+
+      <section class="chapter" id="ch6">
+        <span class="chapter-number">Module 06</span><h2>Nettoyer et préparer les données</h2>
+        <p>Le nettoyage consiste à traiter les problèmes identifiés pendant l'exploration. Chaque correction doit être justifiée et, si possible, documentée.</p>
+        <h3>Traiter les valeurs manquantes</h3>
+        <pre><code># Mesurer les valeurs manquantes
+print(df.isna().sum())
+
+# Exemple : remplacer les valeurs manquantes d'une colonne numérique
+mediane = df["quantite"].median()
+df["quantite"] = df["quantite"].fillna(mediane)</code></pre>
+        <p>Le remplacement par la médiane n'est qu'une possibilité. Selon le contexte, il peut être préférable de conserver une catégorie « inconnu », d'utiliser une autre méthode ou de supprimer une ligne si cela est justifié.</p>
+        <h3>Corriger les types</h3>
+        <pre><code>df["date"] = pd.to_datetime(df["date"], errors="coerce")
+df["prix"] = pd.to_numeric(df["prix"], errors="coerce")</code></pre>
+        <h3>Supprimer les doublons confirmés</h3>
+        <pre><code>df = df.drop_duplicates()</code></pre>
+        <h3>Préparer des variables catégorielles</h3>
+        <pre><code>df = pd.get_dummies(df, columns=["categorie"], dtype=int)</code></pre>
+        <div class="warning"><strong>Attention :</strong> ne supprimez pas les valeurs atypiques sans comprendre leur origine. Elles peuvent représenter une erreur, mais aussi un événement réel important.</div>
+        <h3>Créer un pipeline de préparation</h3>
+        <p>Pour un modèle de machine learning, utilisez de préférence les outils de prétraitement de Scikit-learn dans un pipeline. Ajustez les transformations sur les données d'entraînement seulement afin d'éviter les fuites de données.</p>
+      </section>
+
+      <section class="chapter" id="ch7">
+        <span class="chapter-number">Module 07</span><h2>Visualiser les données et raconter une histoire</h2>
+        <p>Un graphique doit répondre à une question précise. Une bonne visualisation est lisible, correctement légendée et ne déforme pas les résultats.</p>
+        <h3>Graphiques courants</h3>
+        <table><tr><th>Graphique</th><th>Utilisation</th></tr><tr><td>Histogramme</td><td>Observer la distribution d'une variable numérique.</td></tr><tr><td>Barres</td><td>Comparer des catégories.</td></tr><tr><td>Courbe</td><td>Suivre une évolution dans le temps.</td></tr><tr><td>Nuage de points</td><td>Examiner la relation entre deux variables numériques.</td></tr><tr><td>Boîte à moustaches</td><td>Comparer les distributions et repérer des valeurs atypiques.</td></tr></table>
+        <h3>Exemple avec Matplotlib</h3>
+        <pre><code>import matplotlib.pyplot as plt
+
+ventes_par_mois = df.groupby("mois")["montant"].sum()
+
+plt.figure(figsize=(9, 5))
+ventes_par_mois.plot(kind="bar")
+plt.title("Montant des ventes par mois")
+plt.xlabel("Mois")
+plt.ylabel("Montant total")
+plt.tight_layout()
+plt.show()</code></pre>
+        <h3>Construire un message clair</h3>
+        <ol><li>Présenter la question étudiée.</li><li>Montrer le graphique qui apporte une réponse.</li><li>Décrire le résultat observé sans exagération.</li><li>Expliquer les limites et les données manquantes.</li><li>Proposer une action raisonnable si les résultats le permettent.</li></ol>
+        <div class="note">Un graphique n'est pas une preuve à lui seul. Vérifiez les effectifs, les unités, les périodes et les éventuels biais avant de tirer une conclusion.</div>
+      </section>
+
+      <section class="chapter" id="ch8">
+        <span class="chapter-number">Module 08</span><h2>Construire une première solution (baseline)</h2>
+        <p>Une baseline est une solution simple servant de point de comparaison. Avant de chercher le modèle le plus sophistiqué, établissez une référence compréhensible.</p>
+        <h3>Exemples de baselines</h3>
+        <ul><li>Prédire la moyenne pour une tâche de régression.</li><li>Prédire la classe la plus fréquente pour une classification.</li><li>Utiliser une règle métier simple et documentée.</li><li>Comparer à une méthode déjà utilisée par l'organisation.</li></ul>
+        <h3>Baseline de classification</h3>
+        <pre><code>from sklearn.dummy import DummyClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+X = df[["age", "montant", "nombre_achats"]]
+y = df["categorie_cible"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+baseline = DummyClassifier(strategy="most_frequent")
+baseline.fit(X_train, y_train)
+
+predictions = baseline.predict(X_test)
+print("Accuracy baseline :", accuracy_score(y_test, predictions))</code></pre>
+        <div class="warning">Adaptez les noms de colonnes à votre fichier. Cet exemple suppose que les variables sont déjà numériques et sans valeurs manquantes ; sinon, ajoutez une étape de préparation.</div>
+        <h3>Pourquoi cette étape est importante</h3>
+        <p>Si un modèle complexe ne fait pas mieux qu'une baseline, il faut comprendre pourquoi avant de le déployer. La baseline évite de confondre complexité et valeur ajoutée.</p>
+      </section>
+
+      <section class="chapter" id="ch9">
+        <span class="chapter-number">Module 09</span><h2>Entraîner un modèle de machine learning</h2>
+        <p>Le choix du modèle dépend de la tâche : classification, régression, regroupement ou prévision temporelle. Commencez par des algorithmes simples, puis comparez-les avec une méthode d'évaluation cohérente.</p>
+        <h3>Exemple de classification avec un pipeline</h3>
+        <pre><code>from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipeline = Pipeline([
+    ("imputation", SimpleImputer(strategy="median")),
+    ("standardisation", StandardScaler()),
+    ("modele", LogisticRegression(max_iter=1000))
+])
+
+pipeline.fit(X_train, y_train)
+predictions = pipeline.predict(X_test)</code></pre>
+        <h3>Exemple de régression</h3>
+        <pre><code>from sklearn.ensemble import RandomForestRegressor
+
+regression = RandomForestRegressor(
+    n_estimators=150,
+    random_state=42
+)
+regression.fit(X_train, y_train)
+predictions = regression.predict(X_test)</code></pre>
+        <div class="note">Pour la régression, la variable cible doit être numérique. Pour une classification, elle représente une classe. Vérifiez toujours que la méthode choisie correspond au problème étudié.</div>
+        <h3>Améliorer progressivement</h3>
+        <ol><li>Comparer plusieurs modèles adaptés.</li><li>Vérifier les erreurs et les variables utilisées.</li><li>Ajuster les paramètres avec validation croisée si nécessaire.</li><li>Conserver les résultats et les configurations pour les reproduire.</li></ol>
+      </section>
+
+      <section class="chapter" id="ch10">
+        <span class="chapter-number">Module 10</span><h2>Évaluer correctement les résultats</h2>
+        <p>Un modèle doit être évalué sur des données qui n'ont pas servi à son entraînement. La métrique doit correspondre à l'objectif métier et aux conséquences des erreurs.</p>
+        <h3>Métriques de classification</h3>
+        <ul><li><strong>Accuracy :</strong> proportion de prédictions correctes.</li><li><strong>Précision :</strong> proportion de prédictions positives qui sont réellement positives.</li><li><strong>Rappel :</strong> proportion des cas positifs réels détectés.</li><li><strong>F1-score :</strong> équilibre entre précision et rappel.</li></ul>
+        <pre><code>from sklearn.metrics import classification_report, confusion_matrix
+
+print(classification_report(y_test, predictions, zero_division=0))
+print(confusion_matrix(y_test, predictions))</code></pre>
+        <h3>Métriques de régression</h3>
+        <ul><li><strong>MAE :</strong> moyenne des erreurs absolues.</li><li><strong>MSE :</strong> moyenne des erreurs au carré.</li><li><strong>RMSE :</strong> racine carrée du MSE, exprimée dans l'unité de la cible.</li><li><strong>R² :</strong> mesure de la part de variance expliquée par le modèle, selon les conditions d'utilisation.</li></ul>
+        <pre><code>from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import numpy as np
+
+print("MAE :", mean_absolute_error(y_test, predictions))
+print("RMSE :", np.sqrt(mean_squared_error(y_test, predictions)))
+print("R2 :", r2_score(y_test, predictions))</code></pre>
+        <div class="warning">Ne choisissez pas automatiquement l'accuracy : elle peut être trompeuse lorsque les classes sont très déséquilibrées. Examinez les erreurs de chaque catégorie et les conséquences concrètes des faux positifs et faux négatifs.</div>
+      </section>
+
+      <section class="chapter" id="ch11">
+        <span class="chapter-number">Module 11</span><h2>Interpréter, documenter et communiquer</h2>
+        <p>Un résultat Data Science doit pouvoir être compris par les personnes qui prendront une décision. Le rapport ne doit pas se limiter à un score de modèle.</p>
+        <h3>Structure d'un rapport final</h3>
+        <ol><li>Résumé exécutif et question de départ.</li><li>Contexte et objectifs mesurables.</li><li>Description des données et de leur provenance.</li><li>Nettoyage et choix méthodologiques.</li><li>Exploration et principaux constats.</li><li>Modèles testés et méthode d'évaluation.</li><li>Résultats, erreurs et limites.</li><li>Recommandations et prochaines étapes.</li></ol>
+        <h3>Interprétabilité</h3>
+        <p>Selon le modèle, on peut étudier les coefficients, l'importance des variables, les erreurs par sous-groupe ou utiliser des outils d'explication comme SHAP. Une importance statistique ne prouve pas une relation de cause à effet.</p>
+        <h3>Reproductibilité</h3>
+        <ul><li>indiquer les versions des bibliothèques ;</li><li>fixer les graines aléatoires lorsque c'est pertinent ;</li><li>conserver les scripts et les paramètres ;</li><li>expliquer comment reproduire les résultats ;</li><li>ne pas publier de données confidentielles.</li></ul>
+        <div class="example"><strong>Bonne formulation :</strong> « Sur le jeu de test utilisé, le modèle obtient un rappel de 0,82 pour la classe prioritaire. Les erreurs restantes nécessitent une vérification humaine avant toute décision. » Cette phrase donne un résultat et précise son périmètre.</div>
+      </section>
+
+      <section class="chapter" id="ch12">
+        <span class="chapter-number">Module 12</span><h2>Déployer et surveiller une solution</h2>
+        <p>Le déploiement rend un modèle accessible à un utilisateur ou à une application. Il peut prendre la forme d'un rapport périodique, d'un script, d'une API ou d'une intégration dans un outil existant.</p>
+        <h3>Étapes avant déploiement</h3>
+        <ul><li>vérifier la qualité et la sécurité du modèle ;</li><li>enregistrer le pipeline complet, pas seulement l'algorithme ;</li><li>prévoir les contrôles des données reçues ;</li><li>documenter les conditions d'utilisation ;</li><li>prévoir une solution de secours et une validation humaine lorsque nécessaire.</li></ul>
+        <h3>Enregistrer un modèle Scikit-learn</h3>
+        <pre><code>import joblib
+
+joblib.dump(pipeline, "modele_data.joblib")
+
+# Recharger le pipeline
+modele_charge = joblib.load("modele_data.joblib")
+nouvelle_prediction = modele_charge.predict(X_test[:1])</code></pre>
+        <h3>Surveiller après mise en service</h3>
+        <p>Les données et les usages peuvent évoluer. Il faut surveiller les changements de distribution, les erreurs, les performances, les temps de réponse et les incidents. Un modèle doit être réévalué et parfois réentraîné.</p>
+        <div class="warning"><strong>Sécurité :</strong> ne chargez pas un fichier de modèle provenant d'une source inconnue. Certains formats de sérialisation peuvent exécuter du code lors du chargement. Protégez également les données utilisées par l'application.</div>
+      </section>
+
+      <section class="chapter" id="ch13">
+        <span class="chapter-number">Module 13</span><h2>Projet fil rouge : analyser les ventes d'une boutique</h2>
+        <p>Vous allez réaliser un projet complet à partir d'un fichier de ventes fictif. L'objectif est de comprendre les ventes par produit et par période, puis de construire une première estimation de la demande. Les données utilisées dans cet exercice sont à créer ou à remplacer par un jeu de données autorisé.</p>
+        <h3>Étape 1 — Créer un petit jeu de données</h3>
+        <pre><code>import pandas as pd
+
+ventes = pd.DataFrame({
+    "date": [
+        "2026-01-05", "2026-01-08", "2026-01-12",
+        "2026-02-02", "2026-02-10", "2026-02-18",
+        "2026-03-03", "2026-03-15"
+    ],
+    "produit": [
+        "Cahier", "Stylo", "Cahier", "Sac",
+        "Stylo", "Cahier", "Sac", "Stylo"
+    ],
+    "quantite": [12, 20, 8, 4, 25, 15, 6, 18],
+    "prix_unitaire": [1500, 500, 1500, 12000, 500, 1500, 12000, 500]
+})
+
+ventes["date"] = pd.to_datetime(ventes["date"])
+ventes["chiffre_affaires"] = ventes["quantite"] * ventes["prix_unitaire"]
+
+print(ventes)</code></pre>
+        <h3>Étape 2 — Explorer les résultats</h3>
+        <pre><code>print("Chiffre d'affaires total :", ventes["chiffre_affaires"].sum())
+
+par_produit = ventes.groupby("produit")["chiffre_affaires"].sum()
+print(par_produit)
+
+ventes["mois"] = ventes["date"].dt.to_period("M")
+par_mois = ventes.groupby("mois")["chiffre_affaires"].sum()
+print(par_mois)</code></pre>
+        <h3>Étape 3 — Visualiser</h3>
+        <pre><code>import matplotlib.pyplot as plt
+
+par_produit.sort_values().plot(kind="bar")
+plt.title("Chiffre d'affaires par produit")
+plt.xlabel("Produit")
+plt.ylabel("Chiffre d'affaires (FCFA)")
+plt.tight_layout()
+plt.show()</code></pre>
+        <h3>Étape 4 — Interpréter</h3>
+        <p>Comparez les produits, repérez les périodes où le chiffre d'affaires est le plus élevé et vérifiez si le montant total est influencé par la quantité vendue ou par le prix unitaire. Ne confondez pas chiffre d'affaires et bénéfice : les coûts ne sont pas inclus dans cet exemple.</p>
+        <h3>Étape 5 — Rendre le projet</h3>
+        <ul><li>un notebook propre et exécutable ;</li><li>un dictionnaire des données ;</li><li>au moins trois visualisations commentées ;</li><li>un résumé des constats et des limites ;</li><li>des recommandations appuyées sur les résultats.</li></ul>
+        <details><summary>Correction : chiffre d'affaires du jeu de démonstration</summary>
+          <p>Le chiffre d'affaires par ligne se calcule par quantité × prix unitaire. Le total de toutes les lignes est <strong>128 000 FCFA</strong>. Les cahiers représentent 52 500 FCFA, les stylos 31 500 FCFA et les sacs 44 000 FCFA.</p>
+          <p>Ces résultats décrivent uniquement les huit lignes fictives du jeu de démonstration. Ils ne permettent pas de conclure sur les ventes réelles d'une boutique.</p>
+        </details>
+      </section>
+
+      <section class="chapter" id="ch14">
+        <span class="chapter-number">Module 14</span><h2>Construire son portfolio et présenter son projet</h2>
+        <p>Un portfolio permet de montrer votre démarche, votre capacité à expliquer un problème et votre maîtrise des outils. Il vaut mieux présenter quelques projets terminés et bien documentés qu'une longue liste de travaux incomplets.</p>
+        <h3>Projets progressifs à réaliser</h3>
+        <table><tr><th>Niveau</th><th>Projet</th><th>Compétences démontrées</th></tr>
+          <tr><td>Débutant</td><td>Analyse des dépenses mensuelles</td><td>Pandas, nettoyage, statistiques, graphiques.</td></tr>
+          <tr><td>Débutant</td><td>Tableau de bord des ventes</td><td>Indicateurs, visualisation, communication.</td></tr>
+          <tr><td>Intermédiaire</td><td>Prévision de la demande</td><td>Séries temporelles, validation, métriques.</td></tr>
+          <tr><td>Intermédiaire</td><td>Classification de demandes clients</td><td>NLP, TF-IDF, classification, F1-score.</td></tr>
+          <tr><td>Avancé</td><td>Détection d'anomalies</td><td>Modélisation, analyse d'erreurs, surveillance.</td></tr>
+        </table>
+        <h3>Contenu du README</h3>
+        <pre><code># Nom du projet
+
+## Problème étudié
+Décrire la question à laquelle le projet répond.
+
+## Données
+Présenter la source, les variables et les limites.
+
+## Installation
+Lister les dépendances et les commandes.
+
+## Méthodologie
+Décrire le nettoyage, l'analyse et les modèles.
+
+## Résultats
+Présenter les métriques et les visualisations.
+
+## Limites et améliorations
+Expliquer ce qui reste à faire.</code></pre>
+        <h3>Présenter oralement</h3>
+        <ol><li>Expliquer le problème en termes simples.</li><li>Montrer les données et les précautions prises.</li><li>Présenter les étapes de la démarche.</li><li>Montrer les résultats essentiels.</li><li>Reconnaître les limites et répondre aux questions.</li></ol>
+        <div class="note">Ne publiez jamais des données personnelles, des identifiants, des clés API ou des fichiers confidentiels dans un dépôt public.</div>
+      </section>
+
+      <section class="resources">
+        <h2>Évaluation finale</h2>
+        <p>Vérifiez que vous savez expliquer les notions suivantes :</p>
+        <details><summary>1. Pourquoi cadrer un projet avant de collecter les données ?</summary><p>Pour définir le problème, les utilisateurs, les objectifs mesurables, les données nécessaires et les critères de réussite. Cela évite de collecter des informations inutiles.</p></details>
+        <details><summary>2. Quelle différence entre données brutes et données préparées ?</summary><p>Les données brutes sont conservées telles qu'elles ont été obtenues. Les données préparées ont subi des traitements documentés pour être exploitables.</p></details>
+        <details><summary>3. Pourquoi créer une baseline ?</summary><p>Pour disposer d'un point de comparaison simple et vérifier qu'un modèle plus complexe apporte une réelle amélioration.</p></details>
+        <details><summary>4. Pourquoi séparer entraînement et test ?</summary><p>Pour mesurer la capacité du modèle à généraliser sur des observations qu'il n'a pas utilisées pendant son apprentissage.</p></details>
+        <details><summary>5. Que doit contenir un rapport de projet Data Science ?</summary><p>Le problème, les objectifs, les données, la méthode, les résultats, les limites et les recommandations.</p></details>
+        <details><summary>6. Que surveiller après le déploiement ?</summary><p>La qualité des données entrantes, les performances, les erreurs, les changements de distribution, la sécurité et les incidents.</p></details>
+        <div class="note"><strong>Votre mission :</strong> choisissez un problème concret, trouvez un jeu de données utilisable, réalisez une analyse reproductible et présentez vos conclusions avec des preuves et des limites clairement indiquées.</div>
+        <p><a class="top-link" href="#sommaire">Retour au sommaire ↑</a></p>
+      </section>
+    </main>
+  </div>
+</div>
+<footer>DJOLO — Apprendre, pratiquer et progresser.</footer>
+<script>
+  const sections = [...document.querySelectorAll('.chapter')];
+  const links = [...document.querySelectorAll('#chapter-list a')];
+  const bar = document.getElementById('progress-bar');
+  const text = document.getElementById('progress-text');
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100;
+    bar.style.width = value + '%';
+    text.textContent = value + ' %';
+    let current = sections[0];
+    sections.forEach(section => { if (section.getBoundingClientRect().top < 150) current = section; });
+    links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+</body>
+</html>

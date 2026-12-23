@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cours DJOLO sur l'évaluation des modèles de Machine Learning : métriques, validation, matrices de confusion et exercices corrigés.">
+  <title>Évaluation des modèles — DJOLO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .eval-course{max-width:1100px;margin:0 auto;padding:28px 20px 70px;color:var(--text,#222)}
+    .eval-hero{padding:30px;border-radius:18px;background:linear-gradient(135deg,#145c35,#1d8b4a);color:#fff;margin-bottom:24px}
+    .eval-hero h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 12px}
+    .eval-hero p{max-width:780px;line-height:1.7;margin:0}
+    .eval-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .eval-meta span{background:#ffffff20;border:1px solid #ffffff50;padding:7px 11px;border-radius:30px;font-size:.9rem}
+    .eval-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+    .eval-toc,.eval-panel{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px}
+    .eval-toc{padding:18px;position:sticky;top:20px;max-height:75vh;overflow:auto}
+    .eval-toc h2{font-size:1.05rem;margin:0 0 12px}
+    .eval-toc a{display:block;text-decoration:none;color:inherit;padding:8px 10px;border-radius:8px;font-size:.9rem}
+    .eval-toc a:hover{background:#e8f5ec;color:#176b39}
+    .eval-content{min-width:0}
+    .eval-panel{padding:24px;margin-bottom:18px;scroll-margin-top:20px}
+    .eval-panel h2{color:#1d8b4a;margin-top:0;font-size:1.4rem}
+    .eval-panel h3{margin:22px 0 8px;font-size:1.08rem}
+    .eval-panel p,.eval-panel li{line-height:1.75}
+    .eval-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17221b;color:#e9f5ec;padding:16px;border-radius:10px;overflow-x:auto}
+    .eval-note{border-left:4px solid #1d8b4a;background:#eef8f0;padding:12px 15px;border-radius:7px;margin:16px 0;line-height:1.65}
+    .eval-exercise{background:#f7f9f7;border:1px solid #dce9df;padding:16px;border-radius:10px;margin-top:16px}
+    .eval-exercise summary{cursor:pointer;font-weight:700;color:#176b39}
+    .eval-progress{height:7px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:10px 0 20px}
+    .eval-progress span{display:block;height:100%;width:0;background:#1d8b4a;transition:width .2s}
+    .eval-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+    .eval-table th,.eval-table td{border:1px solid var(--border,#ddd);padding:10px;text-align:left}
+    .eval-table th{background:#eef8f0}
+    @media(max-width:760px){.eval-layout{grid-template-columns:1fr}.eval-toc{position:static;max-height:260px}.eval-panel{padding:18px}.eval-course{padding:18px 12px 50px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html">DJOLO</a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="document.body.classList.toggle('drawer-open')">☰</button>
+  </div>
+</header>
+<main class="eval-course">
+  <section class="eval-hero">
+    <h1>Évaluation des modèles</h1>
+    <p>Apprenez à mesurer la qualité d'un modèle de Machine Learning, à choisir les bonnes métriques et à vérifier sa capacité à généraliser sur de nouvelles données.</p>
+    <div class="eval-meta"><span>12 chapitres</span><span>Niveau : intermédiaire</span><span>Python &amp; Scikit-learn</span></div>
+  </section>
+  <div class="eval-progress" aria-label="Progression de lecture"><span id="progressBar"></span></div>
+  <div class="eval-layout">
+    <aside class="eval-toc">
+      <h2>Sommaire du cours</h2>
+      <nav>
+        <a href="#ch1">1. Pourquoi évaluer ?</a><a href="#ch2">2. Séparer les données</a><a href="#ch3">3. Validation croisée</a><a href="#ch4">4. Matrice de confusion</a><a href="#ch5">5. Accuracy, précision et rappel</a><a href="#ch6">6. F1-score et seuil</a><a href="#ch7">7. Métriques de régression</a><a href="#ch8">8. Courbes ROC et PR</a><a href="#ch9">9. Déséquilibre des classes</a><a href="#ch10">10. Comparer et régler les modèles</a><a href="#ch11">11. Fuites de données et biais</a><a href="#ch12">12. Projet pratique</a>
+      </nav>
+    </aside>
+    <div class="eval-content">
+      <section class="eval-panel" id="ch1"><h2>Chapitre 1 — Pourquoi évaluer un modèle ?</h2>
+        <p>Un modèle de Machine Learning apprend des relations à partir de données. L'évaluation sert à vérifier s'il réalise des prédictions suffisamment fiables sur des observations qu'il n'a pas utilisées pour apprendre.</p>
+        <h3>Les objectifs</h3><ul><li>Mesurer les erreurs commises par le modèle.</li><li>Comparer plusieurs algorithmes de façon équitable.</li><li>Détecter le surapprentissage et le sous-apprentissage.</li><li>Vérifier que le modèle répond au besoin réel.</li></ul>
+        <p>Un modèle avec un score élevé n'est pas automatiquement adapté. Une erreur peut coûter très cher dans certains domaines : crédit, santé, sécurité ou détection de fraude.</p>
+        <div class="eval-note">La bonne métrique dépend de la question métier. Il faut comprendre les conséquences d'une fausse alerte et d'un cas non détecté.</div>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Un modèle détecte les défauts de fabrication. Pourquoi l'évaluer sur des données nouvelles ? <strong>Réponse :</strong> pour vérifier qu'il reconnaît aussi des défauts sur des pièces qu'il n'a jamais vues, et pas seulement celles mémorisées pendant l'entraînement.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch2"><h2>Chapitre 2 — Séparer les données</h2>
+        <p>Avant l'entraînement, on sépare généralement les données en plusieurs ensembles.</p>
+        <ul><li><strong>Entraînement :</strong> sert à apprendre les paramètres du modèle.</li><li><strong>Validation :</strong> sert à comparer les modèles et choisir leurs réglages.</li><li><strong>Test :</strong> sert à estimer la performance finale sur des données restées à l'écart.</li></ul>
+        <p>Une répartition fréquente est 70 % entraînement, 15 % validation et 15 % test, mais elle dépend de la taille et de la nature du jeu de données.</p>
+        <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.30, random_state=42, stratify=y
+)
+
+X_valid, X_test, y_valid, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.50,
+    random_state=42, stratify=y_temp
+)</code></pre>
+        <p>Le paramètre <code>stratify</code> conserve approximativement la proportion des classes dans chaque ensemble. Il est utile pour les classifications, si chaque classe contient suffisamment d'exemples.</p>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Sur 2 000 lignes, une séparation 70/15/15 donne 1 400 lignes d'entraînement, 300 de validation et 300 de test, sous réserve des arrondis et des contraintes de séparation.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch3"><h2>Chapitre 3 — La validation croisée</h2>
+        <p>La validation croisée K-fold divise les données en K parties. À chaque tour, une partie sert à valider et les autres à entraîner. On répète l'opération jusqu'à ce que chaque partie ait servi à la validation.</p>
+        <h3>Exemple avec cinq plis</h3><p>Chaque tour utilise environ 80 % des données pour entraîner et 20 % pour valider. On calcule ensuite la moyenne des cinq scores, ainsi que leur dispersion.</p>
+        <pre><code>from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+modele = RandomForestClassifier(random_state=42)
+scores = cross_val_score(modele, X_train, y_train, cv=5, scoring="f1")
+print("Scores :", scores)
+print("Moyenne :", scores.mean())</code></pre>
+        <p>Pour des données temporelles, il faut respecter l'ordre du temps et utiliser une méthode adaptée, comme <code>TimeSeriesSplit</code>, plutôt qu'un découpage aléatoire classique.</p>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Les scores obtenus sur cinq plis sont 0,80 ; 0,82 ; 0,78 ; 0,81 ; 0,79. Leur moyenne est 0,80. Les résultats sont relativement proches, ce qui suggère une performance assez stable entre les plis.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch4"><h2>Chapitre 4 — La matrice de confusion</h2>
+        <p>La matrice de confusion compare les classes réelles aux classes prédites. Pour une classification binaire, elle contient quatre résultats :</p>
+        <table class="eval-table"><thead><tr><th></th><th>Prédit positif</th><th>Prédit négatif</th></tr></thead><tbody><tr><th>Réel positif</th><td>Vrai positif (VP)</td><td>Faux négatif (FN)</td></tr><tr><th>Réel négatif</th><td>Faux positif (FP)</td><td>Vrai négatif (VN)</td></tr></tbody></table>
+        <ul><li><strong>VP :</strong> le modèle détecte correctement un cas positif.</li><li><strong>VN :</strong> le modèle reconnaît correctement un cas négatif.</li><li><strong>FP :</strong> le modèle annonce un positif alors que le cas est négatif.</li><li><strong>FN :</strong> le modèle manque un cas réellement positif.</li></ul>
+        <pre><code>from sklearn.metrics import confusion_matrix
+
+y_pred = modele.predict(X_test)
+print(confusion_matrix(y_test, y_pred))</code></pre>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Une matrice contient VP=40, VN=50, FP=5 et FN=5. Le modèle a correctement classé 40 + 50 = 90 observations sur 100.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch5"><h2>Chapitre 5 — Accuracy, précision et rappel</h2>
+        <h3>Accuracy (taux de bonnes réponses)</h3><p>Accuracy = (VP + VN) / (VP + VN + FP + FN). Elle représente la proportion totale de prédictions correctes.</p>
+        <h3>Précision</h3><p>Précision = VP / (VP + FP). Elle répond à la question : parmi les cas annoncés positifs, combien le sont réellement ?</p>
+        <h3>Rappel</h3><p>Rappel = VP / (VP + FN). Il répond à la question : parmi les cas réellement positifs, combien ont été détectés ?</p>
+        <div class="eval-note">Une précision élevée limite les fausses alertes. Un rappel élevé limite les cas positifs manqués. Le choix dépend du coût de chaque erreur.</div>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Avec VP=40, VN=50, FP=5 et FN=5 : accuracy = 90/100 = 90 % ; précision = 40/45 ≈ 88,9 % ; rappel = 40/45 ≈ 88,9 %.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch6"><h2>Chapitre 6 — F1-score et seuil de décision</h2>
+        <p>Le F1-score combine précision et rappel par leur moyenne harmonique :</p><p><strong>F1 = 2 × (précision × rappel) / (précision + rappel)</strong></p>
+        <p>Il est utile lorsque l'on souhaite équilibrer précision et rappel, notamment avec des classes déséquilibrées. Il ne remplace cependant pas l'analyse séparée de ces deux mesures.</p>
+        <h3>Le seuil de décision</h3><p>Certains modèles produisent une probabilité. Le seuil transforme cette probabilité en classe. Un seuil de 0,5 est fréquent, mais il n'est pas universel. Le modifier peut augmenter le rappel tout en réduisant la précision, ou l'inverse.</p>
+        <pre><code>from sklearn.metrics import precision_score, recall_score, f1_score
+
+probas = modele.predict_proba(X_test)[:, 1]
+seuil = 0.40
+y_pred = (probas >= seuil).astype(int)
+
+print("Précision :", precision_score(y_test, y_pred))
+print("Rappel :", recall_score(y_test, y_pred))
+print("F1 :", f1_score(y_test, y_pred))</code></pre>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Si la précision vaut 0,80 et le rappel 0,60, F1 = 2 × (0,80 × 0,60) / (0,80 + 0,60) ≈ 0,686, soit environ 68,6 %.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch7"><h2>Chapitre 7 — Les métriques de régression</h2>
+        <p>Pour prédire une valeur numérique, on compare les prédictions aux valeurs réelles.</p>
+        <ul><li><strong>MAE :</strong> moyenne des valeurs absolues des erreurs. Elle est facile à interpréter dans l'unité de la cible.</li><li><strong>MSE :</strong> moyenne des erreurs au carré. Elle pénalise davantage les grandes erreurs.</li><li><strong>RMSE :</strong> racine carrée de la MSE. Elle revient à l'unité de la cible.</li><li><strong>R² :</strong> mesure la qualité d'ajustement par rapport à une référence basée sur la moyenne de la cible. Il peut être négatif sur un jeu de test.</li></ul>
+        <pre><code>from sklearn.metrics import mean_absolute_error
+from sklearn.metrics import mean_squared_error, r2_score
+import numpy as np
+
+pred = modele.predict(X_test)
+mae = mean_absolute_error(y_test, pred)
+rmse = np.sqrt(mean_squared_error(y_test, pred))
+r2 = r2_score(y_test, pred)
+
+print("MAE :", mae)
+print("RMSE :", rmse)
+print("R2 :", r2)</code></pre>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Valeurs réelles : 10, 20, 30. Prédictions : 12, 18, 33. Erreurs absolues : 2, 2, 3. MAE = (2+2+3)/3 = 2,33 environ.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch8"><h2>Chapitre 8 — Courbes ROC et précision-rappel</h2>
+        <p>La courbe ROC représente le taux de vrais positifs en fonction du taux de faux positifs, pour différents seuils. L'AUC-ROC résume la capacité de classement du modèle sur l'ensemble des seuils.</p>
+        <p>La courbe précision-rappel montre l'évolution de la précision en fonction du rappel. Elle est souvent particulièrement informative lorsque la classe positive est rare.</p>
+        <pre><code>from sklearn.metrics import roc_auc_score
+from sklearn.metrics import average_precision_score
+
+probas = modele.predict_proba(X_test)[:, 1]
+print("AUC-ROC :", roc_auc_score(y_test, probas))
+print("Average precision :", average_precision_score(y_test, probas))</code></pre>
+        <p>Ces métriques utilisent des scores ou probabilités, pas seulement les classes prédites à un seuil fixe.</p>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Pour repérer une fraude rare, pourquoi regarder aussi la courbe précision-rappel ? Parce qu'une classe négative très majoritaire peut rendre l'accuracy trompeusement élevée ; la précision et le rappel de la classe fraude sont essentiels.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch9"><h2>Chapitre 9 — Le déséquilibre des classes</h2>
+        <p>Un jeu de données est déséquilibré lorsqu'une classe contient beaucoup plus d'exemples que les autres. Par exemple, 990 transactions normales pour 10 transactions frauduleuses.</p>
+        <p>Un modèle qui prédit toujours « normale » obtient 99 % d'accuracy, mais ne détecte aucune fraude.</p>
+        <h3>Solutions possibles</h3><ul><li>Examiner précision, rappel, F1 et courbe précision-rappel.</li><li>Utiliser des poids de classes, par exemple <code>class_weight="balanced"</code> lorsque l'algorithme le permet.</li><li>Essayer un rééchantillonnage uniquement sur les données d'entraînement.</li><li>Choisir le seuil en fonction du coût des erreurs.</li><li>Collecter davantage d'exemples de la classe rare si possible.</li></ul>
+        <div class="eval-note">Ne jamais effectuer un suréchantillonnage avant de séparer les données : cela pourrait faire apparaître des observations très proches dans l'entraînement et le test.</div>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Sur 1 000 transactions, 10 sont frauduleuses. Un modèle qui n'annonce aucune fraude a 99 % d'accuracy, mais un rappel de 0 % pour la classe fraude. Son utilité est donc très limitée.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch10"><h2>Chapitre 10 — Comparer et régler les modèles</h2>
+        <p>Pour comparer des modèles, il faut utiliser les mêmes données de validation, les mêmes règles de préparation et une métrique adaptée au problème.</p>
+        <h3>Recherche d'hyperparamètres</h3><p>Les hyperparamètres sont des réglages choisis avant ou pendant la procédure d'entraînement, comme la profondeur d'un arbre ou le nombre de voisins d'un KNN.</p>
+        <pre><code>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+modele = RandomForestClassifier(random_state=42)
+parametres = {
+    "n_estimators": [100, 200],
+    "max_depth": [None, 5, 10]
+}
+
+recherche = GridSearchCV(
+    modele, parametres, cv=5,
+    scoring="f1", n_jobs=-1
+)
+recherche.fit(X_train, y_train)
+
+print(recherche.best_params_)
+print(recherche.best_score_)</code></pre>
+        <p>Le jeu de test final ne doit pas servir à choisir les hyperparamètres. Il est utilisé une fois les décisions de modélisation prises.</p>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Deux modèles obtiennent des F1 moyens de 0,78 et 0,82 en validation croisée. Le second semble meilleur selon cette métrique, mais il faut aussi vérifier sa stabilité, ses erreurs et son coût avant de le retenir.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch11"><h2>Chapitre 11 — Fuites de données et biais</h2>
+        <p>Une fuite de données (data leakage) survient lorsque le modèle utilise, directement ou indirectement, une information qui ne serait pas disponible au moment réel de la prédiction.</p>
+        <h3>Exemples de fuite</h3><ul><li>Normaliser toutes les données avant de séparer entraînement et test.</li><li>Inclure une colonne calculée à partir de la réponse à prédire.</li><li>Utiliser des informations du futur pour prévoir le passé.</li><li>Faire passer des doublons ou des observations liées entre entraînement et test.</li></ul>
+        <p>Un biais peut aussi apparaître si certaines populations ou situations sont absentes ou sous-représentées dans les données. Il faut analyser les performances par groupe lorsque cela est pertinent et autorisé.</p>
+        <div class="eval-note">Une excellente métrique peut être le signe d'une fuite de données. Vérifiez toujours que le scénario d'évaluation ressemble à l'utilisation réelle.</div>
+        <div class="eval-exercise"><details><summary>Exercice corrigé</summary><p>Pour prédire le retard d'une livraison, on utilise l'heure réelle d'arrivée comme variable d'entrée. C'est une fuite : cette information n'est connue qu'après la livraison et révèle le résultat.</p></details></div>
+      </section>
+      <section class="eval-panel" id="ch12"><h2>Chapitre 12 — Projet pratique : évaluer un modèle de détection de retards</h2>
+        <p>Une société de livraison à Abidjan souhaite identifier les commandes qui risquent d'arriver en retard. Chaque ligne contient des informations disponibles au moment de la prise en charge : distance, créneau horaire, zone, type de livraison et conditions de circulation estimées.</p>
+        <h3>Étapes du projet</h3><ol><li>Définir précisément la cible : retard ou absence de retard.</li><li>Vérifier la qualité des données et supprimer les fuites.</li><li>Conserver un jeu de test indépendant.</li><li>Entraîner un modèle de référence puis un second modèle.</li><li>Calculer la matrice de confusion, la précision, le rappel et le F1-score.</li><li>Étudier les faux positifs et faux négatifs.</li><li>Choisir un seuil adapté au coût opérationnel des erreurs.</li><li>Documenter les limites et surveiller les performances après déploiement.</li></ol>
+        <div class="eval-exercise"><details><summary>Exercice final corrigé — démarche attendue</summary><p>Si manquer un retard entraîne un coût important, on cherchera généralement à obtenir un rappel élevé, tout en surveillant le nombre de fausses alertes. La décision finale dépend du coût réel des interventions et des retards. Sans jeu de données, il n'existe pas de score chiffré à annoncer.</p></details></div>
+      </section>
+      <section class="eval-panel"><h2>Conclusion</h2><p>Vous savez maintenant distinguer les principales métriques de classification et de régression, organiser une validation, comparer des modèles et repérer les fuites de données.</p><p><strong>À retenir :</strong> ne choisissez jamais un modèle uniquement parce qu'il affiche le meilleur score. Vérifiez la nature de ses erreurs, sa stabilité et son utilité dans le contexte réel.</p></section>
+    </div>
+  </div>
+</main>
+<script>
+  const sections = [...document.querySelectorAll('.eval-content > .eval-panel[id]')];
+  const bar = document.getElementById('progressBar');
+  function updateProgress() {
+    const read = sections.filter(section => section.getBoundingClientRect().bottom < window.innerHeight * 0.85).length;
+    bar.style.width = (sections.length ? read / sections.length * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+</body>
+</html>
