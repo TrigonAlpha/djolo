@@ -8,28 +8,38 @@
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <style>
-#algoApp{max-width:1450px;margin:auto;padding:30px 24px 70px}
-#algoApp .topline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-#algoApp .back{color:#7ee0a4;text-decoration:none}
-#algoApp .intro{max-width:950px;line-height:1.8;color:var(--text-muted,#aab7ad)}
-#algoApp .badge{display:inline-block;padding:6px 11px;border-radius:30px;background:rgba(35,168,92,.15);color:#83e4a7;font-size:.8rem}
-#algoApp .panel{margin:20px 0;padding:18px;border:1px solid rgba(35,168,92,.25);border-radius:16px;background:#101712}
-#algoApp .toolbar,#algoApp .examples{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-#algoApp button,#algoApp select{padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:#1b2820;color:#f4fff6;cursor:pointer}
-#algoApp button.primary{background:#188447;border-color:#188447;font-weight:700}
-#algoApp button:hover{filter:brightness(1.15)}
-#algoApp .workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:15px}
-#algoApp label{display:block;margin:0 0 8px;color:#b7c9bb;font-size:.88rem}
-#algoApp textarea{width:100%;min-height:560px;resize:vertical;padding:17px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:14px/1.65 Consolas,monospace;tab-size:4;outline:none}
-#algoApp textarea:focus{border-color:#23a85c;box-shadow:0 0 0 3px rgba(35,168,92,.13)}
-#algoApp .console{min-height:300px;max-height:560px;overflow:auto;padding:15px;border:1px solid #34483a;border-radius:11px;background:#080e0a;color:#d7f5df;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-#algoApp .console .error{color:#ff9292} #algoApp .console .success{color:#8ce7a7} #algoApp .console .muted{color:#829486}
-#algoApp .helpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#algoApp .helpgrid article{padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.025)}
-#algoApp pre{overflow:auto;padding:12px;border-radius:8px;background:#080e0a;color:#d7f5df;font:12px/1.6 Consolas,monospace}
-#algoApp .status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9eb0a2;font-size:.82rem;margin-top:10px}
-@media(max-width:900px){#algoApp .workspace{grid-template-columns:1fr}#algoApp textarea{min-height:390px}}
-@media(max-width:650px){#algoApp{padding:22px 14px 50px}#algoApp .helpgrid{grid-template-columns:1fr}}
+:root{--dj-green:#20a45a;--dj-bg:#080d0a;--dj-panel:#101813;--dj-line:#26372c;--dj-text:#e8f2eb;--dj-muted:#8fa194}
+*{box-sizing:border-box}body{background:var(--dj-bg);color:var(--dj-text)}
+body>header,body>.overlay,body>.drawer{display:none!important}
+#algoApp{width:min(1500px,100%);min-height:100vh;margin:auto;padding:20px clamp(12px,2.4vw,34px) 26px;display:flex;flex-direction:column;gap:14px}
+#algoApp .compiler-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--dj-line);padding:0 0 14px}
+#algoApp .brandmark{font-weight:900;letter-spacing:.27em;color:#f4fff6;font-size:1.05rem;text-decoration:none}#algoApp .head-right{display:flex;align-items:center;gap:12px;color:var(--dj-muted);font-size:.8rem}
+#algoApp .live-dot{width:8px;height:8px;border-radius:50%;background:#32c878;box-shadow:0 0 12px #32c878;display:inline-block}
+#algoApp .workbench{display:flex;flex-direction:column;flex:1;min-height:0;border:1px solid var(--dj-line);border-radius:15px;overflow:hidden;background:var(--dj-panel);box-shadow:0 18px 60px #0005}
+#algoApp .bar{min-height:54px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#121c16;border-bottom:1px solid var(--dj-line)}
+#algoApp button,#algoApp select{border:1px solid #34473a;border-radius:8px;background:#1b2920;color:#eaf6ed;padding:9px 12px;font:inherit;font-size:.83rem;cursor:pointer;transition:.18s}
+#algoApp button:hover,#algoApp select:hover{border-color:#36b86e;background:#22352a}#algoApp button.primary{background:#168447;border-color:#168447;color:white;font-weight:750;padding-inline:17px}#algoApp button.primary:hover{background:#1da65a}
+#algoApp .spacer{flex:1}#algoApp .file-label{font-size:.78rem;color:#a9b9ad;padding:0 7px}
+#algoApp .editor-wrap{display:grid;grid-template-columns:54px minmax(0,1fr);flex:1;min-height:570px;background:#090f0b}
+#algoApp .gutter{padding:17px 12px;text-align:right;color:#526457;background:#0c130e;border-right:1px solid #1d2b21;font:13px/1.72 Consolas,monospace;white-space:pre;overflow:hidden;user-select:none}
+#algoApp textarea{display:block;width:100%;height:100%;min-height:570px;resize:vertical;padding:17px 20px;border:0;outline:0;background:transparent;color:#d8f4df;font:13px/1.72 Consolas,'Courier New',monospace;tab-size:4;white-space:pre;overflow:auto;caret-color:#55d889}
+#algoApp textarea::selection{background:#28633f}
+#algoApp .footbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--dj-line);color:#829486;font-size:.76rem;background:#101812}
+#algoApp .footbar strong{color:#a9e7bb;font-weight:600}#algoApp .key{border:1px solid #405045;border-radius:4px;padding:2px 5px;color:#aebdb1}
+#resultLayer{position:fixed;inset:0;z-index:9999;background:#020704b8;backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#resultLayer.open{display:flex;animation:veil .22s ease-out}#resultPanel{width:min(1050px,100%);max-height:min(78vh,780px);overflow:auto;background:#101a13;border:1px solid #34523c;border-radius:18px 18px 12px 12px;box-shadow:0 25px 100px #000b;transform:translateY(45px);opacity:0;animation:rise .42s cubic-bezier(.2,.8,.2,1) forwards}
+#resultPanel .result-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:#142219;border-bottom:1px solid #2b4031;z-index:1}
+#resultPanel .result-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:10px}#resultPanel .result-title .state{width:9px;height:9px;border-radius:50%;background:#35cf79;box-shadow:0 0 14px #35cf79}
+#resultPanel.failed .result-title .state{background:#ff6262;box-shadow:0 0 14px #ff6262}
+#resultPanel .result-body{padding:18px}#resultPanel .result-output{font:13px/1.8 Consolas,monospace;color:#d8f4df;white-space:pre-wrap;overflow-wrap:anywhere;background:#080f0a;border:1px solid #26392b;border-radius:11px;padding:17px;min-height:90px}
+#resultPanel .result-output .line{padding:2px 0;border-bottom:1px solid #ffffff08}#resultPanel .result-output .error{color:#ff9b9b}#resultPanel .result-output .success{color:#8de6a9}#resultPanel .result-output .muted{color:#829486}
+#resultPanel .diagnostic{margin-top:13px;padding:15px;border:1px solid #704141;background:#251514;border-radius:10px;color:#ffdede}
+#resultPanel .diagnostic h3{margin:0 0 9px;font-size:.95rem;color:#ffaaaa}#resultPanel .diag-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#resultPanel .diag-chip{font-size:.72rem;padding:4px 8px;border-radius:5px;background:#512a29;color:#ffc4c4}
+#resultPanel .diag-message{font-weight:700;margin:7px 0}#resultPanel .diag-detail{color:#d7b7b7;font-size:.85rem;line-height:1.6}#resultPanel .code-context{margin-top:11px;padding:10px;background:#160d0d;border-radius:7px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;color:#ffbebe}
+#resultPanel .diag-suggestion{margin-top:10px;padding:10px;border-left:3px solid #d6a34e;background:#352919;color:#ffe0a6;font-size:.83rem;line-height:1.5}
+#resultPanel .result-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@keyframes veil{from{opacity:0}to{opacity:1}}@keyframes rise{to{transform:translateY(0);opacity:1}}
+@media(max-width:700px){#algoApp{padding:10px;gap:9px}#algoApp .compiler-head{padding-bottom:10px}#algoApp .head-right{font-size:.7rem}#algoApp .bar{gap:6px;padding:8px}#algoApp button,#algoApp select{padding:8px;font-size:.76rem}#algoApp .editor-wrap{grid-template-columns:38px minmax(0,1fr);min-height:68vh}#algoApp textarea{min-height:68vh;padding:14px 12px;font-size:12px}#algoApp .gutter{padding:14px 8px;font-size:12px}#resultLayer{padding:8px}#resultPanel{max-height:88vh}}
 </style>
 </head>
 <body>
@@ -48,51 +58,19 @@
 </aside>
 
 <main id="algoApp">
- <div class="topline"><a class="back" href="algorithmique.html">← Retour au cours d'algorithmique</a><span class="badge">Moteur avancé · navigateur</span></div>
- <h1>Compilateur algorithmique complet</h1>
- <p class="intro">Un atelier autonome pour concevoir, exécuter et tester des algorithmes. Le langage DJOLO prend en charge les fonctions, procédures, paramètres, retours, récursivité, tableaux, matrices, conditions, sélections et boucles. Aucune base de données ni installation n'est nécessaire.</p>
-
- <section class="panel">
-  <div class="examples">
-   <button data-sample="function">Fonction et paramètres</button><button data-sample="procedure">Procédure</button>
-   <button data-sample="matrix">Matrice</button><button data-sample="recursion">Récursivité</button>
-   <button data-sample="sort">Tri par sélection</button><button data-sample="switch">SELON / CAS</button>
+ <div class="compiler-head"><a class="brandmark" href="index.html">DJOLO <span style="color:#25b766">/</span> COMPILER</a><div class="head-right"><span class="live-dot"></span> Moteur prêt <span>·</span><a href="algorithmique.html" style="color:#9db5a3;text-decoration:none">Retour au cours ↗</a></div></div>
+ <section class="workbench" aria-label="Espace de compilation">
+  <div class="bar">
+   <span class="file-label">▤ main.algo</span><span class="spacer"></span>
+   <select id="sampleSelect" aria-label="Charger un exemple"><option value="">Exemples</option><option value="function">Fonction</option><option value="procedure">Procédure</option><option value="matrix">Matrice</option><option value="recursion">Récursivité</option><option value="sort">Tri par sélection</option><option value="switch">SELON / CAS</option></select>
+   <button class="primary" id="run">▶ Exécuter</button><button id="clear" title="Effacer le code">Effacer</button><button id="reset" title="Restaurer l'exemple">↺</button>
+   <button id="copy" title="Copier le code">Copier</button><button id="download" title="Télécharger le fichier">Exporter .algo</button>
   </div>
-  <div class="toolbar">
-   <button class="primary" id="run">▶ Exécuter</button><button id="clear">Effacer</button><button id="reset">Réinitialiser</button>
-   <button id="copy">Copier le code</button><button id="download">Télécharger .algo</button>
-   <label style="display:flex;align-items:center;gap:8px;margin:0 0 0 auto"><input type="checkbox" id="showVars" checked> Afficher les variables</label>
-  </div>
-  <div class="workspace">
-   <div><label for="editor">Éditeur — pseudo-code français</label><textarea id="editor" spellcheck="false" aria-label="Éditeur de pseudo-code"></textarea></div>
-   <div><label>Console d'exécution</label><div id="output" class="console" aria-live="polite"><span class="muted">Chargez un exemple ou écrivez un algorithme, puis cliquez sur Exécuter.</span></div>
-    <div class="status"><span id="status">Prêt</span><span id="steps">0 instruction</span></div>
-   </div>
-  </div>
- </section>
- <section class="panel">
-  <h2>Langage pris en charge</h2>
-  <div class="helpgrid">
-   <article><strong>Structures</strong><p>SI / SINON, SELON / CAS, TANTQUE, POUR / PAS, REPETER / JUSQUA.</p></article>
-   <article><strong>Modularité</strong><p>FONCTION, PROCEDURE, paramètres, RETOURNER, APPELER et récursivité.</p></article>
-   <article><strong>Données</strong><p>ENTIER, REEL, CHAINE, BOOLEEN, tableaux 1D, matrices 2D et indices.</p></article>
-   <article><strong>Opérateurs</strong><p>+, -, *, /, DIV, MOD, ^, =, <>, <, >, <=, >=, ET, OU, NON.</p></article>
-   <article><strong>Entrées / sorties</strong><p>ECRIRE, LIRE. Les saisies sont demandées pendant l'exécution.</p></article>
-   <article><strong>Fonctions intégrées</strong><p>ABS, RACINE, ARRONDIR, PUISSANCE, MIN, MAX, LONGUEUR, MAJUSCULE, MINUSCULE.</p></article>
-  </div>
-  <h3>Exemple de fonction</h3>
-  <pre>FONCTION Carre(n : REEL) : REEL
-DEBUT
-    RETOURNER n * n
-FINFONCTION
-
-ALGORITHME Test
-DEBUT
-    ECRIRE Carre(5)
-FIN</pre>
-  <p class="intro">Les programmes s'exécutent localement dans le navigateur. Des limites de sécurité encadrent le nombre d'instructions et la profondeur de récursivité. Ce moteur interprète le pseudo-code DJOLO : il ne compile pas directement en langage machine.</p>
+  <div class="editor-wrap"><div class="gutter" id="gutter">1</div><textarea id="editor" spellcheck="false" aria-label="Éditeur de pseudo-code" autocapitalize="off" autocomplete="off"></textarea></div>
+  <div class="footbar"><span id="status"><strong>● Prêt</strong></span><span><span id="lineCount">1 ligne</span> <span class="key">Tab</span> indentation</span><span id="steps">DJOLO Language</span></div>
  </section>
 </main>
+<div id="resultLayer" role="dialog" aria-modal="true" aria-label="Résultat de compilation"><section id="resultPanel"><div class="result-head"><div class="result-title"><span class="state"></span><span id="resultHeading">Résultat d'exécution</span></div><button id="closeResult" aria-label="Fermer le résultat">✕</button></div><div class="result-body"><div id="output" class="result-output"></div><div id="diagnostic" class="diagnostic" hidden></div><div class="result-actions"><button id="closeResultBottom">Fermer</button><button class="primary" id="rerun">↻ Réexécuter</button></div></div></section></div>
 
 <script>
 (function(){
@@ -187,7 +165,25 @@ DEBUT
 FIN`
 };
 const editor=$("editor"), output=$("output");
+const resultLayer=$("resultLayer"),resultPanel=$("resultPanel"),diagnosticBox=$("diagnostic");
 editor.value=samples.function;
+function syncGutter(){const count=editor.value.split("\n").length;$("gutter").textContent=Array.from({length:count},(_,i)=>i+1).join("\n");$("lineCount").textContent=count+" ligne"+(count>1?"s":"");$("gutter").scrollTop=editor.scrollTop;}
+editor.addEventListener("input",syncGutter);editor.addEventListener("scroll",()=>{$("gutter").scrollTop=editor.scrollTop});syncGutter();
+function openResult(){resultLayer.classList.add("open");document.body.style.overflow="hidden";}
+function closeResult(){resultLayer.classList.remove("open");document.body.style.overflow="";}
+$("closeResult").onclick=closeResult;$("closeResultBottom").onclick=closeResult;resultLayer.addEventListener("click",e=>{if(e.target===resultLayer)closeResult()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResult()});
+function diagnose(e,source){
+ const msg=String(e.message||e),line=Number(e.line)||0;let category="Erreur d'exécution",suggestion="Vérifiez l'instruction et les valeurs utilisées.",detail="Le moteur n'a pas pu terminer cette instruction.";
+ if(/Instruction non reconnue|manquant|attendu|invalide|Expression invalide|Caractère interdit|CAS ou/i.test(msg)){category="Erreur de syntaxe";detail="La structure ou l'écriture de l'instruction ne respecte pas la grammaire du langage DJOLO.";suggestion="Vérifiez les mots-clés, les parenthèses, les séparateurs et les marqueurs de fermeture (FINSI, FINPOUR, FINSELON, FINFONCTION…).";}
+ if(/inconnue|n'est pas un tableau|Indice hors limites|paramètre\(s\)|doit retourner/i.test(msg)){category="Erreur sémantique";detail="L'instruction est reconnue, mais son utilisation est incohérente avec les déclarations ou les données du programme.";suggestion="Vérifiez le nom déclaré, le type de la variable, les dimensions du tableau et le nombre de paramètres.";}
+ if(/Boucle|Limite de sécurité|récursivité|trop longue/i.test(msg)){category="Limite d'exécution";detail="Le programme dépasse une limite de protection du moteur.";suggestion="Vérifiez la condition d'arrêt de la boucle ou de la fonction récursive.";}
+ if(/division|0|NaN|undefined|null/i.test(msg)){suggestion+=" Contrôlez également les divisions par zéro et l'initialisation des variables.";}
+ let context="";if(line>0){const rows=source.replace(/\r/g,"").split("\n");const from=Math.max(0,line-3),to=Math.min(rows.length,line+2);context=rows.slice(from,to).map((v,i)=>`${from+i+1===line?"❯":" "} ${from+i+1} | ${v}`).join("\n");}
+ return {category,suggestion,detail,line,context,msg};
+}
+function showDiagnostic(e){const d=diagnose(e,editor.value);diagnosticBox.hidden=false;diagnosticBox.innerHTML=`<h3>Diagnostic détaillé</h3><div class="diag-meta"><span class="diag-chip">${escape(d.category)}</span>${d.line?`<span class="diag-chip">Ligne ${d.line}</span>`:""}</div><div class="diag-message">${escape(d.msg)}</div><div class="diag-detail">${escape(d.detail)}</div>${d.context?`<div class="code-context">${escape(d.context)}</div>`:""}<div class="diag-suggestion"><strong>Correction suggérée</strong><br>${escape(d.suggestion)}</div>`;}
+function showOutput(items,kind=""){output.innerHTML=items.map(x=>'<div class="line '+kind+'">'+escape(x)+'</div>').join("")||'<span class="muted">Aucune sortie.</span>';}
+
 const err=(msg,line)=>{const e=new Error(msg);e.line=line||0;return e;};
 function linesOf(src){return src.replace(/\r/g,"").split("\n").map((s,i)=>({s:s.trim(),line:i+1})).filter(x=>x.s&&!x.s.startsWith("//")&&!x.s.startsWith("#"));}
 function splitArgs(s){
@@ -334,18 +330,19 @@ async function execute(src){
  return {logs,env,steps,functions:Object.keys(program.functions).length,procedures:Object.keys(program.procedures).length};
 }
 function escape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function show(items,kind=""){output.innerHTML=items.map(x=>'<div class="'+kind+'">'+escape(x)+'</div>').join("")||'<span class="muted">Aucune sortie.</span>';}
-$("run").onclick=async()=>{
- $("status").textContent="Exécution…";$("steps").textContent="Analyse du programme";show(["▶ Analyse et exécution…"],"muted");
- try{const r=await execute(editor.value);let lines=r.logs.slice();lines.push("","✓ Terminé : "+r.steps+" instruction(s).","Fonctions : "+r.functions+" | Procédures : "+r.procedures);if($("showVars").checked)lines.push("Variables : "+JSON.stringify(r.env));show(lines,"success");$("status").textContent="Exécution réussie";$("steps").textContent=r.steps+" instructions";}
- catch(e){show(["✕ "+(e.line?"Ligne "+e.line+" — ":"")+e.message],"error");$("status").textContent="Erreur";$("steps").textContent="Exécution interrompue";}
-};
-$("clear").onclick=()=>{editor.value="";show(["Éditeur effacé."],"muted");$("status").textContent="Éditeur vide";};
-$("reset").onclick=()=>{editor.value=samples.function;show(["Exemple initial restauré."],"muted");$("status").textContent="Prêt";};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);show(["Code copié dans le presse-papiers."],"success");}catch(e){show(["Copie impossible dans ce navigateur."],"error");}};
-$("download").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([editor.value],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="mon-algorithme.algo";a.click();URL.revokeObjectURL(url);};
-document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{editor.value=samples[b.dataset.sample];$("status").textContent="Exemple chargé";});
-editor.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");}});
+async function runProgram(){
+ $("status").innerHTML="<strong>● Analyse en cours…</strong>";$("steps").textContent="Compilation";resultPanel.classList.remove("failed");diagnosticBox.hidden=true;showOutput(["Analyse syntaxique…","Préparation du moteur…"],"muted");$("resultHeading").textContent="Exécution du programme";openResult();
+ await new Promise(r=>setTimeout(r,180));
+ try{const r=await execute(editor.value);let lines=r.logs.slice();if(!lines.length)lines.push("Programme exécuté sans sortie console.");lines.push("","✓ Exécution terminée avec succès",`Instructions exécutées : ${r.steps}`,`Fonctions : ${r.functions}  ·  Procédures : ${r.procedures}`);showOutput(lines,"success");$("status").innerHTML="<strong>● Exécution réussie</strong>";$("steps").textContent=r.steps+" instructions";$("resultHeading").textContent="Exécution réussie";}
+ catch(e){resultPanel.classList.add("failed");showOutput(["ÉCHEC DE COMPILATION / EXÉCUTION",e.message],"error");showDiagnostic(e);$("status").innerHTML="<strong style=\"color:#ff8f8f\">● Erreur détectée</strong>";$("steps").textContent="Diagnostic disponible";$("resultHeading").textContent="Erreur détectée — diagnostic";}
+}
+$("run").onclick=runProgram;$("rerun").onclick=runProgram;
+$("clear").onclick=()=>{editor.value="";syncGutter();$("status").innerHTML="<strong>● Éditeur vide</strong>";editor.focus();};
+$("reset").onclick=()=>{editor.value=samples.function;syncGutter();$("status").innerHTML="<strong>● Prêt</strong>";editor.focus();};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);$("status").innerHTML="<strong>● Code copié</strong>";}catch(e){$("status").innerHTML="<strong>● Copie indisponible</strong>";}};
+$("download").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([editor.value],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="mon-algorithme.algo";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$("sampleSelect").onchange=e=>{if(e.target.value){editor.value=samples[e.target.value];syncGutter();$("status").innerHTML="<strong>● Exemple chargé</strong>";e.target.value="";editor.focus();}};
+editor.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");syncGutter();}});
 if(window.DJOLO){DJOLO.initDrawer?.();DJOLO.markActive?.("compiler");}
 })();
 </script>
