@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet de MLOps : industrialisation, déploiement, suivi et surveillance des modèles de Machine Learning.">
+<title>MLOps — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+
+<style>
+/* Compléments de présentation propres au cours MLOps, sans remplacer le thème DJOLO */
+#app .view { max-width: 1240px; margin: 0 auto; padding: 42px 28px 80px; }
+#app .lead { max-width: 850px; line-height: 1.85; }
+#app .card { display:block; margin:12px 0; padding:20px 22px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); text-decoration:none; transition:.2s ease; }
+#app .card:hover { transform:translateY(-2px); border-color:rgba(160,130,255,.45); background:rgba(255,255,255,.06); }
+#app .reader { display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
+#app .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding:18px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); }
+#app .sidebar a { display:block; padding:9px 10px; margin:3px 0; border-radius:8px; text-decoration:none; line-height:1.45; }
+#app .sidebar a.active { background:rgba(130,95,255,.18); color:#c9b8ff; }
+#app .content { min-width:0; line-height:1.8; }
+#app .content h2 { margin:32px 0 14px; }
+#app .content p, #app .content li { line-height:1.85; }
+#app pre.course-code { overflow-x:auto; margin:18px 0 24px; padding:20px 22px; border:1px solid rgba(160,130,255,.22); border-left:3px solid #8060dc; border-radius:12px; background:#090914; color:#e8e5f2; font: .92rem/1.7 Consolas, Monaco, monospace; white-space:pre; tab-size:4; }
+#app pre.course-code code { font:inherit; color:inherit; }
+#app .schema, #app .exo, #app .note { margin:22px 0; }
+#app .nav-row { display:flex; justify-content:space-between; gap:16px; margin-top:40px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+#app .nav-row a { padding:11px 16px; border:1px solid rgba(255,255,255,.14); border-radius:9px; text-decoration:none; }
+@media(max-width:800px) { #app .view {padding:28px 16px 60px;} #app .reader {grid-template-columns:1fr;} #app .sidebar {position:static; max-height:260px;} }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "MLOps",
+  description: "Apprenez à industrialiser les modèles de Machine Learning : préparation et traçabilité des données, suivi des expériences, pipelines reproductibles, tests, API, Docker, CI/CD, gestion des versions et surveillance en production.",
+  chapters: [
+    {
+      title: "Découvrir le MLOps",
+      content: `
+<h2>1. Qu'est-ce que le MLOps ?</h2>
+<p><strong>MLOps</strong> signifie <em>Machine Learning Operations</em>. C'est un ensemble de pratiques qui rapproche le développement des modèles de Machine Learning des méthodes d'exploitation logicielle. L'objectif est de rendre les modèles fiables, reproductibles, déployables, observables et faciles à maintenir.</p>
+<h2>2. Pourquoi le MLOps est-il nécessaire ?</h2>
+<p>Un modèle qui fonctionne sur l'ordinateur d'un data scientist n'est pas automatiquement prêt pour une utilisation réelle. Il faut préparer les données, suivre les expériences, gérer les versions, automatiser les tests, déployer le modèle et surveiller ses performances.</p>
+<div class="schema"><div class="schema-head">Cycle de vie simplifié</div><table class="schema-table"><tbody>
+<tr><td class="schema-code">Données</td><td class="schema-label">Collecter, vérifier et préparer les données.</td></tr>
+<tr><td class="schema-code">Entraînement</td><td class="schema-label">Construire et comparer des modèles.</td></tr>
+<tr><td class="schema-code">Validation</td><td class="schema-label">Tester la qualité et les risques.</td></tr>
+<tr><td class="schema-code">Déploiement</td><td class="schema-label">Rendre le modèle accessible à une application.</td></tr>
+<tr><td class="schema-code">Surveillance</td><td class="schema-label">Observer les erreurs, les données et les performances.</td></tr>
+</tbody></table></div>
+<h2>3. DevOps et MLOps</h2>
+<p>Le DevOps automatise et fiabilise la livraison des logiciels. Le MLOps reprend ces principes et ajoute les particularités du Machine Learning : données, entraînement, expériences, modèles et dérive des données.</p>
+<div class="note"><strong>À retenir :</strong> MLOps ne désigne pas un logiciel unique. C'est une démarche qui combine méthodes, automatisation, outils et responsabilités.</div>
+<div class="exo"><h4>Exercice</h4><p>Pourquoi un modèle précis à l'entraînement peut-il devenir moins performant après sa mise en production ?</p></div>
+<details><summary>Voir la correction</summary><p>Les données réelles peuvent évoluer, les utilisateurs peuvent changer de comportement ou les conditions du contexte peuvent être différentes de celles de l'entraînement. Il faut donc surveiller le modèle.</p></details>
+`
+    },
+    {
+      title: "Préparer un projet de Machine Learning",
+      content: `
+<h2>1. Définir le problème métier</h2>
+<p>Avant de choisir un algorithme, il faut formuler le besoin : quelle décision souhaite-t-on améliorer ? Quelle variable doit-on prédire ? Qui utilisera le résultat et comment ?</p>
+<h2>2. Définir les critères de réussite</h2>
+<p>Les critères doivent être mesurables : précision minimale, délai de réponse, coût d'une erreur, disponibilité du service ou fréquence de mise à jour. Une bonne métrique technique ne suffit pas si elle ne répond pas au besoin métier.</p>
+<h2>3. Organiser le projet</h2>
+<pre class="course-code"><code>projet-mlops/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── src/
+│   ├── prepare.py
+│   └── train.py
+├── tests/
+├── models/
+├── requirements.txt
+└── README.md</code></pre>
+<h2>4. Séparer exploration et production</h2>
+<p>Les notebooks sont utiles pour explorer les données et tester des idées. Le code destiné à être réutilisé doit être organisé en modules, fonctions et scripts testables.</p>
+<div class="exo"><h4>Exercice</h4><p>Pour prévoir les ventes d'une boutique, indiquez deux utilisateurs potentiels du modèle et deux critères de réussite.</p></div>
+<details><summary>Voir la correction</summary><p>Les utilisateurs peuvent être le responsable commercial et le gestionnaire des stocks. Les critères peuvent être une erreur de prévision limitée et un temps de réponse suffisamment court pour actualiser les prévisions.</p></details>
+`
+    },
+    {
+      title: "Données, qualité et traçabilité",
+      content: `
+<h2>1. La donnée au centre du MLOps</h2>
+<p>Un modèle dépend des données utilisées pour son apprentissage. Des données incorrectes, incomplètes, incohérentes ou non représentatives peuvent produire des prédictions peu fiables.</p>
+<h2>2. Contrôles de qualité</h2>
+<ul><li>Vérifier les valeurs manquantes et les doublons.</li><li>Contrôler les types et les plages de valeurs.</li><li>Détecter les catégories inattendues.</li><li>Vérifier les dates et l'ordre chronologique.</li><li>Contrôler les distributions et les déséquilibres.</li></ul>
+<h2>3. Exemple de contrôle avec Pandas</h2>
+<pre class="course-code"><code>import pandas as pd
+
+df = pd.read_csv("ventes.csv")
+
+assert "montant" in df.columns
+assert df["montant"].notna().all()
+assert (df["montant"] >= 0).all()
+
+print(df.shape)
+print(df.isna().sum())</code></pre>
+<h2>4. Versionner les données</h2>
+<p>Il faut pouvoir retrouver le jeu de données utilisé pour une expérience. Selon le volume et le contexte, on peut conserver des fichiers versionnés, des empreintes de fichiers ou utiliser des outils spécialisés de versionnement des données.</p>
+<div class="note"><strong>Attention :</strong> ne publiez pas de données personnelles ou confidentielles dans un dépôt public. Contrôlez les droits d'accès et les règles de conservation.</div>
+<div class="exo"><h4>Exercice</h4><p>Citez trois vérifications à effectuer avant d'entraîner un modèle sur un fichier CSV.</p></div>
+<details><summary>Voir la correction</summary><p>Vérifier les colonnes attendues, les valeurs manquantes et les types de données. On peut aussi vérifier les doublons, les valeurs impossibles et les distributions.</p></details>
+`
+    },
+    {
+      title: "Expériences et suivi des modèles",
+      content: `
+<h2>1. Pourquoi suivre les expériences ?</h2>
+<p>Un projet de Machine Learning peut produire de nombreux essais. Il faut conserver les paramètres, les métriques, le code utilisé, la version des données et les artefacts générés pour pouvoir comparer et reproduire les résultats.</p>
+<h2>2. Les éléments à enregistrer</h2>
+<ul><li>Paramètres : profondeur, taux d'apprentissage, nombre d'arbres, etc.</li><li>Métriques : accuracy, F1-score, MAE, RMSE.</li><li>Artefacts : modèle entraîné, graphiques et rapports.</li><li>Contexte : version du code et des données, date, environnement.</li></ul>
+<h2>3. Exemple avec MLflow</h2>
+<p>Installation : <code>pip install mlflow scikit-learn</code>.</p>
+<pre class="course-code"><code>import mlflow
+from sklearn.ensemble import RandomForestClassifier
+
+with mlflow.start_run():
+    n_estimators = 100
+    model = RandomForestClassifier(
+        n_estimators=n_estimators,
+        random_state=42
+    )
+    model.fit(X_train, y_train)
+
+    score = model.score(X_test, y_test)
+
+    mlflow.log_param("n_estimators", n_estimators)
+    mlflow.log_metric("accuracy", score)
+    mlflow.sklearn.log_model(model, "modele")</code></pre>
+<h2>4. Comparer les essais</h2>
+<p>Les expériences doivent être comparées avec les mêmes règles d'évaluation. Une métrique élevée ne garantit pas à elle seule un bon modèle : il faut aussi examiner les coûts d'erreur, la stabilité, les biais et les contraintes opérationnelles.</p>
+<div class="exo"><h4>Exercice</h4><p>Pourquoi enregistrer le paramètre <code>random_state</code> et la version des données ?</p></div>
+<details><summary>Voir la correction</summary><p>Ils contribuent à rendre l'expérience reproductible et à expliquer les différences entre deux entraînements.</p></details>
+`
+    },
+    {
+      title: "Construire un pipeline reproductible",
+      content: `
+<h2>1. Qu'est-ce qu'un pipeline ?</h2>
+<p>Un pipeline enchaîne les étapes de préparation des données et d'apprentissage. Il permet de réutiliser les mêmes transformations pendant l'entraînement et la prédiction.</p>
+<h2>2. Exemple avec Scikit-learn</h2>
+<pre class="course-code"><code>from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipeline = Pipeline([
+    ("imputation", SimpleImputer(strategy="median")),
+    ("normalisation", StandardScaler()),
+    ("modele", LogisticRegression(max_iter=1000))
+])
+
+pipeline.fit(X_train, y_train)
+predictions = pipeline.predict(X_test)</code></pre>
+<h2>3. Éviter les fuites de données</h2>
+<p>Les transformations doivent être apprises uniquement sur les données d'entraînement. Si une normalisation ou une sélection de variables utilise aussi les données de test, l'évaluation peut devenir artificiellement optimiste. Un pipeline aide à éviter cette fuite.</p>
+<h2>4. Reproductibilité</h2>
+<p>Fixez les graines aléatoires lorsque c'est pertinent, enregistrez les dépendances, documentez les étapes et séparez les données d'entraînement, de validation et de test.</p>
+<div class="exo"><h4>Exercice</h4><p>Expliquez pourquoi il ne faut pas calculer la moyenne de normalisation sur l'ensemble des données avant de séparer le jeu de test.</p></div>
+<details><summary>Voir la correction</summary><p>Le jeu de test influencerait la transformation utilisée pendant l'entraînement. Cela introduit une fuite d'information et fausse l'évaluation de la capacité de généralisation.</p></details>
+`
+    },
+    {
+      title: "Tester un système de Machine Learning",
+      content: `
+<h2>1. Plusieurs niveaux de tests</h2>
+<ul><li><strong>Tests unitaires :</strong> vérifier une fonction isolée.</li><li><strong>Tests de données :</strong> vérifier schéma, valeurs et contraintes.</li><li><strong>Tests du modèle :</strong> vérifier les métriques et comportements attendus.</li><li><strong>Tests d'intégration :</strong> vérifier les échanges entre composants.</li><li><strong>Tests de service :</strong> vérifier l'API et les temps de réponse.</li></ul>
+<h2>2. Exemple de test unitaire</h2>
+<pre class="course-code"><code>def calculer_moyenne(valeurs):
+    if not valeurs:
+        raise ValueError("La liste est vide")
+    return sum(valeurs) / len(valeurs)
+
+def test_calculer_moyenne():
+    assert calculer_moyenne([10, 20, 30]) == 20</code></pre>
+<h2>3. Tester le modèle</h2>
+<p>Vérifiez que les métriques restent dans des seuils définis et que le modèle ne produit pas de valeurs impossibles. Les seuils dépendent du problème : un système médical, un moteur de recommandation et une prévision de ventes n'ont pas les mêmes exigences.</p>
+<h2>4. Tester avant de déployer</h2>
+<p>Une nouvelle version doit passer les contrôles automatisés. En cas d'échec, le pipeline doit arrêter la livraison et fournir un rapport compréhensible.</p>
+<div class="exo"><h4>Exercice</h4><p>Donnez un exemple de test de données et un exemple de test de service pour un modèle de prédiction des prix.</p></div>
+<details><summary>Voir la correction</summary><p>Test de données : vérifier que le prix historique est positif et que les colonnes obligatoires existent. Test de service : envoyer une requête valide à l'API et vérifier qu'elle renvoie une prédiction numérique dans le délai prévu.</p></details>
+`
+    },
+    {
+      title: "Déployer un modèle avec une API",
+      content: `
+<h2>1. Pourquoi créer une API ?</h2>
+<p>Une API permet à une application externe d'envoyer des caractéristiques au modèle et de recevoir une prédiction. Le modèle est ainsi séparé de l'interface utilisateur.</p>
+<h2>2. Exemple minimal avec FastAPI</h2>
+<p>Installation : <code>pip install fastapi uvicorn</code>. Exemple pédagogique : le modèle est simulé ici pour expliquer le mécanisme.</p>
+<pre class="course-code"><code>from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="API de prédiction")
+
+class Demande(BaseModel):
+    surface: float
+    chambres: int
+
+@app.post("/predict")
+def predict(demande: Demande):
+    estimation = demande.surface * 150000
+    estimation += demande.chambres * 1000000
+    return {"estimation_fcfa": estimation}</code></pre>
+<h2>3. Démarrer le service</h2>
+<pre class="course-code"><code>uvicorn main:app --host 127.0.0.1 --port 8000</code></pre>
+<p>La documentation interactive est généralement disponible sur la route <code>/docs</code>. En production, il faut configurer l'accès réseau, l'authentification, les journaux, les limites de requêtes et la supervision.</p>
+<h2>4. Contrat d'API</h2>
+<p>Documentez les champs obligatoires, les types, les unités, les erreurs possibles et le format de la réponse. Une API claire facilite l'intégration par les autres équipes.</p>
+<div class="exo"><h4>Exercice</h4><p>Proposez deux champs d'entrée et un champ de sortie pour une API qui prédit la demande d'un produit.</p></div>
+<details><summary>Voir la correction</summary><p>Entrées possibles : prix et historique des ventes. Sortie : demande estimée pour une période donnée. Il faut préciser les unités et l'horizon de prévision.</p></details>
+`
+    },
+    {
+      title: "Conteneuriser avec Docker",
+      content: `
+<h2>1. Pourquoi utiliser Docker ?</h2>
+<p>Docker permet de construire une image contenant une application et son environnement d'exécution. Un conteneur facilite le déploiement dans des environnements différents, à condition de gérer correctement la configuration et les ressources.</p>
+<h2>2. Exemple de Dockerfile</h2>
+<pre class="course-code"><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+<h2>3. Construire et exécuter l'image</h2>
+<pre class="course-code"><code>docker build -t api-ml .
+docker run --rm -p 8000:8000 api-ml</code></pre>
+<h2>4. Bonnes pratiques</h2>
+<ul><li>Utiliser une image de base maintenue et adaptée.</li><li>Épingler les versions des dépendances.</li><li>Ne pas intégrer de secrets dans l'image.</li><li>Exécuter avec les privilèges minimaux.</li><li>Limiter les ressources et vérifier les journaux.</li></ul>
+<div class="note"><strong>Important :</strong> un conteneur ne remplace pas les tests, la sécurité, la surveillance ni la gestion des versions de modèle.</div>
+<div class="exo"><h4>Exercice</h4><p>À quoi sert la commande <code>docker build -t api-ml .</code> ?</p></div>
+<details><summary>Voir la correction</summary><p>Elle construit une image Docker nommée <code>api-ml</code> à partir du Dockerfile situé dans le dossier courant.</p></details>
+`
+    },
+    {
+      title: "Automatiser avec CI/CD",
+      content: `
+<h2>1. Définition de CI/CD</h2>
+<p>L'intégration continue (CI) automatise les contrôles effectués lors des changements de code. La livraison ou le déploiement continu (CD) automatise la préparation et, selon les règles du projet, la mise en production.</p>
+<h2>2. Étapes typiques d'un pipeline</h2>
+<ol><li>Récupérer le code.</li><li>Installer les dépendances.</li><li>Exécuter les tests et contrôles de qualité.</li><li>Construire l'image de l'application.</li><li>Publier l'artefact.</li><li>Déployer en environnement de test.</li><li>Valider puis autoriser la production.</li></ol>
+<h2>3. Exemple de workflow GitHub Actions</h2>
+<pre class="course-code"><code>name: tests-python
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest</code></pre>
+<h2>4. Particularités ML</h2>
+<p>Un pipeline MLOps peut aussi vérifier les données, entraîner un modèle, calculer les métriques, comparer le candidat au modèle actuellement utilisé et enregistrer les artefacts. L'entraînement ne doit être déclenché que lorsque les données et les règles du projet le justifient.</p>
+<div class="exo"><h4>Exercice</h4><p>Pourquoi est-il préférable de bloquer un déploiement si les tests échouent ?</p></div>
+<details><summary>Voir la correction</summary><p>Pour éviter de livrer une version connue comme défectueuse et réduire le risque d'interruption ou de prédictions incorrectes.</p></details>
+`
+    },
+    {
+      title: "Registre et gestion des versions de modèles",
+      content: `
+<h2>1. Pourquoi versionner les modèles ?</h2>
+<p>Il faut pouvoir identifier le modèle en production, retrouver ses données et paramètres d'entraînement, comparer les versions et revenir à une version antérieure si nécessaire.</p>
+<h2>2. Registre de modèles</h2>
+<p>Un registre centralise les modèles, leurs versions, leurs descriptions, leurs métriques et leur statut. Il facilite le passage d'un modèle expérimental vers un modèle candidat puis approuvé.</p>
+<h2>3. Informations à conserver</h2>
+<ul><li>Identifiant et version du modèle.</li><li>Code et dépendances utilisés.</li><li>Référence des données d'entraînement.</li><li>Paramètres et métriques d'évaluation.</li><li>Date, auteur et statut de validation.</li><li>Instructions de déploiement et de retour arrière.</li></ul>
+<h2>4. Stratégies de déploiement</h2>
+<p><strong>Remplacement direct :</strong> la nouvelle version remplace l'ancienne. <strong>Canary :</strong> une petite partie du trafic reçoit la nouvelle version. <strong>Blue/green :</strong> deux environnements sont préparés et le trafic bascule après validation. Le choix dépend du risque et de l'infrastructure.</p>
+<div class="note"><strong>Bonne pratique :</strong> ne remplacez pas un modèle en production sans conserver la possibilité de retrouver la version précédente et de comprendre les changements.</div>
+<div class="exo"><h4>Exercice</h4><p>Quelles informations faut-il conserver pour pouvoir expliquer une prédiction issue d'une ancienne version du modèle ?</p></div>
+<details><summary>Voir la correction</summary><p>La version du modèle, la référence des données et transformations, les paramètres, la version du code, les dépendances et les informations de contexte nécessaires à la traçabilité.</p></details>
+`
+    },
+    {
+      title: "Surveiller les modèles en production",
+      content: `
+<h2>1. Pourquoi surveiller ?</h2>
+<p>Après son déploiement, un modèle peut rencontrer des données différentes de celles observées pendant l'entraînement. La surveillance permet de détecter les erreurs, les ralentissements et la baisse de qualité.</p>
+<h2>2. Les indicateurs à observer</h2>
+<ul><li>Disponibilité et taux d'erreur de l'API.</li><li>Temps de réponse et volume de requêtes.</li><li>Répartition des prédictions.</li><li>Qualité des données reçues.</li><li>Métriques du modèle lorsque les vraies réponses deviennent disponibles.</li><li>Coût d'infrastructure et consommation des ressources.</li></ul>
+<h2>3. Data drift et concept drift</h2>
+<p><strong>Data drift :</strong> la distribution des variables d'entrée évolue. <strong>Concept drift :</strong> la relation entre les variables et la cible évolue. Ces phénomènes peuvent dégrader la qualité du modèle, mais ils ne signifient pas automatiquement qu'il faut le réentraîner.</p>
+<h2>4. Définir des alertes utiles</h2>
+<p>Les seuils doivent être adaptés au contexte. Une alerte peut être déclenchée si le taux d'erreur dépasse une limite, si les valeurs reçues deviennent anormales ou si le temps de réponse devient trop élevé. Chaque alerte doit avoir une procédure de traitement.</p>
+<h2>5. Réagir à une dégradation</h2>
+<ol><li>Confirmer que la mesure est correcte.</li><li>Analyser les données et les changements récents.</li><li>Identifier l'impact sur les utilisateurs.</li><li>Revenir à une version stable si nécessaire.</li><li>Préparer et valider une correction.</li></ol>
+<div class="exo"><h4>Exercice</h4><p>Une API répond correctement, mais les prédictions deviennent progressivement moins fiables. Quels éléments faut-il examiner ?</p></div>
+<details><summary>Voir la correction</summary><p>La qualité et la distribution des nouvelles données, l'évolution de la cible, les métriques calculées avec les résultats réels, les changements de contexte et les versions du pipeline.</p></details>
+`
+    },
+    {
+      title: "Projet pratique : mettre en place un mini-pipeline MLOps",
+      content: `
+<h2>Objectif</h2>
+<p>Réaliser un mini-projet qui entraîne un modèle, enregistre une métrique, expose une prédiction et documente les étapes nécessaires à son exploitation. Le projet utilise un jeu de données d'exemple intégré à Scikit-learn.</p>
+<h2>1. Préparer l'environnement</h2>
+<pre class="course-code"><code>python -m venv .venv
+pip install scikit-learn pandas mlflow fastapi uvicorn joblib</code></pre>
+<h2>2. Entraîner et sauvegarder le modèle</h2>
+<pre class="course-code"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+import joblib
+import mlflow
+
+data = load_iris(as_frame=True)
+X = data.data
+y = data.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42,
+    stratify=y
+)
+
+with mlflow.start_run():
+    model = RandomForestClassifier(
+        n_estimators=100, random_state=42
+    )
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+    accuracy = accuracy_score(y_test, predictions)
+
+    mlflow.log_param("n_estimators", 100)
+    mlflow.log_metric("accuracy", accuracy)
+
+    joblib.dump(model, "modele_iris.joblib")
+    mlflow.log_artifact("modele_iris.joblib")
+
+print("Accuracy :", accuracy)</code></pre>
+<h2>3. Créer une API de prédiction</h2>
+<p>Dans un fichier <code>api.py</code>, chargez le modèle sauvegardé et définissez une route POST recevant les quatre caractéristiques d'une fleur. Validez les entrées et retournez la classe prédite.</p>
+<pre class="course-code"><code>from fastapi import FastAPI
+from pydantic import BaseModel
+import joblib
+
+app = FastAPI()
+model = joblib.load("modele_iris.joblib")
+
+class Fleur(BaseModel):
+    longueur_sepale: float
+    largeur_sepale: float
+    longueur_petale: float
+    largeur_petale: float
+
+@app.post("/predict")
+def predict(fleur: Fleur):
+    valeurs = [[
+        fleur.longueur_sepale,
+        fleur.largeur_sepale,
+        fleur.longueur_petale,
+        fleur.largeur_petale
+    ]]
+    resultat = int(model.predict(valeurs)[0])
+    return {"classe_predite": resultat}</code></pre>
+<h2>4. Travail demandé</h2>
+<ol><li>Exécuter l'entraînement et vérifier la métrique.</li><li>Retrouver l'expérience dans MLflow.</li><li>Démarrer l'API avec <code>uvicorn api:app --reload</code>.</li><li>Tester la route <code>/docs</code>.</li><li>Créer un Dockerfile pour l'API.</li><li>Ajouter un test automatisé pour le chargement du modèle.</li><li>Documenter comment revenir à une version précédente.</li></ol>
+<h2>5. Grille d'auto-évaluation</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Reproductibilité</td><td class="schema-label">Les étapes et dépendances sont documentées.</td></tr>
+<tr><td class="schema-code">Traçabilité</td><td class="schema-label">Les paramètres et métriques sont enregistrés.</td></tr>
+<tr><td class="schema-code">Service</td><td class="schema-label">L'API répond à une requête valide.</td></tr>
+<tr><td class="schema-code">Qualité</td><td class="schema-label">Les tests vérifient les cas attendus et les erreurs.</td></tr>
+<tr><td class="schema-code">Exploitation</td><td class="schema-label">La surveillance et le retour arrière sont décrits.</td></tr>
+</tbody></table>
+<div class="note"><strong>Résultat attendu :</strong> un projet simple, reproductible et documenté, qui montre le passage d'un modèle expérimental à un service exploitable.</div>
+`
+    },
+    {
+      title: "Révision générale et évaluation finale",
+      content: `
+<h2>1. Fiche de révision</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">MLOps</td><td class="schema-label">Pratiques pour industrialiser et exploiter les modèles de Machine Learning.</td></tr>
+<tr><td class="schema-code">Pipeline</td><td class="schema-label">Enchaînement reproductible des étapes de traitement et d'apprentissage.</td></tr>
+<tr><td class="schema-code">MLflow</td><td class="schema-label">Outil de suivi des expériences et de gestion des artefacts et modèles.</td></tr>
+<tr><td class="schema-code">CI/CD</td><td class="schema-label">Automatisation des tests, de la livraison et du déploiement.</td></tr>
+<tr><td class="schema-code">Docker</td><td class="schema-label">Construction et exécution d'applications dans des conteneurs.</td></tr>
+<tr><td class="schema-code">Registre</td><td class="schema-label">Gestion des versions et du cycle de vie des modèles.</td></tr>
+<tr><td class="schema-code">Data drift</td><td class="schema-label">Évolution de la distribution des données d'entrée.</td></tr>
+<tr><td class="schema-code">Monitoring</td><td class="schema-label">Surveillance de la qualité, du service et des ressources.</td></tr>
+</tbody></table>
+<h2>2. Questions de compréhension</h2>
+<div class="exo"><h4>Question 1</h4><p>Quelle est la différence principale entre DevOps et MLOps ?</p></div>
+<details><summary>Voir la correction</summary><p>MLOps reprend les pratiques DevOps et prend aussi en compte les données, les expériences, l'entraînement et le cycle de vie des modèles ML.</p></details>
+<div class="exo"><h4>Question 2</h4><p>Pourquoi versionner les données et les modèles ?</p></div>
+<details><summary>Voir la correction</summary><p>Pour retrouver les éléments d'une expérience, comparer les versions, reproduire les résultats et revenir à un modèle stable.</p></details>
+<div class="exo"><h4>Question 3</h4><p>Qu'est-ce qu'une fuite de données ?</p></div>
+<details><summary>Voir la correction</summary><p>C'est l'utilisation involontaire d'informations qui ne devraient pas être accessibles au modèle pendant l'entraînement, ce qui peut rendre l'évaluation trop optimiste.</p></details>
+<div class="exo"><h4>Question 4</h4><p>À quoi sert le monitoring après le déploiement ?</p></div>
+<details><summary>Voir la correction</summary><p>À surveiller la disponibilité, les erreurs, les temps de réponse, les données et la qualité du modèle dans le temps.</p></details>
+<div class="exo"><h4>Question 5</h4><p>Que signifie le concept de data drift ?</p></div>
+<details><summary>Voir la correction</summary><p>Une évolution de la distribution des données reçues par rapport aux données de référence.</p></details>
+<h2>3. Évaluation pratique</h2>
+<p>À partir d'un modèle de classification, préparez un pipeline comprenant la préparation des données, l'entraînement, le suivi des métriques, les tests, la sauvegarde du modèle et une API de prédiction. Rédigez ensuite un plan de surveillance et une procédure de retour arrière.</p>
+<h2>4. Compétences acquises</h2>
+<ul><li>Comprendre le cycle de vie opérationnel d'un modèle.</li><li>Préparer des données contrôlées et traçables.</li><li>Suivre les expériences et versionner les artefacts.</li><li>Construire des pipelines reproductibles.</li><li>Tester, exposer et conteneuriser un modèle.</li><li>Automatiser les contrôles et surveiller la production.</li></ul>
+<div class="note"><strong>Fin du cours MLOps.</strong> Pour approfondir, pratiquez sur plusieurs projets réels et étudiez les outils de déploiement, d'orchestration, de suivi et de surveillance adaptés à vos besoins.</div>
+`
+    }
+  ]
+};
+
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        formatCourseContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("mlops");
+  render();
+});
+</script>
+</body>
+</html>

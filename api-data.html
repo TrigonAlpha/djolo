@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet API Data : comprendre les API, échanger des données, utiliser HTTP et JSON, consommer des services avec Python et créer une API avec FastAPI.">
+<title>API Data — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+
+<style>
+/* Compléments de présentation propres au cours HTML, sans remplacer le thème DJOLO */
+#app .view { max-width: 1240px; margin: 0 auto; padding: 42px 28px 80px; }
+#app .lead { max-width: 850px; line-height: 1.85; }
+#app .card { display:block; margin:12px 0; padding:20px 22px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); text-decoration:none; transition:.2s ease; }
+#app .card:hover { transform:translateY(-2px); border-color:rgba(35,168,92,.50); background:rgba(255,255,255,.06); }
+#app .reader { display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
+#app .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding:18px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); }
+#app .sidebar a { display:block; padding:9px 10px; margin:3px 0; border-radius:8px; text-decoration:none; line-height:1.45; }
+#app .sidebar a.active { background:rgba(35,168,92,.20); color:#9de4b3; }
+#app .content { min-width:0; line-height:1.8; }
+#app .content h2 { margin:32px 0 14px; }
+#app .content p, #app .content li { line-height:1.85; }
+#app pre.course-code { overflow-x:auto; margin:18px 0 24px; padding:20px 22px; border:1px solid rgba(35,168,92,.28); border-left:3px solid #23a85c; border-radius:12px; background:#090914; color:#e8e5f2; font: .92rem/1.7 Consolas, Monaco, monospace; white-space:pre; tab-size:4; }
+#app pre.course-code code { font:inherit; color:inherit; }
+#app .schema, #app .exo, #app .note { margin:22px 0; }
+#app .nav-row { display:flex; justify-content:space-between; gap:16px; margin-top:40px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+#app .nav-row a { padding:11px 16px; border:1px solid rgba(255,255,255,.14); border-radius:9px; text-decoration:none; }
+@media(max-width:800px) { #app .view {padding:28px 16px 60px;} #app .reader {grid-template-columns:1fr;} #app .sidebar {position:static; max-height:260px;} }
+</style>
+
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+    <a href="api-data.html" data-key="api-data">API Data</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  "title": "API Data",
+  "description": "Apprenez à comprendre, consommer, concevoir et sécuriser des API pour collecter et échanger des données entre applications. Ce parcours progressif couvre HTTP, REST, JSON, Python, FastAPI, la sécurité et un projet pratique de collecte de données.",
+  "chapters": [
+    {
+      "title": "Comprendre les API",
+      "content": "<h2>Chapitre 1 — Comprendre les API</h2>\n<h3>1.1 Définition</h3><p>Une API (Application Programming Interface) est une interface qui permet à deux logiciels de communiquer selon des règles définies. Un programme peut demander une information à un autre système sans connaître son fonctionnement interne.</p>\n<h3>1.2 Exemple concret</h3><p>Une application de livraison souhaite afficher l'état d'une commande. Elle interroge l'API du système de vente. L'API traite la demande et renvoie les informations autorisées.</p>\n<h3>1.3 Les éléments d'un échange</h3><ul><li><b>Client :</b> application qui envoie une demande.</li><li><b>Serveur :</b> système qui traite la demande.</li><li><b>Endpoint :</b> adresse d'une ressource ou d'une opération.</li><li><b>Requête :</b> demande envoyée.</li><li><b>Réponse :</b> résultat retourné.</li></ul>\n<div class=\"callout\"><b>À retenir :</b> une API définit les opérations disponibles, les données attendues, les réponses possibles et les règles d'accès.</div>\n<p><b>Exercice :</b> une application météo affiche la température d'Abidjan grâce à un service externe. Identifiez le client et le serveur.</p><details><summary>Correction</summary><p>Le client est l'application météo. Le serveur est le service météorologique qui fournit les données.</p></details>"
+    },
+    {
+      "title": "HTTP et HTTPS",
+      "content": "<h2>Chapitre 2 — HTTP et HTTPS</h2>\n<p>HTTP est un protocole de communication utilisé par le Web. Une requête contient généralement une méthode, une URL, des en-têtes et parfois un corps.</p>\n<h3>2.1 Les méthodes principales</h3><ul><li><b>GET :</b> récupérer une ressource.</li><li><b>POST :</b> envoyer des données, souvent pour créer une ressource.</li><li><b>PUT :</b> remplacer une ressource.</li><li><b>PATCH :</b> modifier une partie d'une ressource.</li><li><b>DELETE :</b> supprimer une ressource.</li></ul>\n\n[CODE]\nGET /api/produits HTTP/1.1\nHost: exemple.com\nAccept: application/json\n[/CODE]\n\n<h3>2.2 Codes de statut</h3><ul><li>200 : requête réussie.</li><li>201 : ressource créée.</li><li>204 : succès sans contenu.</li><li>400 : requête incorrecte.</li><li>401 : authentification absente ou invalide.</li><li>403 : accès interdit.</li><li>404 : ressource introuvable.</li><li>429 : trop de requêtes.</li><li>500 : erreur interne du serveur.</li></ul>\n<h3>2.3 HTTPS</h3><p>HTTPS protège les échanges grâce au chiffrement TLS. Il réduit les risques d'interception pendant le transport des données.</p>\n<p><b>Exercice :</b> quelle méthode utiliser pour consulter une liste de clients ?</p><details><summary>Correction</summary><p>GET.</p></details>"
+    },
+    {
+      "title": "API REST",
+      "content": "<h2>Chapitre 3 — API REST</h2>\n<p>REST est un style d'architecture pour concevoir des services Web. Les données sont représentées sous forme de ressources accessibles par des URL.</p>\n<h3>3.1 Exemples d'endpoints</h3>\n[CODE]\nGET    /api/produits\nGET    /api/produits/15\nPOST   /api/produits\nPUT    /api/produits/15\nPATCH  /api/produits/15\nDELETE /api/produits/15\n[/CODE]\n\n<h3>3.2 Bonnes pratiques</h3><ul><li>Utiliser des noms de ressources clairs.</li><li>Conserver une convention cohérente.</li><li>Employer un identifiant pour une ressource précise.</li><li>Documenter les paramètres et les réponses.</li><li>Prévoir le versionnement si l'API évolue.</li></ul>\n<h3>3.3 Versionnement</h3>\n[CODE]\n/api/v1/produits\n/api/v2/produits\n[/CODE]\n\n<p>Le versionnement permet de faire évoluer un service sans casser immédiatement les applications qui utilisent une ancienne version.</p>\n<p><b>Exercice :</b> proposez les routes pour lister les commandes et consulter la commande 42.</p><details><summary>Correction</summary><p><code>GET /api/commandes</code> et <code>GET /api/commandes/42</code>.</p></details>"
+    },
+    {
+      "title": "JSON",
+      "content": "<h2>Chapitre 4 — JSON</h2>\n<p>JSON (JavaScript Object Notation) est un format texte léger très utilisé pour échanger des données entre applications.</p>\n<h3>4.1 Structure d'un objet JSON</h3>\n[CODE]\n{\n  \"id\": 15,\n  \"nom\": \"Ordinateur portable\",\n  \"prix\": 350000,\n  \"disponible\": true,\n  \"categories\": [\"informatique\", \"ordinateur\"]\n}\n[/CODE]\n\n<p>JSON prend en charge les objets, tableaux, chaînes de caractères, nombres, booléens et la valeur <code>null</code>. Les noms de propriétés et les chaînes utilisent des guillemets doubles.</p>\n<h3>4.2 Lire du JSON en Python</h3>\n[CODE]\nimport json\n\ntexte = '{\"ville\": \"Abidjan\", \"temperature\": 29}'\ndonnees = json.loads(texte)\n\nprint(donnees[\"ville\"])\nprint(donnees[\"temperature\"])\n[/CODE]\n\n<h3>4.3 Convertir un dictionnaire en JSON</h3>\n[CODE]\nimport json\n\nproduit = {\"nom\": \"Clavier\", \"prix\": 12000}\ntexte_json = json.dumps(produit, ensure_ascii=False, indent=2)\nprint(texte_json)\n[/CODE]\n\n<p><b>Exercice :</b> créez un objet JSON représentant un étudiant avec son nom, son âge et sa filière.</p><details><summary>Correction</summary>\n[CODE]\n{\n  \"nom\": \"Awa\",\n  \"age\": 21,\n  \"filiere\": \"Informatique\"\n}\n[/CODE]\n</details>"
+    },
+    {
+      "title": "Consommer une API avec Python",
+      "content": "<h2>Chapitre 5 — Consommer une API avec Python</h2>\n<p>La bibliothèque <code>requests</code> facilite l'envoi de requêtes HTTP en Python. Installez-la avec <code>pip install requests</code>.</p>\n<h3>5.1 Envoyer une requête GET</h3>\n[CODE]\nimport requests\n\nurl = \"https://jsonplaceholder.typicode.com/users\"\nreponse = requests.get(url, timeout=15)\n\nprint(reponse.status_code)\nreponse.raise_for_status()\n\nutilisateurs = reponse.json()\nfor utilisateur in utilisateurs:\n    print(utilisateur[\"name\"])\n[/CODE]\n\n<h3>5.2 Envoyer des données avec POST</h3>\n[CODE]\nimport requests\n\nurl = \"https://jsonplaceholder.typicode.com/posts\"\nnouveau_post = {\n    \"title\": \"Mon premier test\",\n    \"body\": \"Contenu de démonstration\",\n    \"userId\": 1\n}\n\nreponse = requests.post(url, json=nouveau_post, timeout=15)\nprint(reponse.status_code)\nprint(reponse.json())\n[/CODE]\n\n<h3>5.3 Comprendre la réponse</h3><p>Vérifiez le code de statut, le format retourné et les éventuels messages d'erreur. Utilisez un délai d'attente avec <code>timeout</code> pour éviter qu'un programme reste bloqué indéfiniment.</p>\n<p><b>Exercice :</b> adaptez le premier exemple pour afficher uniquement le nom et l'adresse e-mail des utilisateurs.</p><details><summary>Correction</summary>\n[CODE]\nfor utilisateur in utilisateurs:\n    print(utilisateur[\"name\"], utilisateur[\"email\"])\n[/CODE]\n</details>"
+    },
+    {
+      "title": "Paramètres, filtres et recherche",
+      "content": "<h2>Chapitre 6 — Paramètres, filtres et recherche</h2>\n<p>Les paramètres d'URL permettent de préciser les informations souhaitées : recherche, tri, filtrage ou nombre de résultats.</p>\n<h3>6.1 Paramètres de requête</h3>\n[CODE]\nGET /api/produits?categorie=informatique\nGET /api/produits?prix_min=5000&prix_max=50000\nGET /api/produits?recherche=ordinateur\n[/CODE]\n\n<h3>6.2 Avec Python</h3>\n[CODE]\nimport requests\n\nurl = \"https://exemple.com/api/produits\"\nparams = {\"categorie\": \"informatique\", \"prix_max\": 50000}\n\nreponse = requests.get(url, params=params, timeout=15)\nprint(reponse.url)\nprint(reponse.status_code)\n[/CODE]\n\n<p>Il est préférable de transmettre les paramètres avec l'argument <code>params</code> plutôt que de construire manuellement une URL complexe.</p>\n<p><b>Exercice :</b> préparez des paramètres pour rechercher les commandes du client numéro 8.</p><details><summary>Correction</summary>\n[CODE]\nparams = {\"client_id\": 8}\nreponse = requests.get(url, params=params, timeout=15)\n[/CODE]\n</details>"
+    },
+    {
+      "title": "Authentification et clés API",
+      "content": "<h2>Chapitre 7 — Authentification et clés API</h2>\n<p>Certaines API sont publiques, d'autres exigent une authentification. L'API peut demander une clé, un jeton ou un mécanisme plus avancé.</p>\n<h3>7.1 Clé API dans un en-tête</h3>\n[CODE]\nimport requests\nimport os\n\ncle = os.getenv(\"API_KEY\")\nheaders = {\"Authorization\": f\"Bearer {cle}\"}\n\nreponse = requests.get(\n    \"https://exemple.com/api/profil\",\n    headers=headers,\n    timeout=15\n)\n[/CODE]\n\n<h3>7.2 Bonnes pratiques</h3><ul><li>Ne jamais publier une clé API dans un dépôt public.</li><li>Utiliser des variables d'environnement.</li><li>Limiter les droits accordés à chaque clé.</li><li>Renouveler ou révoquer une clé compromise.</li><li>Utiliser HTTPS.</li></ul>\n<p>Un jeton Bearer est généralement envoyé dans l'en-tête Authorization. Le serveur vérifie sa validité et les permissions associées.</p>\n<p><b>Exercice :</b> pourquoi ne faut-il pas écrire directement sa clé secrète dans un fichier partagé sur GitHub ?</p><details><summary>Correction</summary><p>Parce que toute personne ayant accès au dépôt pourrait récupérer la clé et utiliser l'API avec les droits associés.</p></details>"
+    },
+    {
+      "title": "Pagination, quotas et limites",
+      "content": "<h2>Chapitre 8 — Pagination, quotas et limites</h2>\n<p>Une API peut contenir des milliers ou millions d'enregistrements. La pagination permet de récupérer les résultats par lots.</p>\n<h3>8.1 Pagination par page</h3>\n[CODE]\nGET /api/produits?page=1&limit=20\nGET /api/produits?page=2&limit=20\n[/CODE]\n\n<h3>8.2 Pagination avec Python</h3>\n[CODE]\nimport requests\n\npage = 1\nwhile True:\n    r = requests.get(\n        \"https://exemple.com/api/produits\",\n        params={\"page\": page, \"limit\": 50},\n        timeout=15\n    )\n    r.raise_for_status()\n    elements = r.json()\n\n    if not elements:\n        break\n\n    for element in elements:\n        print(element)\n\n    page += 1\n[/CODE]\n\n<h3>8.3 Quotas</h3><p>Un quota limite le nombre de requêtes autorisées pendant une période. En cas de réponse 429, il faut ralentir les appels et respecter les indications du serveur, notamment l'en-tête <code>Retry-After</code> lorsqu'il est présent.</p>\n<p><b>Exercice :</b> pourquoi récupérer 10 000 lignes en une seule requête peut-il être une mauvaise idée ?</p><details><summary>Correction</summary><p>La réponse peut être volumineuse, lente et coûteuse en mémoire. La pagination rend le traitement plus progressif.</p></details>"
+    },
+    {
+      "title": "Créer une API avec FastAPI",
+      "content": "<h2>Chapitre 9 — Créer une API avec FastAPI</h2>\n<p>FastAPI est un framework Python permettant de créer des API Web. Installation : <code>pip install fastapi uvicorn</code>.</p>\n<h3>9.1 Première API</h3>\n[CODE]\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"API de démonstration\")\n\n@app.get(\"/\")\ndef accueil():\n    return {\"message\": \"Bienvenue sur mon API\"}\n\n@app.get(\"/produits\")\ndef lister_produits():\n    return [\n        {\"id\": 1, \"nom\": \"Clavier\", \"prix\": 12000},\n        {\"id\": 2, \"nom\": \"Souris\", \"prix\": 7000}\n    ]\n[/CODE]\n\n<h3>9.2 Démarrer le serveur</h3>\n[CODE]\nuvicorn main:app --reload\n[/CODE]\n\n<p>Si le fichier se nomme <code>main.py</code>, la commande démarre l'application locale. FastAPI propose une documentation interactive générée automatiquement, généralement accessible à l'adresse <code>/docs</code>.</p>\n<h3>9.3 Recevoir un paramètre</h3>\n[CODE]\n@app.get(\"/produits/{produit_id}\")\ndef obtenir_produit(produit_id: int):\n    return {\"id\": produit_id}\n[/CODE]\n\n<p><b>Exercice :</b> créez une route GET <code>/salutation/{nom}</code> qui renvoie un message de bienvenue.</p><details><summary>Correction</summary>\n[CODE]\n@app.get(\"/salutation/{nom}\")\ndef salutation(nom: str):\n    return {\"message\": f\"Bonjour {nom}\"}\n[/CODE]\n</details>"
+    },
+    {
+      "title": "Sécurité et gestion des erreurs",
+      "content": "<h2>Chapitre 10 — Sécurité et gestion des erreurs</h2>\n<h3>10.1 Valider les données</h3><p>Ne faites jamais confiance automatiquement aux données reçues. Vérifiez les types, les formats, les champs obligatoires et les limites de taille.</p>\n<h3>10.2 Gérer les erreurs côté client</h3>\n[CODE]\nimport requests\n\ntry:\n    reponse = requests.get(\n        \"https://exemple.com/api/donnees\",\n        timeout=10\n    )\n    reponse.raise_for_status()\n    donnees = reponse.json()\nexcept requests.exceptions.Timeout:\n    print(\"Le serveur met trop de temps à répondre.\")\nexcept requests.exceptions.HTTPError as erreur:\n    print(\"Erreur HTTP :\", erreur)\nexcept requests.exceptions.RequestException as erreur:\n    print(\"Erreur réseau :\", erreur)\nexcept ValueError:\n    print(\"La réponse n'est pas un JSON valide.\")\n[/CODE]\n\n<h3>10.3 Principes de sécurité</h3><ul><li>Utiliser HTTPS.</li><li>Authentifier les utilisateurs lorsque nécessaire.</li><li>Vérifier les autorisations sur chaque ressource.</li><li>Limiter le nombre de requêtes.</li><li>Ne pas exposer les messages d'erreur internes.</li><li>Journaliser les événements utiles sans enregistrer les secrets.</li></ul>\n<p><b>Exercice :</b> que doit faire une application si le serveur ne répond pas dans le délai prévu ?</p><details><summary>Correction</summary><p>Elle doit gérer le délai dépassé, informer l'utilisateur ou réessayer de façon contrôlée, sans rester bloquée.</p></details>"
+    },
+    {
+      "title": "Projet pratique : collecteur de données",
+      "content": "<h2>Chapitre 11 — Projet pratique : collecteur de données</h2>\n<p><b>Objectif :</b> créer un petit programme Python qui récupère des données depuis une API de démonstration, sélectionne quelques champs et enregistre le résultat dans un fichier CSV.</p>\n<h3>11.1 Installer les bibliothèques</h3>\n[CODE]\npip install requests pandas\n[/CODE]\n\n<h3>11.2 Récupérer les données</h3>\n[CODE]\nimport requests\nimport pandas as pd\n\nurl = \"https://jsonplaceholder.typicode.com/users\"\nresponse = requests.get(url, timeout=15)\nresponse.raise_for_status()\n\nusers = response.json()\nlignes = []\n\nfor user in users:\n    lignes.append({\n        \"nom\": user[\"name\"],\n        \"email\": user[\"email\"],\n        \"ville\": user[\"address\"][\"city\"]\n    })\n\ndf = pd.DataFrame(lignes)\ndf.to_csv(\"utilisateurs.csv\", index=False, encoding=\"utf-8-sig\")\nprint(\"Fichier utilisateurs.csv créé.\")\n[/CODE]\n\n<h3>11.3 Travail demandé</h3><ol><li>Exécuter le programme.</li><li>Vérifier le contenu du fichier CSV.</li><li>Ajouter une colonne contenant le nom de l'entreprise.</li><li>Compter le nombre d'utilisateurs par ville.</li><li>Gérer une éventuelle erreur réseau.</li></ol>\n<div class=\"callout\"><b>Résultat attendu :</b> un fichier CSV exploitable dans Excel ou dans un outil d'analyse de données.</div>"
+    },
+    {
+      "title": "Révision et évaluation finale",
+      "content": "<h2>Chapitre 12 — Révision et évaluation finale</h2>\n<h3>Questions</h3>\n<ol><li>Que signifie API ?</li><li>Quelle méthode HTTP permet de lire une ressource ?</li><li>À quoi sert le format JSON ?</li><li>Que signifie le statut HTTP 404 ?</li><li>Pourquoi utiliser un délai d'attente dans une requête ?</li><li>Pourquoi protéger une clé API ?</li><li>À quoi sert la pagination ?</li><li>Quel est le rôle de FastAPI ?</li></ol>\n<details><summary>Afficher les réponses</summary><ol><li>Application Programming Interface.</li><li>GET.</li><li>À structurer et échanger des données.</li><li>La ressource demandée est introuvable.</li><li>Pour éviter qu'une requête reste bloquée indéfiniment.</li><li>Pour empêcher son utilisation non autorisée.</li><li>À récupérer les résultats par lots.</li><li>À créer des API Web en Python.</li></ol></details>\n<h3>Compétences acquises</h3><p>À la fin de ce cours, vous devez pouvoir expliquer le fonctionnement d'une API, lire une réponse JSON, consommer un endpoint avec Python, gérer les erreurs courantes et concevoir une API simple avec FastAPI.</p>\n<div class=\"callout\"><b>Suite du parcours :</b> approfondissez Python, Pandas, SQL et les projets Data pour apprendre à construire des chaînes de collecte et d'analyse de données.</div>"
+    }
+  ]
+};
+
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        formatCourseContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("api-data");
+  render();
+});
+</script>
+</body>
+</html>
