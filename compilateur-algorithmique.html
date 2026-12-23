@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Compilateur avancé d'algorithmique DJOLO : fonctions, procédures, tableaux, matrices et récursivité.">
 <title>Compilateur algorithmique complet — DJOLO</title>
 <link rel="stylesheet" href="style.css">
@@ -24,6 +24,8 @@ body>header,body>.overlay,body>.drawer{display:none!important}
 #algoApp .gutter{padding:17px 12px;text-align:right;color:#526457;background:#0c130e;border-right:1px solid #1d2b21;font:13px/1.72 Consolas,monospace;white-space:pre;overflow:hidden;user-select:none}
 #algoApp textarea{display:block;width:100%;height:100%;min-height:570px;resize:vertical;padding:17px 20px;border:0;outline:0;background:transparent;color:#d8f4df;font:13px/1.72 Consolas,'Courier New',monospace;tab-size:4;white-space:pre;overflow:auto;caret-color:#55d889}
 #algoApp textarea::selection{background:#28633f}
+/* Empêche le zoom automatique des navigateurs mobiles au focus de l’éditeur. */
+#algoApp textarea{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
 #algoApp .footbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--dj-line);color:#829486;font-size:.76rem;background:#101812}
 #algoApp .footbar strong{color:#a9e7bb;font-weight:600}#algoApp .key{border:1px solid #405045;border-radius:4px;padding:2px 5px;color:#aebdb1}
 #resultLayer{position:fixed;inset:0;z-index:9999;background:#020704b8;backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:20px}
@@ -39,7 +41,7 @@ body>header,body>.overlay,body>.drawer{display:none!important}
 #resultPanel .diag-suggestion{margin-top:10px;padding:10px;border-left:3px solid #d6a34e;background:#352919;color:#ffe0a6;font-size:.83rem;line-height:1.5}
 #resultPanel .result-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @keyframes veil{from{opacity:0}to{opacity:1}}@keyframes rise{to{transform:translateY(0);opacity:1}}
-@media(max-width:700px){#algoApp{padding:10px;gap:9px}#algoApp .compiler-head{padding-bottom:10px}#algoApp .head-right{font-size:.7rem}#algoApp .bar{gap:6px;padding:8px}#algoApp button,#algoApp select{padding:8px;font-size:.76rem}#algoApp .editor-wrap{grid-template-columns:38px minmax(0,1fr);min-height:68vh}#algoApp textarea{min-height:68vh;padding:14px 12px;font-size:12px}#algoApp .gutter{padding:14px 8px;font-size:12px}#resultLayer{padding:8px}#resultPanel{max-height:88vh}}
+@media(max-width:700px){#algoApp{padding:10px;gap:9px}#algoApp .compiler-head{padding-bottom:10px}#algoApp .head-right{font-size:.7rem}#algoApp .bar{gap:6px;padding:8px}#algoApp button,#algoApp select{padding:8px;font-size:.76rem}#algoApp .editor-wrap{grid-template-columns:38px minmax(0,1fr);min-height:68vh}#algoApp textarea{min-height:68vh;padding:14px 12px;font-size:16px;line-height:1.65;resize:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}#algoApp .gutter{padding:14px 8px;font-size:12px}#resultLayer{padding:8px}#resultPanel{max-height:88vh}}
 </style>
 </head>
 <body>
