@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet de JavaScript : variables, conditions, fonctions, tableaux, DOM, événements, API et programmation asynchrone.">
+<title>JavaScript — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
+#app .lead{max-width:850px;line-height:1.85}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
+#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}
+#app .content h2{margin:32px 0 14px}
+#app .content p,#app .content li{line-height:1.85}
+#app pre.course-code{overflow-x:auto;margin:18px 0 24px;padding:20px 22px;border:1px solid rgba(160,130,255,.22);border-left:3px solid #8060dc;border-radius:12px;background:#090914;color:#e8e5f2;font:.92rem/1.7 Consolas,Monaco,monospace;white-space:pre;tab-size:4}
+#app pre.course-code code{font:inherit;color:inherit}
+#app .schema,#app .exo,#app .note{margin:22px 0}
+#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:260px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand">D J O L O</a>
+<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a>
+<a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4>
+<a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+<a href="python.html" data-key="python">Python</a>
+<a href="javascript.html" data-key="javascript">JavaScript</a>
+<a href="c.html" data-key="c">Langage C</a>
+<a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4>
+<a href="html.html" data-key="html">HTML</a>
+<a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données et modélisation</h4>
+<a href="merise.html" data-key="merise">MERISE</a>
+<a href="argile.html" data-key="argile">Méthode Argile</a>
+<a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+<a href="sql.html" data-key="sql">SQL</a>
+<h4>Réseaux et matériel</h4>
+<a href="reseau-informatique.html" data-key="reseau">Réseau informatique</a>
+<a href="architecture-ordinateur.html" data-key="architecture">Architecture d'ordinateur</a>
+<h4>Gestion et mathématiques</h4>
+<a href="gestion.html" data-key="gestion">Gestion</a>
+<a href="math-financier.html" data-key="math-financier">Mathématiques financières</a>
+<a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Web et outils</h4>
+<a href="github.html" data-key="github">GitHub</a>
+<a href="hebergement.html" data-key="hebergement">Hébergement</a>
+<h4>Culture générale</h4>
+<a href="economie.html" data-key="economie">Économie</a>
+<a href="droit.html" data-key="droit">Droit</a>
+</nav>
+</aside>
+<main id="app"></main>
+<script>
+var COURSE = {
+  title: "JavaScript",
+  description: "Apprenez à programmer pour le web : des premières instructions jusqu'à la manipulation des pages, aux événements et aux API.",
+  chapters: [
+    {
+      title: "Découvrir JavaScript",
+      content: `
+<h2>À quoi sert JavaScript ?</h2>
+<p><strong>JavaScript</strong> est un langage de programmation qui permet de rendre les pages web interactives. Il s'exécute dans le navigateur et peut aussi fonctionner côté serveur avec Node.js.</p>
+<h2>Les rôles des technologies web</h2>
+<ul><li><strong>HTML</strong> structure le contenu ;</li><li><strong>CSS</strong> définit la présentation ;</li><li><strong>JavaScript</strong> ajoute le comportement et l'interactivité.</li></ul>
+<h2>Ajouter JavaScript à une page</h2>
+<p>La méthode recommandée consiste à utiliser un fichier externe et l'attribut <code>defer</code>.</p>
+[CODE]
+<script src="script.js" defer></script>
+[/CODE]
+<h2>Premier programme</h2>
+[CODE]
+console.log("Bonjour DJOLO !");
+alert("Bienvenue dans mon premier programme.");
+[/CODE]
+<p><code>console.log()</code> affiche une information dans la console du navigateur. <code>alert()</code> ouvre une boîte de dialogue.</p>
+<div class="exo"><h4>Exercice</h4><p>Écrivez trois instructions qui affichent votre nom, votre ville et votre objectif dans la console.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+console.log("Nom : Koffi");
+console.log("Ville : Abidjan");
+console.log("Objectif : apprendre JavaScript");
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Variables et types de données",
+      content: `
+<h2>Déclarer une variable</h2>
+<p>Une variable permet de conserver une valeur en mémoire. En JavaScript, on utilise principalement <code>let</code> et <code>const</code>.</p>
+[CODE]
+let age = 20;              // valeur modifiable
+const pays = "Côte d'Ivoire"; // constante
+age = 21;
+console.log(age, pays);
+[/CODE]
+<p>Évitez <code>var</code> dans le nouveau code : <code>let</code> et <code>const</code> ont une portée plus prévisible.</p>
+<h2>Les principaux types</h2>
+<ul><li><code>string</code> : texte ;</li><li><code>number</code> : nombres entiers et décimaux ;</li><li><code>boolean</code> : <code>true</code> ou <code>false</code> ;</li><li><code>undefined</code> : valeur non définie ;</li><li><code>null</code> : absence volontaire de valeur ;</li><li><code>object</code> : objets, tableaux et autres structures.</li></ul>
+[CODE]
+const prenom = "Awa";
+const note = 15.5;
+const admis = true;
+console.log(typeof prenom); // string
+console.log(typeof note);   // number
+console.log(typeof admis);  // boolean
+[/CODE]
+<h2>Convertir une valeur</h2>
+[CODE]
+const saisie = "25";
+const nombre = Number(saisie);
+console.log(nombre + 5); // 30
+console.log(String(100)); // "100"
+[/CODE]
+<div class="note"><strong>À retenir :</strong> les données saisies dans un champ HTML sont généralement récupérées sous forme de texte. Convertissez-les avant les calculs.</div>
+<div class="exo"><h4>Exercice</h4><p>Déclarez le nom d'un élève, son âge et sa moyenne, puis affichez leurs types avec <code>typeof</code>.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const nom = "Mariam";
+const ageEleve = 18;
+const moyenne = 13.75;
+console.log(typeof nom, typeof ageEleve, typeof moyenne);
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Opérateurs et expressions",
+      content: `
+<h2>Opérateurs arithmétiques</h2>
+[CODE]
+let a = 12;
+let b = 5;
+console.log(a + b); // 17
+console.log(a - b); // 7
+console.log(a * b); // 60
+console.log(a / b); // 2.4
+console.log(a % b); // 2 : reste de la division
+console.log(a ** 2); // 144 : puissance
+[/CODE]
+<h2>Comparaison</h2>
+<p>Les comparaisons produisent un booléen. Préférez l'égalité stricte <code>===</code> à <code>==</code>, car elle compare aussi le type.</p>
+[CODE]
+console.log(5 === "5"); // false
+console.log(5 == "5");  // true
+console.log(8 >= 6);    // true
+console.log(4 !== 3);   // true
+[/CODE]
+<h2>Opérateurs logiques</h2>
+<ul><li><code>&amp;&amp;</code> : ET ;</li><li><code>||</code> : OU ;</li><li><code>!</code> : NON.</li></ul>
+[CODE]
+const age = 22;
+const aUnePiece = true;
+const peutEntrer = age >= 18 && aUnePiece;
+console.log(peutEntrer);
+[/CODE]
+<h2>Priorité et parenthèses</h2>
+<p>Utilisez des parenthèses pour rendre les calculs explicites et éviter les erreurs de priorité.</p>
+<div class="exo"><h4>Exercice</h4><p>Calculez le prix total de 7 articles à 1 500 FCFA, puis une remise de 10 % si le total atteint 10 000 FCFA.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const quantite = 7;
+const prixUnitaire = 1500;
+let total = quantite * prixUnitaire;
+if (total >= 10000) total = total * 0.90;
+console.log(total + " FCFA");
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Conditions et décisions",
+      content: `
+<h2>La condition if...else</h2>
+[CODE]
+const note = 14;
+if (note >= 10) {
+  console.log("Admis");
+} else {
+  console.log("Non admis");
+}
+[/CODE]
+<h2>Plusieurs possibilités</h2>
+[CODE]
+const moyenne = 15;
+if (moyenne >= 16) {
+  console.log("Très bien");
+} else if (moyenne >= 14) {
+  console.log("Bien");
+} else if (moyenne >= 10) {
+  console.log("Passable");
+} else {
+  console.log("Insuffisant");
+}
+[/CODE]
+<h2>Le switch</h2>
+[CODE]
+const jour = 3;
+switch (jour) {
+  case 1: console.log("Lundi"); break;
+  case 2: console.log("Mardi"); break;
+  case 3: console.log("Mercredi"); break;
+  default: console.log("Jour inconnu");
+}
+[/CODE]
+<h2>L'opérateur ternaire</h2>
+[CODE]
+const age = 19;
+const statut = age >= 18 ? "Majeur" : "Mineur";
+console.log(statut);
+[/CODE]
+<div class="exo"><h4>Exercice</h4><p>Demandez mentalement une note et affichez « Excellent » à partir de 16, « Admis » à partir de 10, sinon « À reprendre ».</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const note = 12;
+if (note >= 16) {
+  console.log("Excellent");
+} else if (note >= 10) {
+  console.log("Admis");
+} else {
+  console.log("À reprendre");
+}
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Boucles et répétitions",
+      content: `
+<h2>La boucle for</h2>
+<p>La boucle <code>for</code> est adaptée lorsqu'on connaît le nombre de répétitions.</p>
+[CODE]
+for (let i = 1; i <= 5; i++) {
+  console.log("Tour numéro " + i);
+}
+[/CODE]
+<h2>La boucle while</h2>
+[CODE]
+let compteur = 1;
+while (compteur <= 5) {
+  console.log(compteur);
+  compteur++;
+}
+[/CODE]
+<h2>La boucle do...while</h2>
+<p>Elle exécute le bloc au moins une fois, puis vérifie la condition.</p>
+[CODE]
+let code;
+let tentatives = 0;
+do {
+  tentatives++;
+  code = tentatives === 3 ? "1234" : "";
+} while (code !== "1234" && tentatives < 3);
+[/CODE]
+<h2>Contrôler une boucle</h2>
+<p><code>break</code> arrête la boucle ; <code>continue</code> passe directement à l'itération suivante.</p>
+<div class="exo"><h4>Exercice</h4><p>Affichez la table de multiplication d'un nombre de 1 à 10.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const nombre = 6;
+for (let i = 1; i <= 10; i++) {
+  console.log(nombre + " x " + i + " = " + (nombre * i));
+}
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Fonctions",
+      content: `
+<h2>Créer une fonction</h2>
+<p>Une fonction regroupe des instructions réutilisables. Elle peut recevoir des paramètres et retourner un résultat.</p>
+[CODE]
+function addition(a, b) {
+  return a + b;
+}
+console.log(addition(8, 4)); // 12
+[/CODE]
+<h2>Fonction expression et fonction fléchée</h2>
+[CODE]
+const multiplier = function(a, b) {
+  return a * b;
+};
+
+const carre = (nombre) => nombre * nombre;
+console.log(carre(5)); // 25
+[/CODE]
+<h2>Paramètres par défaut</h2>
+[CODE]
+function saluer(nom = "visiteur") {
+  return "Bonjour " + nom;
+}
+console.log(saluer());
+console.log(saluer("Awa"));
+[/CODE]
+<h2>Portée des variables</h2>
+<p>Une variable déclarée dans une fonction est locale à cette fonction. Les blocs <code>{}</code> définissent aussi une portée pour <code>let</code> et <code>const</code>.</p>
+<div class="exo"><h4>Exercice</h4><p>Écrivez une fonction qui reçoit le prix hors taxe et un taux de TVA, puis retourne le prix TTC.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+function prixTTC(prixHT, tauxTVA = 18) {
+  return prixHT * (1 + tauxTVA / 100);
+}
+console.log(prixTTC(10000)); // 11800
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Tableaux",
+      content: `
+<h2>Créer un tableau</h2>
+<p>Un tableau stocke plusieurs valeurs dans une même variable. Les indices commencent à zéro.</p>
+[CODE]
+const villes = ["Abidjan", "Bouaké", "Yamoussoukro"];
+console.log(villes[0]); // Abidjan
+console.log(villes.length); // 3
+[/CODE]
+<h2>Ajouter et retirer des éléments</h2>
+[CODE]
+const fruits = ["mangue", "orange"];
+fruits.push("banane"); // ajoute à la fin
+fruits.pop();          // retire le dernier
+fruits.unshift("ananas"); // ajoute au début
+fruits.shift();           // retire le premier
+[/CODE]
+<h2>Parcourir un tableau</h2>
+[CODE]
+const notes = [12, 15, 9, 17];
+for (const note of notes) {
+  console.log(note);
+}
+[/CODE]
+<h2>Les méthodes utiles</h2>
+[CODE]
+const nombres = [2, 4, 6, 8];
+const doubles = nombres.map(n => n * 2);
+const pairs = nombres.filter(n => n % 2 === 0);
+const trouve = nombres.find(n => n > 5);
+const somme = nombres.reduce((total, n) => total + n, 0);
+[/CODE]
+<p><code>map</code> transforme, <code>filter</code> filtre, <code>find</code> recherche un élément et <code>reduce</code> calcule une valeur cumulée.</p>
+<div class="exo"><h4>Exercice</h4><p>À partir du tableau <code>[10, 12, 8, 16, 14]</code>, calculez la moyenne des notes.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const notes = [10, 12, 8, 16, 14];
+const somme = notes.reduce((total, note) => total + note, 0);
+const moyenne = somme / notes.length;
+console.log(moyenne); // 12
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Objets et JSON",
+      content: `
+<h2>Créer un objet</h2>
+<p>Un objet regroupe des propriétés décrivant une même entité.</p>
+[CODE]
+const eleve = {
+  nom: "Kouassi",
+  age: 19,
+  moyenne: 14.5,
+  presenter() {
+    return "Je suis " + this.nom;
+  }
+};
+console.log(eleve.nom);
+console.log(eleve.presenter());
+[/CODE]
+<h2>Lire et modifier les propriétés</h2>
+[CODE]
+eleve.age = 20;
+eleve.classe = "Terminale";
+console.log(eleve["classe"]);
+[/CODE]
+<h2>Parcourir les propriétés</h2>
+[CODE]
+for (const cle in eleve) {
+  console.log(cle, eleve[cle]);
+}
+[/CODE]
+<h2>JSON</h2>
+<p>JSON est un format textuel d'échange de données. Il est souvent utilisé avec les API.</p>
+[CODE]
+const texte = '{"nom":"Awa","age":20}';
+const objet = JSON.parse(texte);
+const nouveauTexte = JSON.stringify(objet);
+console.log(objet.nom);
+[/CODE]
+<div class="note"><strong>Attention :</strong> JSON ne prend pas en charge les fonctions ni les valeurs <code>undefined</code>. Les clés et les chaînes doivent être entre guillemets doubles dans le texte JSON.</div>
+<div class="exo"><h4>Exercice</h4><p>Créez un objet produit contenant un nom, un prix et une quantité. Calculez la valeur du stock.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const produit = { nom: "Clavier", prix: 5000, quantite: 4 };
+const valeurStock = produit.prix * produit.quantite;
+console.log(valeurStock + " FCFA");
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Manipuler le DOM",
+      content: `
+<h2>Qu'est-ce que le DOM ?</h2>
+<p>Le DOM (Document Object Model) représente la page HTML sous forme d'objets que JavaScript peut lire et modifier.</p>
+<h2>Sélectionner un élément</h2>
+[CODE]
+const titre = document.querySelector("h1");
+const bouton = document.getElementById("monBouton");
+const elements = document.querySelectorAll(".carte");
+[/CODE]
+<h2>Modifier le contenu et les styles</h2>
+[CODE]
+titre.textContent = "Bienvenue sur DJOLO";
+titre.classList.add("titre-actif");
+titre.classList.remove("masque");
+[/CODE]
+<p>Utilisez <code>textContent</code> pour insérer du texte. N'utilisez <code>innerHTML</code> qu'avec du contenu HTML maîtrisé et fiable.</p>
+<h2>Créer un élément</h2>
+[CODE]
+const paragraphe = document.createElement("p");
+paragraphe.textContent = "Un nouveau paragraphe.";
+document.body.appendChild(paragraphe);
+[/CODE]
+<h2>Exemple HTML + JavaScript</h2>
+[CODE]
+<!-- HTML -->
+<p id="message">Texte initial</p>
+<button id="changer">Changer le texte</button>
+
+// JavaScript
+const message = document.querySelector("#message");
+document.querySelector("#changer").addEventListener("click", () => {
+  message.textContent = "Le texte a été modifié !";
+});
+[/CODE]
+<div class="exo"><h4>Exercice</h4><p>Sélectionnez un élément portant l'identifiant <code>resultat</code> et remplacez son contenu par « Opération réussie ».</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+const resultat = document.querySelector("#resultat");
+resultat.textContent = "Opération réussie";
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Événements et formulaires",
+      content: `
+<h2>Comprendre les événements</h2>
+<p>Un événement signale une action : clic, saisie, validation d'un formulaire, déplacement de souris ou pression d'une touche.</p>
+[CODE]
+const bouton = document.querySelector("#valider");
+bouton.addEventListener("click", function() {
+  console.log("Bouton cliqué");
+});
+[/CODE]
+<h2>Récupérer une saisie</h2>
+[CODE]
+const champ = document.querySelector("#prenom");
+console.log(champ.value);
+[/CODE]
+<h2>Valider un formulaire</h2>
+[CODE]
+const formulaire = document.querySelector("#inscription");
+formulaire.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const nom = document.querySelector("#nom").value.trim();
+  if (nom === "") {
+    alert("Veuillez saisir votre nom.");
+    return;
+  }
+  console.log("Inscription de " + nom);
+});
+[/CODE]
+<p><code>preventDefault()</code> empêche le comportement automatique du navigateur, par exemple le rechargement de la page lors de l'envoi d'un formulaire.</p>
+<h2>Propagation des événements</h2>
+<p>Un événement peut remonter des éléments enfants vers leurs parents : c'est la propagation. La délégation d'événements permet de gérer plusieurs éléments avec un seul écouteur placé sur leur parent.</p>
+<div class="exo"><h4>Exercice</h4><p>Écrivez un écouteur qui affiche dans la console la valeur d'un champ lorsqu'un utilisateur clique sur un bouton.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+document.querySelector("#afficher").addEventListener("click", () => {
+  const valeur = document.querySelector("#saisie").value;
+  console.log(valeur);
+});
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Programmation asynchrone et API",
+      content: `
+<h2>Pourquoi l'asynchrone ?</h2>
+<p>Certains traitements prennent du temps : requêtes réseau, lecture de fichiers ou temporisateurs. JavaScript peut poursuivre d'autres opérations pendant leur attente.</p>
+<h2>setTimeout et setInterval</h2>
+[CODE]
+setTimeout(() => {
+  console.log("Message après 2 secondes");
+}, 2000);
+
+const identifiant = setInterval(() => {
+  console.log("Chaque seconde");
+}, 1000);
+
+// Pour arrêter :
+clearInterval(identifiant);
+[/CODE]
+<h2>Les Promises</h2>
+[CODE]
+const operation = new Promise((resolve, reject) => {
+  const succes = true;
+  if (succes) resolve("Opération terminée");
+  else reject(new Error("Échec"));
+});
+
+operation
+  .then(resultat => console.log(resultat))
+  .catch(erreur => console.error(erreur));
+[/CODE]
+<h2>async et await</h2>
+<p><code>async</code> déclare une fonction asynchrone et <code>await</code> attend le résultat d'une Promise dans cette fonction.</p>
+[CODE]
+async function chargerUtilisateurs() {
+  try {
+    const reponse = await fetch("https://jsonplaceholder.typicode.com/users");
+    if (!reponse.ok) {
+      throw new Error("Erreur HTTP : " + reponse.status);
+    }
+    const utilisateurs = await reponse.json();
+    console.log(utilisateurs);
+  } catch (erreur) {
+    console.error("Chargement impossible :", erreur);
+  }
+}
+chargerUtilisateurs();
+[/CODE]
+<div class="note"><strong>À retenir :</strong> une API permet à une application d'échanger des données avec un service. Une requête réseau peut échouer : prévoyez toujours une gestion des erreurs.</div>
+<div class="exo"><h4>Exercice</h4><p>Créez une fonction asynchrone qui récupère les données d'une API et affiche le résultat ou un message d'erreur.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+async function chargerDonnees() {
+  try {
+    const reponse = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    if (!reponse.ok) throw new Error("Réponse invalide");
+    const donnees = await reponse.json();
+    console.log(donnees.title);
+  } catch (erreur) {
+    console.error(erreur.message);
+  }
+}
+chargerDonnees();
+[/CODE]
+</details>
+      `
+    },
+    {
+      title: "Modules, débogage et bonnes pratiques",
+      content: `
+<h2>Organiser son code avec les modules</h2>
+<p>Les modules permettent de séparer un programme en plusieurs fichiers et de partager explicitement des fonctions ou des valeurs.</p>
+[CODE]
+// calculs.js
+export function addition(a, b) {
+  return a + b;
+}
+
+// main.js
+import { addition } from "./calculs.js";
+console.log(addition(4, 6));
+[/CODE]
+<p>Dans une page HTML, chargez le fichier principal avec <code>type="module"</code>.</p>
+[CODE]
+<script type="module" src="main.js"></script>
+[/CODE]
+<h2>Déboguer</h2>
+<ul><li><code>console.log()</code> : examiner une valeur ;</li><li><code>console.error()</code> : afficher une erreur ;</li><li><code>debugger</code> : déclencher un point d'arrêt lorsque les outils de développement sont ouverts ;</li><li>Onglets Console et Sources du navigateur : repérer les erreurs et suivre l'exécution.</li></ul>
+[CODE]
+function diviser(a, b) {
+  if (b === 0) {
+    throw new Error("Division par zéro impossible");
+  }
+  return a / b;
+}
+
+try {
+  console.log(diviser(10, 0));
+} catch (erreur) {
+  console.error(erreur.message);
+}
+[/CODE]
+<h2>Bonnes pratiques</h2>
+<ul><li>Choisir des noms de variables explicites ;</li><li>utiliser <code>const</code> par défaut et <code>let</code> si une réaffectation est nécessaire ;</li><li>indenter le code et découper les tâches en fonctions ;</li><li>valider les données reçues ;</li><li>ne jamais faire confiance aux données envoyées par un utilisateur ;</li><li>éviter de placer des secrets ou mots de passe dans le JavaScript côté navigateur.</li></ul>
+<div class="exo"><h4>Exercice de synthèse</h4><p>Créez une fonction qui reçoit un tableau de notes, vérifie qu'il contient des valeurs numériques, puis retourne la moyenne. Gérez le cas d'un tableau vide.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+function calculerMoyenne(notes) {
+  if (!Array.isArray(notes) || notes.length === 0) {
+    throw new Error("Le tableau de notes est vide ou invalide.");
+  }
+  if (!notes.every(note => typeof note === "number" && Number.isFinite(note))) {
+    throw new Error("Toutes les notes doivent être numériques.");
+  }
+  const somme = notes.reduce((total, note) => total + note, 0);
+  return somme / notes.length;
+}
+
+try {
+  console.log(calculerMoyenne([12, 15, 14]));
+} catch (erreur) {
+  console.error(erreur.message);
+}
+[/CODE]
+</details>
+      `
+    }
+  ]
+};
+
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p></a>';
+  }).join("");
+  return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1><p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' + cards + '</div>';
+}
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' + (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+  var prev = index > 0 ? '<a href="#/' + (index - 1) + '">← Précédent</a>' : '<span></span>';
+  var next = index < COURSE.chapters.length - 1 ? '<a href="#/' + (index + 1) + '">Suivant →</a>' : '<span></span>';
+  return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader">' +
+    '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside><div class="content">' +
+    '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' + formatCourseContent(ch.content) +
+    '<div class="nav-row">' + prev + next + '</div></div></div></div>';
+}
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+  if (hash === "") app.innerHTML = viewSommaire();
+  else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  if (window.DJOLO && typeof DJOLO.attachCopy === "function") DJOLO.attachCopy();
+}
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.DJOLO) {
+    if (typeof DJOLO.initDrawer === "function") DJOLO.initDrawer();
+    if (typeof DJOLO.markActive === "function") DJOLO.markActive("javascript");
+  }
+  render();
+});
+</script>
+</body>
+</html>
