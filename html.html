@@ -1,125 +1,1348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet de HTML : apprendre à structurer des pages web, créer des formulaires, intégrer des médias et respecter les bonnes pratiques.">
+<title>HTML — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 
+<style>
+/* Compléments de présentation propres au cours HTML, sans remplacer le thème DJOLO */
+#app .view { max-width: 1240px; margin: 0 auto; padding: 42px 28px 80px; }
+#app .lead { max-width: 850px; line-height: 1.85; }
+#app .card { display:block; margin:12px 0; padding:20px 22px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); text-decoration:none; transition:.2s ease; }
+#app .card:hover { transform:translateY(-2px); border-color:rgba(160,130,255,.45); background:rgba(255,255,255,.06); }
+#app .reader { display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
+#app .sidebar { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; padding:18px; border:1px solid rgba(255,255,255,.10); border-radius:15px; background:rgba(255,255,255,.035); }
+#app .sidebar a { display:block; padding:9px 10px; margin:3px 0; border-radius:8px; text-decoration:none; line-height:1.45; }
+#app .sidebar a.active { background:rgba(130,95,255,.18); color:#c9b8ff; }
+#app .content { min-width:0; line-height:1.8; }
+#app .content h2 { margin:32px 0 14px; }
+#app .content p, #app .content li { line-height:1.85; }
+#app pre.course-code { overflow-x:auto; margin:18px 0 24px; padding:20px 22px; border:1px solid rgba(160,130,255,.22); border-left:3px solid #8060dc; border-radius:12px; background:#090914; color:#e8e5f2; font: .92rem/1.7 Consolas, Monaco, monospace; white-space:pre; tab-size:4; }
+#app pre.course-code code { font:inherit; color:inherit; }
+#app .schema, #app .exo, #app .note { margin:22px 0; }
+#app .nav-row { display:flex; justify-content:space-between; gap:16px; margin-top:40px; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+#app .nav-row a { padding:11px 16px; border:1px solid rgba(255,255,255,.14); border-radius:9px; text-decoration:none; }
+@media(max-width:800px) { #app .view {padding:28px 16px 60px;} #app .reader {grid-template-columns:1fr;} #app .sidebar {position:static; max-height:260px;} }
+</style>
+
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">D J O L O</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="brand">D J O L O</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" data-key="home">Accueil</a>
+    <a href="index.html#/cours" data-key="library">Tous les cours</a>
+
+    <h4>Programmation</h4>
+    <a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a>
+    <a href="python.html" data-key="python">Python</a>
+    <a href="c.html" data-key="c">Langage C</a>
+    <a href="php.html" data-key="php">PHP</a>
+
+    <h4>Front-end</h4>
+    <a href="html.html" data-key="html">HTML</a>
+    <a href="css.html" data-key="css">CSS</a>
+
+    <h4>Bases de données</h4>
+    <a href="merise.html" data-key="merise">MERISE</a>
+    <a href="argile.html" data-key="argile">Méthode Argile</a>
+    <a href="base-de-donnees.html" data-key="bd">Bases de données</a>
+    <a href="sql.html" data-key="sql">SQL</a>
+
+    <h4>Web et outils</h4>
+    <a href="github.html" data-key="github">GitHub</a>
+    <a href="hebergement.html" data-key="hebergement">Hébergement</a>
+
+    <h4>Culture générale</h4>
+    <a href="economie.html" data-key="economie">Économie</a>
+    <a href="droit.html" data-key="droit">Droit</a>
+  </nav>
+</aside>
+
+<main id="app"></main>
+
+<script>
+var COURSE = {
+  title: "HTML",
+  description: "Apprenez à créer des pages web solides et accessibles : structure d'un document, textes, liens, images, tableaux, formulaires, éléments sémantiques, intégration multimédia et bonnes pratiques. Le cours progresse des bases jusqu'à la réalisation d'une page complète.",
+  chapters: [
+    {
+      title: "Découvrir HTML et le fonctionnement du Web",
+      content: `
+<h2>1. Qu'est-ce que HTML ?</h2>
+<p><strong>HTML</strong> signifie <em>HyperText Markup Language</em>, ou langage de balisage hypertexte. Il sert à décrire la <strong>structure et le sens du contenu</strong> d'une page web : titres, paragraphes, images, liens, listes, formulaires, tableaux, etc.</p>
+<p>HTML n'est pas un langage de programmation au sens classique : il ne réalise pas des calculs ou des décisions comme JavaScript. Il indique au navigateur comment organiser le contenu.</p>
+
+<div class="schema">
+  <div class="schema-head">Les trois technologies principales du front-end</div>
+  <table class="schema-table"><tbody>
+    <tr><td class="schema-code">HTML</td><td class="schema-label">Structure et contenu de la page.</td></tr>
+    <tr><td class="schema-code">CSS</td><td class="schema-label">Présentation visuelle : couleurs, tailles, espacements et mise en page.</td></tr>
+    <tr><td class="schema-code">JavaScript</td><td class="schema-label">Comportements et interactions : menus, calculs, validations, animations.</td></tr>
+  </tbody></table>
+</div>
+
+<h2>2. Comment fonctionne une page web ?</h2>
+<ol>
+  <li>Un utilisateur saisit une adresse ou clique sur un lien.</li>
+  <li>Le navigateur demande les ressources nécessaires au serveur.</li>
+  <li>Le serveur renvoie généralement du HTML, du CSS, du JavaScript et des médias.</li>
+  <li>Le navigateur interprète ces ressources et affiche la page.</li>
+</ol>
+<p>Le navigateur (Chrome, Firefox, Edge, Safari...) lit le HTML et construit une représentation de la page appelée <strong>DOM</strong> (Document Object Model).</p>
+
+<h2>3. Une balise, un élément et un attribut</h2>
+<p>Une balise est écrite entre les signes inférieur et supérieur. Beaucoup de balises possèdent une ouverture et une fermeture.</p>
+[CODE]
+<p>Bonjour tout le monde !</p>
+[/CODE]
+<ul>
+  <li><code>&lt;p&gt;</code> : balise ouvrante.</li>
+  <li><code>Bonjour tout le monde !</code> : contenu.</li>
+  <li><code>&lt;/p&gt;</code> : balise fermante.</li>
+  <li>L'ensemble constitue un élément HTML.</li>
+</ul>
+<p>Un <strong>attribut</strong> ajoute une information à un élément. Il est généralement placé dans la balise ouvrante.</p>
+[CODE]
+<a href="https://example.com" title="Visiter le site">Visiter</a>
+[/CODE]
+<p>Ici, <code>href</code> indique la destination du lien et <code>title</code> fournit une information complémentaire.</p>
+
+<h2>4. Les balises orphelines</h2>
+<p>Certaines balises ne contiennent pas de texte et n'ont pas de balise fermante. On les appelle souvent balises vides ou éléments void.</p>
+[CODE]
+<img src="photo.jpg" alt="Une photographie">
+<br>
+<hr>
+<input type="text">
+[/CODE]
+<p>En HTML moderne, on écrit généralement <code>&lt;br&gt;</code> et non <code>&lt;br /&gt;</code>. Les deux formes avec barre oblique sont souvent tolérées, mais la première est la convention HTML.</p>
+
+<h2>5. HTML et HTML5</h2>
+<p>HTML5 désigne la génération moderne du langage qui a notamment standardisé des éléments sémantiques, les formulaires enrichis, l'audio, la vidéo et les API du Web. Aujourd'hui, on utilise le standard HTML vivant : il évolue progressivement.</p>
+
+<div class="note">
+  <strong>À retenir :</strong> HTML décrit le contenu et sa structure. CSS s'occupe de l'apparence et JavaScript des interactions. Un bon document HTML doit être logique, bien organisé et compréhensible même sans décoration.
+</div>
+
+<div class="exo">
+  <h4>Exercice 1</h4>
+  <p>Expliquez la différence entre HTML, CSS et JavaScript. Donnez un exemple de rôle pour chaque technologie.</p>
+</div>
+<details><summary>Voir la correction</summary>
+  <p>HTML structure le contenu (un titre, un paragraphe, une image). CSS définit sa présentation (couleur, taille, disposition). JavaScript ajoute des comportements (ouvrir un menu, vérifier un formulaire ou calculer un total).</p>
+</details>
+<div class="exo">
+  <h4>Exercice 2</h4>
+  <p>Dans l'élément <code>&lt;a href="contact.html"&gt;Contact&lt;/a&gt;</code>, identifiez la balise ouvrante, l'attribut, le contenu et la balise fermante.</p>
+</div>
+<details><summary>Voir la correction</summary>
+  <p>Balise ouvrante : <code>&lt;a href="contact.html"&gt;</code>. Attribut : <code>href</code>, avec la valeur <code>contact.html</code>. Contenu : <code>Contact</code>. Balise fermante : <code>&lt;/a&gt;</code>.</p>
+</details>
+`
+    },
+    {
+      title: "Créer la structure d'un document HTML",
+      content: `
+<h2>1. Le squelette obligatoire d'une page</h2>
+<p>Un document HTML commence par une déclaration de type de document, puis contient l'élément racine <code>&lt;html&gt;</code>. À l'intérieur, on distingue deux grandes parties : <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>.</p>
+[CODE]
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En cours de développement — DJOLO</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dev-page {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .dev-content {
-            max-width: 550px;
-        }
-
-        .dev-icon {
-            font-size: 65px;
-            margin-bottom: 25px;
-        }
-
-        .dev-content h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            margin-bottom: 15px;
-        }
-
-        .dev-content p {
-            line-height: 1.8;
-            opacity: 0.75;
-            font-size: 16px;
-        }
-
-        .dev-loader {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 30px 0;
-        }
-
-        .dev-loader span {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: currentColor;
-            animation: loading 1s infinite alternate;
-        }
-
-        .dev-loader span:nth-child(2) {
-            animation-delay: .2s;
-        }
-
-        .dev-loader span:nth-child(3) {
-            animation-delay: .4s;
-        }
-
-        @keyframes loading {
-            from { opacity: .25; transform: translateY(0); }
-            to { opacity: 1; transform: translateY(-7px); }
-        }
-
-        .dev-footer {
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
-            opacity: .65;
-        }
-    </style>
-
-    <script>
-        setTimeout(function () {
-            window.location.href = "index.html";
-        }, 3000);
-    </script>
+    <title>Ma première page</title>
 </head>
-
 <body>
+    <h1>Bienvenue sur mon site</h1>
+    <p>Ma première page web.</p>
+</body>
+</html>
+[/CODE]
 
+<h2>2. Comprendre chaque partie</h2>
+<ul>
+  <li><code>&lt;!DOCTYPE html&gt;</code> indique au navigateur qu'il s'agit d'un document HTML moderne.</li>
+  <li><code>&lt;html lang="fr"&gt;</code> est l'élément racine. L'attribut <code>lang</code> précise la langue principale.</li>
+  <li><code>&lt;head&gt;</code> contient les informations techniques et les métadonnées, non le contenu principal affiché dans la page.</li>
+  <li><code>&lt;meta charset="UTF-8"&gt;</code> définit l'encodage des caractères pour afficher correctement les accents et caractères spéciaux.</li>
+  <li><code>&lt;meta name="viewport"...&gt;</code> aide à adapter la largeur de la page aux écrans mobiles.</li>
+  <li><code>&lt;title&gt;</code> définit le titre affiché dans l'onglet du navigateur.</li>
+  <li><code>&lt;body&gt;</code> contient le contenu visible de la page.</li>
+</ul>
+
+<h2>3. Indentation et lisibilité</h2>
+<p>L'indentation consiste à décaler les éléments imbriqués afin de rendre le code lisible. Elle ne change généralement pas le résultat affiché, mais facilite énormément la maintenance.</p>
+<p>Évitez d'écrire tout le document sur une seule ligne. Alignez les balises ouvrantes et fermantes et utilisez des noms de fichiers explicites.</p>
+
+<h2>4. Comment créer son premier fichier ?</h2>
+<ol>
+  <li>Créez un dossier nommé <code>mon-premier-site</code>.</li>
+  <li>Ouvrez un éditeur de code comme Visual Studio Code.</li>
+  <li>Créez un fichier nommé <code>index.html</code>.</li>
+  <li>Écrivez le squelette HTML présenté plus haut.</li>
+  <li>Enregistrez le fichier puis ouvrez-le dans un navigateur.</li>
+</ol>
+<p>Le nom <code>index.html</code> est souvent utilisé comme page d'accueil d'un site.</p>
+
+<h2>5. Les commentaires</h2>
+<p>Un commentaire permet d'ajouter une note dans le code. Le navigateur ne l'affiche pas comme contenu de la page.</p>
+[CODE]
+<!-- Ceci est un commentaire HTML -->
+<h1>Présentation</h1>
+[/CODE]
+<p>Les commentaires doivent aider à comprendre le code. Évitez d'y placer des mots de passe, des clés secrètes ou des informations confidentielles : le code source peut être consulté par les visiteurs.</p>
+
+<h2>6. Relier une feuille CSS et un fichier JavaScript</h2>
+<p>La feuille CSS est généralement liée dans le <code>&lt;head&gt;</code>. Le fichier JavaScript peut être chargé avec <code>defer</code> pour être exécuté après l'analyse du document HTML.</p>
+[CODE]
+<head>
+    <meta charset="UTF-8">
+    <title>Mon site</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer><\/script>
+</head>
+[/CODE]
+
+<div class="note"><strong>Bonne pratique :</strong> gardez une séparation claire entre le HTML, le CSS et le JavaScript. Cela rend le projet plus facile à corriger et à faire évoluer.</div>
+
+<div class="exo"><h4>Exercice pratique</h4>
+<p>Créez un fichier <code>index.html</code> avec un titre d'onglet « Mon portfolio », une langue française, l'encodage UTF-8 et un titre principal « Bienvenue dans mon portfolio ».</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon portfolio</title>
+</head>
+<body>
+    <h1>Bienvenue dans mon portfolio</h1>
+</body>
+</html>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Titres, paragraphes et mise en forme du texte",
+      content: `
+<h2>1. Les titres HTML</h2>
+<p>HTML propose six niveaux de titres, de <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code>. Le niveau 1 représente le titre principal de la page ou de la section, tandis que les niveaux suivants organisent les sous-parties.</p>
+[CODE]
+<h1>Développement web</h1>
+<h2>Le langage HTML</h2>
+<h3>Les éléments de base</h3>
+<h4>Les paragraphes</h4>
+[/CODE]
+<p>Ne choisissez pas un niveau de titre uniquement parce que sa taille vous plaît. La hiérarchie doit refléter l'organisation du contenu. En général, une page possède un titre principal clair.</p>
+
+<h2>2. Les paragraphes et les retours à la ligne</h2>
+<p>La balise <code>&lt;p&gt;</code> représente un paragraphe. La balise <code>&lt;br&gt;</code> crée un saut de ligne à l'intérieur d'un même bloc de texte, lorsque ce saut a un sens.</p>
+[CODE]
+<p>Je découvre HTML.</p>
+<p>Je vais apprendre à créer des pages web.</p>
+
+<p>DJAKI GNADJA<br>
+Abidjan, Côte d'Ivoire</p>
+[/CODE]
+<p>N'utilisez pas une succession de <code>&lt;br&gt;</code> pour créer des espacements visuels. Les espacements doivent être gérés avec CSS.</p>
+
+<h2>3. Mettre en valeur un texte</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">&lt;strong&gt;</td><td class="schema-label">Importance forte ; le texte est généralement affiché en gras.</td></tr>
+<tr><td class="schema-code">&lt;em&gt;</td><td class="schema-label">Emphase ; le texte est généralement affiché en italique.</td></tr>
+<tr><td class="schema-code">&lt;b&gt;</td><td class="schema-label">Attire visuellement l'attention sans ajouter la même importance sémantique que strong.</td></tr>
+<tr><td class="schema-code">&lt;i&gt;</td><td class="schema-label">Voix ou ton différent, par exemple un terme technique ou une expression.</td></tr>
+<tr><td class="schema-code">&lt;mark&gt;</td><td class="schema-label">Met en évidence un passage.</td></tr>
+<tr><td class="schema-code">&lt;small&gt;</td><td class="schema-label">Représente une remarque secondaire ou une petite annotation.</td></tr>
+<tr><td class="schema-code">&lt;del&gt; / &lt;ins&gt;</td><td class="schema-label">Indiquent respectivement un contenu supprimé et un contenu ajouté.</td></tr>
+</tbody></table>
+[CODE]
+<p>HTML est <strong>important</strong> pour le web.</p>
+<p>Il faut <em>pratiquer régulièrement</em>.</p>
+<p>Résultat : <mark>objectif atteint</mark>.</p>
+<p>Ancien prix : <del>15 000 FCFA</del> Nouveau prix : <ins>12 000 FCFA</ins></p>
+[/CODE]
+
+<h2>4. Les exposants et indices</h2>
+<p>Les éléments <code>&lt;sup&gt;</code> et <code>&lt;sub&gt;</code> permettent de représenter respectivement un exposant et un indice.</p>
+[CODE]
+<p>La formule de l'eau : H<sub>2</sub>O</p>
+<p>Une puissance : 5<sup>2</sup> = 25</p>
+[/CODE]
+
+<h2>5. Les citations et le code</h2>
+<p>Utilisez <code>&lt;q&gt;</code> pour une courte citation intégrée, <code>&lt;blockquote&gt;</code> pour une citation longue et <code>&lt;code&gt;</code> pour un extrait de code.</p>
+[CODE]
+<p>Comme le dit le proverbe : <q>Petit à petit, l'oiseau fait son nid.</q></p>
+
+<blockquote>
+    L'apprentissage du développement demande de la patience et de la pratique.
+</blockquote>
+
+<p>Pour afficher un titre, utilisez <code>&lt;h1&gt;</code>.</p>
+[/CODE]
+
+<h2>6. Les entités HTML</h2>
+<p>Certains caractères possèdent une écriture spéciale en HTML. On les appelle entités. Elles permettent notamment d'afficher les caractères réservés du langage.</p>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">&amp;lt;</td><td class="schema-label">Affiche le caractère inférieur : &lt;</td></tr>
+<tr><td class="schema-code">&amp;gt;</td><td class="schema-label">Affiche le caractère supérieur : &gt;</td></tr>
+<tr><td class="schema-code">&amp;amp;</td><td class="schema-label">Affiche le caractère esperluette : &amp;</td></tr>
+<tr><td class="schema-code">&amp;nbsp;</td><td class="schema-label">Espace insécable.</td></tr>
+<tr><td class="schema-code">&amp;copy;</td><td class="schema-label">Affiche le symbole de copyright : ©</td></tr>
+</tbody></table>
+
+<div class="exo"><h4>Exercice</h4>
+<p>Réalisez une petite présentation contenant un titre principal, deux sous-titres, trois paragraphes, un mot important, une expression en emphase et une formule H₂O.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<h1>Ma présentation</h1>
+<h2>Qui suis-je ?</h2>
+<p>Je suis passionné par le <strong>développement web</strong>.</p>
+<p>J'apprends <em>progressivement</em> à créer des sites.</p>
+<h2>Mon objectif</h2>
+<p>Créer des pages accessibles et bien structurées.</p>
+<p>Exemple de formule : H<sub>2</sub>O.</p>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Créer des liens et organiser la navigation",
+      content: `
+<h2>1. La balise de lien</h2>
+<p>La balise <code>&lt;a&gt;</code> (anchor) crée un lien. Son attribut essentiel est <code>href</code>, qui indique la destination.</p>
+[CODE]
+<a href="https://www.wikipedia.org/">Visiter Wikipédia</a>
+[/CODE]
+<p>Un lien peut mener vers un autre site, une autre page du projet, une section de la page ou une adresse électronique.</p>
+
+<h2>2. Les liens absolus et relatifs</h2>
+<ul>
+<li><strong>URL absolue :</strong> adresse complète comprenant généralement le protocole et le nom de domaine.</li>
+<li><strong>URL relative :</strong> chemin vers une ressource à partir de l'emplacement du document actuel.</li>
+</ul>
+[CODE]
+<!-- Lien vers un site externe -->
+<a href="https://www.example.com/">Site externe</a>
+
+<!-- Lien vers une page du même dossier -->
+<a href="contact.html">Contact</a>
+
+<!-- Lien vers un fichier dans un sous-dossier -->
+<a href="pages/services.html">Nos services</a>
+
+<!-- Retour au dossier parent -->
+<a href="../index.html">Accueil</a>
+[/CODE]
+
+<h2>3. Ouvrir un lien dans un nouvel onglet</h2>
+<p>L'attribut <code>target="_blank"</code> demande l'ouverture dans un nouvel onglet ou une nouvelle fenêtre selon le navigateur. Ajoutez <code>rel="noopener noreferrer"</code> pour une meilleure isolation et confidentialité.</p>
+[CODE]
+<a href="https://www.example.com/"
+   target="_blank"
+   rel="noopener noreferrer">
+   Ouvrir le site
+</a>
+[/CODE]
+
+<h2>4. Créer un lien vers une section</h2>
+<p>Donnez un identifiant unique à l'élément ciblé, puis utilisez cet identifiant précédé de <code>#</code> dans le lien.</p>
+[CODE]
+<nav>
+    <a href="#presentation">Présentation</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="presentation">
+    <h2>Présentation</h2>
+    <p>Découvrez notre organisation.</p>
+</section>
+
+<section id="services">
+    <h2>Services</h2>
+    <p>Nos différentes prestations.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Écrivez-nous.</p>
+</section>
+[/CODE]
+
+<h2>5. Liens de messagerie et de téléphone</h2>
+[CODE]
+<a href="mailto:contact@example.com">Envoyer un e-mail</a>
+<a href="tel:+2250102030405">Appeler le service client</a>
+[/CODE]
+<p>Adaptez l'adresse et le numéro aux coordonnées réelles de votre projet.</p>
+
+<h2>6. Créer un menu de navigation</h2>
+<p>Un menu principal doit être placé dans un élément <code>&lt;nav&gt;</code>. Il regroupe des liens vers les principales pages ou sections du site.</p>
+[CODE]
+<nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="apropos.html">À propos</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+</nav>
+[/CODE]
+<p>Le style visuel du menu (horizontal, vertical, couleurs, survol) sera défini avec CSS.</p>
+
+<div class="note"><strong>Attention :</strong> un lien n'est pas un bouton. Utilisez un lien pour naviguer vers une destination et un bouton pour déclencher une action dans la page.</div>
+
+<div class="exo"><h4>Exercice pratique</h4>
+<p>Créez un menu contenant Accueil, Présentation, Formations et Contact. Les trois dernières entrées doivent pointer vers des sections de la même page.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<nav aria-label="Menu du site">
+    <a href="index.html">Accueil</a>
+    <a href="#presentation">Présentation</a>
+    <a href="#formations">Formations</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="presentation"><h2>Présentation</h2></section>
+<section id="formations"><h2>Formations</h2></section>
+<section id="contact"><h2>Contact</h2></section>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Insérer des images et des médias",
+      content: `
+<h2>1. Afficher une image</h2>
+<p>La balise <code>&lt;img&gt;</code> insère une image. Elle utilise principalement deux attributs :</p>
+<ul>
+  <li><code>src</code> : chemin ou adresse de l'image.</li>
+  <li><code>alt</code> : description textuelle de l'image, utile notamment aux lecteurs d'écran et lorsque l'image ne se charge pas.</li>
+</ul>
+[CODE]
+<img src="images/logo.png" alt="Logo de mon entreprise">
+[/CODE]
+
+<h2>2. Chemins d'accès aux images</h2>
+<p>Organisez les fichiers de votre projet dans des dossiers compréhensibles.</p>
+[CODE]
+mon-site/
+├── index.html
+├── contact.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── images/
+    ├── logo.png
+    └── equipe.jpg
+[/CODE]
+<p>Depuis <code>index.html</code>, l'image de l'équipe s'écrit <code>images/equipe.jpg</code>. Respectez les majuscules, minuscules et extensions des fichiers : certains serveurs les distinguent.</p>
+
+<h2>3. Dimensions et chargement</h2>
+<p>Les attributs <code>width</code> et <code>height</code> peuvent indiquer les dimensions intrinsèques de l'image en pixels. Ils aident le navigateur à réserver l'espace avant son chargement.</p>
+[CODE]
+<img
+    src="images/equipe.jpg"
+    alt="Les membres de notre équipe"
+    width="800"
+    height="500"
+    loading="lazy">
+[/CODE]
+<p><code>loading="lazy"</code> peut différer le chargement d'une image située hors de l'écran. Ne l'utilisez généralement pas sur l'image principale visible dès l'ouverture si cela retarde son affichage.</p>
+
+<h2>4. Figure et légende</h2>
+<p>Utilisez <code>&lt;figure&gt;</code> pour un contenu illustratif autonome et <code>&lt;figcaption&gt;</code> pour sa légende.</p>
+[CODE]
+<figure>
+    <img src="images/ecole.jpg" alt="Façade d'un établissement scolaire">
+    <figcaption>Notre établissement à Yopougon.</figcaption>
+</figure>
+[/CODE]
+
+<h2>5. Ajouter une vidéo</h2>
+<p>L'élément <code>&lt;video&gt;</code> permet d'intégrer une vidéo. L'attribut <code>controls</code> affiche les commandes de lecture.</p>
+[CODE]
+<video controls width="640">
+    <source src="videos/presentation.mp4" type="video/mp4">
+    Votre navigateur ne prend pas en charge la lecture vidéo.
+</video>
+[/CODE]
+<p>Vous pouvez proposer plusieurs sources dans différents formats pour améliorer la compatibilité. Prévoyez des sous-titres lorsque cela est nécessaire.</p>
+
+<h2>6. Ajouter un fichier audio</h2>
+[CODE]
+<audio controls>
+    <source src="audio/presentation.mp3" type="audio/mpeg">
+    Votre navigateur ne prend pas en charge la lecture audio.
+</audio>
+[/CODE]
+
+<h2>7. Intégrer une vidéo externe</h2>
+<p>Certains services fournissent un code d'intégration basé sur <code>&lt;iframe&gt;</code>. Utilisez le code officiel du service, limitez les permissions et donnez un titre descriptif à l'iframe.</p>
+[CODE]
+<iframe
+    src="https://www.youtube.com/embed/ID_VIDEO"
+    title="Présentation de la formation"
+    width="560"
+    height="315"
+    allowfullscreen>
+</iframe>
+[/CODE]
+<p>Remplacez <code>ID_VIDEO</code> par l'identifiant réel de la vidéo. Ne copiez pas un identifiant fictif en production.</p>
+
+<h2>8. Accessibilité des images</h2>
+<ul>
+  <li>Décrivez l'information utile d'une image avec un texte alternatif pertinent.</li>
+  <li>Pour une image purement décorative, utilisez <code>alt=""</code>.</li>
+  <li>Évitez les descriptions comme « image de » lorsqu'elles n'apportent rien.</li>
+  <li>Ne placez pas une information essentielle uniquement dans une image sans équivalent textuel.</li>
+</ul>
+
+<div class="exo"><h4>Exercice</h4>
+<p>Dans un dossier contenant <code>index.html</code> et un sous-dossier <code>images</code>, affichez une image appelée <code>produit.jpg</code>, avec une description alternative et une légende « Notre produit vedette ».</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<figure>
+    <img src="images/produit.jpg" alt="Photographie du produit vedette">
+    <figcaption>Notre produit vedette</figcaption>
+</figure>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Créer des listes et des tableaux",
+      content: `
+<h2>1. Les listes non ordonnées</h2>
+<p>Une liste non ordonnée présente des éléments sans ordre particulier. Elle utilise <code>&lt;ul&gt;</code> et chaque élément est placé dans <code>&lt;li&gt;</code>.</p>
+[CODE]
+<h2>Nos formations</h2>
+<ul>
+    <li>HTML et CSS</li>
+    <li>JavaScript</li>
+    <li>PHP</li>
+</ul>
+[/CODE]
+
+<h2>2. Les listes ordonnées</h2>
+<p>Une liste ordonnée utilise <code>&lt;ol&gt;</code>. Le navigateur numérote automatiquement les éléments.</p>
+[CODE]
+<h2>Étapes de création d'un site</h2>
+<ol>
+    <li>Analyser le besoin.</li>
+    <li>Créer la structure HTML.</li>
+    <li>Ajouter le style CSS.</li>
+    <li>Tester le site.</li>
+</ol>
+[/CODE]
+<p>Les attributs <code>start</code> et <code>reversed</code> permettent de modifier le comportement de la numérotation.</p>
+[CODE]
+<ol start="5">
+    <li>Tester</li>
+    <li>Publier</li>
+</ol>
+[/CODE]
+
+<h2>3. Les listes de définitions</h2>
+<p>Une liste de descriptions utilise <code>&lt;dl&gt;</code>, avec un terme <code>&lt;dt&gt;</code> et sa description <code>&lt;dd&gt;</code>.</p>
+[CODE]
+<dl>
+    <dt>HTML</dt>
+    <dd>Langage de balisage qui structure les pages web.</dd>
+    <dt>CSS</dt>
+    <dd>Langage de feuilles de style qui présente les pages.</dd>
+</dl>
+[/CODE]
+
+<h2>4. Construire un tableau</h2>
+<p>Les tableaux servent à présenter des données tabulaires, et non à construire la mise en page générale d'un site.</p>
+<ul>
+  <li><code>&lt;table&gt;</code> : tableau.</li>
+  <li><code>&lt;caption&gt;</code> : titre ou légende du tableau.</li>
+  <li><code>&lt;thead&gt;</code> : en-tête.</li>
+  <li><code>&lt;tbody&gt;</code> : corps du tableau.</li>
+  <li><code>&lt;tfoot&gt;</code> : pied de tableau.</li>
+  <li><code>&lt;tr&gt;</code> : ligne.</li>
+  <li><code>&lt;th&gt;</code> : cellule d'en-tête.</li>
+  <li><code>&lt;td&gt;</code> : cellule de donnée.</li>
+</ul>
+[CODE]
+<table>
+    <caption>Exemple de planning</caption>
+    <thead>
+        <tr>
+            <th scope="col">Jour</th>
+            <th scope="col">Cours</th>
+            <th scope="col">Heure</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th scope="row">Lundi</th>
+            <td>HTML</td>
+            <td>08 h - 10 h</td>
+        </tr>
+        <tr>
+            <th scope="row">Mercredi</th>
+            <td>CSS</td>
+            <td>10 h - 12 h</td>
+        </tr>
+    </tbody>
+</table>
+[/CODE]
+
+<h2>5. Fusionner des cellules</h2>
+<p><code>colspan</code> fusionne horizontalement plusieurs colonnes. <code>rowspan</code> fusionne verticalement plusieurs lignes.</p>
+[CODE]
+<table>
+    <tr>
+        <th>Nom</th>
+        <th colspan="2">Résultats</th>
+    </tr>
+    <tr>
+        <td>Awa</td>
+        <td>15</td>
+        <td>17</td>
+    </tr>
+    <tr>
+        <td>Koffi</td>
+        <td>12</td>
+        <td>14</td>
+    </tr>
+</table>
+[/CODE]
+
+<h2>6. Accessibilité des tableaux</h2>
+<p>Associez les en-têtes aux lignes ou colonnes avec <code>scope="col"</code> et <code>scope="row"</code>. Ajoutez une légende qui explique le sujet du tableau. Évitez les tableaux excessivement complexes.</p>
+
+<div class="note"><strong>À retenir :</strong> une liste sert à énumérer des éléments ; un tableau sert à comparer ou présenter des données organisées en lignes et colonnes.</div>
+
+<div class="exo"><h4>Exercice pratique</h4>
+<p>Créez une liste ordonnée de quatre étapes pour apprendre HTML, puis un tableau présentant trois apprenants avec leur nom et leur niveau.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<ol>
+    <li>Découvrir les balises.</li>
+    <li>Créer une page.</li>
+    <li>Ajouter des liens et des images.</li>
+    <li>Réaliser un mini-projet.</li>
+</ol>
+
+<table>
+    <caption>Liste des apprenants</caption>
+    <thead>
+        <tr><th scope="col">Nom</th><th scope="col">Niveau</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Awa</td><td>Débutant</td></tr>
+        <tr><td>Koffi</td><td>Intermédiaire</td></tr>
+        <tr><td>Mariam</td><td>Débutant</td></tr>
+    </tbody>
+</table>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Les formulaires HTML",
+      content: `
+<h2>1. À quoi sert un formulaire ?</h2>
+<p>Un formulaire permet de recueillir des informations auprès d'un utilisateur : inscription, connexion, recherche, commande, demande de contact ou enquête.</p>
+<p>L'élément principal est <code>&lt;form&gt;</code>. Les données sont généralement envoyées à un serveur qui les traite.</p>
+[CODE]
+<form action="/traitement" method="post">
+    <!-- Les champs seront placés ici -->
+    <button type="submit">Envoyer</button>
+</form>
+[/CODE]
+
+<h2>2. Les attributs action et method</h2>
+<ul>
+  <li><code>action</code> indique l'adresse du programme qui reçoit les données.</li>
+  <li><code>method="get"</code> transmet généralement les données dans l'URL. Cette méthode convient notamment aux recherches et filtres non sensibles.</li>
+  <li><code>method="post"</code> transmet les données dans le corps de la requête. Elle est courante pour les inscriptions et les modifications.</li>
+</ul>
+<p>POST ne chiffre pas les données à lui seul. Un site doit utiliser HTTPS et appliquer des contrôles de sécurité côté serveur.</p>
+
+<h2>3. Associer un label à un champ</h2>
+<p>Chaque champ doit avoir une étiquette compréhensible. La méthode courante consiste à associer <code>label</code> et <code>input</code> avec un identifiant.</p>
+[CODE]
+<label for="nom">Nom complet</label>
+<input type="text" id="nom" name="nom">
+[/CODE]
+<p><code>id</code> identifie l'élément dans la page. <code>name</code> est le nom de la donnée transmise au serveur.</p>
+
+<h2>4. Les principaux types de champs</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">text</td><td class="schema-label">Texte court.</td></tr>
+<tr><td class="schema-code">email</td><td class="schema-label">Adresse électronique, avec vérification de format par le navigateur.</td></tr>
+<tr><td class="schema-code">password</td><td class="schema-label">Saisie masquée d'un mot de passe.</td></tr>
+<tr><td class="schema-code">number</td><td class="schema-label">Valeur numérique.</td></tr>
+<tr><td class="schema-code">tel</td><td class="schema-label">Numéro de téléphone.</td></tr>
+<tr><td class="schema-code">date</td><td class="schema-label">Date.</td></tr>
+<tr><td class="schema-code">radio</td><td class="schema-label">Choix unique dans un groupe.</td></tr>
+<tr><td class="schema-code">checkbox</td><td class="schema-label">Choix indépendant ou multiple.</td></tr>
+<tr><td class="schema-code">file</td><td class="schema-label">Sélection d'un fichier.</td></tr>
+<tr><td class="schema-code">submit</td><td class="schema-label">Soumission du formulaire.</td></tr>
+</tbody></table>
+
+<h2>5. Exemple de formulaire d'inscription</h2>
+[CODE]
+<form action="/inscription" method="post">
+    <div>
+        <label for="nom">Nom complet</label>
+        <input type="text" id="nom" name="nom"
+               autocomplete="name" required>
+    </div>
+
+    <div>
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" name="email"
+               autocomplete="email" required>
+    </div>
+
+    <div>
+        <label for="motdepasse">Mot de passe</label>
+        <input type="password" id="motdepasse"
+               name="motdepasse" minlength="8" required>
+    </div>
+
+    <div>
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" name="telephone">
+    </div>
+
+    <button type="submit">Créer mon compte</button>
+</form>
+[/CODE]
+
+<h2>6. Boutons radio et cases à cocher</h2>
+<p>Les boutons radio d'un même groupe partagent le même attribut <code>name</code>, ce qui permet un choix unique. Les cases à cocher permettent de sélectionner plusieurs options indépendantes.</p>
+[CODE]
+<p>Niveau :</p>
+<label><input type="radio" name="niveau" value="debutant"> Débutant</label>
+<label><input type="radio" name="niveau" value="avance"> Avancé</label>
+
+<p>Centres d'intérêt :</p>
+<label><input type="checkbox" name="interets[]" value="web"> Web</label>
+<label><input type="checkbox" name="interets[]" value="mobile"> Mobile</label>
+[/CODE]
+
+<h2>7. Listes déroulantes et zones de texte</h2>
+[CODE]
+<label for="ville">Ville</label>
+<select id="ville" name="ville">
+    <option value="">Choisir une ville</option>
+    <option value="abidjan">Abidjan</option>
+    <option value="bouake">Bouaké</option>
+    <option value="yamoussoukro">Yamoussoukro</option>
+</select>
+
+<label for="message">Votre message</label>
+<textarea id="message" name="message" rows="5"></textarea>
+[/CODE]
+
+<h2>8. Validation HTML</h2>
+<p>Plusieurs attributs permettent de contrôler la saisie directement dans le navigateur :</p>
+<ul>
+  <li><code>required</code> : champ obligatoire.</li>
+  <li><code>minlength</code> et <code>maxlength</code> : longueur minimale et maximale du texte.</li>
+  <li><code>min</code> et <code>max</code> : bornes numériques ou dates selon le type.</li>
+  <li><code>step</code> : pas autorisé pour certaines valeurs.</li>
+  <li><code>pattern</code> : motif de validation.</li>
+  <li><code>placeholder</code> : exemple ou indication dans le champ, mais ne remplace pas un label.</li>
+</ul>
+<p>La validation du navigateur améliore l'expérience, mais elle ne remplace jamais la validation côté serveur : un utilisateur peut contourner les contrôles HTML.</p>
+
+<h2>9. Envoyer un fichier</h2>
+<p>Pour téléverser un fichier, le formulaire doit utiliser <code>method="post"</code> et <code>enctype="multipart/form-data"</code>.</p>
+[CODE]
+<form action="/envoyer-fichier" method="post"
+      enctype="multipart/form-data">
+    <label for="document">Choisir un document</label>
+    <input type="file" id="document" name="document"
+           accept=".pdf,.jpg,.png">
+    <button type="submit">Envoyer le fichier</button>
+</form>
+[/CODE]
+<p>L'attribut <code>accept</code> guide le choix dans la fenêtre de sélection, mais le serveur doit vérifier le type, la taille et le contenu du fichier.</p>
+
+<div class="exo"><h4>Exercice pratique</h4>
+<p>Créez un formulaire de contact contenant le nom, l'e-mail, un sujet sous forme de liste déroulante, un message obligatoire et un bouton Envoyer.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<form action="/contact" method="post">
+    <label for="nom-contact">Nom</label>
+    <input type="text" id="nom-contact" name="nom" required>
+
+    <label for="email-contact">E-mail</label>
+    <input type="email" id="email-contact" name="email" required>
+
+    <label for="sujet">Sujet</label>
+    <select id="sujet" name="sujet" required>
+        <option value="">Choisir un sujet</option>
+        <option value="information">Demande d'information</option>
+        <option value="assistance">Assistance</option>
+    </select>
+
+    <label for="message-contact">Message</label>
+    <textarea id="message-contact" name="message" required></textarea>
+
+    <button type="submit">Envoyer</button>
+</form>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Structurer une page avec les balises sémantiques",
+      content: `
+<h2>1. Qu'est-ce que la sémantique HTML ?</h2>
+<p>Une balise sémantique décrit le rôle du contenu qu'elle contient. Elle aide les navigateurs, les moteurs de recherche et les technologies d'assistance à comprendre l'organisation de la page.</p>
+<p>Par exemple, <code>&lt;nav&gt;</code> identifie une zone de navigation, alors que <code>&lt;div&gt;</code> est un conteneur générique sans signification particulière.</p>
+
+<h2>2. Les principales balises sémantiques</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">&lt;header&gt;</td><td class="schema-label">En-tête d'une page ou d'une section.</td></tr>
+<tr><td class="schema-code">&lt;nav&gt;</td><td class="schema-label">Zone contenant des liens de navigation importants.</td></tr>
+<tr><td class="schema-code">&lt;main&gt;</td><td class="schema-label">Contenu principal de la page.</td></tr>
+<tr><td class="schema-code">&lt;section&gt;</td><td class="schema-label">Regroupement thématique de contenu.</td></tr>
+<tr><td class="schema-code">&lt;article&gt;</td><td class="schema-label">Contenu autonome pouvant être compris séparément.</td></tr>
+<tr><td class="schema-code">&lt;aside&gt;</td><td class="schema-label">Contenu complémentaire ou indirectement lié.</td></tr>
+<tr><td class="schema-code">&lt;footer&gt;</td><td class="schema-label">Pied d'une page ou d'une section.</td></tr>
+</tbody></table>
+
+<h2>3. Exemple d'une page bien structurée</h2>
+[CODE]
+<body>
     <header>
-        <a href="index.html" class="brand">D J O L O</a>
+        <h1>Mon école</h1>
+        <nav aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#formations">Formations</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <main class="dev-page">
-        <div class="dev-content">
+    <main>
+        <section id="accueil">
+            <h2>Bienvenue</h2>
+            <p>Découvrez notre établissement.</p>
+        </section>
 
-            <div class="dev-icon">⚙️</div>
+        <section id="formations">
+            <h2>Nos formations</h2>
+            <article>
+                <h3>Développement web</h3>
+                <p>Apprenez à créer des sites web.</p>
+            </article>
+            <article>
+                <h3>Bureautique</h3>
+                <p>Maîtrisez les outils de travail numérique.</p>
+            </article>
+        </section>
 
-            <h1>En cours de développement</h1>
-
-            <p>
-                Nous travaillons actuellement à améliorer cette
-                expérience afin de vous proposer un contenu de qualité.
-                Cette page sera bientôt disponible.
-            </p>
-
-            <div class="dev-loader">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <p>Redirection vers l'accueil dans quelques instants...</p>
-
-        </div>
+        <aside>
+            <h2>Information</h2>
+            <p>Les inscriptions sont ouvertes.</p>
+        </aside>
     </main>
 
-    <footer class="dev-footer">
-        © DJOLO — Apprendre autrement.
+    <footer id="contact">
+        <p>Contact : contact@example.com</p>
     </footer>
+</body>
+[/CODE]
 
+<h2>4. Section ou article ?</h2>
+<p>Utilisez <code>&lt;section&gt;</code> pour regrouper un thème, souvent accompagné d'un titre. Utilisez <code>&lt;article&gt;</code> pour un contenu autonome, comme un article de blog, une actualité, une fiche produit ou un commentaire indépendant.</p>
+
+<h2>5. Les conteneurs génériques div et span</h2>
+<ul>
+  <li><code>&lt;div&gt;</code> est un conteneur générique de type bloc.</li>
+  <li><code>&lt;span&gt;</code> est un conteneur générique en ligne, utile pour cibler une partie d'un texte.</li>
+</ul>
+[CODE]
+<div class="carte">
+    <h2>Formation HTML</h2>
+    <p>Une formation pour apprendre <span class="important">les bases du Web</span>.</p>
+</div>
+[/CODE]
+<p>Ces éléments sont utiles lorsque aucune balise sémantique plus adaptée ne convient.</p>
+
+<h2>6. Les attributs id et class</h2>
+<p><code>id</code> identifie un élément de manière unique dans le document. <code>class</code> permet de regrouper plusieurs éléments qui partagent une caractéristique ou un style.</p>
+[CODE]
+<header id="entete">
+    <h1 class="titre-principal">DJOLO</h1>
+</header>
+<p class="texte-intro">Apprendre le numérique.</p>
+<p class="texte-intro">Progresser par la pratique.</p>
+[/CODE]
+
+<div class="note"><strong>Bonne pratique :</strong> préférez les balises qui décrivent le sens du contenu. N'utilisez pas des éléments sémantiques uniquement pour obtenir une apparence particulière : CSS sert à cela.</div>
+
+<div class="exo"><h4>Exercice</h4>
+<p>Construisez la structure d'un site d'actualités avec un en-tête, un menu, une zone principale contenant deux articles, une barre latérale et un pied de page.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+<body>
+    <header><h1>Actualités</h1></header>
+    <nav aria-label="Navigation principale">
+        <a href="#local">Local</a>
+        <a href="#sport">Sport</a>
+    </nav>
+    <main>
+        <section>
+            <h2>À la une</h2>
+            <article>
+                <h3>Actualité locale</h3>
+                <p>Résumé de l'information.</p>
+            </article>
+            <article>
+                <h3>Actualité sportive</h3>
+                <p>Résumé de l'information.</p>
+            </article>
+        </section>
+        <aside><h2>À lire aussi</h2></aside>
+    </main>
+    <footer><p>© Mon journal</p></footer>
+</body>
+[/CODE]
+</details>
+`
+    },
+    {
+      title: "Attributs essentiels, accessibilité et bonnes pratiques",
+      content: `
+<h2>1. Les attributs globaux</h2>
+<p>Certains attributs peuvent être utilisés sur la plupart des éléments HTML :</p>
+<ul>
+  <li><code>id</code> : identifiant unique dans la page.</li>
+  <li><code>class</code> : classe ou groupe de styles.</li>
+  <li><code>title</code> : information complémentaire, à ne pas utiliser comme seul moyen de transmettre une information essentielle.</li>
+  <li><code>lang</code> : langue du contenu d'un élément ou du document.</li>
+  <li><code>hidden</code> : indique qu'un élément n'est pas actuellement pertinent et doit être masqué.</li>
+  <li><code>data-*</code> : stocke des données personnalisées destinées notamment aux scripts.</li>
+  <li><code>contenteditable</code> : rend le contenu modifiable par l'utilisateur dans le navigateur.</li>
+</ul>
+[CODE]
+<p id="intro" class="important" title="Texte d'introduction">
+    Bienvenue sur notre site.
+</p>
+
+<div data-categorie="formation">Cours HTML</div>
+[/CODE]
+
+<h2>2. L'accessibilité : un site pour tous</h2>
+<p>L'accessibilité consiste à concevoir des pages utilisables par le plus grand nombre, y compris les personnes qui naviguent au clavier ou utilisent un lecteur d'écran.</p>
+<ul>
+  <li>Utilisez une structure de titres cohérente.</li>
+  <li>Associez un label à chaque champ de formulaire.</li>
+  <li>Fournissez un texte alternatif adapté aux images informatives.</li>
+  <li>Rendez les liens compréhensibles hors contexte, par exemple « Télécharger le programme » plutôt que « Cliquez ici ».</li>
+  <li>Prévoyez un ordre de lecture logique.</li>
+  <li>Utilisez les éléments natifs comme les boutons et les liens plutôt que de transformer des éléments quelconques en contrôles.</li>
+  <li>Ne transmettez pas une information uniquement par la couleur.</li>
+</ul>
+
+<h2>3. Navigation au clavier</h2>
+<p>Les liens, boutons et champs de formulaire natifs peuvent être utilisés au clavier. L'utilisateur doit pouvoir parcourir les éléments interactifs avec la touche Tab et activer les contrôles avec les touches adaptées.</p>
+<p>Ne supprimez pas sans remplacement visible l'indicateur de focus. Il permet de savoir quel élément est sélectionné au clavier.</p>
+
+<h2>4. Les attributs ARIA</h2>
+<p>ARIA (Accessible Rich Internet Applications) apporte des informations complémentaires aux technologies d'assistance lorsque le HTML natif ne suffit pas. Il ne faut pas ajouter des attributs ARIA inutilement : un élément HTML natif correctement utilisé est souvent préférable.</p>
+[CODE]
+<button type="button" aria-expanded="false" aria-controls="details">
+    Afficher les détails
+</button>
+<div id="details" hidden>
+    Informations complémentaires.
+</div>
+[/CODE]
+<p>Dans un composant interactif réel, JavaScript doit mettre à jour <code>aria-expanded</code> et l'état visible du panneau à chaque ouverture ou fermeture.</p>
+
+<h2>5. Métadonnées utiles au référencement</h2>
+<p>Le référencement naturel (SEO) dépend de nombreux facteurs. Un HTML clair aide les moteurs de recherche à comprendre le contenu, sans garantir une position particulière.</p>
+[CODE]
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation HTML pour débutants | DJOLO</title>
+    <meta name="description"
+          content="Apprenez HTML avec un cours progressif et des exercices pratiques.">
+</head>
+[/CODE]
+<p>Rédigez un titre précis et une description fidèle au contenu de la page. Évitez les répétitions artificielles de mots-clés.</p>
+
+<h2>6. Erreurs fréquentes à éviter</h2>
+<ul>
+  <li>Oublier le texte alternatif des images informatives.</li>
+  <li>Utiliser les titres uniquement pour modifier la taille du texte.</li>
+  <li>Créer plusieurs éléments avec le même identifiant.</li>
+  <li>Oublier les labels des champs.</li>
+  <li>Utiliser un tableau pour positionner les blocs d'une page.</li>
+  <li>Confondre un lien de navigation et un bouton d'action.</li>
+  <li>Penser que la validation HTML suffit à sécuriser les données reçues par le serveur.</li>
+  <li>Oublier de tester la page sur mobile et au clavier.</li>
+</ul>
+
+<div class="exo"><h4>Exercice de réflexion</h4>
+<p>Un formulaire affiche trois champs avec uniquement des textes indicatifs dans les zones de saisie. Pourquoi cette solution est-elle insuffisante ? Proposez une correction.</p></div>
+<details><summary>Voir la correction</summary>
+<p>Un placeholder disparaît lorsque l'utilisateur saisit une valeur et n'est pas un remplacement fiable d'un label. Il faut associer un élément <code>&lt;label&gt;</code> à chaque champ via <code>for</code> et <code>id</code>, puis utiliser éventuellement le placeholder comme exemple complémentaire.</p>
+</details>
+`
+    },
+    {
+      title: "Projet pratique : réaliser une page web complète",
+      content: `
+<h2>Objectif du projet</h2>
+<p>Vous allez réaliser une page de présentation pour un centre de formation fictif appelé <strong>Centre DJOLO</strong>. Le projet mobilise les notions vues dans les chapitres précédents : structure, titres, paragraphes, liens, images, listes, tableau, formulaire et balises sémantiques.</p>
+
+<h2>1. Préparer le dossier du projet</h2>
+[CODE]
+centre-djolo/
+├── index.html
+└── images/
+    └── centre.jpg
+[/CODE]
+<p>Placez une image dans le dossier <code>images</code> et nommez-la <code>centre.jpg</code>. Si vous n'avez pas d'image, vous pouvez temporairement retirer l'élément image ou utiliser votre propre fichier.</p>
+
+<h2>2. Construire le document</h2>
+<p>Le code suivant constitue une base complète. Saisissez-le dans votre fichier <code>index.html</code>, puis ouvrez le fichier dans votre navigateur.</p>
+[CODE]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre DJOLO - Formation numérique</title>
+    <meta name="description"
+          content="Découvrez les formations numériques du Centre DJOLO.">
+</head>
+<body>
+    <header>
+        <h1>Centre DJOLO</h1>
+        <p>Votre partenaire pour apprendre le numérique.</p>
+
+        <nav aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#formations">Formations</a>
+            <a href="#planning">Planning</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil">
+            <h2>Bienvenue au Centre DJOLO</h2>
+            <p>
+                Nous proposons des formations pratiques pour
+                développer vos compétences numériques.
+            </p>
+            <figure>
+                <img src="images/centre.jpg"
+                     alt="Présentation du centre de formation"
+                     width="800" height="450">
+                <figcaption>Apprendre, pratiquer et progresser.</figcaption>
+            </figure>
+        </section>
+
+        <section id="formations">
+            <h2>Nos formations</h2>
+
+            <article>
+                <h3>Initiation à HTML</h3>
+                <p>Apprenez à structurer des pages web.</p>
+            </article>
+
+            <article>
+                <h3>Initiation à CSS</h3>
+                <p>Apprenez à mettre en forme vos pages.</p>
+            </article>
+
+            <article>
+                <h3>Bureautique</h3>
+                <p>Découvrez les outils de productivité.</p>
+            </article>
+        </section>
+
+        <section id="planning">
+            <h2>Planning des cours</h2>
+            <table>
+                <caption>Exemple de planning hebdomadaire</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Jour</th>
+                        <th scope="col">Formation</th>
+                        <th scope="col">Horaire</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lundi</td>
+                        <td>HTML</td>
+                        <td>08 h - 10 h</td>
+                    </tr>
+                    <tr>
+                        <td>Mercredi</td>
+                        <td>CSS</td>
+                        <td>10 h - 12 h</td>
+                    </tr>
+                    <tr>
+                        <td>Vendredi</td>
+                        <td>Bureautique</td>
+                        <td>14 h - 16 h</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <h2>Nous contacter</h2>
+            <form action="/contact" method="post">
+                <div>
+                    <label for="nom">Nom complet</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+
+                <div>
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div>
+                    <label for="formation">Formation souhaitée</label>
+                    <select id="formation" name="formation" required>
+                        <option value="">Choisir une formation</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="bureautique">Bureautique</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="message">Votre message</label>
+                    <textarea id="message" name="message"
+                              rows="5" required></textarea>
+                </div>
+
+                <button type="submit">Envoyer ma demande</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Centre DJOLO - Tous droits réservés.</p>
+        <a href="#accueil">Retour en haut</a>
+    </footer>
+</body>
+</html>
+[/CODE]
+
+<h2>3. Comprendre le résultat</h2>
+<ul>
+  <li>L'en-tête présente le nom du centre et le menu.</li>
+  <li>La zone principale contient les différentes sections.</li>
+  <li>Les articles présentent chaque formation indépendamment.</li>
+  <li>Le tableau organise les horaires.</li>
+  <li>Le formulaire recueille une demande de contact.</li>
+  <li>Le pied de page contient les informations finales.</li>
+</ul>
+<p><strong>Important :</strong> l'attribut <code>action="/contact"</code> est un exemple. Pour recevoir réellement les demandes, il faudra créer un traitement côté serveur et remplacer cette adresse par celle du programme correspondant.</p>
+
+<h2>4. Travail demandé</h2>
+<ol>
+  <li>Reproduisez la page sans copier-coller si possible : tapez les balises pour mémoriser leur rôle.</li>
+  <li>Ajoutez une quatrième formation.</li>
+  <li>Ajoutez un lien e-mail dans le pied de page.</li>
+  <li>Ajoutez une liste des avantages du centre.</li>
+  <li>Vérifiez que tous les liens du menu mènent à la bonne section.</li>
+  <li>Testez le formulaire et observez les champs obligatoires.</li>
+  <li>Ouvrez la page sur un téléphone ou réduisez la largeur du navigateur.</li>
+</ol>
+
+<h2>5. Grille d'auto-évaluation</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">Structure</td><td class="schema-label">Le document contient DOCTYPE, html, head et body.</td></tr>
+<tr><td class="schema-code">Contenu</td><td class="schema-label">Les titres et paragraphes sont organisés logiquement.</td></tr>
+<tr><td class="schema-code">Navigation</td><td class="schema-label">Les liens du menu fonctionnent.</td></tr>
+<tr><td class="schema-code">Médias</td><td class="schema-label">L'image s'affiche et possède un texte alternatif.</td></tr>
+<tr><td class="schema-code">Données</td><td class="schema-label">Le tableau possède des en-têtes compréhensibles.</td></tr>
+<tr><td class="schema-code">Formulaire</td><td class="schema-label">Les champs ont des labels et les champs obligatoires sont indiqués.</td></tr>
+<tr><td class="schema-code">Sémantique</td><td class="schema-label">Les balises header, nav, main, section, article et footer sont utilisées à bon escient.</td></tr>
+</tbody></table>
+
+<div class="note"><strong>Étape suivante :</strong> après avoir maîtrisé HTML, apprenez CSS pour mettre en forme cette page, puis JavaScript pour lui ajouter des interactions.</div>
+`
+    },
+    {
+      title: "Révision générale et évaluation finale",
+      content: `
+<h2>1. Fiche de révision</h2>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">HTML</td><td class="schema-label">Langage de balisage qui décrit la structure et le sens du contenu web.</td></tr>
+<tr><td class="schema-code">DOCTYPE</td><td class="schema-label">Déclare le type de document HTML.</td></tr>
+<tr><td class="schema-code">head</td><td class="schema-label">Contient les métadonnées et les ressources liées.</td></tr>
+<tr><td class="schema-code">body</td><td class="schema-label">Contient le contenu de la page.</td></tr>
+<tr><td class="schema-code">h1 à h6</td><td class="schema-label">Titres hiérarchisés.</td></tr>
+<tr><td class="schema-code">p</td><td class="schema-label">Paragraphe.</td></tr>
+<tr><td class="schema-code">a</td><td class="schema-label">Lien hypertexte.</td></tr>
+<tr><td class="schema-code">img</td><td class="schema-label">Image ; utiliser src et un alt adapté.</td></tr>
+<tr><td class="schema-code">ul / ol / li</td><td class="schema-label">Listes non ordonnées ou ordonnées et leurs éléments.</td></tr>
+<tr><td class="schema-code">table</td><td class="schema-label">Données tabulaires.</td></tr>
+<tr><td class="schema-code">form</td><td class="schema-label">Formulaire de saisie.</td></tr>
+<tr><td class="schema-code">header / nav / main / footer</td><td class="schema-label">Éléments sémantiques de structure.</td></tr>
+</tbody></table>
+
+<h2>2. Questions de compréhension</h2>
+<div class="exo"><h4>Question 1</h4><p>Quel est le rôle principal du HTML dans un site web ?</p></div>
+<details><summary>Voir la correction</summary><p>Décrire la structure et le sens du contenu d'une page web.</p></details>
+
+<div class="exo"><h4>Question 2</h4><p>Quelle est la différence entre les éléments head et body ?</p></div>
+<details><summary>Voir la correction</summary><p>head contient les métadonnées et les ressources du document. body contient le contenu de la page destiné à être affiché.</p></details>
+
+<div class="exo"><h4>Question 3</h4><p>Quel attribut d'une image fournit une description textuelle ?</p></div>
+<details><summary>Voir la correction</summary><p>L'attribut <code>alt</code>.</p></details>
+
+<div class="exo"><h4>Question 4</h4><p>Pourquoi faut-il utiliser un label pour chaque champ de formulaire ?</p></div>
+<details><summary>Voir la correction</summary><p>Le label identifie clairement le champ, améliore son utilisation et permet notamment aux technologies d'assistance de comprendre à quoi il sert.</p></details>
+
+<div class="exo"><h4>Question 5</h4><p>Quelle balise représente le contenu principal d'une page ?</p></div>
+<details><summary>Voir la correction</summary><p><code>&lt;main&gt;</code>.</p></details>
+
+<h2>3. Évaluation pratique</h2>
+<p>Créez une page HTML pour une petite bibliothèque. Elle doit obligatoirement comporter :</p>
+<ol>
+  <li>Un titre principal et une courte présentation.</li>
+  <li>Un menu avec des liens vers trois sections.</li>
+  <li>Une section présentant trois livres sous forme de liste.</li>
+  <li>Un tableau avec le titre, l'auteur et l'année de publication de trois livres.</li>
+  <li>Une image avec un texte alternatif.</li>
+  <li>Un formulaire de contact avec nom, e-mail et message.</li>
+  <li>Un en-tête et un pied de page sémantiques.</li>
+</ol>
+
+<h2>4. Critères de réussite</h2>
+<ul>
+  <li>Le document s'ouvre sans erreur dans le navigateur.</li>
+  <li>Les liens internes fonctionnent.</li>
+  <li>Les images utilisent des chemins corrects.</li>
+  <li>Les titres suivent une hiérarchie logique.</li>
+  <li>Les champs possèdent des labels.</li>
+  <li>Les tableaux possèdent des en-têtes.</li>
+  <li>Le code est indenté et facile à lire.</li>
+</ul>
+
+<h2>5. Pour aller plus loin</h2>
+<p>Après ce cours, poursuivez votre apprentissage dans cet ordre :</p>
+<ol>
+  <li><strong>CSS :</strong> couleurs, typographie, boîtes, Flexbox, Grid et responsive design.</li>
+  <li><strong>JavaScript :</strong> variables, conditions, fonctions, événements et manipulation du DOM.</li>
+  <li><strong>PHP :</strong> traitement des formulaires et génération de pages dynamiques.</li>
+  <li><strong>SQL :</strong> stockage et consultation des données.</li>
+</ol>
+<p>La maîtrise de HTML repose sur la pratique : créez plusieurs petites pages, examinez leur structure et validez régulièrement votre code.</p>
+
+<div class="note"><strong>Fin du cours HTML.</strong> Vous connaissez maintenant les principales bases pour structurer une page web. Continuez avec le cours CSS pour apprendre à lui donner une présentation professionnelle.</div>
+`
+    }
+  ]
+};
+
+
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p>' +
+    '</a>';
+  }).join("");
+
+  return '<div class="view">' +
+    '<a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1>' +
+    '<p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' +
+    cards +
+  '</div>';
+}
+
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' +
+      (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+
+  var prev = index > 0
+    ? '<a href="#/' + (index - 1) + '">← Précédent</a>'
+    : '<span></span>';
+  var next = index < COURSE.chapters.length - 1
+    ? '<a href="#/' + (index + 1) + '">Suivant →</a>'
+    : '<span></span>';
+
+  return '<div class="view">' +
+    '<a href="#/" class="back">← Sommaire</a>' +
+    '<div class="reader">' +
+      '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside>' +
+      '<div class="content">' +
+        '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' +
+        formatCourseContent(ch.content) +
+        '<div class="nav-row">' + prev + next + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+
+  if (hash === "") {
+    app.innerHTML = viewSommaire();
+  } else {
+    var idx = parseInt(hash, 10);
+    if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0;
+    app.innerHTML = viewChapter(idx);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  DJOLO.attachCopy();
+}
+
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  DJOLO.initDrawer();
+  DJOLO.markActive("html");
+  render();
+});
+</script>
 </body>
 </html>

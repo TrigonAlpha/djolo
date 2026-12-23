@@ -1,125 +1,661 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En cours de développement — DJOLO</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dev-page {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px 20px;
-            text-align: center;
-        }
-
-        .dev-content {
-            max-width: 550px;
-        }
-
-        .dev-icon {
-            font-size: 65px;
-            margin-bottom: 25px;
-        }
-
-        .dev-content h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            margin-bottom: 15px;
-        }
-
-        .dev-content p {
-            line-height: 1.8;
-            opacity: 0.75;
-            font-size: 16px;
-        }
-
-        .dev-loader {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 30px 0;
-        }
-
-        .dev-loader span {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: currentColor;
-            animation: loading 1s infinite alternate;
-        }
-
-        .dev-loader span:nth-child(2) {
-            animation-delay: .2s;
-        }
-
-        .dev-loader span:nth-child(3) {
-            animation-delay: .4s;
-        }
-
-        @keyframes loading {
-            from { opacity: .25; transform: translateY(0); }
-            to { opacity: 1; transform: translateY(-7px); }
-        }
-
-        .dev-footer {
-            padding: 20px;
-            text-align: center;
-            font-size: 13px;
-            opacity: .65;
-        }
-    </style>
-
-    <script>
-        setTimeout(function () {
-            window.location.href = "index.html";
-        }, 3000);
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cours complet de CSS : apprendre à styliser, organiser et adapter des sites web à tous les écrans.">
+<title>CSS — DJOLO</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<style>
+/* Compléments de présentation du cours CSS : le thème général DJOLO reste intact. */
+#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}#app .lead{max-width:850px;line-height:1.85}
+#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
+#app .reader{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}#app .sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}#app .sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
+#app .content{min-width:0;line-height:1.8}#app .content h2{margin:32px 0 14px}#app .content p,#app .content li{line-height:1.85}
+#app pre.course-code{overflow-x:auto;margin:18px 0 24px;padding:20px 22px;border:1px solid rgba(160,130,255,.22);border-left:3px solid #8060dc;border-radius:12px;background:#090914;color:#e8e5f2;font:.92rem/1.7 Consolas,Monaco,monospace;white-space:pre;tab-size:4}
+#app pre.course-code code{font:inherit;color:inherit}#app .schema,#app .exo,#app .note{margin:22px 0}#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .sidebar{position:static;max-height:260px}}
+</style>
 </head>
-
 <body>
+<header><a href="index.html" class="brand">D J O L O</a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer"><div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
+<nav class="drawer-nav">
+<a href="index.html" data-key="home">Accueil</a><a href="index.html#/cours" data-key="library">Tous les cours</a>
+<h4>Programmation</h4><a href="index.html#/cours/algorithmique" data-key="algorithmique">Algorithmique</a><a href="python.html" data-key="python">Python</a><a href="c.html" data-key="c">Langage C</a><a href="php.html" data-key="php">PHP</a>
+<h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
+<h4>Bases de données</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Méthode Argile</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
+<h4>Web et outils</h4><a href="github.html" data-key="github">GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement</a>
+<h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
+</nav></aside>
+<main id="app"></main>
+<script>
+var COURSE={
+ title:"CSS",
+ description:"Maîtrisez CSS (Cascading Style Sheets), le langage qui transforme une structure HTML en interface agréable, lisible et responsive. Ce cours vous accompagne des sélecteurs et propriétés fondamentales jusqu'à Flexbox, Grid, animations, accessibilité et réalisation d'une interface complète.",
+ chapters:[
+{title:'Découvrir CSS et relier une feuille de style',content:`
+<h2>1. Qu'est-ce que CSS ?</h2>
+<p><strong>CSS</strong> signifie <em>Cascading Style Sheets</em>, ou feuilles de style en cascade. Il permet de définir la présentation d'un document HTML : couleurs, typographie, espacements, bordures, tailles, positionnement et adaptation aux écrans.</p>
+<div class="schema"><div class="schema-head">Répartition des rôles</div><table class="schema-table"><tbody><tr><td class="schema-code">HTML</td><td class="schema-label">Décrit le contenu et sa structure.</td></tr><tr><td class="schema-code">CSS</td><td class="schema-label">Définit l'apparence et la disposition.</td></tr><tr><td class="schema-code">JavaScript</td><td class="schema-label">Gère les interactions et les comportements.</td></tr></tbody></table></div>
+<h2>2. Les trois façons d'ajouter du CSS</h2>
+<p><strong>CSS externe :</strong> méthode recommandée. Le style est placé dans un fichier séparé, réutilisable sur plusieurs pages.</p>
+[CODE]
+<link rel="stylesheet" href="style.css">
+[/CODE]
+<p>Cette ligne se place dans la partie <code>&lt;head&gt;</code> du document HTML. Le fichier <code>style.css</code> doit se trouver dans le même dossier que la page, sauf si le chemin indiqué est différent.</p>
+<p><strong>CSS interne :</strong> les règles sont écrites dans une balise <code>&lt;style&gt;</code>, généralement dans le <code>&lt;head&gt;</code>.</p>
+[CODE]
+<style>
+  h1 { color: purple; }
+</style>
+[/CODE]
+<p><strong>CSS en ligne :</strong> une déclaration est ajoutée directement à un élément avec l'attribut <code>style</code>.</p>
+[CODE]
+<p style="color: green;">Un texte vert.</p>
+[/CODE]
+<p>Le CSS en ligne est pratique pour un test rapide, mais il rend la maintenance difficile. Préférez une feuille externe pour un vrai projet.</p>
+<h2>3. Anatomie d'une règle CSS</h2>
+[CODE]
+h1 {
+  color: #6d28d9;
+  font-size: 32px;
+}
+[/CODE]
+<ul><li><code>h1</code> est le sélecteur : il cible les titres de niveau 1.</li><li><code>color</code> et <code>font-size</code> sont des propriétés.</li><li><code>#6d28d9</code> et <code>32px</code> sont les valeurs.</li><li>Une déclaration associe une propriété à une valeur.</li></ul>
+<h2>4. Première mise en forme</h2>
+[CODE]
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f8;
+  color: #222222;
+}
 
-    <header>
-        <a href="index.html" class="brand">D J O L O</a>
-    </header>
+h1 {
+  color: #5b21b6;
+  text-align: center;
+}
+[/CODE]
+<p>La règle <code>body</code> définit une base pour la page. Les propriétés de texte sont souvent héritées par les éléments enfants.</p>
+<div class="note"><strong>À retenir :</strong> créez un fichier <code>style.css</code>, reliez-le avec <code>link</code>, puis écrivez vos règles sous la forme sélecteur, accolades et déclarations.</div>
+<div class="exo"><h4>Exercice pratique</h4><p>Reliez un fichier CSS à une page HTML. Donnez au fond de la page une couleur claire, au texte une couleur foncée et au titre principal une couleur violette.</p></div>
+<details><summary>Voir la correction</summary>
+[CODE]
+/* Dans index.html, dans head : */
+<link rel="stylesheet" href="style.css">
 
-    <main class="dev-page">
-        <div class="dev-content">
+/* Dans style.css : */
+body { background-color: #f4f4f8; color: #222; }
+h1 { color: purple; }
+[/CODE]
+</details>
+`},
+{title:'Les sélecteurs CSS',content:`
+<h2>1. Sélecteur de type</h2><p>Il cible toutes les balises d'un type donné.</p>[CODE]
+p { color: #333; }
+h2 { margin-bottom: 12px; }
+[/CODE]
+<h2>2. Sélecteur de classe</h2><p>Une classe peut être utilisée sur plusieurs éléments. En CSS, elle commence par un point.</p>[CODE]
+.important { color: crimson; font-weight: bold; }
+[/CODE]
+<p>En HTML : <code>&lt;p class="important"&gt;À lire attentivement&lt;/p&gt;</code>.</p>
+<h2>3. Sélecteur d'identifiant</h2><p>Un identifiant se cible avec <code>#</code>. Il doit être unique dans une page.</p>[CODE]
+#entete { background-color: #17132b; }
+[/CODE]
+<h2>4. Sélecteurs combinés</h2><p>Le sélecteur descendant cible un élément situé à l'intérieur d'un autre. Le signe <code>&gt;</code> cible uniquement un enfant direct.</p>[CODE]
+article p { line-height: 1.8; }
+nav > a { text-decoration: none; }
+[/CODE]
+<p>La virgule permet d'appliquer les mêmes déclarations à plusieurs sélecteurs.</p>[CODE]
+h1, h2, h3 { font-family: Arial, sans-serif; }
+[/CODE]
+<h2>5. Sélecteurs d'attribut</h2>[CODE]
+input[type="email"] { border-color: green; }
+a[target="_blank"] { text-decoration: underline; }
+[/CODE]
+<h2>6. Pseudo-classes</h2><p>Une pseudo-classe cible un état ou une position particulière d'un élément.</p>[CODE]
+a:hover { color: orange; }
+button:focus { outline: 3px solid orange; }
+li:first-child { font-weight: bold; }
+input:disabled { opacity: .5; }
+[/CODE]
+<h2>7. Pseudo-éléments</h2><p>Ils permettent de styliser une partie d'un élément ou d'ajouter du contenu décoratif.</p>[CODE]
+p::first-letter { font-size: 2rem; }
+.note::before { content: "À retenir : "; font-weight: bold; }
+[/CODE]
+<div class="note"><strong>Conseil :</strong> privilégiez les classes pour appliquer des styles réutilisables. Évitez les sélecteurs trop longs et les identifiants utilisés uniquement pour la décoration.</div>
+<div class="exo"><h4>Exercice</h4><p>Créez une classe <code>.bouton</code> avec un fond violet et du texte blanc. Faites changer son fond au survol.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.bouton { background: #6d28d9; color: white; padding: 10px 18px; border: 0; border-radius: 8px; }
+.bouton:hover { background: #4c1d95; }
+[/CODE]</details>
+`},
+{title:'Couleurs, unités et typographie',content:`
+<h2>1. Définir les couleurs</h2><p>CSS accepte plusieurs notations de couleurs. Les plus courantes sont les noms, les codes hexadécimaux, <code>rgb()</code> et <code>hsl()</code>.</p>[CODE]
+.titre { color: purple; }
+.fond { background-color: #f2eaff; }
+.boite { border-color: rgb(90, 40, 160); }
+.alerte { color: hsl(0, 75%, 45%); }
+[/CODE]
+<p>La transparence peut être définie avec <code>rgba()</code> ou <code>hsla()</code>, ou avec une valeur alpha dans les notations modernes.</p>
+<h2>2. Les unités de mesure</h2><table class="schema-table"><tbody><tr><td class="schema-code">px</td><td class="schema-label">Unité fixe, utile pour les bordures et certains détails.</td></tr><tr><td class="schema-code">%</td><td class="schema-label">Pourcentage calculé par rapport à une dimension de référence.</td></tr><tr><td class="schema-code">em</td><td class="schema-label">Relative à la taille de police de l'élément parent pour la plupart des usages.</td></tr><tr><td class="schema-code">rem</td><td class="schema-label">Relative à la taille de police de l'élément racine.</td></tr><tr><td class="schema-code">vw / vh</td><td class="schema-label">Pourcentage de la largeur ou de la hauteur de la zone d'affichage.</td></tr></tbody></table>
+<p>Pour des interfaces adaptables, <code>rem</code>, les pourcentages, <code>min()</code>, <code>max()</code> et <code>clamp()</code> sont souvent utiles.</p>[CODE]
+html { font-size: 16px; }
+h1 { font-size: 2rem; }
+.conteneur { width: min(90%, 1100px); }
+.titre { font-size: clamp(1.8rem, 4vw, 3.5rem); }
+[/CODE]
+<h2>3. Typographie</h2><p>Les propriétés principales sont <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>font-style</code>, <code>line-height</code> et <code>letter-spacing</code>.</p>[CODE]
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+h1 { font-size: 2.4rem; font-weight: 700; }
+.intro { letter-spacing: .02em; }
+[/CODE]
+<h2>4. Alignement et décoration du texte</h2>[CODE]
+h1 { text-align: center; }
+.majuscule { text-transform: uppercase; }
+a { text-decoration: none; }
+.resume { text-align: justify; }
+[/CODE]
+<p>Évitez de justifier systématiquement les textes sur les petits écrans : l'alignement à gauche est souvent plus confortable.</p>
+<div class="exo"><h4>Exercice</h4><p>Créez une classe <code>.presentation</code> avec une police sans empattement, une taille de 18 pixels et une hauteur de ligne de 1,7. Limitez un paragraphe à 700 pixels.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.presentation { font-family: Arial, sans-serif; font-size: 18px; line-height: 1.7; max-width: 700px; }
+[/CODE]</details>
+`},
+{title:'Le modèle de boîte : width, padding, border et margin',content:`
+<h2>1. Comprendre le modèle de boîte</h2><p>Chaque élément HTML est représenté comme une boîte rectangulaire. Le modèle classique comprend le contenu, le remplissage intérieur (<code>padding</code>), la bordure (<code>border</code>) et la marge extérieure (<code>margin</code>).</p>
+<div class="schema"><div class="schema-head">De l'intérieur vers l'extérieur</div><table class="schema-table"><tbody><tr><td class="schema-code">Content</td><td class="schema-label">Texte, image ou contenu de l'élément.</td></tr><tr><td class="schema-code">Padding</td><td class="schema-label">Espace entre le contenu et la bordure.</td></tr><tr><td class="schema-code">Border</td><td class="schema-label">Contour de la boîte.</td></tr><tr><td class="schema-code">Margin</td><td class="schema-label">Espace extérieur séparant les éléments.</td></tr></tbody></table></div>
+<h2>2. Largeur et hauteur</h2>[CODE]
+.carte { width: 300px; min-height: 180px; }
+.image { max-width: 100%; height: auto; }
+[/CODE]
+<h2>3. Padding et margin</h2>[CODE]
+.carte {
+  padding: 20px;
+  margin: 24px auto;
+}
+[/CODE]
+<p>On peut préciser les quatre côtés dans l'ordre haut, droite, bas, gauche. Avec deux valeurs, la première correspond au haut et au bas, la seconde à droite et à gauche.</p>[CODE]
+.boite { margin: 10px 20px 15px 5px; }
+.autre { padding: 12px 24px; }
+[/CODE]
+<h2>4. Bordures et arrondis</h2>[CODE]
+.carte {
+  border: 1px solid #dddddd;
+  border-radius: 14px;
+}
+[/CODE]
+<h2>5. box-sizing : éviter les mauvaises surprises</h2><p>Avec <code>content-box</code>, la largeur déclarée ne comprend pas le padding et la bordure. Avec <code>border-box</code>, elle les inclut. Cette dernière approche rend les calculs plus prévisibles.</p>[CODE]
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+[/CODE]
+<h2>6. Ombres et débordements</h2>[CODE]
+.carte { box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+.conteneur { overflow: hidden; }
+[/CODE]
+<p>Les valeurs possibles de <code>overflow</code> incluent <code>visible</code>, <code>hidden</code>, <code>auto</code> et <code>scroll</code>. Choisissez selon le comportement souhaité.</p>
+<div class="exo"><h4>Exercice</h4><p>Créez une carte de largeur maximale 350 pixels, avec 20 pixels de padding, une bordure grise, des coins arrondis et une marge automatique à gauche et à droite.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.carte { box-sizing: border-box; max-width: 350px; padding: 20px; border: 1px solid #ccc; border-radius: 12px; margin: 0 auto; }
+[/CODE]</details>
+`},
+{title:'Display et positionnement',content:`
+<h2>1. Les types d'affichage</h2><p><code>display</code> détermine la façon dont un élément participe à la mise en page.</p><table class="schema-table"><tbody><tr><td class="schema-code">block</td><td class="schema-label">Occupe normalement toute la largeur disponible et commence sur une nouvelle ligne.</td></tr><tr><td class="schema-code">inline</td><td class="schema-label">Reste dans le flux du texte ; largeur et hauteur ne se comportent pas comme pour un bloc.</td></tr><tr><td class="schema-code">inline-block</td><td class="schema-label">Reste en ligne tout en acceptant largeur et hauteur.</td></tr><tr><td class="schema-code">none</td><td class="schema-label">Retire l'élément de la mise en page.</td></tr></tbody></table>
+<h2>2. Visibilité</h2>[CODE]
+.invisible { visibility: hidden; }
+.absent { display: none; }
+[/CODE]
+<p><code>visibility: hidden</code> masque l'élément mais conserve son espace. <code>display: none</code> le retire du flux de mise en page.</p>
+<h2>3. Positionnement</h2><ul><li><code>static</code> : position normale, valeur par défaut.</li><li><code>relative</code> : conserve sa place initiale et peut être décalé.</li><li><code>absolute</code> : est positionné par rapport à son ancêtre positionné le plus proche.</li><li><code>fixed</code> : reste attaché à la fenêtre d'affichage.</li><li><code>sticky</code> : se comporte normalement puis reste accroché selon un seuil de défilement.</li></ul>
+[CODE]
+.parent { position: relative; }
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.barre-haute {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+[/CODE]
+<h2>4. z-index</h2><p><code>z-index</code> contrôle l'ordre de superposition dans les contextes d'empilement. Une valeur élevée ne gagne pas nécessairement contre un élément situé dans un autre contexte d'empilement.</p>
+<h2>5. Centrer un élément</h2>[CODE]
+.conteneur { max-width: 1000px; margin-inline: auto; }
+.texte { text-align: center; }
+[/CODE]
+<p>Pour centrer des éléments dans une mise en page, Flexbox et Grid sont généralement plus adaptés que les anciennes techniques basées sur les marges ou les flottants.</p>
+<div class="note"><strong>Attention :</strong> n'utilisez pas <code>position: absolute</code> pour construire toute une page. Cela rend souvent la mise en page fragile lorsque le texte change ou que l'écran rétrécit.</div>
+<div class="exo"><h4>Exercice</h4><p>Placez un petit badge en haut à droite d'une carte en utilisant un parent relatif et un badge absolu.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.carte { position: relative; }
+.badge { position: absolute; top: 8px; right: 8px; }
+[/CODE]</details>
+`},
+{title:'Flexbox : organiser les éléments sur un axe',content:`
+<h2>1. Présentation de Flexbox</h2><p>Flexbox est un système de mise en page conçu pour distribuer des éléments dans une direction principale : une ligne ou une colonne. On l'active sur le parent avec <code>display: flex</code>.</p>[CODE]
+.conteneur {
+  display: flex;
+  gap: 16px;
+}
+[/CODE]
+<h2>2. Direction et retour à la ligne</h2>[CODE]
+.ligne { display: flex; flex-direction: row; }
+.colonne { display: flex; flex-direction: column; }
+.adaptable { display: flex; flex-wrap: wrap; }
+[/CODE]
+<p><code>row</code> place les éléments sur une ligne, <code>column</code> les empile. <code>flex-wrap: wrap</code> autorise le passage à la ligne lorsque l'espace manque.</p>
+<h2>3. Alignement sur les axes</h2><p><code>justify-content</code> distribue les éléments sur l'axe principal. <code>align-items</code> les aligne sur l'axe secondaire.</p>[CODE]
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+[/CODE]
+<p>Valeurs fréquentes de <code>justify-content</code> : <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code> et <code>space-evenly</code>.</p>
+<h2>4. Espacement avec gap</h2>[CODE]
+.cartes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+[/CODE]
+<p><code>gap</code> ajoute un espace entre les éléments sans devoir ajouter des marges à chacun.</p>
+<h2>5. Contrôler les éléments</h2>[CODE]
+.element {
+  flex: 1 1 220px;
+}
+.element-principal { flex-grow: 2; }
+.element-fixe { flex: 0 0 150px; }
+[/CODE]
+<p>La propriété raccourcie <code>flex</code> combine notamment croissance, réduction et base de dimensionnement.</p>
+<h2>6. Exemple : une barre de navigation</h2>[CODE]
+<nav class="navigation">
+  <a class="logo" href="#">MonSite</a>
+  <div class="liens">
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-            <div class="dev-icon">⚙️</div>
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.liens { display: flex; gap: 18px; }
+[/CODE]
+<div class="exo"><h4>Exercice</h4><p>Créez trois cartes alignées horizontalement, avec 20 pixels d'espace. Faites en sorte qu'elles puissent passer à la ligne sur un écran étroit.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.grille-cartes { display: flex; flex-wrap: wrap; gap: 20px; }
+.grille-cartes .carte { flex: 1 1 220px; }
+[/CODE]</details>
+`},
+{title:'CSS Grid : construire des mises en page',content:`
+<h2>1. Comprendre CSS Grid</h2><p>Grid est un système de mise en page en deux dimensions. Il permet de contrôler simultanément les colonnes et les lignes. On l'active avec <code>display: grid</code>.</p>[CODE]
+.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+[/CODE]
+<h2>2. Définir les colonnes et les lignes</h2>[CODE]
+.grille {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: auto auto;
+}
+[/CODE]
+<p><code>fr</code> représente une fraction de l'espace disponible. <code>repeat()</code> évite de répéter les mêmes valeurs.</p>[CODE]
+.grille { grid-template-columns: repeat(3, 1fr); }
+[/CODE]
+<h2>3. Grilles adaptatives</h2><p>Les fonctions <code>repeat()</code>, <code>minmax()</code>, <code>auto-fit</code> et <code>auto-fill</code> permettent de créer des grilles qui s'adaptent à l'espace disponible.</p>[CODE]
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+[/CODE]
+<h2>4. Faire occuper plusieurs cases à un élément</h2>[CODE]
+.grand { grid-column: span 2; }
+.haut { grid-row: span 2; }
+[/CODE]
+<h2>5. Nommer les zones</h2>[CODE]
+.page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas:
+    "entete entete"
+    "menu contenu"
+    "pied pied";
+  gap: 16px;
+}
+.entete { grid-area: entete; }
+.menu { grid-area: menu; }
+.contenu { grid-area: contenu; }
+.pied { grid-area: pied; }
+[/CODE]
+<h2>6. Grid ou Flexbox ?</h2><p>Utilisez Flexbox pour aligner et distribuer des éléments principalement sur un axe. Utilisez Grid pour organiser une structure en lignes et colonnes. Les deux peuvent être combinés dans une même interface.</p>
+<div class="exo"><h4>Exercice pratique</h4><p>Créez une grille de cartes qui affiche autant de colonnes que possible, avec une largeur minimale de 220 pixels par carte et un espace de 18 pixels.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+[/CODE]</details>
+`},
+{title:'Responsive design et media queries',content:`
+<h2>1. Qu'est-ce que le responsive design ?</h2><p>Le responsive design consiste à adapter une interface aux différentes tailles d'écran : téléphone, tablette, ordinateur et grands écrans. Il ne s'agit pas seulement de réduire les éléments, mais de préserver la lisibilité et l'utilisation.</p>
+<h2>2. La balise viewport</h2><p>Dans le <code>head</code> du HTML, cette déclaration indique au navigateur comment gérer la largeur de la page sur les appareils mobiles.</p>[CODE]
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+[/CODE]
+<h2>3. Media queries</h2><p>Une media query applique des styles lorsque certaines conditions sont remplies, par exemple une largeur maximale ou minimale.</p>[CODE]
+/* Style de base : mobile d'abord */
+.conteneur { width: min(92%, 1100px); margin: auto; }
+.menu { display: flex; flex-direction: column; }
 
-            <h1>En cours de développement</h1>
+/* À partir de 700 pixels */
+@media (min-width: 700px) {
+  .menu { flex-direction: row; }
+}
+[/CODE]
+<p>Les seuils doivent être choisis selon le contenu : ajoutez un point de rupture lorsque la mise en page ne fonctionne plus, plutôt que de viser uniquement des modèles d'appareils précis.</p>
+<h2>4. Images flexibles</h2>[CODE]
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+[/CODE]
+<p>Pour recadrer une image dans une boîte de dimensions définies, vous pouvez utiliser <code>object-fit: cover</code>. Pour conserver toute l'image, utilisez plutôt <code>contain</code>.</p>
+<h2>5. Tailles fluides</h2>[CODE]
+.titre { font-size: clamp(1.6rem, 4vw, 3rem); }
+.section { padding: clamp(20px, 5vw, 64px); }
+[/CODE]
+<h2>6. Exemple complet de mise en page responsive</h2>[CODE]
+.conteneur {
+  width: min(92%, 1150px);
+  margin-inline: auto;
+}
+.cartes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 650px) {
+  .cartes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 950px) {
+  .cartes { grid-template-columns: repeat(3, 1fr); }
+}
+[/CODE]
+<div class="note"><strong>À tester :</strong> redimensionnez réellement la fenêtre du navigateur et vérifiez que les textes restent lisibles, que rien ne déborde et que les boutons restent accessibles.</div>
+<div class="exo"><h4>Exercice</h4><p>Faites passer une liste de cartes d'une colonne sur mobile à deux colonnes sur tablette, puis trois colonnes sur grand écran.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.cartes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 600px) { .cartes { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .cartes { grid-template-columns: repeat(3, 1fr); } }
+[/CODE]</details>
+`},
+{title:'Transitions, transformations et animations',content:`
+<h2>1. Les transitions</h2><p>Une transition rend progressive la modification d'une propriété lorsqu'un état change, par exemple au survol d'un bouton.</p>[CODE]
+.bouton {
+  background: #6d28d9;
+  color: white;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.bouton:hover {
+  background: #4c1d95;
+  transform: translateY(-2px);
+}
+[/CODE]
+<h2>2. Les transformations</h2><p><code>transform</code> permet de déplacer, tourner, agrandir ou incliner un élément sans modifier le flux normal de la page.</p>[CODE]
+.decale { transform: translateX(10px); }
+.tourne { transform: rotate(5deg); }
+.zoom { transform: scale(1.05); }
+.incline { transform: skewX(-5deg); }
+[/CODE]
+<h2>3. Les animations avec @keyframes</h2><p>Une animation peut définir plusieurs étapes et être lancée automatiquement.</p>[CODE]
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.carte {
+  animation: apparition .5s ease both;
+}
+[/CODE]
+<h2>4. Paramètres d'animation</h2><p>Les propriétés courantes sont <code>animation-name</code>, <code>animation-duration</code>, <code>animation-delay</code>, <code>animation-iteration-count</code>, <code>animation-direction</code> et <code>animation-timing-function</code>.</p>[CODE]
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% { transform: scale(1.04); }
+}
+[/CODE]
+<h2>5. Respecter les préférences de mouvement</h2><p>Certaines personnes préfèrent limiter les animations. La media query <code>prefers-reduced-motion</code> permet d'adapter les effets.</p>[CODE]
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+[/CODE]
+<div class="note"><strong>Bonne pratique :</strong> les animations doivent aider à comprendre l'interface, pas distraire. Évitez les clignotements rapides et les mouvements excessifs.</div>
+<div class="exo"><h4>Exercice</h4><p>Créez un bouton qui change progressivement de couleur et se déplace légèrement vers le haut au survol.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+.bouton { background: #6d28d9; transition: background-color .2s ease, transform .2s ease; }
+.bouton:hover { background: #4c1d95; transform: translateY(-3px); }
+[/CODE]</details>
+`},
+{title:'Variables CSS, organisation et bonnes pratiques',content:`
+<h2>1. Les variables CSS personnalisées</h2><p>Les variables permettent de centraliser les valeurs réutilisées dans une interface. Elles sont déclarées avec deux tirets et lues avec <code>var()</code>.</p>[CODE]
+:root {
+  --couleur-principale: #6d28d9;
+  --couleur-texte: #242033;
+  --espace: 16px;
+  --rayon: 12px;
+}
+.bouton {
+  background: var(--couleur-principale);
+  border-radius: var(--rayon);
+  padding: var(--espace);
+}
+[/CODE]
+<h2>2. Valeur de secours</h2>[CODE]
+.titre { color: var(--couleur-secondaire, #333); }
+[/CODE]
+<p>Si la variable n'est pas définie, la valeur de secours est utilisée.</p>
+<h2>3. Réinitialisation légère</h2>[CODE]
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+[/CODE]
+<p>Il n'est pas obligatoire de supprimer tous les styles du navigateur. Construisez une base cohérente et gardez les styles utiles aux formulaires et à l'accessibilité.</p>
+<h2>4. Organiser son fichier CSS</h2><p>Pour un petit projet, vous pouvez organiser votre feuille de style dans cet ordre :</p><ol><li>Variables et styles de base.</li><li>Structure générale et conteneurs.</li><li>En-tête, navigation et pied de page.</li><li>Composants réutilisables : boutons, cartes, formulaires.</li><li>États interactifs : hover, focus, disabled.</li><li>Media queries et adaptations responsive.</li></ol>
+<h2>5. Comprendre la cascade et la spécificité</h2><p>Lorsque plusieurs règles ciblent un élément, le navigateur tient compte de l'origine de la règle, de son importance, de sa spécificité et de l'ordre des déclarations. En règle générale, un identifiant est plus spécifique qu'une classe, elle-même plus spécifique qu'un sélecteur de type.</p>[CODE]
+p { color: black; }
+.texte { color: green; }
+#intro { color: purple; }
+[/CODE]
+<p>Dans cet exemple, si les trois sélecteurs ciblent le même paragraphe et qu'aucune autre règle ne prend le dessus, la règle de l'identifiant l'emporte.</p>
+<h2>6. Éviter !important</h2><p><code>!important</code> force une déclaration à prendre priorité dans certaines situations. Son utilisation répétée rend les corrections difficiles. Préférez corriger le sélecteur ou l'organisation des styles.</p>
+<h2>7. Accessibilité visuelle</h2><ul><li>Assurez un contraste suffisant entre le texte et son arrière-plan.</li><li>Ne supprimez pas l'indicateur de focus du clavier sans le remplacer.</li><li>Ne communiquez pas une information uniquement par la couleur.</li><li>Gardez des tailles de texte confortables et des zones cliquables suffisantes.</li></ul>
+<div class="exo"><h4>Exercice</h4><p>Définissez une couleur principale et un rayon global dans <code>:root</code>, puis réutilisez-les pour styliser deux boutons.</p></div>
+<details><summary>Voir la correction</summary>[CODE]
+:root { --principal: #6d28d9; --rayon: 10px; }
+.bouton { background: var(--principal); border-radius: var(--rayon); color: white; padding: 10px 16px; }
+.bouton-secondaire { border: 2px solid var(--principal); border-radius: var(--rayon); color: var(--principal); }
+[/CODE]</details>
+`},
+{title:'Projet pratique : créer une page de présentation responsive',content:`
+<h2>Objectif du projet</h2><p>Vous allez styliser une petite page de présentation d'un centre de formation. Le HTML contient un en-tête, une section d'accueil, trois cartes de formation et un pied de page. Votre mission est de produire une interface claire, cohérente et adaptée au mobile.</p>
+<h2>1. Structure HTML de départ</h2>[CODE]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centre de formation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="#accueil">FORMA</a>
+    <nav class="navigation">
+      <a href="#accueil">Accueil</a>
+      <a href="#formations">Formations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <p class="surtitre">Apprendre et progresser</p>
+      <h1>Construisez votre avenir numérique</h1>
+      <p>Des formations pratiques pour développer vos compétences.</p>
+      <a class="bouton" href="#formations">Découvrir les formations</a>
+    </section>
+    <section class="formations" id="formations">
+      <h2>Nos formations</h2>
+      <div class="cartes">
+        <article class="carte"><h3>Développement web</h3><p>Apprenez HTML, CSS et JavaScript.</p></article>
+        <article class="carte"><h3>Bureautique</h3><p>Maîtrisez les outils de travail.</p></article>
+        <article class="carte"><h3>Programmation</h3><p>Découvrez les bases de la logique.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">Contactez notre centre de formation.</footer>
+</body>
+</html>
+[/CODE]
+<h2>2. Feuille de style à réaliser</h2><p>Créez <code>style.css</code> et ajoutez les éléments suivants :</p><ol><li>Définissez des variables de couleurs dans <code>:root</code>.</li><li>Appliquez <code>box-sizing: border-box</code> à tous les éléments.</li><li>Créez une navigation Flexbox avec un espacement régulier.</li><li>Donnez à la section d'accueil une hauteur confortable et un fond contrasté.</li><li>Affichez les cartes avec CSS Grid.</li><li>Ajoutez des bordures arrondies, des ombres discrètes et des effets de survol.</li><li>Adaptez la navigation et les cartes aux petits écrans.</li></ol>
+<h2>3. Proposition de correction CSS</h2>[CODE]
+:root {
+  --principal: #6d28d9;
+  --fonce: #21183b;
+  --clair: #f6f3fc;
+  --texte: #282433;
+  --rayon: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--texte);
+  line-height: 1.6;
+}
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 6%;
+  background: white;
+}
+.logo { color: var(--principal); font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.navigation { display: flex; gap: 22px; }
+.navigation a { color: var(--texte); text-decoration: none; }
+.navigation a:hover { color: var(--principal); }
+.hero {
+  padding: clamp(60px, 10vw, 120px) 8%;
+  background: var(--fonce);
+  color: white;
+  text-align: center;
+}
+.hero h1 { max-width: 760px; margin: 12px auto; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.1; }
+.surtitre { color: #c4a8ff; text-transform: uppercase; letter-spacing: .12em; }
+.bouton {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--principal);
+  color: white;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.bouton:hover { background: #5520ad; transform: translateY(-2px); }
+.formations { padding: 60px 6%; background: var(--clair); }
+.formations h2 { text-align: center; margin-bottom: 30px; }
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.carte { padding: 26px; border-radius: var(--rayon); background: white; box-shadow: 0 8px 24px rgba(30, 20, 50, .08); }
+.carte h3 { color: var(--principal); }
+footer { padding: 28px; text-align: center; background: var(--fonce); color: white; }
+@media (max-width: 700px) {
+  .entete { align-items: flex-start; flex-direction: column; }
+  .navigation { flex-wrap: wrap; gap: 12px; }
+  .cartes { grid-template-columns: 1fr; }
+}
+[/CODE]
+<h2>4. Vérification finale</h2><ul><li>Le fichier <code>style.css</code> est bien relié au HTML.</li><li>La navigation reste lisible sur mobile.</li><li>Les cartes ne provoquent aucun défilement horizontal.</li><li>Les textes ont un contraste suffisant.</li><li>Les liens sont visibles et utilisables au clavier.</li><li>Les effets de survol ne sont pas le seul moyen d'identifier un lien.</li></ul>
+<div class="note"><strong>Défi supplémentaire :</strong> ajoutez une quatrième carte, un bouton secondaire, un mode sombre avec une classe sur le body et une media query pour les écrans très étroits.</div>
+`},
+{title:'Révision générale et évaluation finale',content:`
+<h2>1. Fiche de révision</h2><table class="schema-table"><tbody><tr><td class="schema-code">Sélecteur</td><td class="schema-label">Désigne les éléments HTML à styliser.</td></tr><tr><td class="schema-code">Classe</td><td class="schema-label">Sélecteur réutilisable commençant par un point.</td></tr><tr><td class="schema-code">Identifiant</td><td class="schema-label">Sélecteur ciblant un id, écrit avec #.</td></tr><tr><td class="schema-code">Cascade</td><td class="schema-label">Mécanisme qui détermine quelles déclarations s'appliquent.</td></tr><tr><td class="schema-code">Box model</td><td class="schema-label">Contenu, padding, bordure et marge.</td></tr><tr><td class="schema-code">Flexbox</td><td class="schema-label">Mise en page principalement sur un axe.</td></tr><tr><td class="schema-code">Grid</td><td class="schema-label">Mise en page en lignes et colonnes.</td></tr><tr><td class="schema-code">Media query</td><td class="schema-label">Applique des styles selon des conditions d'affichage.</td></tr><tr><td class="schema-code">Transition</td><td class="schema-label">Rend progressive une modification de propriété.</td></tr><tr><td class="schema-code">Variable</td><td class="schema-label">Valeur réutilisable déclarée avec --nom et appelée par var().</td></tr></tbody></table>
+<h2>2. Questions de compréhension</h2>
+<div class="exo"><h4>Question 1</h4><p>Quelle est la différence entre une classe et un identifiant en CSS ?</p></div><details><summary>Voir la correction</summary><p>Une classe est réutilisable sur plusieurs éléments et se cible avec un point. Un identifiant doit être unique dans la page et se cible avec #.</p></details>
+<div class="exo"><h4>Question 2</h4><p>Quelle propriété permet de créer un conteneur Flexbox ?</p></div><details><summary>Voir la correction</summary><p><code>display: flex;</code>.</p></details>
+<div class="exo"><h4>Question 3</h4><p>Quelle différence entre margin et padding ?</p></div><details><summary>Voir la correction</summary><p>Padding est l'espace intérieur entre le contenu et la bordure. Margin est l'espace extérieur autour de la boîte.</p></details>
+<div class="exo"><h4>Question 4</h4><p>À quoi sert une media query ?</p></div><details><summary>Voir la correction</summary><p>Elle permet d'appliquer des règles CSS selon des conditions comme la largeur de l'écran ou les préférences de l'utilisateur.</p></details>
+<div class="exo"><h4>Question 5</h4><p>Quand choisir Grid plutôt que Flexbox ?</p></div><details><summary>Voir la correction</summary><p>Grid est particulièrement adapté aux mises en page en deux dimensions, avec lignes et colonnes. Flexbox convient bien à l'alignement sur un axe.</p></details>
+<h2>3. Évaluation pratique</h2><p>À partir d'une page HTML contenant un en-tête, un menu, une section de présentation, quatre cartes et un pied de page, réalisez une feuille CSS répondant aux critères suivants :</p><ol><li>Définir une palette cohérente avec des variables CSS.</li><li>Utiliser une typographie lisible et une largeur de contenu maîtrisée.</li><li>Créer une navigation avec Flexbox.</li><li>Créer les cartes avec Grid.</li><li>Appliquer le modèle de boîte avec <code>border-box</code>.</li><li>Ajouter des états <code>:hover</code> et <code>:focus-visible</code>.</li><li>Adapter la page aux écrans mobiles avec au moins une media query.</li><li>Vérifier les contrastes et l'absence de débordement horizontal.</li></ol>
+<h2>4. Méthode de travail recommandée</h2><ol><li>Écrivez d'abord un HTML sémantique et bien organisé.</li><li>Reliez une feuille CSS externe.</li><li>Définissez les styles globaux et les variables.</li><li>Construisez la disposition avec Flexbox ou Grid.</li><li>Ajoutez les détails visuels : couleurs, bordures, ombres et états.</li><li>Testez plusieurs largeurs d'écran.</li><li>Corrigez les problèmes d'accessibilité et de lisibilité.</li></ol>
+<div class="note"><strong>Fin du cours CSS.</strong> Vous avez acquis les bases nécessaires pour mettre en forme une page web. Continuez à pratiquer en reproduisant des interfaces simples, puis apprenez JavaScript pour rendre vos pages interactives.</div>
+`}
+ ]
+};
 
-            <p>
-                Nous travaillons actuellement à améliorer cette
-                expérience afin de vous proposer un contenu de qualité.
-                Cette page sera bientôt disponible.
-            </p>
-
-            <div class="dev-loader">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <p>Redirection vers l'accueil dans quelques instants...</p>
-
-        </div>
-    </main>
-
-    <footer class="dev-footer">
-        © DJOLO — Apprendre autrement.
-    </footer>
-
+function formatCourseContent(html) {
+  return html.replace(/\[CODE\]([\s\S]*?)\[\/CODE\]/g, function(_, code) {
+    var escaped = code.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<pre class="course-code"><code>' + escaped.trim() + '</code></pre>';
+  });
+}
+function viewSommaire() {
+  var cards = COURSE.chapters.map(function(ch, i) {
+    return '<a class="card" style="--i:' + i + '" href="#/' + i + '">' +
+      '<h3>' + (i + 1) + '. ' + ch.title + '</h3>' +
+      '<p>Chapitre ' + (i + 1) + ' sur ' + COURSE.chapters.length + '</p></a>';
+  }).join("");
+  return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a>' +
+    '<h1>' + COURSE.title + '</h1><p class="lead">' + COURSE.description + '</p>' +
+    '<h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire</h2>' + cards + '</div>';
+}
+function viewChapter(index) {
+  var ch = COURSE.chapters[index];
+  var sidebar = COURSE.chapters.map(function(c, i) {
+    return '<a href="#/' + i + '" class="' + (i === index ? 'active' : '') + '">' + (i + 1) + '. ' + c.title + '</a>';
+  }).join("");
+  var prev = index > 0 ? '<a href="#/' + (index - 1) + '">← Précédent</a>' : '<span></span>';
+  var next = index < COURSE.chapters.length - 1 ? '<a href="#/' + (index + 1) + '">Suivant →</a>' : '<span></span>';
+  return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader">' +
+    '<aside class="sidebar"><h4>Chapitres</h4>' + sidebar + '</aside><div class="content">' +
+    '<h1 style="margin-bottom:24px;">' + ch.title + '</h1>' + formatCourseContent(ch.content) +
+    '<div class="nav-row">' + prev + next + '</div></div></div></div>';
+}
+function render() {
+  var app = document.getElementById("app");
+  var hash = location.hash.replace(/^#\/?/, "");
+  if (hash === "") app.innerHTML = viewSommaire();
+  else { var idx = parseInt(hash, 10); if (isNaN(idx) || idx < 0 || idx >= COURSE.chapters.length) idx = 0; app.innerHTML = viewChapter(idx); }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (window.DJOLO && typeof DJOLO.attachCopy === "function") DJOLO.attachCopy();
+}
+window.addEventListener("hashchange", render);
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.DJOLO) { if (typeof DJOLO.initDrawer === "function") DJOLO.initDrawer(); if (typeof DJOLO.markActive === "function") DJOLO.markActive("css"); }
+  render();
+});
+</script>
 </body>
 </html>
