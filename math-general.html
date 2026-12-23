@@ -3,36 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Cours de mathématiques générales sur DJOLO.">
-<title>Mathématiques générales — DJOLO</title>
+<meta name="description" content="Formation progressive en mathématiques pour l'informaticien, du niveau troisième aux notions avancées.">
+<title>Mathématiques pour l'informaticien — DJOLO</title>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 <style>
-#app .view{max-width:1240px;margin:0 auto;padding:42px 28px 80px}
-#app .lead{max-width:850px;line-height:1.85;color:var(--muted,#b9b5c9)}
-#app .card{display:block;margin:12px 0;padding:20px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s ease}
+#app .view{max-width:1280px;margin:auto;padding:38px 28px 80px}
+#app .lead{max-width:920px;line-height:1.9;color:var(--muted,#b9b5c9)}
+#app .course-tag{display:inline-block;padding:6px 11px;border:1px solid rgba(160,130,255,.3);border-radius:30px;color:#c9b8ff;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+#app .card{display:block;margin:12px 0;padding:19px 22px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035);text-decoration:none;transition:.2s}
 #app .card:hover{transform:translateY(-2px);border-color:rgba(160,130,255,.45);background:rgba(255,255,255,.06)}
-#app .reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
-#app .chapter-sidebar{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(255,255,255,.035)}
-#app .chapter-sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;line-height:1.45}
-#app .chapter-sidebar a.active{background:rgba(130,95,255,.18);color:#c9b8ff}
-#app .content{min-width:0;line-height:1.8}
-#app .content h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}
-#app .content h2{margin:32px 0 14px}
-#app .content h3{margin:20px 0 8px}
-#app .content p,#app .content li{line-height:1.85}
-#app .note,#app .exercise{margin:22px 0;padding:18px 20px;border:1px solid rgba(160,130,255,.2);border-radius:12px;background:rgba(255,255,255,.035)}
-#app .nav-row{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
-#app .nav-row a{padding:11px 16px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
-#app .back{display:inline-block;margin-bottom:20px;text-decoration:none}
-@media(max-width:800px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .chapter-sidebar{position:static;max-height:280px}}
+#app .card p{margin:6px 0 0;color:var(--muted,#b9b5c9);font-size:.92rem}
+#app .reader{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;align-items:start}
+#app .chapter-sidebar{position:sticky;top:22px;max-height:calc(100vh - 44px);overflow:auto;padding:17px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.035)}
+#app .chapter-sidebar a{display:block;padding:9px 10px;margin:3px 0;border-radius:8px;text-decoration:none;font-size:.88rem;line-height:1.45}
+#app .chapter-sidebar a.active{background:rgba(130,95,255,.18);color:#d2c5ff}
+#app .content{min-width:0;line-height:1.9}
+#app .content h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.2;margin:0 0 22px}
+#app .content h2{margin:32px 0 12px;font-size:1.35rem}
+#app .content h3{margin:18px 0 8px;font-size:1.05rem}
+#app .content p,#app .content li{line-height:1.9}
+#app .content ul,#app .content ol{padding-left:24px}
+#app .formula,#app .example,#app .exercise,#app .important,#app .plot-wrap{margin:20px 0;padding:17px 20px;border:1px solid rgba(160,130,255,.22);border-radius:13px;background:rgba(255,255,255,.035)}
+#app .formula{font-family:ui-monospace,Consolas,monospace;color:#d8ceff;overflow-x:auto}
+#app .example{border-left:3px solid #7dca9b}
+#app .exercise{border-left:3px solid #b49aff}
+#app .important{border-left:3px solid #e3bb70}
+#app details{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+#app summary{cursor:pointer;color:#c9b8ff;font-weight:600}
+#app .nav-row{display:flex;justify-content:space-between;gap:14px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+#app .nav-row a,#app .back{display:inline-block;padding:10px 15px;border:1px solid rgba(255,255,255,.14);border-radius:9px;text-decoration:none}
+#app .back{margin-bottom:22px}
+#app .plot{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
+#app .plot-caption{font-size:.85rem;color:var(--muted,#b9b5c9);margin-top:8px}
+#app table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+#app th,#app td{padding:10px;border:1px solid rgba(255,255,255,.15);text-align:left}
+#app th{background:rgba(160,130,255,.12)}
+@media(max-width:850px){#app .view{padding:28px 16px 60px}#app .reader{grid-template-columns:1fr}#app .chapter-sidebar{position:static;max-height:290px}}
 </style>
 </head>
 <body>
-<header>
-<a href="index.html" class="brand">D J O L O</a>
-<button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-</header>
+<header><a href="index.html" class="brand">D J O L O</a><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></header>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
 <div class="drawer-header"><span class="brand">D J O L O</span><button class="drawer-close" id="drawerClose" aria-label="Fermer">×</button></div>
@@ -42,186 +53,386 @@
 <h4>Front-end</h4><a href="html.html" data-key="html">HTML</a><a href="css.html" data-key="css">CSS</a>
 <h4>Bases de données et modélisation</h4><a href="merise.html" data-key="merise">MERISE</a><a href="argile.html" data-key="argile">Analyse et modélisation</a><a href="base-de-donnees.html" data-key="bd">Bases de données</a><a href="sql.html" data-key="sql">SQL</a>
 <h4>Réseaux et matériel</h4><a href="reseau-informatique.html" data-key="reseau-informatique">Réseaux informatiques</a><a href="architecture-ordinateur.html" data-key="architecture-ordinateur">Architecture des ordinateurs</a>
-<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques générales</a>
+<h4>Gestion et mathématiques</h4><a href="gestion.html" data-key="gestion">Gestion</a><a href="math-financier.html" data-key="math-financier">Mathématiques financières</a><a href="math-general.html" data-key="math-general">Mathématiques pour l'informaticien</a>
 <h4>Web et outils</h4><a href="github.html" data-key="github">Git et GitHub</a><a href="hebergement.html" data-key="hebergement">Hébergement web</a>
 <h4>Culture générale</h4><a href="economie.html" data-key="economie">Économie</a><a href="droit.html" data-key="droit">Droit</a>
-</nav>
-</aside>
+</nav></aside>
 <main id="app"></main>
 <script>
 const chapters = [
 {
-title:"Les nombres et les opérations",
+title:"Reprendre les bases : nombres, fractions et calcul",
+level:"Départ — accessible dès la 3e",
 sections:[
-["1. Les ensembles de nombres",`Les nombres sont regroupés en ensembles. Les entiers naturels (ℕ) servent à compter : 0, 1, 2, 3… Les entiers relatifs (ℤ) comprennent les nombres négatifs et positifs. Les nombres décimaux (𝔻) ont une écriture décimale finie. Les rationnels (ℚ) peuvent s'écrire sous forme de fraction. Les réels (ℝ) regroupent les rationnels et les irrationnels.`],
-["2. Les quatre opérations",`L'addition réunit des quantités, la soustraction calcule une différence, la multiplication représente une répétition ou un produit et la division partage une quantité. La division par zéro est impossible.`],
-["3. Priorités opératoires",`On effectue d'abord les calculs entre parenthèses, puis les puissances, ensuite les multiplications et divisions, enfin les additions et soustractions. À priorité égale, on calcule de gauche à droite.`]
+["Pourquoi commencer par là ?",`En informatique, on calcule des tailles de fichiers, des durées, des prix, des pourcentages et des quantités. Il faut donc être à l'aise avec les nombres avant d'aborder les notions plus avancées. Un nombre peut être entier, décimal, négatif ou écrit sous forme de fraction.`],
+["Les familles de nombres",`Les entiers naturels ℕ servent à compter : 0, 1, 2, 3… Les entiers relatifs ℤ ajoutent les nombres négatifs. Les rationnels ℚ sont les nombres qui peuvent s'écrire sous forme de fraction, comme 3/4 ou −2. Les réels ℝ comprennent aussi des nombres comme √2 et π. Ces ensembles s'emboîtent : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.`],
+["Fractions et décimaux",`Une fraction a/b représente a divisé par b, avec b différent de zéro. Pour additionner deux fractions, on les met au même dénominateur. Pour multiplier, on multiplie les numérateurs et les dénominateurs. Une fraction peut être simplifiée en divisant ses deux termes par un même diviseur.`],
+["Priorités de calcul",`On calcule d'abord les parenthèses, puis les puissances et racines, ensuite les multiplications et divisions, enfin les additions et soustractions. À priorité égale, on avance de gauche à droite.`],
+["Puissances et racines",`Une puissance est une multiplication répétée : 2⁴=2×2×2×2=16. La racine carrée de 25 est 5, car 5²=25. Les puissances servent notamment à exprimer les tailles en informatique et les ordres de grandeur.`]
 ],
-example:"Calculer A = 8 + 3 × (10 − 6). D'abord 10 − 6 = 4, puis 3 × 4 = 12, enfin 8 + 12 = 20.",
-exercise:"Calculer : B = 24 ÷ 3 + 2 × (7 − 4).",
-correction:"Parenthèses : 7 − 4 = 3. Division : 24 ÷ 3 = 8. Multiplication : 2 × 3 = 6. Donc B = 8 + 6 = 14."
+example:"Un cybercafé facture 250 FCFA par heure. Pour 3 h 30, il faut convertir 30 minutes en 0,5 heure : 250 × 3,5 = 875 FCFA. Pour partager 3/4 de pizza entre 3 personnes : (3/4) ÷ 3 = 1/4 par personne.",
+exercise:"Calculez (18 − 6) ÷ 3 + 2². Puis simplifiez 18/24.",
+correction:"Parenthèses : 18−6=12. Division : 12÷3=4. Puissance : 2²=4. Résultat : 8. Pour 18/24, on divise par 6 : 3/4."
 },
 {
-title:"Fractions et nombres décimaux",
+title:"Algèbre : lettres, expressions et équations",
+level:"Départ — consolider les acquis du collège",
 sections:[
-["1. Définition",`Une fraction a/b représente le quotient de a par b, avec b différent de zéro. a est le numérateur et b le dénominateur.`],
-["2. Simplification",`Pour simplifier une fraction, on divise le numérateur et le dénominateur par un même diviseur commun non nul. Exemple : 18/24 = 3/4 en divisant les deux termes par 6.`],
-["3. Opérations sur les fractions",`Pour additionner ou soustraire, on utilise un dénominateur commun. Pour multiplier, on multiplie les numérateurs entre eux et les dénominateurs entre eux. Pour diviser par une fraction non nulle, on multiplie par son inverse.`]
+["À quoi servent les lettres ?",`En mathématiques, une lettre représente une valeur que l'on ne connaît pas encore ou qui peut changer. En programmation, cela ressemble à une variable. Si un cahier coûte p FCFA et qu'on en achète n, le coût total est n×p.`],
+["Réduire une expression",`On regroupe uniquement les termes de même nature. 3x+2x=5x, mais 3x+2 ne peut pas devenir 5x. Les termes en x et les nombres seuls sont différents.`],
+["Développer et factoriser",`Développer enlève les parenthèses : a(b+c)=ab+ac. Factoriser fait l'inverse : ab+ac=a(b+c). Les identités remarquables sont (a+b)²=a²+2ab+b² ; (a−b)²=a²−2ab+b² ; (a−b)(a+b)=a²−b².`],
+["Résoudre une équation",`Une équation est une égalité avec une inconnue. Le but est d'isoler cette inconnue en faisant la même opération des deux côtés. Exemple : 3x+5=20 ; on retire 5 : 3x=15 ; on divise par 3 : x=5.`],
+["Équations du second degré",`Une équation ax²+bx+c=0 peut avoir deux solutions, une solution double ou aucune solution réelle. On calcule le discriminant Δ=b²−4ac. Si Δ>0, x=(-b±√Δ)/(2a). Si Δ=0, x=−b/(2a). Si Δ<0, il n'y a pas de solution réelle.`],
+["Inéquations",`Une inéquation utilise <, >, ≤ ou ≥. On la résout comme une équation, mais si on multiplie ou divise par un nombre négatif, on inverse le sens du signe.`]
 ],
-example:"1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.",
-exercise:"Calculer et simplifier : 3/4 + 1/8.",
-correction:"3/4 = 6/8. Donc 6/8 + 1/8 = 7/8."
+example:"Un vendeur à Abidjan vend un article à 2 000 FCFA avec 500 FCFA de livraison. Pour n articles, le total est T=2 000n+500. Pour un budget de 8 500 FCFA : 2 000n+500≤8 500, donc n≤4. On peut acheter au maximum 4 articles.",
+exercise:"Résolvez 4x−7=21. Puis résolvez x²−5x+6=0.",
+correction:"4x=28, donc x=7. Pour le second : Δ=25−24=1. Les solutions sont (5−1)/2=2 et (5+1)/2=3."
 },
 {
-title:"Pourcentages et proportionnalité",
+title:"Proportionnalité, pourcentages et échelles",
+level:"Départ — calculs de la vie quotidienne",
 sections:[
-["1. Comprendre un pourcentage",`Un pourcentage est une proportion exprimée sur 100. Ainsi, 25 % = 25/100 = 0,25.`],
-["2. Calculer une proportion",`Pour calculer t % d'une quantité Q, on effectue Q × t/100. Exemple : 15 % de 40 000 FCFA = 40 000 × 0,15 = 6 000 FCFA.`],
-["3. Situation de proportionnalité",`Deux grandeurs sont proportionnelles lorsque l'une s'obtient en multipliant l'autre par une constante appelée coefficient de proportionnalité. Le produit en croix permet de trouver une valeur manquante.`],
-["4. Augmentations et réductions",`Une augmentation de t % revient à multiplier par 1 + t/100. Une réduction de t % revient à multiplier par 1 − t/100.`]
+["Reconnaître une proportionnalité",`Deux grandeurs sont proportionnelles si on passe de l'une à l'autre en multipliant toujours par le même nombre, appelé coefficient de proportionnalité. Si 1 kg d'attiéké coûte 800 FCFA, 3 kg coûtent 3×800=2 400 FCFA.`],
+["Règle de trois",`Si 4 cahiers coûtent 1 200 FCFA, un cahier coûte 1 200÷4=300 FCFA. Sept cahiers coûtent 7×300=2 100 FCFA. Le produit en croix est utile quand on connaît trois valeurs d'un tableau de proportionnalité.`],
+["Pourcentages",`t % signifie t pour 100. Pour calculer 15 % de 20 000, on calcule 20 000×15/100=3 000. Une hausse de 10 % revient à multiplier par 1,10 ; une réduction de 10 % revient à multiplier par 0,90.`],
+["Attention aux variations successives",`Une hausse de 10 % puis une baisse de 10 % ne ramènent pas au prix initial. Sur 10 000 FCFA : après hausse, 11 000 ; après baisse de 10 %, 9 900. Les pourcentages successifs se multiplient.`],
+["Échelles et conversions",`Une échelle 1/100 signifie qu'un centimètre sur le plan représente 100 cm, soit 1 m, dans la réalité. En informatique, les conversions d'unités exigent de distinguer les multiples décimaux et binaires.`]
 ],
-example:"Un article coûte 20 000 FCFA et bénéficie d'une réduction de 10 %. Réduction = 2 000 FCFA ; prix final = 18 000 FCFA.",
-exercise:"Un commerçant vend 5 cahiers à 2 500 FCFA. Quel est le prix de 8 cahiers au même tarif unitaire ?",
-correction:"Prix d'un cahier = 2 500 ÷ 5 = 500 FCFA. Pour 8 cahiers : 8 × 500 = 4 000 FCFA."
+example:"Un forfait Internet coûte 5 000 FCFA. Une promotion donne 20 % de réduction : 5 000×0,20=1 000 FCFA de remise. Le prix payé est 4 000 FCFA.",
+exercise:"Un ordinateur coûte 250 000 FCFA. Le magasin réduit son prix de 12 %. Quel est le nouveau prix ?",
+correction:"Réduction = 250 000×12/100=30 000 FCFA. Nouveau prix =250 000−30 000=220 000 FCFA."
 },
 {
-title:"Puissances et racines carrées",
+title:"Puissances, notation scientifique et logarithmes",
+level:"Intermédiaire — calcul et ordres de grandeur",
 sections:[
-["1. Puissances",`aⁿ signifie que a est multiplié par lui-même n fois. Par exemple, 2⁴ = 2 × 2 × 2 × 2 = 16. Pour a non nul, a⁰ = 1.`],
-["2. Règles de calcul",`aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ (a non nul) ; (aᵐ)ⁿ = aᵐⁿ ; (ab)ⁿ = aⁿbⁿ.`],
-["3. Racine carrée",`La racine carrée de a, notée √a, est le nombre positif dont le carré vaut a, lorsque a est positif ou nul. Ainsi √49 = 7.`]
+["Puissances de 10",`10³=1 000 ; 10⁶=1 000 000 ; 10⁻³=0,001. Les puissances permettent d'écrire simplement de très grandes ou de très petites quantités.`],
+["Notation scientifique",`Un nombre en notation scientifique s'écrit a×10ⁿ, avec 1≤|a|<10. Exemple : 4 500 000=4,5×10⁶. Cette écriture facilite les comparaisons et les calculs.`],
+["Règles des puissances",`aᵐ×aⁿ=aᵐ⁺ⁿ ; aᵐ/aⁿ=aᵐ⁻ⁿ si a≠0 ; (aᵐ)ⁿ=aᵐⁿ ; a⁻ⁿ=1/aⁿ si a≠0.`],
+["Logarithme",`Le logarithme répond à la question : « À quelle puissance faut-il élever la base pour obtenir ce nombre ? » log₁₀(1000)=3 car 10³=1000. Le logarithme népérien ln utilise la base e.`],
+["Pourquoi les logarithmes en informatique ?",`La recherche dichotomique divise un ensemble par deux à chaque étape. Pour réduire 1 024 éléments à un seul, il faut 10 divisions, car log₂(1024)=10. Les logarithmes servent donc à mesurer certaines complexités algorithmiques.`]
 ],
-example:"2³ × 2² = 2⁵ = 32. Et √81 = 9.",
-exercise:"Calculer : 3² + √64.",
-correction:"3² = 9 et √64 = 8. Le résultat est 9 + 8 = 17."
+example:"Une vidéo de 1,5 Go représente environ 1,5×10⁹ octets si l'on utilise l'unité décimale. Une opération répétée 20 fois par doublement multiplie la quantité par 2²⁰, soit 1 048 576.",
+exercise:"Écrivez 72 000 000 en notation scientifique. Calculez log₂(64).",
+correction:"72 000 000=7,2×10⁷. Comme 2⁶=64, log₂(64)=6."
 },
 {
-title:"Expressions algébriques",
+title:"Fonctions : comprendre les relations entre variables",
+level:"Intermédiaire — bases de l'analyse",
 sections:[
-["1. Lettres et expressions",`Une expression algébrique utilise des nombres, des lettres et des opérations. Les lettres représentent des nombres inconnus ou variables. Dans 3x + 5, 3 est le coefficient de x et 5 est une constante.`],
-["2. Réduire une expression",`Réduire consiste à regrouper les termes de même nature. Exemple : 4x + 2x − 3 = 6x − 3.`],
-["3. Développer",`La distributivité donne a(b + c) = ab + ac. Exemple : 3(x + 4) = 3x + 12.`],
-["4. Factoriser",`Factoriser consiste à mettre un facteur commun en évidence. Exemple : 5x + 15 = 5(x + 3).`]
+["Qu'est-ce qu'une fonction ?",`Une fonction associe à chaque valeur x autorisée une seule valeur f(x). Imaginez une machine : on entre x, la règle de calcul s'applique, puis on obtient f(x). x est l'antécédent ; f(x) est l'image.`],
+["Domaine de définition",`Le domaine indique les valeurs que l'on a le droit d'utiliser. Une fraction interdit un dénominateur nul. Une racine carrée réelle exige une expression positive ou nulle. Un logarithme exige un argument strictement positif.`],
+["Images et antécédents",`Pour f(x)=2x+3, l'image de 4 est f(4)=11. Chercher l'antécédent de 11 revient à résoudre 2x+3=11, donc x=4.`],
+["Fonctions usuelles",`La fonction affine f(x)=ax+b donne une droite. La fonction carré x² donne une parabole. La fonction inverse 1/x n'est pas définie en zéro. La fonction racine √x est définie pour x≥0. L'exponentielle eˣ est toujours positive.`],
+["Applications informatiques",`Une fonction peut représenter le prix en fonction du nombre d'articles, la mémoire utilisée en fonction du nombre d'utilisateurs, ou le temps d'exécution en fonction de la taille des données.`]
 ],
-example:"Réduire puis développer : 2(x + 3) + 4x = 2x + 6 + 4x = 6x + 6.",
-exercise:"Développer et réduire : 4(2x − 3) + x.",
-correction:"4(2x − 3) + x = 8x − 12 + x = 9x − 12."
+example:"Une course de taxi fictive coûte 700 FCFA de prise en charge puis 250 FCFA par kilomètre. Le coût pour x kilomètres est C(x)=700+250x. Pour 8 km : C(8)=2 700 FCFA.",
+exercise:"Soit f(x)=3x−4. Calculez f(5), puis trouvez l'antécédent de 11.",
+correction:"f(5)=15−4=11. Pour l'antécédent : 3x−4=11, donc 3x=15 et x=5."
 },
 {
-title:"Équations du premier degré",
+title:"Limites, continuité et comportement des fonctions",
+level:"Avancé — analyser ce qui se passe près d'un point",
 sections:[
-["1. Définition",`Une équation est une égalité contenant une inconnue. Résoudre une équation consiste à trouver les valeurs qui rendent cette égalité vraie.`],
-["2. Principe de résolution",`On peut ajouter, soustraire, multiplier ou diviser les deux membres par un même nombre (non nul pour une division) sans changer les solutions.`],
-["3. Méthode",`On regroupe les termes contenant l'inconnue d'un côté et les nombres de l'autre, puis on isole l'inconnue.`]
+["Comprendre une limite",`La limite décrit la valeur vers laquelle f(x) se rapproche lorsque x se rapproche d'un nombre ou devient très grand. Elle ne demande pas forcément que la fonction atteigne cette valeur.`],
+["Limites à l'infini",`Pour un polynôme, le terme de plus haut degré domine lorsque x devient très grand en valeur absolue. Ainsi x²−3x+1 se comporte comme x² à l'infini et tend vers +∞ lorsque x tend vers +∞ ou −∞.`],
+["Limites près d'une valeur interdite",`Pour f(x)=1/(x−2), lorsque x se rapproche de 2 par la droite, le dénominateur est positif et très petit : f(x) tend vers +∞. Par la gauche, il est négatif et très petit : f(x) tend vers −∞.`],
+["Continuité",`Une fonction est continue en a si elle est définie en a, si sa limite en a existe et si cette limite vaut f(a). Une courbe continue n'a pas de saut à cet endroit.`],
+["Asymptotes",`Une asymptote verticale est une droite x=a que la courbe approche en montant ou descendant sans borne. Une asymptote horizontale y=L signifie que f(x) se rapproche de L à l'infini. Une asymptote oblique est une droite y=mx+p approchée par la courbe.`]
 ],
-example:"Résoudre 3x + 5 = 20. On soustrait 5 : 3x = 15. On divise par 3 : x = 5.",
-exercise:"Résoudre : 4x − 7 = 13.",
-correction:"4x = 13 + 7 = 20, donc x = 20/4 = 5."
+example:"La fonction f(x)=1/(x−3) n'est pas définie en x=3. Sa courbe possède une asymptote verticale x=3. Quand x devient très grand, f(x) se rapproche de 0 : y=0 est une asymptote horizontale.",
+exercise:"Donnez le domaine de f(x)=1/(x+4). Quelle valeur de x donne une asymptote verticale ?",
+correction:"Le dénominateur ne doit pas être nul : x≠−4. L'asymptote verticale est la droite x=−4."
 },
 {
-title:"Inéquations et intervalles",
+title:"Dérivation : pente, vitesse et taux de variation",
+level:"Avancé — préparer les études de fonctions",
 sections:[
-["1. Définition",`Une inéquation compare deux expressions à l'aide de <, >, ≤ ou ≥. Sa solution est un ensemble de valeurs.`],
-["2. Règles",`On peut ajouter ou soustraire un même nombre aux deux membres. On peut multiplier ou diviser par un nombre positif sans changer le sens. Avec un nombre négatif, il faut inverser le sens de l'inégalité.`],
-["3. Intervalles",`L'intervalle [a ; b] contient ses deux bornes. L'intervalle ]a ; b[ ne contient ni a ni b. Les crochets ouverts indiquent qu'une borne est exclue.`]
+["Idée du nombre dérivé",`La dérivée mesure la variation instantanée d'une fonction. Si f décrit la distance parcourue en fonction du temps, f' décrit la vitesse instantanée. Sur une courbe, f'(a) est la pente de la tangente au point d'abscisse a.`],
+["Formules de base",`(xⁿ)'=n xⁿ⁻¹ ; (ax+b)'=a ; (eˣ)'=eˣ ; (ln x)'=1/x pour x>0 ; (1/x)'=−1/x².`],
+["Règles de dérivation",`(u+v)'=u'+v' ; (ku)'=ku' ; (uv)'=u'v+uv' ; (u/v)'=(u'v−uv')/v² ; (u∘v)'=(u'∘v)×v'.`],
+["Tangente à une courbe",`L'équation de la tangente à la courbe de f au point d'abscisse a est y=f'(a)(x−a)+f(a). Elle donne une approximation locale de la fonction.`],
+["Points critiques",`On cherche les points où f'(x)=0 ou où la dérivée n'existe pas. Ces points peuvent correspondre à un maximum, un minimum ou un autre comportement ; il faut étudier le signe de la dérivée autour du point.`]
 ],
-example:"−2x < 6. En divisant par −2, on inverse le signe : x > −3.",
-exercise:"Résoudre : 2x + 4 ≥ 10.",
-correction:"2x ≥ 6, donc x ≥ 3. Ensemble solution : [3 ; +∞[."
+example:"Pour f(x)=x², f'(x)=2x. Au point x=3, la pente vaut 6 et f(3)=9. La tangente est y=6(x−3)+9, donc y=6x−9.",
+exercise:"Dérivez f(x)=4x³−2x²+5x−7.",
+correction:"f'(x)=12x²−4x+5. La constante −7 disparaît car la dérivée d'une constante est zéro."
 },
 {
-title:"Systèmes d'équations",
+title:"Étude complète d'une fonction et tracé de courbe",
+level:"Avancé — méthode complète pas à pas",
 sections:[
-["1. Définition",`Un système de deux équations à deux inconnues cherche un couple (x ; y) qui vérifie simultanément les deux équations.`],
-["2. Méthode par substitution",`On exprime une inconnue en fonction de l'autre dans une équation, puis on remplace cette expression dans la seconde.`],
-["3. Méthode par combinaison",`On multiplie éventuellement les équations pour obtenir des coefficients opposés, puis on additionne les équations afin d'éliminer une inconnue.`]
+["La méthode à suivre",`Une étude complète se fait dans un ordre précis : 1) domaine ; 2) symétries éventuelles ; 3) limites ; 4) asymptotes ; 5) dérivée ; 6) signe de la dérivée ; 7) tableau de variations ; 8) points importants ; 9) tracé de la courbe.`],
+["Exemple : f(x)=x²−4x+3",`Domaine : tous les réels. Factorisation : f(x)=(x−1)(x−3), donc la courbe coupe l'axe horizontal en x=1 et x=3. Ordonnée à l'origine : f(0)=3. Dérivée : f'(x)=2x−4=2(x−2).`],
+["Étudier les variations",`Si x<2, f'(x)<0 : la fonction décroît. Si x=2, f'(x)=0. Si x>2, f'(x)>0 : la fonction croît. Le minimum est atteint en x=2 : f(2)=−1. Le sommet de la parabole est S(2 ; −1).`],
+["Construire le tableau",`On place les valeurs importantes dans l'ordre : −∞, 2, +∞. La fonction descend de +∞ vers −1, puis remonte vers +∞. Ce tableau résume le comportement de toute la courbe.`],
+["Tracer proprement",`Placez le sommet, les intersections avec les axes et quelques points supplémentaires. Tracez ensuite une courbe régulière qui respecte les variations. Ne reliez pas les points au hasard : le tableau de variations impose la forme générale.`]
 ],
-example:"x + y = 10 et x − y = 2. En additionnant : 2x = 12, donc x = 6. Puis y = 4.",
-exercise:"Résoudre : x + y = 9 et x − y = 3.",
-correction:"En additionnant, 2x = 12 donc x = 6. Alors y = 9 − 6 = 3. Solution : (6 ; 3)."
+example:"Pour f(x)=x²−4x+3, la courbe est une parabole ouverte vers le haut. Elle coupe l'axe des abscisses en (1,0) et (3,0), l'axe vertical en (0,3), et atteint son minimum en S(2,−1).",
+exercise:"Étudiez g(x)=x²−6x+8 : factorisez, calculez la dérivée, trouvez le sommet et indiquez les intervalles de décroissance et de croissance.",
+correction:"g(x)=(x−2)(x−4), donc les racines sont 2 et 4. g'(x)=2x−6. Elle s'annule en 3. g(3)=−1. La fonction décroît sur ]−∞,3] puis croît sur [3,+∞[.",
+plot:true
 },
 {
-title:"Fonctions et représentations graphiques",
+title:"Intégrales et primitives : mesurer une accumulation",
+level:"Avancé — aire et quantité totale",
 sections:[
-["1. Notion de fonction",`Une fonction associe à chaque valeur x de son domaine une unique valeur f(x). x est l'antécédent et f(x) est l'image.`],
-["2. Fonction linéaire",`Une fonction linéaire s'écrit f(x) = ax. Sa représentation graphique est une droite passant par l'origine.`],
-["3. Fonction affine",`Une fonction affine s'écrit f(x) = ax + b. a est le coefficient directeur et b l'ordonnée à l'origine.`],
-["4. Lire un graphique",`Pour lire l'image d'un nombre, on repère x sur l'axe horizontal puis on lit la hauteur correspondante. Pour trouver un antécédent, on part d'une valeur sur l'axe vertical et on rejoint la courbe.`]
+["Une primitive",`Une primitive F de f est une fonction dont la dérivée est f. Par exemple, F(x)=x² est une primitive de f(x)=2x car F'(x)=2x.`],
+["Intégrale définie",`L'intégrale de a à b additionne les petites contributions de la fonction sur l'intervalle. Si la fonction est positive, elle représente l'aire sous la courbe. Si elle est négative, l'intégrale est une aire algébrique négative.`],
+["Théorème fondamental",`Si F est une primitive de f, alors ∫ₐᵇ f(x)dx=F(b)−F(a). C'est la méthode centrale pour calculer une intégrale.`],
+["Formules utiles",`∫xⁿdx=xⁿ⁺¹/(n+1)+C pour n≠−1 ; ∫1/x dx=ln|x|+C ; ∫eˣdx=eˣ+C. C est une constante.`],
+["Applications",`Une intégrale peut calculer une distance à partir d'une vitesse, une quantité totale à partir d'un débit ou une aire. En informatique scientifique, elle intervient dans le traitement du signal et les simulations.`]
 ],
-example:"Si f(x) = 2x + 3, alors f(4) = 2 × 4 + 3 = 11.",
-exercise:"Soit g(x) = 5x − 2. Calculer g(3).",
-correction:"g(3) = 5 × 3 − 2 = 15 − 2 = 13."
+example:"Si un débit constant est de 5 litres par minute pendant 8 minutes, le volume total est 5×8=40 litres. Dans le cas d'un débit variable, on utilise une intégrale pour additionner les variations.",
+exercise:"Calculez ∫₁³ 2x dx.",
+correction:"Une primitive de 2x est x². Donc ∫₁³2x dx=3²−1²=9−1=8."
 },
 {
-title:"Géométrie plane",
+title:"Algèbre linéaire I : vecteurs et géométrie",
+level:"Supérieur — représenter des directions et déplacements",
 sections:[
-["1. Périmètres",`Le périmètre est la longueur du contour d'une figure. Carré : P = 4c. Rectangle : P = 2(L + l). Cercle : P = 2πr.`],
-["2. Aires",`Carré : A = c². Rectangle : A = L × l. Triangle : A = (base × hauteur)/2. Disque : A = πr².`],
-["3. Théorème de Pythagore",`Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés : c² = a² + b².`],
-["4. Angles",`La somme des angles d'un triangle est égale à 180°. Un angle droit mesure 90° et un angle plat mesure 180°.`]
+["Vecteur et coordonnées",`Un vecteur représente un déplacement : direction, sens et longueur. Dans le plan, u=(x,y). Si A(xA,yA) et B(xB,yB), alors AB=(xB−xA,yB−yA).`],
+["Norme",`La norme d'un vecteur u=(x,y) est ||u||=√(x²+y²). Elle mesure sa longueur. Pour u=(3,4), la norme vaut 5.`],
+["Addition et multiplication",`On additionne les coordonnées : (a,b)+(c,d)=(a+c,b+d). Multiplier un vecteur par k multiplie chacune de ses coordonnées par k.`],
+["Produit scalaire",`u·v=x₁x₂+y₁y₂. Si le produit scalaire est nul et que les vecteurs ne sont pas nuls, ils sont perpendiculaires. Il sert aussi à calculer les angles.`],
+["Applications informatiques",`Les vecteurs représentent des positions dans un jeu vidéo, des directions dans une simulation, des caractéristiques dans un modèle de données et des points dans un espace graphique.`]
 ],
-example:"Un rectangle de longueur 8 cm et de largeur 5 cm a une aire de 8 × 5 = 40 cm² et un périmètre de 2(8 + 5) = 26 cm.",
-exercise:"Un triangle rectangle a deux côtés de l'angle droit de 6 cm et 8 cm. Calculer son hypoténuse.",
-correction:"c² = 6² + 8² = 36 + 64 = 100. Donc c = √100 = 10 cm."
+example:"Un personnage passe de A(2,1) à B(7,5). Le déplacement est AB=(5,4) et sa longueur vaut √(25+16)=√41 unités.",
+exercise:"Soient u=(2,−1) et v=(3,4). Calculez u+v, 2u et u·v.",
+correction:"u+v=(5,3). 2u=(4,−2). u·v=2×3+(−1)×4=6−4=2."
 },
 {
-title:"Géométrie dans l'espace et volumes",
+title:"Algèbre linéaire II : matrices et transformations",
+level:"Supérieur — calcul matriciel",
 sections:[
-["1. Cube et pavé droit",`Cube de côté c : V = c³. Pavé droit : V = longueur × largeur × hauteur.`],
-["2. Prisme et cylindre",`Prisme droit : volume = aire de la base × hauteur. Cylindre : V = πr²h.`],
-["3. Pyramide et cône",`Pyramide : V = (aire de la base × hauteur)/3. Cône : V = (πr²h)/3.`],
-["4. Sphère",`Le volume d'une boule de rayon r est V = (4/3)πr³.`],
-["5. Unités",`Les volumes s'expriment en unités cubiques : cm³, dm³, m³. 1 dm³ = 1 litre et 1 m³ = 1 000 litres.`]
+["Qu'est-ce qu'une matrice ?",`Une matrice est un tableau de nombres rangés en lignes et colonnes. Une matrice 2×3 possède 2 lignes et 3 colonnes. Les matrices organisent des données et décrivent des transformations.`],
+["Addition et multiplication par un scalaire",`Deux matrices s'additionnent si elles ont la même dimension. On additionne les éléments de même position. Multiplier une matrice par un nombre revient à multiplier chacun de ses éléments par ce nombre.`],
+["Produit matriciel",`Pour calculer AB, le nombre de colonnes de A doit être égal au nombre de lignes de B. L'élément situé à la ligne i et à la colonne j est la somme des produits des éléments de la ligne i de A par ceux de la colonne j de B.`],
+["Déterminant et inverse 2×2",`Pour A=[[a,b],[c,d]], det(A)=ad−bc. Si det(A)≠0, A est inversible et A⁻¹=(1/det(A))[[d,−b],[−c,a]].`],
+["Transformations",`Une matrice peut effectuer une rotation, une mise à l'échelle ou un cisaillement sur des coordonnées. Les moteurs graphiques et les logiciels 3D utilisent intensivement ces opérations.`]
 ],
-example:"Un pavé droit de 4 cm, 3 cm et 5 cm a un volume de 4 × 3 × 5 = 60 cm³.",
-exercise:"Calculer le volume d'un cube de 3 cm de côté.",
-correction:"V = 3³ = 3 × 3 × 3 = 27 cm³."
+example:"A=[[1,2],[3,4]] et B=[[2,0],[1,5]]. A+B=[[3,2],[4,9]]. det(A)=1×4−2×3=−2 : la matrice A possède donc un inverse.",
+exercise:"Calculez le déterminant de [[2,1],[5,3]]. La matrice est-elle inversible ?",
+correction:"det=2×3−1×5=1. Le déterminant est non nul, donc la matrice est inversible."
 },
 {
-title:"Statistiques et probabilités",
+title:"Systèmes linéaires et méthodes de résolution",
+level:"Supérieur — modélisation et calcul",
 sections:[
-["1. Vocabulaire statistique",`Une population est l'ensemble étudié. Un individu est un élément de cette population. Un caractère est la propriété observée. L'effectif est le nombre d'observations.`],
-["2. Moyenne",`La moyenne simple est la somme des valeurs divisée par le nombre de valeurs. Avec des effectifs, on calcule la somme des produits valeur × effectif, puis on divise par l'effectif total.`],
-["3. Médiane et étendue",`La médiane partage une série ordonnée en deux groupes de même taille. L'étendue est la différence entre la valeur maximale et la valeur minimale.`],
-["4. Probabilité",`Dans une expérience à issues équiprobables, la probabilité d'un événement A est P(A) = nombre d'issues favorables / nombre total d'issues. Une probabilité est comprise entre 0 et 1.`]
+["Écriture d'un système",`Un système linéaire rassemble plusieurs équations. Il peut s'écrire AX=B, où A contient les coefficients, X les inconnues et B les résultats connus.`],
+["Substitution",`On isole une inconnue dans une équation et on la remplace dans les autres. Cette méthode est souvent claire pour les petits systèmes.`],
+["Élimination de Gauss",`La méthode de Gauss transforme progressivement le système en un système triangulaire en échangeant des lignes, en multipliant une ligne par un nombre non nul et en ajoutant à une ligne un multiple d'une autre.`],
+["Nombre de solutions",`Un système peut avoir une solution unique, aucune solution ou une infinité de solutions. Une ligne contradictoire comme 0=5 indique qu'il n'a pas de solution.`],
+["Applications",`Les systèmes linéaires apparaissent dans la planification, la gestion de stocks, les réseaux électriques, la 3D, les statistiques et certains modèles d'apprentissage automatique.`]
 ],
-example:"Pour les notes 10, 12 et 14, la moyenne est (10 + 12 + 14)/3 = 12. Pour un dé équilibré, la probabilité d'obtenir 6 est 1/6.",
-exercise:"On considère les valeurs 4, 6, 8 et 10. Calculer la moyenne et l'étendue.",
-correction:"Moyenne = (4 + 6 + 8 + 10)/4 = 28/4 = 7. Étendue = 10 − 4 = 6."
+example:"2x+y=11 et x+y=7. Soustraire la seconde de la première donne x=4. Remplacer dans x+y=7 donne y=3.",
+exercise:"Résolvez : x+y=8 et 2x−y=1.",
+correction:"Additionner les deux équations donne 3x=9, donc x=3. Puis 3+y=8, donc y=5."
+},
+{
+title:"Dénombrement et combinatoire",
+level:"Avancé — compter les possibilités",
+sections:[
+["Principe additif",`Si un choix se fait soit de m façons dans un premier cas, soit de n façons dans un second cas incompatible, il existe m+n possibilités au total.`],
+["Principe multiplicatif",`Si une opération se déroule en plusieurs étapes indépendantes, on multiplie le nombre de possibilités de chaque étape. Un code de 4 chiffres avec répétition autorisée offre 10×10×10×10=10 000 possibilités.`],
+["Factorielle et permutations",`n!=n×(n−1)×…×1. Le nombre d'ordres possibles pour n objets distincts est n!. Pour 4 livres, il existe 4!=24 ordres.`],
+["Arrangements",`Un arrangement choisit p éléments parmi n en tenant compte de l'ordre : A(n,p)=n!/(n−p)!. Il sert par exemple à attribuer des places distinctes.`],
+["Combinaisons",`Une combinaison choisit p éléments parmi n sans tenir compte de l'ordre : C(n,p)=n!/[p!(n−p)!]. Choisir A puis B est le même groupe que choisir B puis A.`],
+["Attention aux répétitions",`Avant d'utiliser une formule, posez trois questions : l'ordre compte-t-il ? Peut-on répéter un élément ? Utilise-t-on tous les éléments ou seulement une partie ? Le choix de formule dépend de ces réponses.`]
+],
+example:"Un établissement choisit 3 délégués parmi 10 élèves, sans fonction différente : C(10,3)=10!/(3!7!)=120 groupes possibles. Si l'on désigne un président, un secrétaire et un trésorier, l'ordre des rôles compte : 10×9×8=720 possibilités.",
+exercise:"Combien de codes PIN de 4 chiffres peut-on former si les chiffres peuvent se répéter ? Et sans répétition ?",
+correction:"Avec répétition : 10⁴=10 000. Sans répétition : 10×9×8×7=5 040."
+},
+{
+title:"Probabilités I : univers, événements et règles",
+level:"Avancé — fondations rigoureuses",
+sections:[
+["Expérience aléatoire",`Une expérience aléatoire a un résultat incertain. L'univers Ω rassemble tous les résultats possibles. Pour un lancer de dé, Ω={1,2,3,4,5,6}.`],
+["Événements",`Un événement A est un ensemble de résultats. « Obtenir un nombre pair » correspond à A={2,4,6}. L'événement contraire A̅ contient les résultats qui ne sont pas dans A.`],
+["Probabilité",`Une probabilité mesure la chance qu'un événement se produise. Elle est comprise entre 0 et 1. 0 signifie impossible et 1 signifie certain. Dans un univers équiprobable, P(A)=nombre de cas favorables/nombre de cas possibles.`],
+["Règles fondamentales",`P(Ω)=1 ; P(∅)=0 ; P(A̅)=1−P(A). Pour deux événements : P(A∪B)=P(A)+P(B)−P(A∩B). Si A et B sont incompatibles, P(A∩B)=0.`],
+["Événements incompatibles ou indépendants",`Deux événements incompatibles ne peuvent pas se produire ensemble. Deux événements indépendants peuvent se produire ensemble, mais la réalisation de l'un ne change pas la probabilité de l'autre. Ce sont deux idées différentes.`]
+],
+example:"Dans un sac contenant 3 boules rouges, 2 jaunes et 5 vertes, il y a 10 boules. La probabilité de tirer une rouge est 3/10. La probabilité de ne pas tirer une rouge est 1−3/10=7/10.",
+exercise:"On lance un dé équilibré. Quelle est la probabilité d'obtenir un nombre supérieur à 4 ? Et celle de ne pas obtenir 6 ?",
+correction:"Supérieur à 4 : {5,6}, donc 2/6=1/3. Ne pas obtenir 6 : 5 issues sur 6, donc 5/6."
+},
+{
+title:"Probabilités II : conditionnement, arbres et Bayes",
+level:"Avancé — raisonner avec une information",
+sections:[
+["Probabilité conditionnelle",`P(A|B) signifie « probabilité de A sachant que B est déjà réalisé ». Si P(B)>0, P(A|B)=P(A∩B)/P(B). On réduit alors l'univers aux cas où B est vrai.`],
+["Arbre pondéré",`Un arbre représente une expérience en plusieurs étapes. Les probabilités inscrites sur les branches issues d'un même nœud totalisent 1. Pour une branche complète, on multiplie les probabilités ; pour plusieurs branches favorables, on additionne leurs produits.`],
+["Formule des probabilités totales",`Si B₁,…,Bₙ forment une partition de l'univers, P(A)=ΣP(A|Bᵢ)P(Bᵢ). On additionne les chemins qui conduisent à A.`],
+["Formule de Bayes",`P(B|A)=P(A|B)P(B)/P(A). Elle permet de remonter d'un résultat observé vers sa cause possible. C'est une formule importante pour interpréter les résultats d'un test.`],
+["Exemple de contrôle qualité",`Une usine reçoit des pièces de deux fournisseurs. Le fournisseur A apporte 70 % des pièces avec 2 % de défauts ; B apporte 30 % avec 5 % de défauts. Le taux global de défauts est 0,7×0,02+0,3×0,05=0,029, soit 2,9 %.`]
+],
+example:"Si une pièce est défectueuse, la probabilité qu'elle vienne de B vaut (0,05×0,30)/0,029≈0,5172, soit environ 51,7 %. Même si B fournit seulement 30 % des pièces, il représente une part importante des défauts.",
+exercise:"Un test a 95 % de chances d'être positif chez une personne malade. 4 % de la population est malade. On suppose 10 % de faux positifs chez les personnes non malades. Calculez P(positif).",
+correction:"P(positif)=0,95×0,04 + 0,10×0,96 = 0,038+0,096=0,134, soit 13,4 %."
+},
+{
+title:"Probabilités III : variables aléatoires et espérance",
+level:"Avancé — quantifier un résultat aléatoire",
+sections:[
+["Variable aléatoire",`Une variable aléatoire X associe un nombre à chaque résultat d'une expérience. Exemple : lors d'un jeu, X peut être le gain en FCFA. Elle permet de calculer des probabilités sur les valeurs possibles.`],
+["Loi de probabilité",`La loi donne chaque valeur possible de X et sa probabilité. La somme des probabilités doit être égale à 1.`],
+["Espérance",`L'espérance E(X) est la moyenne théorique à long terme : E(X)=ΣxᵢP(X=xᵢ). Elle ne prédit pas le résultat d'une partie particulière ; elle indique le gain moyen sur un grand nombre de répétitions.`],
+["Variance et écart-type",`La variance mesure la dispersion : V(X)=E(X²)−[E(X)]². L'écart-type σ=√V(X) exprime cette dispersion dans la même unité que X.`],
+["Interpréter un jeu",`Un jeu peut sembler avantageux sur une seule partie, mais être défavorable en moyenne. L'espérance permet de comparer objectivement les règles et les mises.`]
+],
+example:"Un jeu coûte 500 FCFA. Il rapporte 2 000 FCFA avec probabilité 0,2 et 0 FCFA avec probabilité 0,8. Le gain net X vaut 1 500 avec probabilité 0,2 et −500 avec probabilité 0,8. E(X)=1 500×0,2−500×0,8=−100 FCFA. En moyenne, le joueur perd 100 FCFA par partie.",
+exercise:"Une variable vaut 0 avec probabilité 0,25 et 100 avec probabilité 0,75. Calculez son espérance.",
+correction:"E(X)=0×0,25+100×0,75=75."
+},
+{
+title:"Probabilités IV : lois binomiale, géométrique et de Poisson",
+level:"Avancé — modèles discrets",
+sections:[
+["Loi de Bernoulli",`Une épreuve de Bernoulli a deux résultats : succès de probabilité p et échec de probabilité 1−p. On peut coder le succès par 1 et l'échec par 0.`],
+["Loi binomiale",`On répète n fois une même épreuve de Bernoulli, de façon indépendante et avec la même probabilité p. Le nombre X de succès suit une loi binomiale B(n,p). P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ. Son espérance est np et sa variance np(1−p).`],
+["Loi géométrique",`Elle modélise le nombre d'essais indépendants nécessaires avant le premier succès. Avec la convention où X compte l'essai du premier succès, P(X=k)=(1−p)ᵏ⁻¹p.`],
+["Loi de Poisson",`La loi de Poisson de paramètre λ modélise un nombre d'événements dans un intervalle lorsque les événements surviennent indépendamment à un taux moyen stable. P(X=k)=e⁻λ λᵏ/k!. Son espérance et sa variance valent λ.`],
+["Choisir la bonne loi",`Binomiale : nombre de succès sur un nombre fixé d'essais. Géométrique : attente jusqu'au premier succès. Poisson : nombre d'événements dans une durée ou une zone donnée. Le modèle doit correspondre aux hypothèses du problème.`]
+],
+example:"Un site reçoit en moyenne 3 demandes de réinitialisation de mot de passe par heure. Avec un modèle de Poisson de paramètre λ=3, la probabilité de recevoir exactement 2 demandes pendant une heure vaut e⁻³×3²/2!≈0,224, soit 22,4 %.",
+exercise:"Un questionnaire a 5 questions indépendantes, chacune avec une probabilité de 0,2 de répondre correctement au hasard. Quelle est l'espérance du nombre de bonnes réponses ?",
+correction:"X suit une loi binomiale B(5;0,2). E(X)=np=5×0,2=1 bonne réponse en moyenne."
+},
+{
+title:"Probabilités V : lois continues et loi normale",
+level:"Avancé — variables mesurées",
+sections:[
+["Variable continue",`Une variable continue peut prendre toutes les valeurs d'un intervalle, comme une durée, une température ou une taille de fichier mesurée avec précision. Pour une variable continue, la probabilité d'obtenir exactement une valeur donnée est généralement nulle ; on calcule des probabilités sur des intervalles.`],
+["Densité",`Une densité f(x) est positive et l'aire totale sous sa courbe vaut 1. La probabilité que X soit entre a et b est l'intégrale de f entre a et b.`],
+["Loi uniforme",`Sur [a,b], une loi uniforme donne la même densité à toutes les positions. Pour a≤c≤d≤b, P(c≤X≤d)=(d−c)/(b−a).`],
+["Loi normale",`La loi normale est une courbe en cloche caractérisée par sa moyenne μ et son écart-type σ. Elle est symétrique autour de μ. La standardisation Z=(X−μ)/σ permet d'utiliser la loi normale centrée réduite.`],
+["Règle 68–95–99,7",`Pour une loi normale, environ 68 % des valeurs sont dans [μ−σ, μ+σ], 95 % dans [μ−2σ, μ+2σ] et 99,7 % dans [μ−3σ, μ+3σ]. Ces valeurs sont des approximations.`]
+],
+example:"Le temps de réponse d'un service est approximativement normal, de moyenne 200 ms et d'écart-type 20 ms. Environ 68 % des réponses se situent entre 180 et 220 ms si le modèle normal est adapté.",
+exercise:"Une variable normale a μ=50 et σ=5. Dans quel intervalle se trouvent approximativement 95 % des valeurs ?",
+correction:"Environ μ±2σ : [50−10 ; 50+10], soit [40 ; 60]."
+},
+{
+title:"Statistiques : échantillons, corrélation et régression",
+level:"Avancé — analyser des données réelles",
+sections:[
+["Échantillon et représentativité",`Une population est l'ensemble étudié ; un échantillon en est une partie. Un échantillon doit être choisi de manière à limiter les biais. Interroger seulement les personnes connectées à une application peut ne pas représenter toute la population.`],
+["Moyenne, médiane et dispersion",`La moyenne utilise toutes les valeurs mais est sensible aux valeurs extrêmes. La médiane est la valeur centrale d'une série ordonnée. La variance et l'écart-type mesurent la dispersion autour de la moyenne.`],
+["Corrélation",`La corrélation mesure l'intensité et le sens d'une relation linéaire entre deux variables. Elle est comprise entre −1 et 1. Une corrélation positive indique que les variables tendent à augmenter ensemble ; négative, que l'une tend à diminuer lorsque l'autre augmente.`],
+["Corrélation n'est pas causalité",`Deux phénomènes peuvent évoluer ensemble sans que l'un provoque l'autre. Un troisième facteur peut expliquer les deux. Il faut un protocole adapté pour conclure à un effet causal.`],
+["Régression linéaire",`La régression linéaire cherche une droite y=ax+b qui décrit au mieux la relation entre une variable explicative x et une variable à prévoir y. Elle peut aider à estimer une tendance, mais ses prévisions restent incertaines.`],
+["Qualité des données",`Avant d'analyser, vérifiez les doublons, valeurs manquantes, unités, erreurs de saisie et valeurs aberrantes. Un calcul correct sur des données mauvaises donne une conclusion mauvaise.`]
+],
+example:"Une boutique d'Abidjan compare le nombre de publications Facebook et les ventes quotidiennes. Une corrélation peut apparaître, mais les promotions, jours de paie, stocks et jours de semaine peuvent aussi expliquer les ventes. La corrélation seule ne prouve pas que les publications causent la hausse.",
+exercise:"Une corrélation de −0,9 indique-t-elle une relation linéaire forte ou faible ? Prouve-t-elle une causalité ?",
+correction:"Elle indique une forte relation linéaire négative. Elle ne prouve pas une causalité : d'autres facteurs peuvent intervenir."
+},
+{
+title:"Système binaire et conversions de bases",
+level:"Essentiel en informatique — représentation machine",
+sections:[
+["Pourquoi les ordinateurs utilisent-ils le binaire ?",`Les circuits électroniques distinguent facilement deux états, par exemple tension basse et tension haute. On les représente par 0 et 1. Un bit est un chiffre binaire ; un octet contient 8 bits.`],
+["Binaire vers décimal",`Chaque position vaut une puissance de 2, en partant de la droite : 2⁰, 2¹, 2², etc. Exemple : 101101₂=32+0+8+4+0+1=45₁₀.`],
+["Décimal vers binaire",`Divisez le nombre par 2 et notez les restes. Continuez avec le quotient jusqu'à zéro, puis lisez les restes de bas en haut. Pour 13 : restes 1,0,1,1 ; résultat 1101₂.`],
+["Binaire et hexadécimal",`La base 16 utilise 0 à 9 puis A à F. Un chiffre hexadécimal correspond à 4 bits. Exemple : 1111₂=F₁₆. L'hexadécimal est utilisé pour les adresses, les couleurs et le débogage.`],
+["Unités de stockage",`En décimal, 1 kB=1 000 octets et 1 MB=1 000 000 octets. En binaire, 1 KiB=1 024 octets et 1 MiB=1 048 576 octets. Les deux conventions existent : lisez bien l'unité affichée.`],
+["Entiers signés et complément à deux",`Sur n bits en complément à deux, on représente les entiers de −2ⁿ⁻¹ à 2ⁿ⁻¹−1. Sur 8 bits : −128 à 127. Cette représentation permet d'effectuer les additions des nombres positifs et négatifs avec les mêmes circuits.`]
+],
+example:"Le nombre 45 s'écrit 101101₂. En groupant les bits par quatre depuis la droite : 0010 1101, soit 2D₁₆. En programmation web, la couleur blanche s'écrit souvent #FFFFFF : chaque paire hexadécimale correspond à une intensité rouge, verte ou bleue maximale.",
+exercise:"Convertissez 101011₂ en décimal et 37₁₀ en binaire.",
+correction:"101011₂=32+8+2+1=43. 37=32+4+1, donc 100101₂."
+},
+{
+title:"Logique booléenne et circuits numériques",
+level:"Essentiel en informatique — conditions et décisions",
+sections:[
+["Valeurs booléennes",`Une variable booléenne possède deux états : vrai ou faux, souvent codés 1 et 0. Une condition dans un programme produit une valeur booléenne.`],
+["ET, OU, NON et XOR",`A ET B est vrai seulement si A et B sont vrais. A OU B est vrai si au moins l'un est vrai. NON A inverse A. XOR est vrai si les deux entrées sont différentes.`],
+["Tables de vérité",`Avec deux variables A et B, il existe quatre combinaisons : 00, 01, 10, 11. Une table de vérité donne le résultat de l'opération pour chacune. Avec n variables, il existe 2ⁿ lignes.`],
+["Lois de De Morgan",`NON(A ET B)=NON A OU NON B. NON(A OU B)=NON A ET NON B. Ces lois permettent de simplifier les conditions complexes.`],
+["Applications en programmation",`Les conditions if, while et les filtres utilisent la logique booléenne. Exemple : un accès est autorisé si l'utilisateur est connecté ET s'il possède le bon rôle. En SQL, AND, OR et NOT construisent les conditions WHERE.`],
+["Circuits logiques",`Les portes ET, OU et NON réalisent physiquement les opérations booléennes. En combinant ces portes, on construit des additionneurs, mémoires et unités de traitement.`]
+],
+example:"Pour accéder à un espace étudiant, on peut exiger : identifiant_correct ET mot_de_passe_correct. Si l'une des deux conditions est fausse, l'accès est refusé.",
+exercise:"Évaluez (A ET B) OU NON C avec A=vrai, B=faux et C=faux.",
+correction:"A ET B = faux. NON C = vrai. Faux OU vrai = vrai."
+},
+{
+title:"Suites, récurrence et croissance algorithmique",
+level:"Avancé — comprendre les répétitions",
+sections:[
+["Suite numérique",`Une suite est une liste ordonnée de valeurs u₀,u₁,u₂… Elle peut être définie par une formule directe ou par une relation de récurrence qui calcule un terme à partir du précédent.`],
+["Suite arithmétique",`On ajoute toujours le même nombre r : uₙ₊₁=uₙ+r. Donc uₙ=u₀+nr. Exemple : un stock augmente de 5 unités chaque jour.`],
+["Suite géométrique",`On multiplie toujours par le même facteur q : uₙ₊₁=q×uₙ. Donc uₙ=u₀qⁿ. Une croissance géométrique peut devenir très rapide.`],
+["Récurrence",`Pour prouver une formule par récurrence, on vérifie le premier rang, puis on suppose la formule vraie au rang n et on démontre qu'elle est vraie au rang n+1.`],
+["Croissance d'un algorithme",`Une boucle qui traite chaque élément d'une liste de n éléments est souvent O(n). Deux boucles imbriquées parcourant chacune n éléments peuvent produire O(n²) opérations. Une division répétée par deux conduit souvent à O(log n).`]
+],
+example:"Une publication est partagée par 2 personnes, puis chacune la partage à 2 autres à chaque étape. Le nombre de nouveaux partages peut suivre 2ⁿ : après 10 étapes, 2¹⁰=1 024 nouveaux partages dans ce modèle simplifié.",
+exercise:"Une suite géométrique commence à u₀=3 et a pour raison 2. Calculez u₄.",
+correction:"u₄=3×2⁴=3×16=48."
+},
+{
+title:"Graphes, réseaux et optimisation discrète",
+level:"Supérieur — mathématiques des réseaux",
+sections:[
+["Qu'est-ce qu'un graphe ?",`Un graphe est constitué de sommets et d'arêtes reliant certains sommets. Il peut représenter des villes reliées par des routes, des ordinateurs reliés en réseau ou des utilisateurs reliés par des relations.`],
+["Graphe orienté et non orienté",`Dans un graphe non orienté, une arête relie deux sommets sans sens. Dans un graphe orienté, une flèche indique le sens de la relation. Un réseau d'abonnements sur un réseau social est souvent orienté.`],
+["Chemins et cycles",`Un chemin est une suite de sommets reliés. Un cycle est un chemin qui revient à son point de départ. Le degré d'un sommet est le nombre d'arêtes qui lui sont liées dans un graphe non orienté.`],
+["Plus court chemin",`Quand les arêtes portent des coûts ou des distances positives, l'algorithme de Dijkstra permet de trouver les plus courts chemins depuis un sommet de départ. Il est utilisé dans les itinéraires et certains réseaux.`],
+["Arbres et optimisation",`Un arbre est un graphe connexe sans cycle. Un arbre couvrant relie tous les sommets. Un arbre couvrant de poids minimal minimise le coût total des connexions.`]
+],
+example:"Pour relier les quartiers A, B, C et D avec des routes de coûts A-B=4, A-C=2, C-B=1, B-D=5 et C-D=8, le chemin A-C-B-D coûte 2+1+5=8 unités.",
+exercise:"Dans un graphe non orienté, que représente le degré d'un sommet ?",
+correction:"Le nombre d'arêtes qui touchent ce sommet."
+},
+{
+title:"Complexité, algorithmique et mathématiques numériques",
+level:"Supérieur — relier les mathématiques au code",
+sections:[
+["Complexité temporelle",`La complexité décrit comment le nombre d'opérations évolue avec la taille n des données. O(1) est constant, O(log n) logarithmique, O(n) linéaire, O(n log n) quasi linéaire, O(n²) quadratique et O(2ⁿ) exponentiel.`],
+["Comparer deux méthodes",`Une recherche linéaire peut examiner jusqu'à n éléments. Une recherche dichotomique sur une liste triée divise l'espace de recherche par deux et demande environ log₂(n) étapes.`],
+["Complexité mémoire",`La complexité spatiale mesure la mémoire supplémentaire utilisée par un algorithme. Un algorithme peut être rapide mais consommer beaucoup de mémoire ; le choix dépend des contraintes.`],
+["Erreurs numériques",`Les ordinateurs stockent les nombres réels avec une précision finie. Certains nombres décimaux, comme 0,1, ne sont pas représentés exactement en binaire. Il peut donc exister de petits écarts d'arrondi.`],
+["Méthodes numériques",`Pour des problèmes complexes, on utilise des approximations : recherche d'une racine, calcul approché d'une intégrale, résolution numérique d'un système ou optimisation itérative. Il faut surveiller l'erreur et la convergence.`],
+["Choisir le bon modèle",`Avant de coder, identifiez les données, les contraintes, la taille attendue et le résultat recherché. Les mathématiques servent à choisir une représentation et un algorithme adaptés, puis à vérifier leur comportement.`]
+],
+example:"Pour 1 000 000 d'éléments, une recherche linéaire peut examiner jusqu'à un million de valeurs. Une recherche dichotomique demande environ 20 étapes car 2²⁰=1 048 576.",
+exercise:"Classez ces complexités de la plus favorable à la plus coûteuse pour les grandes valeurs de n : O(n²), O(1), O(n), O(log n).",
+correction:"Ordre habituel : O(1), O(log n), O(n), O(n²)."
 }
 ];
-const COURSE = {
- title:"Mathématiques générales",
- description:"Maîtrisez les notions essentielles de mathématiques : calcul numérique, fractions, pourcentages, équations, fonctions, géométrie, statistiques et probabilités.",
- chapters:chapters.map(function(ch){
-  return {title:ch.title,content:ch.sections.map(function(s){return "<h2>"+s[0]+"</h2><p>"+s[1]+"</p>";}).join("")+
-  '<div class="note"><h3>Exemple pratique</h3><p>'+ch.example+'</p></div>'+
-  '<div class="exercise"><h3>Exercice</h3><p>'+ch.exercise+'</p><details><summary>Afficher la correction</summary><p>'+ch.correction+'</p></details></div>'};
- })
-};
-function viewSommaire(){
- const cards=COURSE.chapters.map(function(ch,i){return '<a class="card" href="#/'+i+'"><h3>'+(i+1)+'. '+ch.title+'</h3><p>Chapitre '+(i+1)+' sur '+COURSE.chapters.length+'</p></a>';}).join("");
- return '<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><h1>'+COURSE.title+'</h1><p class="lead">'+COURSE.description+'</p><h2 style="margin:32px 0 16px;font-size:1.2rem;">Sommaire du cours</h2>'+cards+'</div>';
+
+function curveIllustration(){
+return `<div class="plot-wrap"><h3>Exemple de courbe : f(x) = x² − 4x + 3</h3><svg class="plot" viewBox="0 0 720 420" role="img" aria-label="Parabole, sommet deux moins un, racines un et trois"><defs><pattern id="mathGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e6e6ee" stroke-width="1"/></pattern></defs><rect width="720" height="420" fill="url(#mathGrid)"/><line x1="35" y1="180" x2="690" y2="180" stroke="#333" stroke-width="2"/><line x1="360" y1="20" x2="360" y2="390" stroke="#333" stroke-width="2"/><path d="M120 20 Q360 500 600 20" fill="none" stroke="#7957d5" stroke-width="4"/><circle cx="360" cy="220" r="6" fill="#e26d5a"/><circle cx="280" cy="180" r="5" fill="#e26d5a"/><circle cx="440" cy="180" r="5" fill="#e26d5a"/><circle cx="360" cy="60" r="5" fill="#e26d5a"/><text x="370" y="215" fill="#222" font-size="15">S(2 ; −1)</text><text x="267" y="164" fill="#222" font-size="14">1</text><text x="435" y="164" fill="#222" font-size="14">3</text><text x="370" y="58" fill="#222" font-size="14">(0 ; 3)</text><text x="695" y="173" fill="#222" font-size="14">x</text><text x="370" y="25" fill="#222" font-size="14">y</text><text x="370" y="198" fill="#222" font-size="12">0</text><text x="20" y="405" fill="#555" font-size="12">Schéma pédagogique — les coordonnées sont indiquées dans le texte.</text></svg><p class="plot-caption">La parabole coupe l'axe des abscisses en 1 et 3. Son sommet est S(2 ; −1). Elle décroît avant x=2 puis croît après x=2.</p></div>`;
 }
-function viewChapter(index){
- const ch=COURSE.chapters[index];
- const sidebar=COURSE.chapters.map(function(c,i){return '<a href="#/'+i+'" class="'+(i===index?'active':'')+'">'+(i+1)+'. '+c.title+'</a>';}).join("");
- const prev=index>0?'<a href="#/'+(index-1)+'">← Précédent</a>':'<span></span>';
- const next=index<COURSE.chapters.length-1?'<a href="#/'+(index+1)+'">Suivant →</a>':'<span></span>';
- return '<div class="view"><a href="#/" class="back">← Sommaire</a><div class="reader"><aside class="chapter-sidebar"><h4>Chapitres</h4>'+sidebar+'</aside><div class="content"><h1>'+ch.title+'</h1>'+ch.content+'<div class="nav-row">'+prev+next+'</div></div></div></div>';
+function makeContent(ch){
+let s=ch.sections.map(x=>`<h2>${x[0]}</h2><p>${x[1]}</p>`).join("");
+if(ch.plot)s+=curveIllustration();
+return s+`<div class="example"><h3>Exemple concret</h3><p>${ch.example}</p></div><div class="exercise"><h3>Exercice d'application</h3><p>${ch.exercise}</p><details><summary>Afficher la correction détaillée</summary><p>${ch.correction}</p></details></div>`;
+}
+const COURSE={title:"Mathématiques pour l'informaticien",description:"Un parcours progressif de 20 chapitres, conçu pour partir des bases du collège et aller vers les mathématiques utilisées en informatique : fonctions, courbes, algèbre linéaire, probabilités avancées, statistiques, binaire, logique, graphes et algorithmique. Chaque notion est expliquée avec des mots simples, des exemples concrets et des exercices corrigés.",chapters:chapters.map(c=>({title:c.title,level:c.level,content:makeContent(c)}))};
+function overview(){
+const cards=COURSE.chapters.map((c,i)=>`<a class="card" href="#/${i}"><h3>${String(i+1).padStart(2,"0")} — ${c.title}</h3><p>${c.level} · Explications, exemple et exercice corrigé</p></a>`).join("");
+return `<div class="view"><a href="index.html#/cours" class="back">← Tous les cours</a><span class="course-tag">Formation progressive • 20 chapitres</span><h1 style="font-size:clamp(2rem,5vw,3.2rem);margin:18px 0 12px">${COURSE.title}</h1><p class="lead">${COURSE.description}</p><div class="important"><strong>Comment travailler :</strong> commence par les premiers chapitres même si tu connais déjà certaines notions. Lis une section, refais l'exemple sur papier, puis tente l'exercice sans regarder la correction. Reviens sur les erreurs : c'est ainsi que les bases deviennent solides.</div><h2 style="margin:34px 0 15px">Programme complet</h2>${cards}</div>`;
+}
+function lesson(i){
+const c=COURSE.chapters[i];
+const links=COURSE.chapters.map((x,n)=>`<a href="#/${n}" class="${n===i?"active":""}">${String(n+1).padStart(2,"0")} — ${x.title}</a>`).join("");
+const prev=i>0?`<a href="#/${i-1}">← Précédent</a>`:`<span></span>`;
+const next=i<COURSE.chapters.length-1?`<a href="#/${i+1}">Suivant →</a>`:`<a href="#/">Terminer / sommaire</a>`;
+return `<div class="view"><a href="#/" class="back">← Sommaire du cours</a><div class="reader"><aside class="chapter-sidebar"><h4>Progression — ${i+1}/${COURSE.chapters.length}</h4>${links}</aside><article class="content"><span class="course-tag">${c.level}</span><h1 style="margin-top:16px">${c.title}</h1>${c.content}<div class="nav-row">${prev}${next}</div></article></div></div>`;
 }
 function render(){
- const hash=location.hash.replace(/^#\/?/,"");
- const app=document.getElementById("app");
- if(hash==="")app.innerHTML=viewSommaire();
- else{let idx=parseInt(hash,10);if(isNaN(idx)||idx<0||idx>=COURSE.chapters.length)idx=0;app.innerHTML=viewChapter(idx);}
- window.scrollTo({top:0,left:0,behavior:"instant"});
+const key=location.hash.replace(/^#\/?/,""),root=document.getElementById("app");
+if(key==="")root.innerHTML=overview();
+else{let i=parseInt(key,10);if(!Number.isInteger(i)||i<0||i>=COURSE.chapters.length)i=0;root.innerHTML=lesson(i);}
+window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",render);
-document.addEventListener("DOMContentLoaded",function(){
- if(window.DJOLO){DJOLO.initDrawer();DJOLO.markActive("math-general");}
- render();
-});
+document.addEventListener("DOMContentLoaded",()=>{if(window.DJOLO){if(typeof DJOLO.initDrawer==="function")DJOLO.initDrawer();if(typeof DJOLO.markActive==="function")DJOLO.markActive("math-general");}render();});
 </script>
 </body>
 </html>
