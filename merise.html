@@ -60,8 +60,8 @@ var COURSE = {
 <h2>Les trois niveaux</h2>
 <ol>
   <li><strong>Conceptuel</strong> — le monde des idées. Indépendant de toute technique. Modèles : <strong>MCD</strong> et <strong>MCT</strong>.</li>
-  <li><strong>Logique</strong> — la représentation en tables ou en flux organisés. Modèles : <strong>MLD</strong> et <strong>MLT</strong>.</li>
-  <li><strong>Physique</strong> — la traduction pour un SGBD précis (MySQL, PostgreSQL...). Modèles : <strong>MPD</strong> et <strong>MOT</strong>.</li>
+  <li><strong>Logique ou organisationnel</strong> — l'organisation des données et des activités. Modèles : <strong>MLD</strong> pour les données et <strong>MOT / MLT</strong> pour les traitements.</li>
+  <li><strong>Physique ou opérationnel</strong> — les choix techniques et l'implémentation. Modèles : <strong>MPD</strong> pour les données et <strong>MOPT</strong> pour les traitements.</li>
 </ol>
 
 <div class="schema">
@@ -73,7 +73,8 @@ var COURSE = {
       <tr><td class="schema-code"><span class="tok-kw">MLD</span> — Modèle Logique de Données</td><td class="schema-label">Niveau logique · données</td></tr>
       <tr><td class="schema-code"><span class="tok-kw">MLT</span> — Modèle Logique de Traitement</td><td class="schema-label">Niveau logique · traitements</td></tr>
       <tr><td class="schema-code"><span class="tok-kw">MPD</span> — Modèle Physique de Données</td><td class="schema-label">Niveau physique · données</td></tr>
-      <tr><td class="schema-code"><span class="tok-kw">MOT</span> — Modèle Organisationnel de Traitement</td><td class="schema-label">Niveau physique · traitements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MOT / MLT</span> — Modèle Organisationnel / Logique des Traitements</td><td class="schema-label">Niveau logique ou organisationnel · traitements</td></tr>
+      <tr><td class="schema-code"><span class="tok-kw">MOPT</span> — Modèle Opérationnel des Traitements</td><td class="schema-label">Niveau physique ou opérationnel · traitements</td></tr>
     </tbody>
   </table>
 </div>
@@ -1118,6 +1119,781 @@ cours (id, titre)
 inscriptions (id_etudiant, id_cours)
   [/CODE]
 </details>
+`
+    }
+,
+
+    /* ============================================================
+       CHAPITRE 10 — SYSTÈME D'INFORMATION ET CYCLES MERISE
+       ============================================================ */
+    {
+      title: "Le système d'information et les cycles MERISE",
+      content: `
+<h2>1. Comprendre le système</h2>
+<p>Un système est un ensemble d'éléments matériels et immatériels en interaction, qui transforme des entrées en sorties pour atteindre un objectif. Dans une organisation, le système d'information (SI) collecte, mémorise, traite et diffuse les informations utiles au fonctionnement et au pilotage.</p>
+
+<div class="schema"><div class="schema-head">Les trois composantes de l'organisation</div>
+<table class="schema-table"><thead><tr><th>Composante</th><th>Rôle</th><th>Exemple dans une école</th></tr></thead><tbody>
+<tr><td class="schema-code">Système de pilotage</td><td>Fixe les objectifs, décide et contrôle.</td><td>La direction décide du calendrier et des frais scolaires.</td></tr>
+<tr><td class="schema-code">Système d'information</td><td>Collecte, mémorise, transforme et communique les informations.</td><td>Le logiciel conserve les élèves, inscriptions, notes et paiements.</td></tr>
+<tr><td class="schema-code">Système opérant</td><td>Réalise les activités concrètes de l'organisation.</td><td>Les enseignants font cours et les agents enregistrent les inscriptions.</td></tr>
+</tbody></table></div>
+
+<h2>2. Les rôles du système d'information</h2>
+<ul>
+<li>Conserver la mémoire de l'organisation.</li>
+<li>Faire circuler l'information entre les acteurs.</li>
+<li>Produire les documents nécessaires : factures, bulletins, états et rapports.</li>
+<li>Aider les responsables à prendre des décisions à partir de statistiques et de tableaux de bord.</li>
+</ul>
+
+<h2>3. Système d'information automatisable</h2>
+<p>Une activité est automatisable lorsque les entrées et les règles de transformation permettent de déterminer les sorties. Une décision humaine non formalisée ne peut pas être automatisée directement. Elle peut parfois le devenir lorsqu'une règle précise est définie.</p>
+<div class="schema"><div class="schema-head">Exemple de règle automatisable</div>
+<table class="schema-table"><thead><tr><th>Entrée</th><th>Règle de gestion</th><th>Sortie</th></tr></thead><tbody>
+<tr><td>Stock actuel = 4</td><td>Si stock &lt; seuil de 10</td><td>Générer une alerte de réapprovisionnement.</td></tr>
+<tr><td>Stock actuel = 18</td><td>Si stock &lt; seuil de 10</td><td>Aucune alerte.</td></tr>
+</tbody></table></div>
+
+<h2>4. Les trois cycles de MERISE</h2>
+<div class="schema"><div class="schema-head">Cycles de développement</div>
+<table class="schema-table"><thead><tr><th>Cycle</th><th>Question centrale</th><th>Ce qu'il décrit</th></tr></thead><tbody>
+<tr><td class="schema-code">Cycle de vie</td><td>Quelles sont les étapes du projet ?</td><td>Gestation, conception, fonctionnement et remplacement.</td></tr>
+<tr><td class="schema-code">Cycle de décision</td><td>Quelles décisions faut-il prendre et à quel moment ?</td><td>Validation des choix et décisions à chaque étape.</td></tr>
+<tr><td class="schema-code">Cycle d'abstraction</td><td>À quel niveau décrit-on le SI ?</td><td>Niveau conceptuel, logique/organisationnel et physique/opérationnel.</td></tr>
+</tbody></table></div>
+
+<h2>5. Les étapes d'un projet MERISE</h2>
+<table class="schema-table"><thead><tr><th>Étape</th><th>Objectif et livrable</th></tr></thead><tbody>
+<tr><td>Schéma directeur</td><td>Définir la politique globale d'informatisation et les domaines à traiter.</td></tr>
+<tr><td>Étude préalable</td><td>Étudier l'existant, les besoins, les solutions, les coûts et les délais.</td></tr>
+<tr><td>Étude détaillée</td><td>Décrire les procédures, les données et les traitements attendus.</td></tr>
+<tr><td>Étude technique</td><td>Préparer les modèles physiques et les choix techniques.</td></tr>
+<tr><td>Réalisation</td><td>Développer et tester le logiciel.</td></tr>
+<tr><td>Mise en œuvre</td><td>Installer, former les utilisateurs et transférer le système.</td></tr>
+<tr><td>Maintenance</td><td>Corriger et faire évoluer l'application.</td></tr>
+</tbody></table>
+
+<h2>6. Les trois niveaux : ne pas les confondre</h2>
+<table class="schema-table"><thead><tr><th>Niveau</th><th>Données</th><th>Traitements</th><th>Question</th></tr></thead><tbody>
+<tr><td>Conceptuel</td><td>MCD</td><td>MCT</td><td>Quoi ?</td></tr>
+<tr><td>Logique / organisationnel</td><td>MLD</td><td>MOT ou MLT</td><td>Qui, où, quand ?</td></tr>
+<tr><td>Physique / opérationnel</td><td>MPD</td><td>MOPT</td><td>Comment techniquement ?</td></tr>
+</tbody></table>
+<p><strong>Point de vigilance :</strong> le MOT appartient au niveau logique ou organisationnel. Le MOPT décrit les traitements au niveau physique ou opérationnel. Le document de cours distingue bien ces deux niveaux.</p>
+
+<div class="exo"><h4>Exercice d'application</h4><p>Dans une clinique, classez les éléments suivants : la direction fixe un objectif de réduction du temps d'attente ; le logiciel enregistre les rendez-vous ; le médecin consulte le patient.</p></div>
+<details><summary>Voir la correction</summary><ul><li>Direction : système de pilotage.</li><li>Logiciel de rendez-vous : système d'information.</li><li>Consultation : système opérant.</li></ul></details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 11 — CONSTRUIRE UN MCD MÉTHODIQUEMENT
+       ============================================================ */
+    {
+      title: "Méthode complète de construction du MCD",
+      content: `
+<h2>1. Pourquoi suivre une démarche ?</h2>
+<p>Un MCD ne se construit pas en plaçant des rectangles au hasard. Il faut partir du domaine étudié, comprendre les règles métier, identifier les propriétés, analyser les dépendances fonctionnelles, puis construire et valider les entités et associations.</p>
+
+<div class="schema"><div class="schema-head">Ordre de travail conseillé selon la démarche du cours</div>
+<table class="schema-table"><thead><tr><th>Ordre</th><th>Travail à effectuer</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>1</td><td>Écrire les règles de gestion et les cardinalités.</td><td>Règles numérotées.</td></tr>
+<tr><td>2</td><td>Établir la liste des entités et de leurs propriétés.</td><td>Entités candidates.</td></tr>
+<tr><td>3</td><td>Identifier les propriétés portées par les associations.</td><td>Associations porteuses.</td></tr>
+<tr><td>4</td><td>Établir le dictionnaire des données.</td><td>Liste structurée des données.</td></tr>
+<tr><td>5</td><td>Étudier les dépendances fonctionnelles (GDF ou SAT).</td><td>Identifiants et dépendances.</td></tr>
+<tr><td>6</td><td>Établir, si nécessaire, la matrice des dépendances.</td><td>Contrôle des dépendances.</td></tr>
+<tr><td>7</td><td>Construire et valider le MCD.</td><td>Schéma conceptuel final.</td></tr>
+</tbody></table></div>
+
+<h2>2. Étude de cas : gestion des inscriptions d'un établissement</h2>
+<p><strong>Énoncé :</strong> un établissement gère des élèves, des classes, des enseignants et des matières. Chaque élève est inscrit dans une classe pour une année scolaire. Une classe peut accueillir plusieurs élèves. Un enseignant peut enseigner plusieurs matières et une matière peut être enseignée par plusieurs enseignants. Les notes sont attribuées à un élève dans une matière à une date donnée.</p>
+
+<h2>3. Extraire les règles de gestion</h2>
+<table class="schema-table"><thead><tr><th>Code</th><th>Règle formulée</th><th>Conséquence</th></tr></thead><tbody>
+<tr><td>RG1</td><td>Un élève possède un matricule unique.</td><td>Identifiant de ELEVE.</td></tr>
+<tr><td>RG2</td><td>Un élève appartient à une classe pour une année scolaire donnée.</td><td>Association INSCRIRE avec l'année.</td></tr>
+<tr><td>RG3</td><td>Une classe accueille plusieurs élèves.</td><td>Cardinalité multiple côté classe.</td></tr>
+<tr><td>RG4</td><td>Un enseignant peut enseigner plusieurs matières et une matière peut avoir plusieurs enseignants.</td><td>Association N:N.</td></tr>
+<tr><td>RG5</td><td>Une note concerne un élève, une matière et une évaluation déterminée.</td><td>Association porteuse ou entité EVALUATION/NOTE selon le besoin.</td></tr>
+</tbody></table>
+
+<h2>4. Dictionnaire de données détaillé</h2>
+<table class="schema-table"><thead><tr><th>Propriété</th><th>Type indicatif</th><th>Description</th><th>Entité / association</th></tr></thead><tbody>
+<tr><td>matricule</td><td>Chaîne (20)</td><td>Numéro unique de l'élève.</td><td>ELEVE</td></tr>
+<tr><td>nom_eleve</td><td>Chaîne (80)</td><td>Nom de famille.</td><td>ELEVE</td></tr>
+<tr><td>prenom_eleve</td><td>Chaîne (100)</td><td>Prénom(s).</td><td>ELEVE</td></tr>
+<tr><td>date_naissance</td><td>Date</td><td>Date de naissance.</td><td>ELEVE</td></tr>
+<tr><td>code_classe</td><td>Chaîne (10)</td><td>Code unique de la classe.</td><td>CLASSE</td></tr>
+<tr><td>libelle_classe</td><td>Chaîne (40)</td><td>Libellé de la classe.</td><td>CLASSE</td></tr>
+<tr><td>annee_scolaire</td><td>Chaîne (9)</td><td>Année scolaire concernée.</td><td>INSCRIPTION</td></tr>
+<tr><td>code_enseignant</td><td>Entier</td><td>Identifiant de l'enseignant.</td><td>ENSEIGNANT</td></tr>
+<tr><td>nom_enseignant</td><td>Chaîne (80)</td><td>Nom de l'enseignant.</td><td>ENSEIGNANT</td></tr>
+<tr><td>code_matiere</td><td>Chaîne (10)</td><td>Identifiant de la matière.</td><td>MATIERE</td></tr>
+<tr><td>libelle_matiere</td><td>Chaîne (80)</td><td>Nom de la matière.</td><td>MATIERE</td></tr>
+<tr><td>note_obtenue</td><td>Décimal (4,2)</td><td>Note attribuée.</td><td>NOTATION</td></tr>
+<tr><td>date_evaluation</td><td>Date</td><td>Date de l'évaluation.</td><td>EVALUATION</td></tr>
+</tbody></table>
+
+<h2>5. Identifier les entités</h2>
+<pre><code>ELEVE (matricule, nom_eleve, prenom_eleve, date_naissance)
+CLASSE (code_classe, libelle_classe)
+ENSEIGNANT (code_enseignant, nom_enseignant)
+MATIERE (code_matiere, libelle_matiere)
+EVALUATION (id_evaluation, date_evaluation, libelle_evaluation)</code></pre>
+
+<h2>6. Déterminer les associations et cardinalités</h2>
+<pre><code>CLASSE (0,n) —— ACCUEILLIR —— (1,1) ELEVE
+ELEVE (0,n) —— INSCRIRE —— (1,1) CLASSE
+ENSEIGNANT (0,n) —— ENSEIGNER —— (0,n) MATIERE
+ELEVE (0,n) —— OBTENIR —— (0,n) EVALUATION</code></pre>
+<p>La représentation exacte de l'inscription annuelle doit conserver l'année scolaire dans l'association ou dans une entité INSCRIPTION si l'historique des années doit être géré. La notation d'une évaluation doit également être rattachée à l'élève et à l'évaluation concernée ; la matière peut être portée par l'évaluation.</p>
+
+<h2>7. MCD affiné pour conserver l'historique</h2>
+<pre><code>ELEVE (matricule, nom_eleve, prenom_eleve, date_naissance)
+CLASSE (code_classe, libelle_classe)
+INSCRIPTION (id_inscription, annee_scolaire, date_inscription)
+ENSEIGNANT (code_enseignant, nom_enseignant)
+MATIERE (code_matiere, libelle_matiere)
+EVALUATION (id_evaluation, date_evaluation, libelle_evaluation)
+NOTE (id_note, note_obtenue)</code></pre>
+<p>Associations :</p>
+<pre><code>ELEVE (0,n) —— FAIRE —— (1,1) INSCRIPTION
+CLASSE (0,n) —— CONCERNER —— (1,1) INSCRIPTION
+ENSEIGNANT (0,n) —— ENSEIGNER —— (0,n) MATIERE
+MATIERE (0,n) —— COMPORTER —— (1,1) EVALUATION
+ELEVE (0,n) —— RECEVOIR —— (1,1) NOTE
+EVALUATION (0,n) —— ATTRIBUER —— (1,1) NOTE</code></pre>
+
+<h2>8. Contrôles de validation du MCD</h2>
+<ul>
+<li>Chaque entité possède un identifiant unique.</li>
+<li>Chaque propriété est élémentaire et ne qualifie qu'une seule entité ou association.</li>
+<li>Une propriété ne prend pas plusieurs valeurs pour une occurrence.</li>
+<li>Chaque propriété non identifiante dépend pleinement et directement de l'identifiant.</li>
+<li>Chaque association relie des occurrences cohérentes des entités participantes.</li>
+<li>Les propriétés d'une association dépendent de l'identifiant complet de cette association.</li>
+<li>Les cardinalités doivent découler des règles de gestion, pas d'une supposition.</li>
+</ul>
+
+<div class="exo"><h4>Exercice guidé</h4><p>Une agence de transport gère des clients, des voyages et des véhicules. Un client peut réserver plusieurs voyages. Chaque réservation concerne un seul client et un seul voyage. Un voyage utilise un véhicule, mais un véhicule peut être utilisé pour plusieurs voyages à des dates différentes. Proposez les entités, les règles, les cardinalités et les attributs de réservation.</p></div>
+<details><summary>Voir la correction</summary>
+<p><strong>Entités :</strong> CLIENT, VOYAGE, VEHICULE, RESERVATION.</p>
+<pre><code>CLIENT (id_client, nom, telephone)
+VOYAGE (id_voyage, date_depart, destination)
+VEHICULE (id_vehicule, immatriculation, capacite)
+RESERVATION (id_reservation, date_reservation, nombre_places)</code></pre>
+<pre><code>CLIENT (0,n) —— EFFECTUER —— (1,1) RESERVATION
+VOYAGE (0,n) —— CONCERNER —— (1,1) RESERVATION
+VEHICULE (0,n) —— AFFECTER —— (1,1) VOYAGE</code></pre>
+<p>La réservation est une entité associative ici, car elle possède son propre identifiant et des informations métier. Il faut préciser dans les règles si un voyage peut changer de véhicule et si plusieurs réservations peuvent porter sur le même voyage.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 12 — DÉPENDANCES FONCTIONNELLES ET NORMALISATION
+       ============================================================ */
+    {
+      title: "Dépendances fonctionnelles et normalisation avancée",
+      content: `
+<h2>1. Dépendance fonctionnelle (DF)</h2>
+<p>Une propriété B dépend fonctionnellement d'une propriété A lorsque, pour une valeur donnée de A, on obtient une seule valeur de B. On note <code>A → B</code>. Dans une entité, les propriétés doivent dépendre de l'identifiant.</p>
+<div class="schema"><div class="schema-head">Exemple de dépendances</div>
+<table class="schema-table"><thead><tr><th>Dépendance</th><th>Interprétation</th></tr></thead><tbody>
+<tr><td class="schema-code">matricule → nom_eleve</td><td>Un matricule détermine un seul nom d'élève.</td></tr>
+<tr><td class="schema-code">code_classe → libelle_classe</td><td>Un code classe détermine un seul libellé.</td></tr>
+<tr><td class="schema-code">id_commande → date_commande</td><td>Un numéro de commande détermine sa date.</td></tr>
+</tbody></table></div>
+
+<h2>2. Dépendance élémentaire, complète et directe</h2>
+<ul>
+<li><strong>Élémentaire :</strong> aucun sous-ensemble de l'identifiant ne suffit à déterminer la propriété.</li>
+<li><strong>Complète :</strong> la propriété dépend de tout l'identifiant, notamment lorsque celui-ci est composé.</li>
+<li><strong>Directe :</strong> la propriété dépend directement de l'identifiant et non d'une propriété intermédiaire.</li>
+</ul>
+
+<h2>3. Première forme normale (1FN)</h2>
+<p>Chaque entité ou relation doit avoir un identifiant et ses propriétés doivent être élémentaires. Une cellule ne doit pas contenir une liste ou une information concaténée.</p>
+<table class="schema-table"><thead><tr><th>Non conforme</th><th>Correction</th></tr></thead><tbody>
+<tr><td>adresse = « rue, ville, pays »</td><td>rue, ville, pays deviennent des propriétés distinctes.</td></tr>
+<tr><td>téléphones = « 0101..., 0707... »</td><td>Créer une entité TELEPHONE reliée à la personne si plusieurs numéros sont gérés.</td></tr>
+<tr><td>Pas d'identifiant client</td><td>Ajouter un identifiant stable tel que code_client.</td></tr>
+</tbody></table>
+
+<h2>4. Deuxième forme normale (2FN)</h2>
+<p>La relation est en 1FN et chaque propriété non-clé dépend de tout l'identifiant. Il ne doit pas y avoir de dépendance partielle à une partie d'une clé composée.</p>
+<p><strong>Exemple :</strong> LIGNE_COMMANDE possède la clé composée (num_commande, ref_produit). La désignation du produit dépend uniquement de ref_produit, tandis que la quantité commandée dépend du couple complet.</p>
+<pre><code>Avant :
+LIGNE_COMMANDE(num_commande, ref_produit, designation_produit, quantite)
+
+Après :
+COMMANDE(num_commande, date_commande)
+PRODUIT(ref_produit, designation_produit)
+LIGNE_COMMANDE(num_commande, ref_produit, quantite)</code></pre>
+
+<h2>5. Troisième forme normale (3FN)</h2>
+<p>La relation est en 2FN et les propriétés non-clés ne doivent pas dépendre transitivement de la clé. Une propriété descriptive doit être rangée auprès de l'objet qu'elle décrit.</p>
+<pre><code>Avant :
+CLIENT(code_client, nom_client, code_categorie, nom_categorie)
+
+Dépendances :
+code_client → code_categorie
+code_categorie → nom_categorie
+
+Après :
+CLIENT(code_client, nom_client, code_categorie)
+CATEGORIE(code_categorie, nom_categorie)</code></pre>
+
+<h2>6. Forme normale de Boyce-Codd (FNBC)</h2>
+<p>Le cours présente la FNBC comme une forme plus stricte que la 3FN. Elle vise notamment les situations où un élément d'un identifiant concaténé dépend d'une autre propriété, ce qui révèle une dépendance mal structurée.</p>
+<p>Exemple de situation à analyser : une relation identifiée par (num_location, bien_locataire) contient aussi code_locataire, alors que code_locataire détermine bien_locataire. La dépendance montre que la structure doit être revue et que les informations du locataire doivent être séparées de la location.</p>
+
+<h2>7. Tableau comparatif des formes normales</h2>
+<table class="schema-table"><thead><tr><th>Forme</th><th>Condition essentielle</th><th>Erreur évitée</th></tr></thead><tbody>
+<tr><td class="schema-code">1FN</td><td>Identifiant et propriétés atomiques.</td><td>Listes, valeurs concaténées, absence de clé.</td></tr>
+<tr><td class="schema-code">2FN</td><td>Dépendance complète à l'identifiant.</td><td>Dépendance partielle à une partie d'une clé composée.</td></tr>
+<tr><td class="schema-code">3FN</td><td>Dépendance directe, sans transitivité.</td><td>Attribut non-clé dépendant d'un autre attribut non-clé.</td></tr>
+<tr><td class="schema-code">FNBC</td><td>Tout déterminant doit être une clé candidate.</td><td>Dépendances déterminantes non représentées par une clé.</td></tr>
+</tbody></table>
+
+<h2>8. Méthode de diagnostic</h2>
+<ol>
+<li>Repérer la clé primaire et les éventuelles clés candidates.</li>
+<li>Écrire les dépendances fonctionnelles.</li>
+<li>Vérifier que les propriétés sont atomiques (1FN).</li>
+<li>Si la clé est composée, vérifier chaque dépendance partielle (2FN).</li>
+<li>Rechercher les dépendances transitives (3FN).</li>
+<li>Vérifier les déterminants et les clés candidates (FNBC).</li>
+</ol>
+
+<div class="exo"><h4>Exercice corrigé</h4><p>On considère la relation INSCRIPTION(matricule, code_matiere, nom_eleve, libelle_matiere, note). La clé est (matricule, code_matiere). On sait que matricule → nom_eleve et code_matiere → libelle_matiere. Proposez une décomposition.</p></div>
+<details><summary>Voir la correction</summary>
+<pre><code>ELEVE(matricule, nom_eleve)
+MATIERE(code_matiere, libelle_matiere)
+INSCRIPTION(matricule, code_matiere, note)</code></pre>
+<p>nom_eleve dépend seulement de matricule et libelle_matiere seulement de code_matiere. La note dépend du couple matricule + code_matiere. La décomposition supprime les dépendances partielles.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 13 — MCT COMPLET
+       ============================================================ */
+    {
+      title: "Le MCT : événements, opérations et synchronisations",
+      content: `
+<h2>1. Définition et objectif</h2>
+<p>Le Modèle Conceptuel des Traitements décrit la dynamique du système d'information : les activités déclenchées par les événements, les opérations exécutées et les résultats produits. Il exprime le <strong>QUOI</strong>, sans préciser le poste de travail, le lieu, l'horaire ou les moyens techniques.</p>
+
+<h2>2. Les concepts fondamentaux</h2>
+<table class="schema-table"><thead><tr><th>Concept</th><th>Définition</th><th>Exemple</th></tr></thead><tbody>
+<tr><td class="schema-code">Événement</td><td>Fait constaté par le SI, venant de l'extérieur ou du SI lui-même.</td><td>Demande d'inscription reçue.</td></tr>
+<tr><td class="schema-code">Opération</td><td>Action ou ensemble d'actions exécutables sans interruption.</td><td>Étudier le dossier d'inscription.</td></tr>
+<tr><td class="schema-code">Synchronisation</td><td>Condition logique de réunion des événements contributifs.</td><td>Dossier reçu ET paiement vérifié.</td></tr>
+<tr><td class="schema-code">Résultat</td><td>Événement produit à la fin de l'opération.</td><td>Inscription acceptée ou refusée.</td></tr>
+<tr><td class="schema-code">Règle d'émission</td><td>Condition qui autorise l'émission d'un résultat.</td><td>Si dossier complet, alors acceptation.</td></tr>
+<tr><td class="schema-code">Processus</td><td>Sous-ensemble cohérent de l'activité avec des points d'entrée et de sortie stables.</td><td>Processus de gestion des inscriptions.</td></tr>
+<tr><td class="schema-code">Acteur</td><td>Élément interne ou externe impliqué dans le processus.</td><td>Candidat, secrétariat, comptabilité.</td></tr>
+</tbody></table>
+
+<h2>3. Événements externes et internes</h2>
+<ul><li><strong>Externe :</strong> se produit dans l'environnement du domaine, par exemple une demande d'achat transmise par un service.</li><li><strong>Interne :</strong> résultat produit par une opération et susceptible de déclencher une opération suivante.</li></ul>
+
+<h2>4. Synchronisation : ET / OU</h2>
+<p>La synchronisation attend les événements contributifs selon une proposition logique définie par les règles de gestion.</p>
+<table class="schema-table"><thead><tr><th>Opérateur</th><th>Signification</th><th>Exemple</th></tr></thead><tbody>
+<tr><td class="schema-code">ET</td><td>Tous les événements attendus doivent être présents.</td><td>Dossier complet ET paiement confirmé.</td></tr>
+<tr><td class="schema-code">OU</td><td>Au moins l'un des événements suffit, selon la règle retenue.</td><td>Demande reçue par formulaire OU par courrier.</td></tr>
+</tbody></table>
+
+<h2>5. Règles d'émission</h2>
+<p>Une opération peut produire plusieurs résultats conditionnels. La règle d'émission précise le résultat envoyé.</p>
+<pre><code>SI dossier_complet = VRAI
+    résultat : DOSSIER ACCEPTÉ
+SINON
+    résultat : DOSSIER À COMPLÉTER</code></pre>
+
+<h2>6. Étude de cas : inscription d'un étudiant</h2>
+<p><strong>Règles :</strong> le candidat transmet un dossier. Le dossier est contrôlé. L'inscription est validée seulement si les pièces sont conformes et si le paiement requis est confirmé.</p>
+<table class="schema-table"><thead><tr><th>Événement entrant</th><th>Opération</th><th>Règle d'émission</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>Dossier reçu</td><td>Contrôler le dossier</td><td>Pièces conformes</td><td>Dossier conforme</td></tr>
+<tr><td>Dossier reçu</td><td>Contrôler le dossier</td><td>Pièces manquantes</td><td>Demande de complément</td></tr>
+<tr><td>Dossier conforme ET paiement confirmé</td><td>Valider l'inscription</td><td>Toujours</td><td>Inscription validée</td></tr>
+<tr><td>Dossier conforme ET paiement non confirmé</td><td>Mettre en attente</td><td>Toujours</td><td>Inscription en attente</td></tr>
+</tbody></table>
+
+<h2>7. Représentation textuelle du MCT</h2>
+<pre><code>Événement : DOSSIER REÇU
+        |
+        v
+Opération 1 : CONTRÔLER LE DOSSIER
+        |
+        +--[pièces conformes]----> DOSSIER CONFORME
+        |
+        +--[pièces manquantes]--> DEMANDE DE COMPLÉMENT
+
+DOSSIER CONFORME + PAIEMENT CONFIRMÉ
+        |
+        v
+Synchronisation ET
+        |
+        v
+Opération 2 : VALIDER L'INSCRIPTION
+        |
+        v
+Résultat : INSCRIPTION VALIDÉE</code></pre>
+
+<h2>8. Exemple : traitement d'une commande</h2>
+<table class="schema-table"><thead><tr><th>Étape</th><th>Événement</th><th>Opération</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>1</td><td>Commande reçue</td><td>Vérifier le stock et les informations.</td><td>Commande vérifiée ou rejetée.</td></tr>
+<tr><td>2</td><td>Commande vérifiée ET paiement confirmé</td><td>Valider la commande.</td><td>Commande validée.</td></tr>
+<tr><td>3</td><td>Commande validée</td><td>Préparer la livraison.</td><td>Colis préparé.</td></tr>
+<tr><td>4</td><td>Colis remis au transporteur</td><td>Enregistrer l'expédition.</td><td>Notification d'expédition.</td></tr>
+</tbody></table>
+
+<div class="exo"><h4>Exercice</h4><p>Une bibliothèque reçoit une demande d'emprunt. L'emprunt est accepté si le membre est à jour et si l'ouvrage est disponible. Construisez le MCT avec les événements, la synchronisation, les opérations et les résultats.</p></div>
+<details><summary>Voir la correction</summary>
+<pre><code>Événement : DEMANDE D'EMPRUNT
+Événement : SITUATION DU MEMBRE CONTRÔLÉE
+Événement : DISPONIBILITÉ DE L'OUVRAGE CONTRÔLÉE
+
+Synchronisation : MEMBRE À JOUR ET OUVRAGE DISPONIBLE
+Opération : ENREGISTRER L'EMPRUNT
+Résultats : EMPRUNT ENREGISTRÉ + OUVRAGE INDISPONIBLE
+
+Sinon :
+Opération : REFUSER LA DEMANDE
+Résultat : REFUS MOTIVÉ</code></pre>
+<p>Le MCT décrit la logique métier. Il ne dit pas si le contrôle est effectué par un bibliothécaire, un ordinateur ou à quelle heure.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 14 — MOT ET MOPT
+       ============================================================ */
+    {
+      title: "Le MOT et le MOPT : organisation et réalisation",
+      content: `
+<h2>1. Du MCT au MOT</h2>
+<p>Le MCT indique ce que le système doit faire. Le Modèle Organisationnel des Traitements (MOT), également appelé dans le cours Modèle Logique des Traitements (MLT), ajoute les paramètres d'organisation : qui réalise le traitement, où, quand, avec quelles ressources et pendant combien de temps.</p>
+
+<h2>2. Questions auxquelles répond le MOT</h2>
+<table class="schema-table"><thead><tr><th>Question</th><th>Élément à préciser</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>Qui ?</td><td>Poste ou responsable.</td><td>Agent du secrétariat.</td></tr>
+<tr><td>Où ?</td><td>Lieu ou service.</td><td>Bureau des inscriptions.</td></tr>
+<tr><td>Quand ?</td><td>Période ou périodicité.</td><td>À chaque dépôt de dossier.</td></tr>
+<tr><td>Avec quoi ?</td><td>Ressources humaines et matérielles.</td><td>Ordinateur, logiciel, scanner.</td></tr>
+<tr><td>Combien de temps ?</td><td>Durée estimée.</td><td>10 minutes par dossier.</td></tr>
+</tbody></table>
+
+<h2>3. Règles d'organisation</h2>
+<p>Une règle d'organisation définit la répartition des tâches, les postes de travail et leur chronologie.</p>
+<ul><li>Le secrétariat transmet les dossiers complets à la comptabilité après contrôle.</li><li>La comptabilité vérifie les paiements chaque jour ouvrable.</li><li>La direction valide les dossiers particuliers.</li></ul>
+
+<h2>4. Procédure et procédure fonctionnelle</h2>
+<p>Une opération conceptuelle est transformée en une ou plusieurs procédures fonctionnelles. Une procédure fonctionnelle regroupe des tâches qui s'enchaînent sans attendre un nouvel événement autre que le déclencheur initial.</p>
+<table class="schema-table"><thead><tr><th>Terme</th><th>Définition</th><th>Exemple</th></tr></thead><tbody>
+<tr><td class="schema-code">Procédure</td><td>Ensemble logique de procédures fonctionnelles concourant à une finalité.</td><td>Procédure d'inscription.</td></tr>
+<tr><td class="schema-code">Procédure fonctionnelle</td><td>Ensemble de tâches enchaînées sans interruption organisationnelle.</td><td>Contrôle et saisie d'un dossier.</td></tr>
+<tr><td class="schema-code">Tâche</td><td>Action élémentaire exécutée par un agent ou une machine.</td><td>Saisir le matricule, vérifier une pièce, imprimer un reçu.</td></tr>
+</tbody></table>
+
+<h2>5. Exemple de tableau MOT</h2>
+<table class="schema-table"><thead><tr><th>Phase / tâche</th><th>Responsable</th><th>Lieu / poste</th><th>Période</th><th>Ressources</th><th>Durée</th></tr></thead><tbody>
+<tr><td>Réceptionner le dossier</td><td>Agent d'accueil</td><td>Guichet</td><td>À chaque dépôt</td><td>Formulaire, ordinateur</td><td>5 min</td></tr>
+<tr><td>Vérifier les pièces</td><td>Agent du secrétariat</td><td>Bureau scolarité</td><td>Après réception</td><td>Liste de contrôle, scanner</td><td>10 min</td></tr>
+<tr><td>Contrôler le paiement</td><td>Comptable</td><td>Comptabilité</td><td>Après dossier conforme</td><td>Logiciel, reçu</td><td>5 min</td></tr>
+<tr><td>Valider l'inscription</td><td>Responsable scolarité</td><td>Bureau scolarité</td><td>Après contrôles</td><td>Application de gestion</td><td>3 min</td></tr>
+<tr><td>Remettre le reçu</td><td>Agent d'accueil</td><td>Guichet</td><td>Après validation</td><td>Imprimante</td><td>2 min</td></tr>
+</tbody></table>
+
+<h2>6. Du MOT au MOPT</h2>
+<p>Le Modèle Opérationnel des Traitements (MOPT) appartient au niveau physique ou opérationnel. Il précise la réalisation concrète des traitements : transactions, unités de traitement, enchaînements techniques, entrées, sorties et moyens informatiques.</p>
+<table class="schema-table"><thead><tr><th>Modèle</th><th>Ce qu'il précise</th><th>Exemple</th></tr></thead><tbody>
+<tr><td class="schema-code">MCT</td><td>Logique métier et résultats attendus.</td><td>Valider une inscription si les conditions sont réunies.</td></tr>
+<tr><td class="schema-code">MOT / MLT</td><td>Responsables, lieu, temps, ressources et procédures.</td><td>Le comptable contrôle le paiement au bureau chaque jour.</td></tr>
+<tr><td class="schema-code">MOPT</td><td>Organisation technique détaillée des traitements.</td><td>Transaction applicative, contrôle serveur, écriture en base et génération du reçu PDF.</td></tr>
+</tbody></table>
+
+<h2>7. Exemple de séquence opérationnelle</h2>
+<pre><code>1. Le formulaire d'inscription est envoyé.
+2. Le serveur contrôle les champs obligatoires.
+3. Le système vérifie l'existence du matricule.
+4. Le paiement est contrôlé.
+5. Une transaction enregistre l'inscription.
+6. Le reçu est généré.
+7. Le système retourne une confirmation.</code></pre>
+
+<div class="exo"><h4>Exercice</h4><p>Pour une vente en magasin, proposez un tableau MOT avec au moins quatre tâches, les responsables, les lieux, les périodes et les ressources.</p></div>
+<details><summary>Voir la correction</summary>
+<table class="schema-table"><thead><tr><th>Tâche</th><th>Responsable</th><th>Lieu</th><th>Moment</th><th>Ressource</th></tr></thead><tbody>
+<tr><td>Accueillir le client</td><td>Vendeur</td><td>Rayon</td><td>À l'arrivée</td><td>Catalogue</td></tr>
+<tr><td>Saisir les articles</td><td>Caissier</td><td>Caisse</td><td>Après choix</td><td>Lecteur code-barres</td></tr>
+<tr><td>Encaisser</td><td>Caissier</td><td>Caisse</td><td>Après calcul</td><td>TPE ou caisse</td></tr>
+<tr><td>Éditer le reçu</td><td>Système / caissier</td><td>Caisse</td><td>Après paiement</td><td>Imprimante</td></tr>
+</tbody></table>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 15 — MLD RELATIONNEL ET PASSAGE
+       ============================================================ */
+    {
+      title: "Le MLD relationnel et les règles de passage",
+      content: `
+<h2>1. Rôle du MLD</h2>
+<p>Le Modèle Logique des Données transforme la représentation conceptuelle en structures adaptées au modèle de données choisi. Le cours distingue le modèle réseau ou CODASYL, le modèle fichier classique et le modèle relationnel. Dans ce chapitre, nous travaillons principalement avec le modèle relationnel.</p>
+
+<h2>2. Vocabulaire relationnel</h2>
+<table class="schema-table"><thead><tr><th>Terme</th><th>Définition</th><th>Équivalent courant</th></tr></thead><tbody>
+<tr><td>Relation</td><td>Ensemble structuré de tuples.</td><td>Table.</td></tr>
+<tr><td>Attribut</td><td>Propriété décrivant la relation.</td><td>Colonne.</td></tr>
+<tr><td>Tuple</td><td>Occurrence de la relation.</td><td>Ligne.</td></tr>
+<tr><td>Clé primaire</td><td>Attribut ou groupe d'attributs identifiant chaque tuple.</td><td>PRIMARY KEY.</td></tr>
+<tr><td>Clé étrangère</td><td>Attribut qui référence une clé d'une autre relation.</td><td>FOREIGN KEY.</td></tr>
+<tr><td>Domaine</td><td>Ensemble des valeurs autorisées pour un attribut.</td><td>Type / contrainte.</td></tr>
+</tbody></table>
+
+<h2>3. Règles de passage du MCD au MLD relationnel</h2>
+<table class="schema-table"><thead><tr><th>Situation dans le MCD</th><th>Traduction relationnelle</th></tr></thead><tbody>
+<tr><td>Entité</td><td>Une relation (table) avec son identifiant comme clé primaire.</td></tr>
+<tr><td>Association binaire 1:N</td><td>La clé de l'entité côté 1 migre comme clé étrangère dans la relation côté N.</td></tr>
+<tr><td>Association binaire N:N</td><td>Créer une relation associative contenant les clés des entités participantes.</td></tr>
+<tr><td>Association porteuse de propriétés</td><td>Placer les propriétés dans la relation qui représente l'association.</td></tr>
+<tr><td>Association réflexive 1:N</td><td>Ajouter une clé étrangère qui référence la même relation.</td></tr>
+<tr><td>Association ternaire</td><td>Créer une relation associative avec les clés des trois entités, puis analyser la clé selon les règles métier.</td></tr>
+</tbody></table>
+
+<h2>4. Exemple 1 : association 1:N</h2>
+<pre><code>MCD :
+CLIENT (0,n) —— PASSER —— (1,1) COMMANDE
+
+MLD :
+CLIENT(id_client, nom_client)
+COMMANDE(id_commande, date_commande, id_client)
+
+PK CLIENT : id_client
+PK COMMANDE : id_commande
+FK COMMANDE.id_client → CLIENT.id_client</code></pre>
+
+<h2>5. Exemple 2 : association N:N porteuse</h2>
+<pre><code>MCD :
+PRODUIT (0,n) —— ACHETER —— (0,n) FOURNISSEUR
+                         quantité_achetée, date_achat
+
+MLD :
+PRODUIT(code_produit, nom_produit)
+FOURNISSEUR(num_fournisseur, nom_fournisseur)
+ACHETER(code_produit, num_fournisseur, date_achat, quantite)
+
+Clé possible :
+(code_produit, num_fournisseur, date_achat)</code></pre>
+<p>La date est nécessaire ici si un même fournisseur peut vendre le même produit à plusieurs dates. La clé doit distinguer chaque occurrence réelle de l'association.</p>
+
+<h2>6. Exemple 3 : association ternaire</h2>
+<pre><code>EMPLOYE —— UTILISER —— VEHICULE
+                 |
+               DATE
+
+MLD :
+EMPLOYE(num_employe, nom)
+VEHICULE(num_vehicule, marque)
+UTILISER(num_employe, num_vehicule, date_utilisation)</code></pre>
+<p>La clé de UTILISER peut être composée des trois attributs si un employé peut utiliser le même véhicule à plusieurs dates. Les règles métier doivent confirmer cette hypothèse.</p>
+
+<h2>7. Exemple 4 : spécialisation</h2>
+<pre><code>PERSONNE(id_personne, nom, prenom)
+ETUDIANT(id_personne, date_inscription)
+PROFESSEUR(id_personne, specialite)
+
+ETUDIANT.id_personne est à la fois :
+- clé primaire de ETUDIANT ;
+- clé étrangère vers PERSONNE.
+
+PROFESSEUR.id_personne est à la fois :
+- clé primaire de PROFESSEUR ;
+- clé étrangère vers PERSONNE.</code></pre>
+
+<h2>8. Contrôler un MLD</h2>
+<ul><li>Toutes les entités du MCD sont prises en compte.</li><li>Chaque relation possède une clé primaire.</li><li>Les clés étrangères référencent des clés existantes.</li><li>Les associations N:N ne sont pas laissées sous forme de lien direct.</li><li>Les propriétés des associations sont conservées.</li><li>Les clés composées distinguent réellement chaque occurrence.</li></ul>
+
+<div class="exo"><h4>Exercice</h4><p>Une société possède des départements. Chaque employé travaille dans un seul département. Un département emploie plusieurs employés. Traduisez le MCD en MLD.</p></div>
+<details><summary>Voir la correction</summary>
+<pre><code>DEPARTEMENT(code_departement, libelle)
+EMPLOYE(matricule, nom, prenom, code_departement)
+
+PK DEPARTEMENT : code_departement
+PK EMPLOYE : matricule
+FK EMPLOYE.code_departement → DEPARTEMENT.code_departement</code></pre>
+<p>Le lien 1:N est traduit par la migration de la clé du département dans la relation EMPLOYE.</p>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 16 — MPD ET QUALITÉ PHYSIQUE
+       ============================================================ */
+    {
+      title: "Le MPD : implantation physique et sécurité",
+      content: `
+<h2>1. Définition</h2>
+<p>Le Modèle Physique des Données est le dernier modèle des données avant la programmation. Il traduit le MLD dans le SGBD choisi et précise les types, tailles, clés, contraintes, index et caractéristiques de stockage.</p>
+
+<h2>2. Démarche d'élaboration</h2>
+<div class="schema"><div class="schema-head">Chaîne de transformation</div>
+<table class="schema-table"><tbody>
+<tr><td class="schema-code">MCD</td><td>Représentation conceptuelle du domaine.</td></tr>
+<tr><td class="schema-code">MLD optimisé</td><td>Relations, clés et dépendances validées.</td></tr>
+<tr><td class="schema-code">MPD brut</td><td>Traduction technique initiale.</td></tr>
+<tr><td class="schema-code">MPD optimisé</td><td>Types, index et stockage ajustés aux besoins.</td></tr>
+</tbody></table></div>
+
+<h2>3. Fiche descriptive d'une table</h2>
+<table class="schema-table"><thead><tr><th>Rubrique</th><th>Exemple pour la table OUVRAGE</th></tr></thead><tbody>
+<tr><td>Nom logique</td><td>OUVRAGE</td></tr>
+<tr><td>Désignation</td><td>Informations sur les ouvrages de la bibliothèque.</td></tr>
+<tr><td>Clé primaire</td><td>code_ouvrage</td></tr>
+<tr><td>Nature</td><td>Table permanente.</td></tr>
+<tr><td>Support</td><td>Disque / stockage du SGBD.</td></tr>
+<tr><td>Volume estimé</td><td>À calculer à partir du nombre d'enregistrements et de la taille moyenne.</td></tr>
+</tbody></table>
+
+<h2>4. Types SQL courants</h2>
+<table class="schema-table"><thead><tr><th>Donnée</th><th>Type SQL possible</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>Identifiant entier</td><td>INT / BIGINT</td><td>id_client</td></tr>
+<tr><td>Montant monétaire</td><td>DECIMAL(10,2)</td><td>prix, montant</td></tr>
+<tr><td>Texte court</td><td>VARCHAR(n)</td><td>nom, email</td></tr>
+<tr><td>Texte long</td><td>TEXT</td><td>description</td></tr>
+<tr><td>Date</td><td>DATE</td><td>date_naissance</td></tr>
+<tr><td>Date et heure</td><td>DATETIME</td><td>date_creation</td></tr>
+<tr><td>Valeur logique</td><td>BOOLEAN</td><td>actif</td></tr>
+</tbody></table>
+
+<h2>5. Exemple SQL complet : bibliothèque</h2>
+<pre><code>CREATE TABLE membre (
+    id_membre INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(190) NOT NULL UNIQUE
+);
+
+CREATE TABLE ouvrage (
+    id_ouvrage INT AUTO_INCREMENT PRIMARY KEY,
+    titre VARCHAR(200) NOT NULL,
+    auteur VARCHAR(150) NOT NULL,
+    isbn VARCHAR(20) UNIQUE,
+    disponible BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE emprunt (
+    id_emprunt INT AUTO_INCREMENT PRIMARY KEY,
+    id_membre INT NOT NULL,
+    id_ouvrage INT NOT NULL,
+    date_emprunt DATE NOT NULL,
+    date_retour_prevue DATE NOT NULL,
+    date_retour_effective DATE NULL,
+    CONSTRAINT fk_emprunt_membre
+      FOREIGN KEY (id_membre) REFERENCES membre(id_membre),
+    CONSTRAINT fk_emprunt_ouvrage
+      FOREIGN KEY (id_ouvrage) REFERENCES ouvrage(id_ouvrage),
+    CONSTRAINT chk_dates
+      CHECK (date_retour_prevue >= date_emprunt)
+);
+
+CREATE INDEX idx_emprunt_membre ON emprunt(id_membre);
+CREATE INDEX idx_emprunt_ouvrage ON emprunt(id_ouvrage);</code></pre>
+
+<h2>6. Contraintes d'intégrité</h2>
+<table class="schema-table"><thead><tr><th>Contrainte</th><th>Utilité</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>PRIMARY KEY</td><td>Identifie chaque ligne de façon unique.</td><td>id_membre</td></tr>
+<tr><td>FOREIGN KEY</td><td>Garantit la référence à une ligne existante.</td><td>emprunt.id_membre</td></tr>
+<tr><td>NOT NULL</td><td>Interdit l'absence de valeur.</td><td>nom NOT NULL</td></tr>
+<tr><td>UNIQUE</td><td>Interdit les doublons.</td><td>email UNIQUE</td></tr>
+<tr><td>CHECK</td><td>Vérifie une condition.</td><td>prix &gt;= 0</td></tr>
+<tr><td>DEFAULT</td><td>Définit une valeur par défaut.</td><td>actif DEFAULT TRUE</td></tr>
+</tbody></table>
+
+<h2>7. Index et performance</h2>
+<p>Un index facilite certaines recherches et jointures, notamment sur les clés étrangères et les colonnes fréquemment filtrées. Il consomme toutefois de l'espace et ralentit certaines opérations d'écriture. Il faut donc indexer selon les usages réels, pas toutes les colonnes systématiquement.</p>
+
+<h2>8. Sécurité, journalisation et reprise</h2>
+<ul><li>Contrôler les droits d'accès aux tables.</li><li>Effectuer des sauvegardes régulières et tester leur restauration.</li><li>Journaliser les opérations sensibles de mise à jour.</li><li>Prévoir une procédure de reprise après incident.</li><li>Éviter les suppressions en cascade sans analyser les conséquences métier.</li></ul>
+
+<div class="exo"><h4>Exercice</h4><p>Créez les tables AUTEUR et LIVRE. Un auteur peut écrire plusieurs livres et chaque livre est rattaché à un seul auteur. Ajoutez les clés, types et contraintes utiles.</p></div>
+<details><summary>Voir la correction</summary>
+<pre><code>CREATE TABLE auteur (
+  id_auteur INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE livre (
+  id_livre INT AUTO_INCREMENT PRIMARY KEY,
+  titre VARCHAR(200) NOT NULL,
+  annee_publication SMALLINT,
+  id_auteur INT NOT NULL,
+  FOREIGN KEY (id_auteur) REFERENCES auteur(id_auteur)
+);</code></pre>
+</details>
+`
+    },
+
+    /* ============================================================
+       CHAPITRE 17 — ÉTUDE DE CAS DE SYNTHÈSE
+       ============================================================ */
+    {
+      title: "Étude de cas générale : gestion commerciale",
+      content: `
+<h2>Présentation du problème</h2>
+<p>Une entreprise vend des produits à des clients. Un client peut passer plusieurs commandes. Une commande contient au moins un produit. Un produit peut apparaître dans plusieurs commandes. Chaque ligne de commande mémorise la quantité et le prix unitaire appliqué au moment de la vente. Une commande est payée par un ou plusieurs règlements selon les modalités de l'entreprise.</p>
+
+<h2>1. Règles de gestion</h2>
+<table class="schema-table"><thead><tr><th>Code</th><th>Règle</th></tr></thead><tbody>
+<tr><td>RG1</td><td>Chaque client est identifié par un code unique.</td></tr>
+<tr><td>RG2</td><td>Un client peut passer zéro à plusieurs commandes.</td></tr>
+<tr><td>RG3</td><td>Chaque commande est passée par un seul client.</td></tr>
+<tr><td>RG4</td><td>Une commande contient une ou plusieurs lignes de commande.</td></tr>
+<tr><td>RG5</td><td>Une ligne concerne un seul produit et mémorise sa quantité et son prix unitaire.</td></tr>
+<tr><td>RG6</td><td>Un produit peut être présent dans plusieurs lignes de commande.</td></tr>
+<tr><td>RG7</td><td>Chaque règlement est rattaché à une seule commande.</td></tr>
+</tbody></table>
+
+<h2>2. Dictionnaire de données</h2>
+<table class="schema-table"><thead><tr><th>Propriété</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td>id_client</td><td>Entier</td><td>Identifiant client.</td></tr>
+<tr><td>nom_client</td><td>VARCHAR(100)</td><td>Nom du client.</td></tr>
+<tr><td>email_client</td><td>VARCHAR(190)</td><td>Adresse électronique.</td></tr>
+<tr><td>id_commande</td><td>Entier</td><td>Identifiant commande.</td></tr>
+<tr><td>date_commande</td><td>DATETIME</td><td>Date de création.</td></tr>
+<tr><td>id_produit</td><td>Entier</td><td>Identifiant produit.</td></tr>
+<tr><td>libelle_produit</td><td>VARCHAR(150)</td><td>Désignation.</td></tr>
+<tr><td>prix_catalogue</td><td>DECIMAL(10,2)</td><td>Prix courant du produit.</td></tr>
+<tr><td>quantite</td><td>Entier</td><td>Quantité commandée.</td></tr>
+<tr><td>prix_unitaire_vente</td><td>DECIMAL(10,2)</td><td>Prix appliqué à la ligne au moment de la commande.</td></tr>
+<tr><td>id_reglement</td><td>Entier</td><td>Identifiant du règlement.</td></tr>
+<tr><td>montant_reglement</td><td>DECIMAL(10,2)</td><td>Montant réglé.</td></tr>
+</tbody></table>
+
+<h2>3. MCD textuel</h2>
+<pre><code>CLIENT (0,n) —— PASSER —— (1,1) COMMANDE
+
+COMMANDE (1,n) —— COMPORTER —— (1,1) LIGNE_COMMANDE
+
+PRODUIT (0,n) —— CONCERNER —— (1,1) LIGNE_COMMANDE
+
+COMMANDE (0,n) —— RECEVOIR —— (1,1) REGLEMENT</code></pre>
+<p>Les propriétés quantité et prix_unitaire_vente appartiennent à LIGNE_COMMANDE, car elles décrivent le produit dans une commande particulière.</p>
+
+<h2>4. MLD relationnel</h2>
+<pre><code>CLIENT(
+  id_client PK,
+  nom_client,
+  email_client
+)
+
+COMMANDE(
+  id_commande PK,
+  date_commande,
+  id_client FK
+)
+
+PRODUIT(
+  id_produit PK,
+  libelle_produit,
+  prix_catalogue
+)
+
+LIGNE_COMMANDE(
+  id_commande PK/FK,
+  id_produit PK/FK,
+  quantite,
+  prix_unitaire_vente
+)
+
+REGLEMENT(
+  id_reglement PK,
+  date_reglement,
+  montant_reglement,
+  id_commande FK
+)</code></pre>
+
+<h2>5. MPD SQL MySQL</h2>
+<pre><code>CREATE TABLE client (
+  id_client INT AUTO_INCREMENT PRIMARY KEY,
+  nom_client VARCHAR(100) NOT NULL,
+  email_client VARCHAR(190) UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE produit (
+  id_produit INT AUTO_INCREMENT PRIMARY KEY,
+  libelle_produit VARCHAR(150) NOT NULL,
+  prix_catalogue DECIMAL(10,2) NOT NULL,
+  CHECK (prix_catalogue >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE commande (
+  id_commande INT AUTO_INCREMENT PRIMARY KEY,
+  date_commande DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id_client INT NOT NULL,
+  CONSTRAINT fk_commande_client
+    FOREIGN KEY (id_client) REFERENCES client(id_client)
+) ENGINE=InnoDB;
+
+CREATE TABLE ligne_commande (
+  id_commande INT NOT NULL,
+  id_produit INT NOT NULL,
+  quantite INT NOT NULL,
+  prix_unitaire_vente DECIMAL(10,2) NOT NULL,
+  PRIMARY KEY (id_commande, id_produit),
+  FOREIGN KEY (id_commande) REFERENCES commande(id_commande),
+  FOREIGN KEY (id_produit) REFERENCES produit(id_produit),
+  CHECK (quantite > 0),
+  CHECK (prix_unitaire_vente >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE reglement (
+  id_reglement INT AUTO_INCREMENT PRIMARY KEY,
+  date_reglement DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  montant_reglement DECIMAL(10,2) NOT NULL,
+  id_commande INT NOT NULL,
+  FOREIGN KEY (id_commande) REFERENCES commande(id_commande),
+  CHECK (montant_reglement > 0)
+) ENGINE=InnoDB;</code></pre>
+
+<h2>6. MCT simplifié de la commande</h2>
+<pre><code>Événement : COMMANDE SAISIE
+        |
+        v
+Opération : CONTRÔLER LA COMMANDE
+        |
+        +-- stock suffisant --> COMMANDE ACCEPTÉE
+        |
+        +-- stock insuffisant --> COMMANDE REFUSÉE
+
+COMMANDE ACCEPTÉE + PAIEMENT CONFIRMÉ
+        |
+        v
+Synchronisation ET
+        |
+        v
+Opération : VALIDER ET PRÉPARER
+        |
+        v
+Résultat : COMMANDE VALIDÉE / BON DE PRÉPARATION ÉMIS</code></pre>
+
+<h2>7. MOT simplifié</h2>
+<table class="schema-table"><thead><tr><th>Tâche</th><th>Responsable</th><th>Lieu</th><th>Période</th><th>Support</th></tr></thead><tbody>
+<tr><td>Saisir la commande</td><td>Commercial</td><td>Service commercial</td><td>À la réception</td><td>Application</td></tr>
+<tr><td>Contrôler le stock</td><td>Magasinier</td><td>Magasin</td><td>Après saisie</td><td>État de stock</td></tr>
+<tr><td>Contrôler le paiement</td><td>Comptable</td><td>Comptabilité</td><td>À réception du paiement</td><td>Reçu / banque</td></tr>
+<tr><td>Préparer les produits</td><td>Préparateur</td><td>Entrepôt</td><td>Après validation</td><td>Bon de préparation</td></tr>
+</tbody></table>
+
+<h2>8. Questions de contrôle</h2>
+<div class="exo"><h4>À résoudre</h4><ol><li>Pourquoi quantité ne doit-elle pas être un attribut de PRODUIT ?</li><li>Pourquoi id_client se trouve-t-il dans COMMANDE ?</li><li>Pourquoi LIGNE_COMMANDE possède-t-elle une clé composée ?</li><li>Quel modèle indique le responsable et le lieu de saisie ?</li><li>Quel modèle précise les types SQL et les clés étrangères ?</li></ol></div>
+<details><summary>Voir les réponses</summary><ol><li>La quantité dépend du produit dans une commande précise, pas du produit de manière générale.</li><li>Parce que le lien CLIENT-COMMANDE est de type 1:N : la clé du côté 1 migre côté N.</li><li>Le couple id_commande + id_produit identifie chaque ligne dans cet exemple. Si un même produit peut apparaître plusieurs fois dans une commande, ajouter un numéro de ligne.</li><li>Le MOT.</li><li>Le MPD.</li></ol></details>
 `
     }
 
