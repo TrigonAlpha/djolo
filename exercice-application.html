@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Exercices d'application | DJOLO</title>
+
+<style>
+:root {
+    --green: #198754;
+    --green-light: #eaf6ef;
+    --black: #171717;
+    --gray: #737373;
+    --border: #e8e8e8;
+    --background: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--black);
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 6%;
+}
+
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.back {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.search input, .filters select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search input:focus, .filters select:focus {
+    border-color: var(--green);
+}
+
+.filters {
+    width: 200px;
+}
+
+.section-title {
+    font-size: 20px;
+    margin: 25px 0 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #b5d9c2;
+    transform: translateY(-2px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.number {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.level {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f0f0f0;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #126b40;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+    background: #f0f0f0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.question {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    padding: 17px;
+    border-radius: 7px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.solution-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+pre {
+    background: #171b22;
+    color: #e8edf3;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 4;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.copy {
+    background: #252525;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--gray);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    main {
+        margin-top: 30px;
+    }
+
+    .modal-content {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">DJOLO<span>.</span></div>
+        <a href="index.html" class="back">← Retour à la bibliothèque</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="badge">BIBLIOTHÈQUE PRATIQUE</span>
+        <h1>Exercices d'application</h1>
+        <p>
+            Entraîne-toi à résoudre des problèmes algorithmiques.
+            Découvre plus de 50 exercices corrigés, du niveau débutant
+            au niveau avancé.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="total">60</strong>
+            <span>Exercices disponibles</span>
+        </div>
+        <div class="stat">
+            <strong>3</strong>
+            <span>Niveaux de difficulté</span>
+        </div>
+        <div class="stat">
+            <strong>100%</strong>
+            <span>Corrections accessibles</span>
+        </div>
+    </section>
+
+    <section class="controls">
+        <div class="search">
+            <input type="text" id="search" placeholder="Rechercher un exercice...">
+        </div>
+
+        <div class="filters">
+            <select id="levelFilter">
+                <option value="tous">Tous les niveaux</option>
+                <option value="Débutant">Débutant</option>
+                <option value="Intermédiaire">Intermédiaire</option>
+                <option value="Avancé">Avancé</option>
+            </select>
+        </div>
+
+        <div class="filters">
+            <select id="categoryFilter">
+                <option value="tous">Toutes les catégories</option>
+                <option value="Variables">Variables</option>
+                <option value="Conditions">Conditions</option>
+                <option value="Boucles">Boucles</option>
+                <option value="Calculs">Calculs</option>
+                <option value="Tableaux">Tableaux</option>
+                <option value="Chaînes">Chaînes</option>
+                <option value="Algorithmes">Algorithmes</option>
+            </select>
+        </div>
+    </section>
+
+    <h2 class="section-title">Tous les exercices</h2>
+
+    <section class="grid" id="exerciseGrid"></section>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <span class="badge" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="question">
+            <strong>Énoncé :</strong>
+            <p id="modalQuestion"></p>
+        </div>
+
+        <h3 class="solution-title">Correction algorithmique</h3>
+
+        <pre><code id="modalCode"></code></pre>
+
+        <div class="modal-actions">
+            <button class="btn copy" onclick="copyCode()">Copier la correction</button>
+            <button class="btn" onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    DJOLO — Apprendre, pratiquer et progresser.
+</footer>
+
+<script>
+const exercises = [
+
+{
+title:"Afficher un message",
+level:"Débutant", category:"Variables",
+question:"Écrire un algorithme qui affiche le message Bienvenue en algorithmique.",
+code:`ALGORITHME Bienvenue
+DEBUT
+    ECRIRE("Bienvenue en algorithmique")
+FIN`
+},
+
+{
+title:"Addition de deux nombres",
+level:"Débutant", category:"Calculs",
+question:"Demander deux nombres et afficher leur somme.",
+code:`ALGORITHME Addition
+VAR
+    a, b, somme : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    somme <- a + b
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Soustraction",
+level:"Débutant", category:"Calculs",
+question:"Demander deux nombres et calculer leur différence.",
+code:`ALGORITHME Soustraction
+VAR
+    a, b, resultat : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    resultat <- a - b
+    ECRIRE("Difference :", resultat)
+FIN`
+},
+
+{
+title:"Multiplication",
+level:"Débutant", category:"Calculs",
+question:"Calculer le produit de deux nombres.",
+code:`ALGORITHME Multiplication
+VAR
+    a, b, produit : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    produit <- a * b
+    ECRIRE("Produit :", produit)
+FIN`
+},
+
+{
+title:"Division de deux nombres",
+level:"Débutant", category:"Calculs",
+question:"Demander deux nombres et effectuer leur division en évitant la division par zéro.",
+code:`ALGORITHME Division
+VAR
+    a, b, resultat : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    SI b <> 0 ALORS
+        resultat <- a / b
+        ECRIRE("Resultat :", resultat)
+    SINON
+        ECRIRE("Division impossible")
+    FINSI
+FIN`
+},
+
+{
+title:"Calcul du carré",
+level:"Débutant", category:"Calculs",
+question:"Demander un nombre et afficher son carré.",
+code:`ALGORITHME Carre
+VAR
+    nombre, resultat : REEL
+DEBUT
+    LIRE(nombre)
+    resultat <- nombre * nombre
+    ECRIRE("Carre :", resultat)
+FIN`
+},
+
+{
+title:"Calcul du cube",
+level:"Débutant", category:"Calculs",
+question:"Demander un nombre et afficher son cube.",
+code:`ALGORITHME Cube
+VAR
+    nombre, resultat : REEL
+DEBUT
+    LIRE(nombre)
+    resultat <- nombre * nombre * nombre
+    ECRIRE("Cube :", resultat)
+FIN`
+},
+
+{
+title:"Calcul de la moyenne",
+level:"Débutant", category:"Calculs",
+question:"Demander trois notes et calculer leur moyenne.",
+code:`ALGORITHME Moyenne
+VAR
+    n1, n2, n3, moyenne : REEL
+DEBUT
+    LIRE(n1)
+    LIRE(n2)
+    LIRE(n3)
+    moyenne <- (n1 + n2 + n3) / 3
+    ECRIRE("Moyenne :", moyenne)
+FIN`
+},
+
+{
+title:"Périmètre d'un rectangle",
+level:"Débutant", category:"Calculs",
+question:"Calculer le périmètre d'un rectangle à partir de sa longueur et sa largeur.",
+code:`ALGORITHME PerimetreRectangle
+VAR
+    longueur, largeur, perimetre : REEL
+DEBUT
+    LIRE(longueur)
+    LIRE(largeur)
+    perimetre <- 2 * (longueur + largeur)
+    ECRIRE("Perimetre :", perimetre)
+FIN`
+},
+
+{
+title:"Aire d'un rectangle",
+level:"Débutant", category:"Calculs",
+question:"Calculer l'aire d'un rectangle.",
+code:`ALGORITHME AireRectangle
+VAR
+    longueur, largeur, aire : REEL
+DEBUT
+    LIRE(longueur)
+    LIRE(largeur)
+    aire <- longueur * largeur
+    ECRIRE("Aire :", aire)
+FIN`
+},
+
+{
+title:"Aire d'un triangle",
+level:"Débutant", category:"Calculs",
+question:"Calculer l'aire d'un triangle connaissant sa base et sa hauteur.",
+code:`ALGORITHME AireTriangle
+VAR
+    base, hauteur, aire : REEL
+DEBUT
+    LIRE(base)
+    LIRE(hauteur)
+    aire <- (base * hauteur) / 2
+    ECRIRE("Aire :", aire)
+FIN`
+},
+
+{
+title:"Conversion Celsius-Fahrenheit",
+level:"Débutant", category:"Calculs",
+question:"Convertir une température Celsius en Fahrenheit.",
+code:`ALGORITHME ConversionTemperature
+VAR
+    celsius, fahrenheit : REEL
+DEBUT
+    LIRE(celsius)
+    fahrenheit <- (celsius * 9 / 5) + 32
+    ECRIRE("Fahrenheit :", fahrenheit)
+FIN`
+},
+
+{
+title:"Conversion kilomètres-mètres",
+level:"Débutant", category:"Calculs",
+question:"Convertir une distance en kilomètres vers les mètres.",
+code:`ALGORITHME ConversionDistance
+VAR
+    km, metres : REEL
+DEBUT
+    LIRE(km)
+    metres <- km * 1000
+    ECRIRE("Metres :", metres)
+FIN`
+},
+
+{
+title:"Calcul de l'âge",
+level:"Débutant", category:"Calculs",
+question:"Demander l'année de naissance et calculer l'âge à partir de l'année actuelle 2026.",
+code:`ALGORITHME CalculAge
+VAR
+    naissance, age : ENTIER
+DEBUT
+    LIRE(naissance)
+    age <- 2026 - naissance
+    ECRIRE("Age :", age)
+FIN`
+},
+
+{
+title:"Prix TTC",
+level:"Débutant", category:"Calculs",
+question:"Calculer le prix TTC à partir du prix hors taxe et d'un taux de TVA de 18%.",
+code:`ALGORITHME PrixTTC
+VAR
+    prixHT, prixTTC : REEL
+DEBUT
+    LIRE(prixHT)
+    prixTTC <- prixHT * 1.18
+    ECRIRE("Prix TTC :", prixTTC)
+FIN`
+},
+
+{
+title:"Nombre positif ou négatif",
+level:"Débutant", category:"Conditions",
+question:"Déterminer si un nombre est positif, négatif ou nul.",
+code:`ALGORITHME SigneNombre
+VAR
+    nombre : REEL
+DEBUT
+    LIRE(nombre)
+    SI nombre > 0 ALORS
+        ECRIRE("Positif")
+    SINON
+        SI nombre < 0 ALORS
+            ECRIRE("Negatif")
+        SINON
+            ECRIRE("Nul")
+        FINSI
+    FINSI
+FIN`
+},
+
+{
+title:"Nombre pair ou impair",
+level:"Débutant", category:"Conditions",
+question:"Déterminer si un entier est pair ou impair.",
+code:`ALGORITHME PairImpair
+VAR
+    nombre : ENTIER
+DEBUT
+    LIRE(nombre)
+    SI nombre MOD 2 = 0 ALORS
+        ECRIRE("Pair")
+    SINON
+        ECRIRE("Impair")
+    FINSI
+FIN`
+},
+
+{
+title:"Plus grand de deux nombres",
+level:"Débutant", category:"Conditions",
+question:"Comparer deux nombres et afficher le plus grand.",
+code:`ALGORITHME PlusGrand
+VAR
+    a, b : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    SI a > b ALORS
+        ECRIRE(a)
+    SINON
+        SI b > a ALORS
+            ECRIRE(b)
+        SINON
+            ECRIRE("Egaux")
+        FINSI
+    FINSI
+FIN`
+},
+
+{
+title:"Plus grand de trois nombres",
+level:"Intermédiaire", category:"Conditions",
+question:"Demander trois nombres et afficher le plus grand.",
+code:`ALGORITHME PlusGrandTrois
+VAR
+    a, b, c, max : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    LIRE(c)
+    max <- a
+    SI b > max ALORS
+        max <- b
+    FINSI
+    SI c > max ALORS
+        max <- c
+    FINSI
+    ECRIRE("Maximum :", max)
+FIN`
+},
+
+{
+title:"Mention d'un élève",
+level:"Débutant", category:"Conditions",
+question:"Afficher la mention selon la moyenne : insuffisant en dessous de 10, passable de 10 à moins de 12, assez bien de 12 à moins de 14, bien de 14 à moins de 16, très bien à partir de 16.",
+code:`ALGORITHME Mention
+VAR
+    moyenne : REEL
+DEBUT
+    LIRE(moyenne)
+    SI moyenne < 10 ALORS
+        ECRIRE("Insuffisant")
+    SINON
+        SI moyenne < 12 ALORS
+            ECRIRE("Passable")
+        SINON
+            SI moyenne < 14 ALORS
+                ECRIRE("Assez bien")
+            SINON
+                SI moyenne < 16 ALORS
+                    ECRIRE("Bien")
+                SINON
+                    ECRIRE("Tres bien")
+                FINSI
+            FINSI
+        FINSI
+    FINSI
+FIN`
+},
+
+{
+title:"Année bissextile",
+level:"Intermédiaire", category:"Conditions",
+question:"Déterminer si une année est bissextile.",
+code:`ALGORITHME AnneeBissextile
+VAR
+    annee : ENTIER
+DEBUT
+    LIRE(annee)
+    SI annee MOD 400 = 0 ALORS
+        ECRIRE("Bissextile")
+    SINON
+        SI annee MOD 100 = 0 ALORS
+            ECRIRE("Non bissextile")
+        SINON
+            SI annee MOD 4 = 0 ALORS
+                ECRIRE("Bissextile")
+            SINON
+                ECRIRE("Non bissextile")
+            FINSI
+        FINSI
+    FINSI
+FIN`
+},
+
+{
+title:"Valeur absolue",
+level:"Débutant", category:"Conditions",
+question:"Afficher la valeur absolue d'un nombre.",
+code:`ALGORITHME ValeurAbsolue
+VAR
+    nombre : REEL
+DEBUT
+    LIRE(nombre)
+    SI nombre < 0 ALORS
+        nombre <- -nombre
+    FINSI
+    ECRIRE("Valeur absolue :", nombre)
+FIN`
+},
+
+{
+title:"Vérifier l'accès",
+level:"Débutant", category:"Conditions",
+question:"Demander l'âge d'une personne et vérifier si elle est majeure.",
+code:`ALGORITHME Majorite
+VAR
+    age : ENTIER
+DEBUT
+    LIRE(age)
+    SI age >= 18 ALORS
+        ECRIRE("Majeur")
+    SINON
+        ECRIRE("Mineur")
+    FINSI
+FIN`
+},
+
+{
+title:"Vérifier un intervalle",
+level:"Intermédiaire", category:"Conditions",
+question:"Vérifier si un nombre appartient à l'intervalle fermé [10, 50].",
+code:`ALGORITHME Intervalle
+VAR
+    nombre : REEL
+DEBUT
+    LIRE(nombre)
+    SI nombre >= 10 ET nombre <= 50 ALORS
+        ECRIRE("Dans l'intervalle")
+    SINON
+        ECRIRE("Hors intervalle")
+    FINSI
+FIN`
+},
+
+{
+title:"Calcul d'une remise",
+level:"Intermédiaire", category:"Conditions",
+question:"Accorder une remise de 10% si le montant d'achat dépasse 50000 FCFA.",
+code:`ALGORITHME Remise
+VAR
+    montant, total : REEL
+DEBUT
+    LIRE(montant)
+    total <- montant
+    SI montant > 50000 ALORS
+        total <- montant * 0.9
+    FINSI
+    ECRIRE("A payer :", total)
+FIN`
+},
+
+{
+title:"Frais de livraison",
+level:"Intermédiaire", category:"Conditions",
+question:"La livraison coûte 1000 FCFA pour un achat inférieur à 20000 FCFA. Elle est gratuite à partir de 20000 FCFA.",
+code:`ALGORITHME Livraison
+VAR
+    achat, total : REEL
+DEBUT
+    LIRE(achat)
+    total <- achat
+    SI achat < 20000 ALORS
+        total <- achat + 1000
+    FINSI
+    ECRIRE("Total :", total)
+FIN`
+},
+
+{
+title:"Table de multiplication",
+level:"Débutant", category:"Boucles",
+question:"Afficher la table de multiplication d'un nombre de 1 à 10.",
+code:`ALGORITHME Table
+VAR
+    nombre, i, resultat : ENTIER
+DEBUT
+    LIRE(nombre)
+    POUR i <- 1 A 10 FAIRE
+        resultat <- nombre * i
+        ECRIRE(resultat)
+    FINPOUR
+FIN`
+},
+
+{
+title:"Compter de 1 à 100",
+level:"Débutant", category:"Boucles",
+question:"Afficher tous les nombres de 1 à 100.",
+code:`ALGORITHME Compter
+VAR
+    i : ENTIER
+DEBUT
+    POUR i <- 1 A 100 FAIRE
+        ECRIRE(i)
+    FINPOUR
+FIN`
+},
+
+{
+title:"Nombres pairs de 1 à 50",
+level:"Débutant", category:"Boucles",
+question:"Afficher tous les nombres pairs compris entre 1 et 50.",
+code:`ALGORITHME NombresPairs
+VAR
+    i : ENTIER
+DEBUT
+    POUR i <- 1 A 50 FAIRE
+        SI i MOD 2 = 0 ALORS
+            ECRIRE(i)
+        FINSI
+    FINPOUR
+FIN`
+},
+
+{
+title:"Somme de 1 à N",
+level:"Débutant", category:"Boucles",
+question:"Calculer la somme des entiers de 1 jusqu'à N.",
+code:`ALGORITHME SommeN
+VAR
+    n, i, somme : ENTIER
+DEBUT
+    LIRE(n)
+    somme <- 0
+    POUR i <- 1 A n FAIRE
+        somme <- somme + i
+    FINPOUR
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Factorielle",
+level:"Intermédiaire", category:"Boucles",
+question:"Calculer la factorielle d'un entier positif.",
+code:`ALGORITHME Factorielle
+VAR
+    n, i, resultat : ENTIER
+DEBUT
+    LIRE(n)
+    resultat <- 1
+    POUR i <- 1 A n FAIRE
+        resultat <- resultat * i
+    FINPOUR
+    ECRIRE("Factorielle :", resultat)
+FIN`
+},
+
+{
+title:"Compter les nombres négatifs",
+level:"Intermédiaire", category:"Boucles",
+question:"Lire 10 nombres et compter combien sont négatifs.",
+code:`ALGORITHME CompterNegatifs
+VAR
+    nombre, i, compteur : ENTIER
+DEBUT
+    compteur <- 0
+    POUR i <- 1 A 10 FAIRE
+        LIRE(nombre)
+        SI nombre < 0 ALORS
+            compteur <- compteur + 1
+        FINSI
+    FINPOUR
+    ECRIRE("Negatifs :", compteur)
+FIN`
+},
+
+{
+title:"Moyenne de N nombres",
+level:"Intermédiaire", category:"Boucles",
+question:"Demander combien de nombres seront saisis, puis calculer leur moyenne.",
+code:`ALGORITHME MoyenneN
+VAR
+    n, i : ENTIER
+    nombre, somme, moyenne : REEL
+DEBUT
+    LIRE(n)
+    somme <- 0
+    POUR i <- 1 A n FAIRE
+        LIRE(nombre)
+        somme <- somme + nombre
+    FINPOUR
+    SI n > 0 ALORS
+        moyenne <- somme / n
+        ECRIRE("Moyenne :", moyenne)
+    FINSI
+FIN`
+},
+
+{
+title:"Nombre de chiffres",
+level:"Intermédiaire", category:"Boucles",
+question:"Compter le nombre de chiffres d'un entier positif.",
+code:`ALGORITHME CompterChiffres
+VAR
+    n, compteur : ENTIER
+DEBUT
+    LIRE(n)
+    compteur <- 0
+    SI n = 0 ALORS
+        compteur <- 1
+    SINON
+        TANTQUE n > 0 FAIRE
+            n <- n DIV 10
+            compteur <- compteur + 1
+        FINTANTQUE
+    FINSI
+    ECRIRE("Chiffres :", compteur)
+FIN`
+},
+
+{
+title:"Inverser un nombre",
+level:"Intermédiaire", category:"Boucles",
+question:"Inverser les chiffres d'un entier positif. Exemple : 123 devient 321.",
+code:`ALGORITHME InverserNombre
+VAR
+    n, chiffre, inverse : ENTIER
+DEBUT
+    LIRE(n)
+    inverse <- 0
+    TANTQUE n > 0 FAIRE
+        chiffre <- n MOD 10
+        inverse <- inverse * 10 + chiffre
+        n <- n DIV 10
+    FINTANTQUE
+    ECRIRE("Inverse :", inverse)
+FIN`
+},
+
+{
+title:"Vérifier un nombre premier",
+level:"Intermédiaire", category:"Algorithmes",
+question:"Déterminer si un entier supérieur ou égal à 0 est premier.",
+code:`ALGORITHME NombrePremier
+VAR
+    n, i : ENTIER
+    premier : BOOLEEN
+DEBUT
+    LIRE(n)
+    premier <- VRAI
+    SI n < 2 ALORS
+        premier <- FAUX
+    SINON
+        POUR i <- 2 A n - 1 FAIRE
+            SI n MOD i = 0 ALORS
+                premier <- FAUX
+            FINSI
+        FINPOUR
+    FINSI
+    SI premier = VRAI ALORS
+        ECRIRE("Premier")
+    SINON
+        ECRIRE("Non premier")
+    FINSI
+FIN`
+},
+
+{
+title:"Suite de Fibonacci",
+level:"Intermédiaire", category:"Algorithmes",
+question:"Afficher les N premiers termes de la suite de Fibonacci.",
+code:`ALGORITHME Fibonacci
+VAR
+    n, i, a, b, c : ENTIER
+DEBUT
+    LIRE(n)
+    a <- 0
+    b <- 1
+    POUR i <- 1 A n FAIRE
+        ECRIRE(a)
+        c <- a + b
+        a <- b
+        b <- c
+    FINPOUR
+FIN`
+},
+
+{
+title:"Somme des chiffres",
+level:"Intermédiaire", category:"Boucles",
+question:"Calculer la somme des chiffres d'un entier positif.",
+code:`ALGORITHME SommeChiffres
+VAR
+    n, somme, chiffre : ENTIER
+DEBUT
+    LIRE(n)
+    somme <- 0
+    TANTQUE n > 0 FAIRE
+        chiffre <- n MOD 10
+        somme <- somme + chiffre
+        n <- n DIV 10
+    FINTANTQUE
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Nombre palindrome",
+level:"Intermédiaire", category:"Algorithmes",
+question:"Vérifier si un nombre est identique lorsqu'on lit ses chiffres de gauche à droite et de droite à gauche.",
+code:`ALGORITHME Palindrome
+VAR
+    n, original, inverse, chiffre : ENTIER
+DEBUT
+    LIRE(n)
+    original <- n
+    inverse <- 0
+    TANTQUE n > 0 FAIRE
+        chiffre <- n MOD 10
+        inverse <- inverse * 10 + chiffre
+        n <- n DIV 10
+    FINTANTQUE
+    SI original = inverse ALORS
+        ECRIRE("Palindrome")
+    SINON
+        ECRIRE("Non palindrome")
+    FINSI
+FIN`
+},
+
+{
+title:"PGCD de deux nombres",
+level:"Avancé", category:"Algorithmes",
+question:"Calculer le plus grand commun diviseur de deux entiers positifs.",
+code:`ALGORITHME PGCD
+VAR
+    a, b, reste : ENTIER
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    TANTQUE b <> 0 FAIRE
+        reste <- a MOD b
+        a <- b
+        b <- reste
+    FINTANTQUE
+    ECRIRE("PGCD :", a)
+FIN`
+},
+
+{
+title:"PPCM de deux nombres",
+level:"Avancé", category:"Algorithmes",
+question:"Calculer le plus petit commun multiple de deux entiers positifs.",
+code:`ALGORITHME PPCM
+VAR
+    a, b, x, y, reste, pgcd, ppcm : ENTIER
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    x <- a
+    y <- b
+    TANTQUE y <> 0 FAIRE
+        reste <- x MOD y
+        x <- y
+        y <- reste
+    FINTANTQUE
+    pgcd <- x
+    SI pgcd <> 0 ALORS
+        ppcm <- (a * b) DIV pgcd
+        ECRIRE("PPCM :", ppcm)
+    FINSI
+FIN`
+},
+
+{
+title:"Décomposition en facteurs",
+level:"Avancé", category:"Algorithmes",
+question:"Afficher les diviseurs d'un entier positif.",
+code:`ALGORITHME Diviseurs
+VAR
+    n, i : ENTIER
+DEBUT
+    LIRE(n)
+    POUR i <- 1 A n FAIRE
+        SI n MOD i = 0 ALORS
+            ECRIRE(i)
+        FINSI
+    FINPOUR
+FIN`
+},
+
+{
+title:"Somme des nombres pairs",
+level:"Débutant", category:"Boucles",
+question:"Calculer la somme des nombres pairs de 1 à 100.",
+code:`ALGORITHME SommePairs
+VAR
+    i, somme : ENTIER
+DEBUT
+    somme <- 0
+    POUR i <- 1 A 100 FAIRE
+        SI i MOD 2 = 0 ALORS
+            somme <- somme + i
+        FINSI
+    FINPOUR
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Compter les multiples de 3",
+level:"Débutant", category:"Boucles",
+question:"Afficher les multiples de 3 compris entre 1 et 100.",
+code:`ALGORITHME MultiplesTrois
+VAR
+    i : ENTIER
+DEBUT
+    POUR i <- 1 A 100 FAIRE
+        SI i MOD 3 = 0 ALORS
+            ECRIRE(i)
+        FINSI
+    FINPOUR
+FIN`
+},
+
+{
+title:"Calcul d'intérêts simples",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer l'intérêt simple d'un capital selon un taux annuel et une durée en années.",
+code:`ALGORITHME InteretSimple
+VAR
+    capital, taux, duree, interet : REEL
+DEBUT
+    LIRE(capital)
+    LIRE(taux)
+    LIRE(duree)
+    interet <- capital * taux * duree / 100
+    ECRIRE("Interet :", interet)
+FIN`
+},
+
+{
+title:"Calcul d'un salaire",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer le salaire total d'un employé en ajoutant une prime fixe de 15000 FCFA.",
+code:`ALGORITHME Salaire
+VAR
+    salaire, total : REEL
+DEBUT
+    LIRE(salaire)
+    total <- salaire + 15000
+    ECRIRE("Salaire total :", total)
+FIN`
+},
+
+{
+title:"Échange de deux variables",
+level:"Débutant", category:"Variables",
+question:"Échanger les valeurs de deux variables.",
+code:`ALGORITHME Echange
+VAR
+    a, b, temporaire : REEL
+DEBUT
+    LIRE(a)
+    LIRE(b)
+    temporaire <- a
+    a <- b
+    b <- temporaire
+    ECRIRE(a)
+    ECRIRE(b)
+FIN`
+},
+
+{
+title:"Calcul du maximum d'une série",
+level:"Intermédiaire", category:"Boucles",
+question:"Lire 5 nombres et afficher le plus grand.",
+code:`ALGORITHME MaximumSerie
+VAR
+    nombre, maximum, i : REEL
+DEBUT
+    LIRE(maximum)
+    POUR i <- 2 A 5 FAIRE
+        LIRE(nombre)
+        SI nombre > maximum ALORS
+            maximum <- nombre
+        FINSI
+    FINPOUR
+    ECRIRE("Maximum :", maximum)
+FIN`
+},
+
+{
+title:"Calcul du minimum d'une série",
+level:"Intermédiaire", category:"Boucles",
+question:"Lire 5 nombres et afficher le plus petit.",
+code:`ALGORITHME MinimumSerie
+VAR
+    nombre, minimum, i : REEL
+DEBUT
+    LIRE(minimum)
+    POUR i <- 2 A 5 FAIRE
+        LIRE(nombre)
+        SI nombre < minimum ALORS
+            minimum <- nombre
+        FINSI
+    FINPOUR
+    ECRIRE("Minimum :", minimum)
+FIN`
+},
+
+{
+title:"Compter les voyelles",
+level:"Intermédiaire", category:"Chaînes",
+question:"Demander un texte et compter ses voyelles. Cet exercice nécessite le support des chaînes et de leurs fonctions dans le compilateur.",
+code:`ALGORITHME CompterVoyelles
+VAR
+    texte : CHAINE
+    compteur : ENTIER
+DEBUT
+    LIRE(texte)
+    compteur <- 0
+    ECRIRE("Utiliser une fonction de parcours des caracteres pour compter les voyelles.")
+FIN`
+},
+
+{
+title:"Longueur d'un texte",
+level:"Intermédiaire", category:"Chaînes",
+question:"Lire un texte et afficher son nombre de caractères. Cet exercice nécessite une fonction de longueur de chaîne.",
+code:`ALGORITHME LongueurTexte
+VAR
+    texte : CHAINE
+    longueur : ENTIER
+DEBUT
+    LIRE(texte)
+    longueur <- LONGUEUR(texte)
+    ECRIRE("Longueur :", longueur)
+FIN`
+},
+
+{
+title:"Tableau : somme des éléments",
+level:"Intermédiaire", category:"Tableaux",
+question:"Lire cinq valeurs dans un tableau et calculer leur somme.",
+code:`ALGORITHME SommeTableau
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, somme : ENTIER
+DEBUT
+    somme <- 0
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+        somme <- somme + T[i]
+    FINPOUR
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Tableau : moyenne",
+level:"Intermédiaire", category:"Tableaux",
+question:"Lire cinq notes dans un tableau et calculer leur moyenne.",
+code:`ALGORITHME MoyenneTableau
+VAR
+    T : TABLEAU[5] DE REEL
+    i : ENTIER
+    somme, moyenne : REEL
+DEBUT
+    somme <- 0
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+        somme <- somme + T[i]
+    FINPOUR
+    moyenne <- somme / 5
+    ECRIRE("Moyenne :", moyenne)
+FIN`
+},
+
+{
+title:"Tableau : maximum",
+level:"Intermédiaire", category:"Tableaux",
+question:"Lire cinq nombres dans un tableau et trouver le maximum.",
+code:`ALGORITHME MaximumTableau
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, maximum : ENTIER
+DEBUT
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+    FINPOUR
+    maximum <- T[1]
+    POUR i <- 2 A 5 FAIRE
+        SI T[i] > maximum ALORS
+            maximum <- T[i]
+        FINSI
+    FINPOUR
+    ECRIRE("Maximum :", maximum)
+FIN`
+},
+
+{
+title:"Tableau : minimum",
+level:"Intermédiaire", category:"Tableaux",
+question:"Lire cinq nombres dans un tableau et trouver le minimum.",
+code:`ALGORITHME MinimumTableau
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, minimum : ENTIER
+DEBUT
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+    FINPOUR
+    minimum <- T[1]
+    POUR i <- 2 A 5 FAIRE
+        SI T[i] < minimum ALORS
+            minimum <- T[i]
+        FINSI
+    FINPOUR
+    ECRIRE("Minimum :", minimum)
+FIN`
+},
+
+{
+title:"Tableau : recherche",
+level:"Avancé", category:"Tableaux",
+question:"Rechercher une valeur dans un tableau de cinq entiers.",
+code:`ALGORITHME RechercheTableau
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, valeur : ENTIER
+    trouve : BOOLEEN
+DEBUT
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+    FINPOUR
+    LIRE(valeur)
+    trouve <- FAUX
+    POUR i <- 1 A 5 FAIRE
+        SI T[i] = valeur ALORS
+            trouve <- VRAI
+        FINSI
+    FINPOUR
+    SI trouve = VRAI ALORS
+        ECRIRE("Valeur trouvee")
+    SINON
+        ECRIRE("Valeur absente")
+    FINSI
+FIN`
+},
+
+{
+title:"Tableau : compter les pairs",
+level:"Intermédiaire", category:"Tableaux",
+question:"Lire cinq entiers et compter les nombres pairs.",
+code:`ALGORITHME CompterPairs
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, compteur : ENTIER
+DEBUT
+    compteur <- 0
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+        SI T[i] MOD 2 = 0 ALORS
+            compteur <- compteur + 1
+        FINSI
+    FINPOUR
+    ECRIRE("Pairs :", compteur)
+FIN`
+},
+
+{
+title:"Tableau : inversion",
+level:"Avancé", category:"Tableaux",
+question:"Lire cinq valeurs et les afficher dans l'ordre inverse.",
+code:`ALGORITHME InversionTableau
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i : ENTIER
+DEBUT
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+    FINPOUR
+    POUR i <- 5 A 1 PAS -1 FAIRE
+        ECRIRE(T[i])
+    FINPOUR
+FIN`
+},
+
+{
+title:"Tableau : tri croissant",
+level:"Avancé", category:"Tableaux",
+question:"Trier cinq nombres dans l'ordre croissant avec la méthode du tri par sélection.",
+code:`ALGORITHME TriCroissant
+VAR
+    T : TABLEAU[5] DE ENTIER
+    i, j, minimum, temporaire : ENTIER
+DEBUT
+    POUR i <- 1 A 5 FAIRE
+        LIRE(T[i])
+    FINPOUR
+    POUR i <- 1 A 4 FAIRE
+        minimum <- i
+        POUR j <- i + 1 A 5 FAIRE
+            SI T[j] < T[minimum] ALORS
+                minimum <- j
+            FINSI
+        FINPOUR
+        temporaire <- T[i]
+        T[i] <- T[minimum]
+        T[minimum] <- temporaire
+    FINPOUR
+    POUR i <- 1 A 5 FAIRE
+        ECRIRE(T[i])
+    FINPOUR
+FIN`
+},
+
+{
+title:"Calcul de puissance",
+level:"Intermédiaire", category:"Boucles",
+question:"Calculer la puissance d'un nombre entier positif à partir d'un exposant positif.",
+code:`ALGORITHME Puissance
+VAR
+    base, exposant, i, resultat : ENTIER
+DEBUT
+    LIRE(base)
+    LIRE(exposant)
+    resultat <- 1
+    POUR i <- 1 A exposant FAIRE
+        resultat <- resultat * base
+    FINPOUR
+    ECRIRE("Puissance :", resultat)
+FIN`
+},
+
+{
+title:"Suite décroissante",
+level:"Débutant", category:"Boucles",
+question:"Afficher les entiers de 10 jusqu'à 1 dans l'ordre décroissant.",
+code:`ALGORITHME Decroissant
+VAR
+    i : ENTIER
+DEBUT
+    POUR i <- 10 A 1 PAS -1 FAIRE
+        ECRIRE(i)
+    FINPOUR
+FIN`
+},
+
+{
+title:"Somme des carrés",
+level:"Intermédiaire", category:"Boucles",
+question:"Calculer la somme des carrés des entiers de 1 à N.",
+code:`ALGORITHME SommeCarres
+VAR
+    n, i, somme : ENTIER
+DEBUT
+    LIRE(n)
+    somme <- 0
+    POUR i <- 1 A n FAIRE
+        somme <- somme + i * i
+    FINPOUR
+    ECRIRE("Somme :", somme)
+FIN`
+},
+
+{
+title:"Vérifier un nombre parfait",
+level:"Avancé", category:"Algorithmes",
+question:"Un nombre est parfait s'il est égal à la somme de ses diviseurs stricts. Vérifier cette propriété.",
+code:`ALGORITHME NombreParfait
+VAR
+    n, i, somme : ENTIER
+DEBUT
+    LIRE(n)
+    somme <- 0
+    POUR i <- 1 A n - 1 FAIRE
+        SI n MOD i = 0 ALORS
+            somme <- somme + i
+        FINSI
+    FINPOUR
+    SI somme = n ET n > 0 ALORS
+        ECRIRE("Nombre parfait")
+    SINON
+        ECRIRE("Non parfait")
+    FINSI
+FIN`
+},
+
+{
+title:"Nombre narcissique",
+level:"Avancé", category:"Algorithmes",
+question:"Vérifier si un nombre à trois chiffres est égal à la somme des cubes de ses chiffres.",
+code:`ALGORITHME Narcissique
+VAR
+    n, original, a, b, c, somme : ENTIER
+DEBUT
+    LIRE(n)
+    original <- n
+    a <- n DIV 100
+    b <- (n DIV 10) MOD 10
+    c <- n MOD 10
+    somme <- a * a * a + b * b * b + c * c * c
+    SI somme = original ALORS
+        ECRIRE("Nombre narcissique")
+    SINON
+        ECRIRE("Non narcissique")
+    FINSI
+FIN`
+},
+
+{
+title:"Calcul de commission",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer une commission de 5% sur un chiffre d'affaires.",
+code:`ALGORITHME Commission
+VAR
+    ca, commission : REEL
+DEBUT
+    LIRE(ca)
+    commission <- ca * 0.05
+    ECRIRE("Commission :", commission)
+FIN`
+},
+
+{
+title:"Calcul d'une facture",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer le montant total d'une facture à partir du prix unitaire et de la quantité.",
+code:`ALGORITHME Facture
+VAR
+    prix, quantite, total : REEL
+DEBUT
+    LIRE(prix)
+    LIRE(quantite)
+    total <- prix * quantite
+    ECRIRE("Total :", total)
+FIN`
+},
+
+{
+title:"Calcul de consommation",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer la consommation moyenne d'un véhicule pour 100 kilomètres.",
+code:`ALGORITHME Consommation
+VAR
+    litres, distance, moyenne : REEL
+DEBUT
+    LIRE(litres)
+    LIRE(distance)
+    SI distance > 0 ALORS
+        moyenne <- litres * 100 / distance
+        ECRIRE("Consommation :", moyenne)
+    FINSI
+FIN`
+},
+
+{
+title:"Calcul du volume d'un cube",
+level:"Débutant", category:"Calculs",
+question:"Calculer le volume d'un cube à partir de la longueur de son côté.",
+code:`ALGORITHME VolumeCube
+VAR
+    cote, volume : REEL
+DEBUT
+    LIRE(cote)
+    volume <- cote * cote * cote
+    ECRIRE("Volume :", volume)
+FIN`
+},
+
+{
+title:"Calcul du volume d'un cylindre",
+level:"Intermédiaire", category:"Calculs",
+question:"Calculer le volume d'un cylindre avec pi égal à 3.14.",
+code:`ALGORITHME VolumeCylindre
+VAR
+    rayon, hauteur, volume : REEL
+DEBUT
+    LIRE(rayon)
+    LIRE(hauteur)
+    volume <- 3.14 * rayon * rayon * hauteur
+    ECRIRE("Volume :", volume)
+FIN`
+},
+
+{
+title:"Conversion secondes",
+level:"Intermédiaire", category:"Calculs",
+question:"Convertir un nombre de secondes en heures, minutes et secondes.",
+code:`ALGORITHME ConversionSecondes
+VAR
+    total, heures, minutes, secondes : ENTIER
+DEBUT
+    LIRE(total)
+    heures <- total DIV 3600
+    minutes <- (total MOD 3600) DIV 60
+    secondes <- total MOD 60
+    ECRIRE(heures)
+    ECRIRE(minutes)
+    ECRIRE(secondes)
+FIN`
+}
+
+];
+
+const grid = document.getElementById("exerciseGrid");
+const search = document.getElementById("search");
+const levelFilter = document.getElementById("levelFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+
+function renderExercises() {
+    const query = search.value.toLowerCase().trim();
+    const level = levelFilter.value;
+    const category = categoryFilter.value;
+
+    const filtered = exercises.filter(ex => {
+        const matchText =
+            ex.title.toLowerCase().includes(query) ||
+            ex.question.toLowerCase().includes(query);
+
+        const matchLevel = level === "tous" || ex.level === level;
+        const matchCategory = category === "tous" || ex.category === category;
+
+        return matchText && matchLevel && matchCategory;
+    });
+
+    document.getElementById("total").textContent = exercises.length;
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">Aucun exercice trouvé.</div>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(ex => {
+        const index = exercises.indexOf(ex);
+
+        return `
+        <article class="card">
+            <div class="card-top">
+                <span class="number">EXERCICE ${String(index + 1).padStart(2, "0")}</span>
+                <span class="level">${ex.level}</span>
+            </div>
+
+            <h3>${escapeHTML(ex.title)}</h3>
+            <p>${escapeHTML(ex.question)}</p>
+
+            <div class="card-footer">
+                <span class="category">${escapeHTML(ex.category)}</span>
+                <button class="btn" onclick="openExercise(${index})">
+                    Voir la correction →
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function openExercise(index) {
+    const ex = exercises[index];
+
+    document.getElementById("modalTitle").textContent = ex.title;
+    document.getElementById("modalCategory").textContent =
+        ex.category + " · " + ex.level;
+    document.getElementById("modalQuestion").textContent = ex.question;
+    document.getElementById("modalCode").textContent = ex.code;
+
+    document.getElementById("modal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function copyCode() {
+    const code = document.getElementById("modalCode").textContent;
+
+    navigator.clipboard.writeText(code).then(() => {
+        const button = document.querySelector(".copy");
+        button.textContent = "Correction copiée !";
+
+        setTimeout(() => {
+            button.textContent = "Copier la correction";
+        }, 1800);
+    }).catch(() => {
+        const area = document.createElement("textarea");
+        area.value = code;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+    });
+}
+
+search.addEventListener("input", renderExercises);
+levelFilter.addEventListener("change", renderExercises);
+categoryFilter.addEventListener("change", renderExercises);
+
+document.getElementById("modal").addEventListener("click", event => {
+    if (event.target.id === "modal") closeModal();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+renderExercises();
+</script>
+
+</body>
+</html>

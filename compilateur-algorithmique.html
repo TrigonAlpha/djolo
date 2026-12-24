@@ -28,12 +28,21 @@ body>header,body>.overlay,body>.drawer{display:none!important}
 #algoApp textarea{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}
 #algoApp .footbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--dj-line);color:#829486;font-size:.76rem;background:#101812}
 #algoApp .footbar strong{color:#a9e7bb;font-weight:600}#algoApp .key{border:1px solid #405045;border-radius:4px;padding:2px 5px;color:#aebdb1}
-#resultLayer{position:fixed;inset:0;z-index:9999;background:#020704b8;backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:20px}
-#resultLayer.open{display:flex;animation:veil .22s ease-out}#resultPanel{width:min(1050px,100%);max-height:min(78vh,780px);overflow:auto;background:#101a13;border:1px solid #34523c;border-radius:18px 18px 12px 12px;box-shadow:0 25px 100px #000b;transform:translateY(45px);opacity:0;animation:rise .42s cubic-bezier(.2,.8,.2,1) forwards}
-#resultPanel .result-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:#142219;border-bottom:1px solid #2b4031;z-index:1}
+#resultLayer{position:fixed;inset:0;z-index:9999;background:#020704b8;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
+#resultLayer.open{display:flex;animation:veil .22s ease-out}#resultPanel{width:min(1180px,100%);height:min(900px,92vh);max-height:92vh;overflow:auto;background:#0e1912;border:1px solid #3a6245;border-radius:18px;box-shadow:0 25px 100px #000b;transform:translateY(45px);opacity:0;animation:rise .42s cubic-bezier(.2,.8,.2,1) forwards}
+#resultPanel .result-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#14251a;border-bottom:1px solid #2b4933;z-index:2}
 #resultPanel .result-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:10px}#resultPanel .result-title .state{width:9px;height:9px;border-radius:50%;background:#35cf79;box-shadow:0 0 14px #35cf79}
 #resultPanel.failed .result-title .state{background:#ff6262;box-shadow:0 0 14px #ff6262}
-#resultPanel .result-body{padding:18px}#resultPanel .result-output{font:13px/1.8 Consolas,monospace;color:#d8f4df;white-space:pre-wrap;overflow-wrap:anywhere;background:#080f0a;border:1px solid #26392b;border-radius:11px;padding:17px;min-height:90px}
+#resultPanel .result-body{padding:clamp(14px,2.2vw,26px)}
+#resultPanel .result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+#resultPanel .summary-card{padding:15px 16px;background:#14231a;border:1px solid #2a4531;border-radius:12px;min-width:0}
+#resultPanel .summary-card span{display:block;color:#91a797;font-size:.72rem;margin-bottom:7px;text-transform:uppercase;letter-spacing:.07em}
+#resultPanel .summary-card strong{display:block;color:#e7f8eb;font-size:1.3rem;overflow-wrap:anywhere}
+#resultPanel .result-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;font-size:.9rem;color:#dff4e4}
+#resultPanel .result-output{font:14px/1.9 Consolas,monospace;color:#e0f5e5;white-space:pre-wrap;overflow-wrap:anywhere;background:#070e09;border:1px solid #304936;border-radius:12px;padding:20px;min-height:140px;max-height:42vh;overflow:auto}
+#resultPanel .result-output .line{padding:5px 9px;border-bottom:1px solid #ffffff0b;border-radius:5px}
+#resultPanel .result-output .line:nth-child(odd){background:#ffffff05}#resultPanel .result-output .error{color:#ffaaaa;background:#351919}#resultPanel .result-output .success{color:#a5efb9}#resultPanel .result-output .muted{color:#a4b5a8}
+#resultPanel .result-note{margin-top:12px;color:#9aafa0;font-size:.8rem;line-height:1.6}
 #resultPanel .result-output .line{padding:2px 0;border-bottom:1px solid #ffffff08}#resultPanel .result-output .error{color:#ff9b9b}#resultPanel .result-output .success{color:#8de6a9}#resultPanel .result-output .muted{color:#829486}
 #resultPanel .diagnostic{margin-top:13px;padding:15px;border:1px solid #704141;background:#251514;border-radius:10px;color:#ffdede}
 #resultPanel .diagnostic h3{margin:0 0 9px;font-size:.95rem;color:#ffaaaa}#resultPanel .diag-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}#resultPanel .diag-chip{font-size:.72rem;padding:4px 8px;border-radius:5px;background:#512a29;color:#ffc4c4}
@@ -41,7 +50,7 @@ body>header,body>.overlay,body>.drawer{display:none!important}
 #resultPanel .diag-suggestion{margin-top:10px;padding:10px;border-left:3px solid #d6a34e;background:#352919;color:#ffe0a6;font-size:.83rem;line-height:1.5}
 #resultPanel .result-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @keyframes veil{from{opacity:0}to{opacity:1}}@keyframes rise{to{transform:translateY(0);opacity:1}}
-@media(max-width:700px){#algoApp{padding:10px;gap:9px}#algoApp .compiler-head{padding-bottom:10px}#algoApp .head-right{font-size:.7rem}#algoApp .bar{gap:6px;padding:8px}#algoApp button,#algoApp select{padding:8px;font-size:.76rem}#algoApp .editor-wrap{grid-template-columns:38px minmax(0,1fr);min-height:68vh}#algoApp textarea{min-height:68vh;padding:14px 12px;font-size:16px;line-height:1.65;resize:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}#algoApp .gutter{padding:14px 8px;font-size:12px}#resultLayer{padding:8px}#resultPanel{max-height:88vh}}
+@media(max-width:700px){#resultPanel{height:94vh;max-height:94vh;border-radius:14px}#resultPanel .result-head{padding:14px}#resultPanel .result-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#resultPanel .summary-card{padding:12px}#resultPanel .summary-card strong{font-size:1.1rem}#resultPanel .result-output{font-size:13px;max-height:38vh;padding:14px}#algoApp{padding:10px;gap:9px}#algoApp .compiler-head{padding-bottom:10px}#algoApp .head-right{font-size:.7rem}#algoApp .bar{gap:6px;padding:8px}#algoApp button,#algoApp select{padding:8px;font-size:.76rem}#algoApp .editor-wrap{grid-template-columns:38px minmax(0,1fr);min-height:68vh}#algoApp textarea{min-height:68vh;padding:14px 12px;font-size:16px;line-height:1.65;resize:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}#algoApp .gutter{padding:14px 8px;font-size:12px}#resultLayer{padding:8px}#resultPanel{max-height:88vh}}
 </style>
 </head>
 <body>
@@ -64,7 +73,7 @@ body>header,body>.overlay,body>.drawer{display:none!important}
  <section class="workbench" aria-label="Espace de compilation">
   <div class="bar">
    <span class="file-label">▤ main.algo</span><span class="spacer"></span>
-   <select id="sampleSelect" aria-label="Charger un exemple"><option value="">Exemples</option><option value="function">Fonction</option><option value="procedure">Procédure</option><option value="matrix">Matrice</option><option value="recursion">Récursivité</option><option value="sort">Tri par sélection</option><option value="switch">SELON / CAS</option></select>
+   <select id="sampleSelect" aria-label="Charger un exemple"><option value="">Exemples</option><option value="function">Fonction</option><option value="procedure">Procédure</option><option value="matrix">Matrice</option><option value="recursion">Récursivité</option><option value="sort">Tri par sélection</option><option value="switch">SELON / CAS</option><option value="price">Calcul du prix total</option></select>
    <button class="primary" id="run">▶ Exécuter</button><button id="clear" title="Effacer le code">Effacer</button><button id="reset" title="Restaurer l'exemple">↺</button>
    <button id="copy" title="Copier le code">Copier</button><button id="download" title="Télécharger le fichier">Exporter .algo</button>
   </div>
@@ -72,16 +81,17 @@ body>header,body>.overlay,body>.drawer{display:none!important}
   <div class="footbar"><span id="status"><strong>● Prêt</strong></span><span><span id="lineCount">1 ligne</span> <span class="key">Tab</span> indentation</span><span id="steps">DJOLO Language</span></div>
  </section>
 </main>
-<div id="resultLayer" role="dialog" aria-modal="true" aria-label="Résultat de compilation"><section id="resultPanel"><div class="result-head"><div class="result-title"><span class="state"></span><span id="resultHeading">Résultat d'exécution</span></div><button id="closeResult" aria-label="Fermer le résultat">✕</button></div><div class="result-body"><div id="output" class="result-output"></div><div id="diagnostic" class="diagnostic" hidden></div><div class="result-actions"><button id="closeResultBottom">Fermer</button><button class="primary" id="rerun">↻ Réexécuter</button></div></div></section></div>
+<div id="resultLayer" role="dialog" aria-modal="true" aria-label="Résultat de compilation"><section id="resultPanel"><div class="result-head"><div class="result-title"><span class="state"></span><span id="resultHeading">Résultat d'exécution</span></div><button id="closeResult" aria-label="Fermer le résultat">✕</button></div><div class="result-body"><div class="result-summary"><div class="summary-card"><span>État</span><strong id="summaryState">En attente</strong></div><div class="summary-card"><span>Instructions</span><strong id="summarySteps">—</strong></div><div class="summary-card"><span>Sorties</span><strong id="summaryLines">—</strong></div><div class="summary-card"><span>Fonctions / procédures</span><strong id="summaryRoutines">—</strong></div></div><div class="result-section-title"><span>Console de sortie</span><span id="outputBadge" class="diag-chip">En attente</span></div><div id="output" class="result-output"></div><p class="result-note" id="resultNote">Les affichages produits par ECRIRE apparaîtront ici, dans l’ordre d’exécution.</p><div id="diagnostic" class="diagnostic" hidden></div><div class="result-actions"><button id="closeResultBottom">Fermer</button><button class="primary" id="rerun">↻ Réexécuter</button></div></div></section></div>
 
 <script>
 (function(){
-"use strict";
-const $=id=>document.getElementById(id);
+'use strict';
+const $=id=>document.getElementById(id), editor=$('editor'),output=$('output'),resultLayer=$('resultLayer'),resultPanel=$('resultPanel'),diagnosticBox=$('diagnostic');
 const samples={
 function:`FONCTION Puissance(base : REEL, exposant : ENTIER) : REEL
 VARIABLES
-    resultat, i : REEL
+    resultat : REEL
+    i : ENTIER
 DEBUT
     resultat <- 1
     POUR i DE 1 A exposant
@@ -95,6 +105,7 @@ DEBUT
     ECRIRE "2 puissance 5 = ", Puissance(2, 5)
 FIN`,
 procedure:`PROCEDURE AfficherLigne(texte : CHAINE, nombre : ENTIER)
+VARIABLES i : ENTIER
 DEBUT
     POUR i DE 1 A nombre
         ECRIRE texte
@@ -106,13 +117,12 @@ DEBUT
     APPELER AfficherLigne("DJOLO", 3)
 FIN`,
 matrix:`ALGORITHME Matrice
-VARIABLES
-    m, i, j, total : TABLEAU
+VARIABLES m : TABLEAU, i, j, total : ENTIER
 DEBUT
     m <- [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     total <- 0
-    POUR i DE 0 A 2
-        POUR j DE 0 A 2
+    POUR i DE 0 A LONGUEUR(m) - 1
+        POUR j DE 0 A LONGUEUR(m[i]) - 1
             total <- total + m[i][j]
         FINPOUR
     FINPOUR
@@ -126,14 +136,13 @@ DEBUT
     FINSI
     RETOURNER n * Factorielle(n - 1)
 FINFONCTION
-
 ALGORITHME TestRecursivite
 DEBUT
     ECRIRE "Factorielle de 5 : ", Factorielle(5)
 FIN`,
 sort:`ALGORITHME TriSelection
-VARIABLES
-    t, i, j, minIndex, temp : TABLEAU
+VARIABLES t : TABLEAU
+         i, j, minIndex, temp : ENTIER
 DEBUT
     t <- [8, 3, 6, 1, 9, 2]
     POUR i DE 0 A LONGUEUR(t) - 2
@@ -149,9 +158,22 @@ DEBUT
     FINPOUR
     ECRIRE "Tableau trié : ", t
 FIN`,
+price:`Algorithme CalculPrixTotal
+Var
+PrixUnit, PrixTotal : réel qté : entier
+Début
+    (* Saisie des informations en entrée *)
+    Écrire ("Entrer le prix unitaire :")
+    Lire (PrixUnit)
+    Écrire ("Entrer la quantité :")
+    Lire (qté)
+    (* Calcul du résultat *)
+    PrixTotal <- PrixUnit * qté
+    (* Affichage du résultat *)
+    Écrire ("Le prix total est de : ", PrixTotal)
+Fin`,
 switch:`ALGORITHME JourSemaine
-VARIABLES
-    jour : ENTIER
+VARIABLES jour : ENTIER
 DEBUT
     jour <- 3
     SELON jour
@@ -164,189 +186,74 @@ DEBUT
         AUTRECAS
             ECRIRE "Jour non reconnu"
     FINSELON
-FIN`
-};
-const editor=$("editor"), output=$("output");
-const resultLayer=$("resultLayer"),resultPanel=$("resultPanel"),diagnosticBox=$("diagnostic");
+FIN`};
 editor.value=samples.function;
-function syncGutter(){const count=editor.value.split("\n").length;$("gutter").textContent=Array.from({length:count},(_,i)=>i+1).join("\n");$("lineCount").textContent=count+" ligne"+(count>1?"s":"");$("gutter").scrollTop=editor.scrollTop;}
-editor.addEventListener("input",syncGutter);editor.addEventListener("scroll",()=>{$("gutter").scrollTop=editor.scrollTop});syncGutter();
-function openResult(){resultLayer.classList.add("open");document.body.style.overflow="hidden";}
-function closeResult(){resultLayer.classList.remove("open");document.body.style.overflow="";}
-$("closeResult").onclick=closeResult;$("closeResultBottom").onclick=closeResult;resultLayer.addEventListener("click",e=>{if(e.target===resultLayer)closeResult()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeResult()});
-function diagnose(e,source){
- const msg=String(e.message||e),line=Number(e.line)||0;let category="Erreur d'exécution",suggestion="Vérifiez l'instruction et les valeurs utilisées.",detail="Le moteur n'a pas pu terminer cette instruction.";
- if(/Instruction non reconnue|manquant|attendu|invalide|Expression invalide|Caractère interdit|CAS ou/i.test(msg)){category="Erreur de syntaxe";detail="La structure ou l'écriture de l'instruction ne respecte pas la grammaire du langage DJOLO.";suggestion="Vérifiez les mots-clés, les parenthèses, les séparateurs et les marqueurs de fermeture (FINSI, FINPOUR, FINSELON, FINFONCTION…).";}
- if(/inconnue|n'est pas un tableau|Indice hors limites|paramètre\(s\)|doit retourner/i.test(msg)){category="Erreur sémantique";detail="L'instruction est reconnue, mais son utilisation est incohérente avec les déclarations ou les données du programme.";suggestion="Vérifiez le nom déclaré, le type de la variable, les dimensions du tableau et le nombre de paramètres.";}
- if(/Boucle|Limite de sécurité|récursivité|trop longue/i.test(msg)){category="Limite d'exécution";detail="Le programme dépasse une limite de protection du moteur.";suggestion="Vérifiez la condition d'arrêt de la boucle ou de la fonction récursive.";}
- if(/division|0|NaN|undefined|null/i.test(msg)){suggestion+=" Contrôlez également les divisions par zéro et l'initialisation des variables.";}
- let context="";if(line>0){const rows=source.replace(/\r/g,"").split("\n");const from=Math.max(0,line-3),to=Math.min(rows.length,line+2);context=rows.slice(from,to).map((v,i)=>`${from+i+1===line?"❯":" "} ${from+i+1} | ${v}`).join("\n");}
- return {category,suggestion,detail,line,context,msg};
-}
-function showDiagnostic(e){const d=diagnose(e,editor.value);diagnosticBox.hidden=false;diagnosticBox.innerHTML=`<h3>Diagnostic détaillé</h3><div class="diag-meta"><span class="diag-chip">${escape(d.category)}</span>${d.line?`<span class="diag-chip">Ligne ${d.line}</span>`:""}</div><div class="diag-message">${escape(d.msg)}</div><div class="diag-detail">${escape(d.detail)}</div>${d.context?`<div class="code-context">${escape(d.context)}</div>`:""}<div class="diag-suggestion"><strong>Correction suggérée</strong><br>${escape(d.suggestion)}</div>`;}
-function showOutput(items,kind=""){output.innerHTML=items.map(x=>'<div class="line '+kind+'">'+escape(x)+'</div>').join("")||'<span class="muted">Aucune sortie.</span>';}
-
-const err=(msg,line)=>{const e=new Error(msg);e.line=line||0;return e;};
-function linesOf(src){return src.replace(/\r/g,"").split("\n").map((s,i)=>({s:s.trim(),line:i+1})).filter(x=>x.s&&!x.s.startsWith("//")&&!x.s.startsWith("#"));}
-function splitArgs(s){
- let out=[],buf="",q="",depth=0;
- for(let i=0;i<s.length;i++){let c=s[i];if(q){buf+=c;if(c===q&&s[i-1]!=="\\")q="";continue;}
- if(c==='"'||c==="'"){q=c;buf+=c;continue;}if("([".includes(c))depth++;if(")]".includes(c))depth--;
- if(c===","&&depth===0){out.push(buf.trim());buf="";}else buf+=c;}
- if(buf.trim())out.push(buf.trim());return out;
-}
-function cleanExpr(s){
- return s.replace(/<>/g,"!=").replace(/\bET\b/gi,"&&").replace(/\bOU\b/gi,"||").replace(/\bNON\b/gi,"!").replace(/\bVRAI\b/gi,"true").replace(/\bFAUX\b/gi,"false").replace(/\bMOD\b/gi,"%").replace(/\bDIV\b/gi,"/").replace(/\^/g,"**").replace(/(?<![<>=!])=(?!=)/g,"==").replace(/\bPUISSANCE\s*\(/gi,"Math.pow(").replace(/\bRACINE\s*\(/gi,"Math.sqrt(").replace(/\bABS\s*\(/gi,"Math.abs(").replace(/\bARRONDIR\s*\(/gi,"Math.round(").replace(/\bMIN\s*\(/gi,"Math.min(").replace(/\bMAX\s*\(/gi,"Math.max(").replace(/\bLONGUEUR\s*\(/gi,"__len(").replace(/\bMAJUSCULE\s*\(/gi,"__upper(").replace(/\bMINUSCULE\s*\(/gi,"__lower(");
-}
-function evalExpr(expr,env,line){
- const js=cleanExpr(expr);
- if(!/^[\w\s\d"'()+\-*/%.,[\]<>!=&|?:]*$/.test(js))throw err("Caractère interdit dans l'expression.",line);
- const keys=Object.keys(env), vals=keys.map(k=>env[k]);
- try{
-  const fn=Function(...keys,"__len","__upper","__lower",'"use strict"; return ('+js+');');
-  return fn(...vals,v=>v==null?0:v.length??v.size??0,v=>String(v).toUpperCase(),v=>String(v).toLowerCase());
- }catch(e){throw err("Expression invalide (« "+expr+" ») : "+e.message,line);}
-}
-function parse(src){
- const L=linesOf(src);let p=0,functions={},procedures={};
- const peek=()=>L[p]||{s:"",line:L.length+1};
- const take=()=>L[p++];
- function block(stops){
-  const nodes=[];
-  while(p<L.length){
-   const row=peek(),s=row.s,u=s.toUpperCase(),first=u.split(/\s+/)[0];
-   if(stops.includes(first)||stops.includes(u))break;
-   let m;
-   if((m=s.match(/^FONCTION\s+([A-Za-z_]\w*)\s*\((.*?)\)\s*(?::\s*\w+)?$/i))){
-    take();const body=block(["FINFONCTION"]);if(!/^FINFONCTION$/i.test(peek().s))throw err("FINFONCTION manquant.",row.line);take();
-    functions[m[1].toUpperCase()]={params:splitArgs(m[2]).map(x=>x.split(":")[0].trim()),body,line:row.line};continue;
-   }
-   if((m=s.match(/^PROCEDURE\s+([A-Za-z_]\w*)\s*\((.*?)\)$/i))){
-    take();const body=block(["FINPROCEDURE"]);if(!/^FINPROCEDURE$/i.test(peek().s))throw err("FINPROCEDURE manquant.",row.line);take();
-    procedures[m[1].toUpperCase()]={params:splitArgs(m[2]).map(x=>x.split(":")[0].trim()),body,line:row.line};continue;
-   }
-   if(/^ALGORITHME\b|^VARIABLES$|^CONSTANTES?$|^DEBUT$|^FIN(ALGORITHME)?$/i.test(s)||/^[\w, ]+\s*:\s*(ENTIER|REEL|CHAINE|CARACTERE|BOOLEEN|TABLEAU)\b/i.test(s)){take();continue;}
-   if((m=s.match(/^SI\s+(.+?)\s+ALORS$/i))){take();const yes=block(["SINON","FINSI"]);let no=[];if(/^SINON$/i.test(peek().s)){take();no=block(["FINSI"]);}if(!/^FINSI$/i.test(peek().s))throw err("FINSI manquant.",row.line);take();nodes.push({t:"if",c:m[1],yes,no,line:row.line});continue;}
-   if((m=s.match(/^TANTQUE\s+(.+?)(?:\s+FAIRE)?$/i))){take();const b=block(["FINTANTQUE"]);if(!/^FINTANTQUE$/i.test(peek().s))throw err("FINTANTQUE manquant.",row.line);take();nodes.push({t:"while",c:m[1],b,line:row.line});continue;}
-   if((m=s.match(/^POUR\s+([A-Za-z_]\w*)\s+DE\s+(.+?)\s+A\s+(.+?)(?:\s+PAS\s+(.+?))?(?:\s+FAIRE)?$/i))){take();const b=block(["FINPOUR"]);if(!/^FINPOUR$/i.test(peek().s))throw err("FINPOUR manquant.",row.line);take();nodes.push({t:"for",name:m[1],a:m[2],z:m[3],step:m[4]||"1",b,line:row.line});continue;}
-   if(/^REPETER$/i.test(s)){take();const b=block(["JUSQUA"]);if(!/^JUSQUA\b/i.test(peek().s))throw err("JUSQUA manquant.",row.line);const c=take().s.replace(/^JUSQUA\s*/i,"");nodes.push({t:"repeat",b,c,line:row.line});continue;}
-   if((m=s.match(/^SELON\s+(.+)$/i))){take();const cases=[];let fallback=[];while(p<L.length&&!/^FINSELON$/i.test(peek().s)){let cr=take();let cm=cr.s.match(/^CAS\s+(.+)$/i);if(/^AUTRECAS$/i.test(cr.s)||/^AUTRE\s+CAS$/i.test(cr.s)){fallback=block(["FINSELON"]);break;}if(!cm)throw err("CAS ou AUTRECAS attendu.",cr.line);let cb=block(["CAS","AUTRECAS","AUTRE","FINSELON"]);cases.push({v:cm[1],b:cb});}if(!/^FINSELON$/i.test(peek().s))throw err("FINSELON manquant.",row.line);take();nodes.push({t:"switch",v:m[1],cases,fallback,line:row.line});continue;}
-   if((m=s.match(/^ECRIRE\s*(.*)$/i))){take();nodes.push({t:"write",a:splitArgs(m[1]),line:row.line});continue;}
-   if((m=s.match(/^LIRE\s+([A-Za-z_]\w*)$/i))){take();nodes.push({t:"read",name:m[1],line:row.line});continue;}
-   if((m=s.match(/^RETOURNER\s+(.+)$/i))){take();nodes.push({t:"return",v:m[1],line:row.line});continue;}
-   if((m=s.match(/^APPELER\s+([A-Za-z_]\w*)\s*\((.*?)\)$/i))){take();nodes.push({t:"call",name:m[1],args:splitArgs(m[2]),line:row.line});continue;}
-   if((m=s.match(/^([A-Za-z_]\w*(?:\s*\[[^\]]+\])*)\s*(<-|←|:=)\s*(.+)$/))){take();nodes.push({t:"assign",target:m[1].replace(/\s/g,""),v:m[3],line:row.line});continue;}
-   throw err("Instruction non reconnue : "+s,row.line);
-  }
-  return nodes;
- }
- const ast=block([]);return {ast,functions,procedures};
-}
-async function execute(src){
- const program=parse(src),env={},logs=[];let steps=0,depth=0;
- const log=v=>logs.push(typeof v==="object"&&v!==null?JSON.stringify(v):String(v));
- async function invoke(name,args,line,isProc=false){
-  const table=isProc?program.procedures:program.functions,fn=table[name.toUpperCase()];
-  if(!fn)throw err((isProc?"Procédure":"Fonction")+" inconnue : "+name,line);
-  if(args.length!==fn.params.length)throw err(name+" attend "+fn.params.length+" paramètre(s).",line);
-  if(++depth>100)throw err("Profondeur maximale de récursivité dépassée.",line);
-  const local=Object.assign({},env);fn.params.forEach((p,i)=>local[p]=args[i]);
-  try{const r=await run(fn.body,local);if(!isProc&&!r?.returned)throw err("La fonction "+name+" doit retourner une valeur.",fn.line);return r?.value;}
-  finally{depth--;}
- }
- async function run(nodes,scope){
-  for(const n of nodes){
-   if(++steps>30000)throw err("Limite de sécurité : 30 000 instructions dépassées.",n.line);
-   if(n.t==="write")log(n.a.map(x=>evalExpr(x,scope,n.line)).join(" "));
-   else if(n.t==="read"){const a=prompt("DJOLO — Valeur pour "+n.name);if(a===null)throw err("Saisie annulée.",n.line);scope[n.name]=a.trim()!==""&&!isNaN(Number(a))?Number(a):a;}
-   else if(n.t==="assign"){
-    const v=evalExpr(n.v,scope,n.line),parts=[...n.target.matchAll(/\[([^\]]+)\]/g)];
-    const name=n.target.split("[")[0];if(!parts.length)scope[name]=v;
-    else{let ref=scope[name];if(!Array.isArray(ref))throw err(name+" n'est pas un tableau.",n.line);for(let i=0;i<parts.length-1;i++)ref=ref[Number(evalExpr(parts[i][1],scope,n.line))];const ix=Number(evalExpr(parts.at(-1)[1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)throw err("Indice hors limites.",n.line);ref[ix]=v;}
-   }else if(n.t==="if"){const r=await run(evalExpr(n.c,scope,n.line)?n.yes:n.no,scope);if(r?.returned)return r;}
-   else if(n.t==="while"){let g=0;while(evalExpr(n.c,scope,n.line)){if(++g>10000)throw err("Boucle TANTQUE trop longue.",n.line);const r=await run(n.b,scope);if(r?.returned)return r;}}
-   else if(n.t==="for"){let a=Number(evalExpr(n.a,scope,n.line)),z=Number(evalExpr(n.z,scope,n.line)),st=Number(evalExpr(n.step,scope,n.line));if(!Number.isFinite(a+z+st)||st===0)throw err("Bornes ou pas POUR invalides.",n.line);for(scope[n.name]=a;st>0?scope[n.name]<=z:scope[n.name]>=z;scope[n.name]+=st){const r=await run(n.b,scope);if(r?.returned)return r;}}
-   else if(n.t==="repeat"){let g=0;do{if(++g>10000)throw err("Boucle REPETER trop longue.",n.line);const r=await run(n.b,scope);if(r?.returned)return r;}while(!evalExpr(n.c,scope,n.line));}
-   else if(n.t==="switch"){const val=evalExpr(n.v,scope,n.line);let chosen=n.fallback;for(const c of n.cases){if(evalExpr(c.v,scope,n.line)===val){chosen=c.b;break;}}const r=await run(chosen,scope);if(r?.returned)return r;}
-   else if(n.t==="return")return {returned:true,value:evalExpr(n.v,scope,n.line)};
-   else if(n.t==="call"){const args=n.args.map(x=>evalExpr(x,scope,n.line));await invoke(n.name,args,n.line,true);}
-  }
-  return null;
- }
- // Add user functions as callable names in the expression environment.
- const originalEval=evalExpr;
- function evalWithFunctions(expr,scope,line){
-  let transformed=expr.replace(/\b([A-Za-z_]\w*)\s*\(([^()]*)\)/g,(whole,name,argstr)=>{
-   const key=name.toUpperCase();if(!program.functions[key])return whole;
-   const args=splitArgs(argstr).map(x=>originalEval(x,scope,line));
-   // Function calls are evaluated asynchronously by the interpreter; expression-level calls use a synchronous evaluator below.
-   return whole;
-  });
-  return originalEval(transformed,scope,line);
- }
- // For expressions containing user functions, evaluate through a restricted async expression substitution.
- async function value(expr,scope,line){
-  let text=expr,pattern=/([A-Za-z_]\w*)\s*\(([^()]*)\)/g,match,guard=0;
-  while((match=pattern.exec(text))!==null&&guard++<100){
-   if(program.functions[match[1].toUpperCase()]){
-    const args=splitArgs(match[2]).map(x=>evalExpr(x,scope,line));
-    const result=await invoke(match[1],args,line,false);
-    text=text.slice(0,match.index)+JSON.stringify(result)+text.slice(match.index+match[0].length);
-    pattern.lastIndex=0;
-   }
-  }
-  return evalExpr(text,scope,line);
- }
- // Async-capable expression evaluator used by instruction execution.
- const syncRun=run;
- async function runAdvanced(nodes,scope){
-  for(const n of nodes){
-   if(++steps>30000)throw err("Limite de sécurité : 30 000 instructions dépassées.",n.line);
-   if(n.t==="write")log((await Promise.all(n.a.map(x=>value(x,scope,n.line)))).join(" "));
-   else if(n.t==="read"){const a=prompt("DJOLO — Valeur pour "+n.name);if(a===null)throw err("Saisie annulée.",n.line);scope[n.name]=a.trim()!==""&&!isNaN(Number(a))?Number(a):a;}
-   else if(n.t==="assign"){
-    const v=await value(n.v,scope,n.line),parts=[...n.target.matchAll(/\[([^\]]+)\]/g)],name=n.target.split("[")[0];
-    if(!parts.length)scope[name]=v;else{let ref=scope[name];for(let i=0;i<parts.length-1;i++)ref=ref[Number(await value(parts[i][1],scope,n.line))];const ix=Number(await value(parts.at(-1)[1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)throw err("Indice hors limites.",n.line);ref[ix]=v;}
-   }else if(n.t==="if"){const r=await runAdvanced(await value(n.c,scope,n.line)?n.yes:n.no,scope);if(r?.returned)return r;}
-   else if(n.t==="while"){let g=0;while(await value(n.c,scope,n.line)){if(++g>10000)throw err("Boucle TANTQUE trop longue.",n.line);const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}}
-   else if(n.t==="for"){let a=Number(await value(n.a,scope,n.line)),z=Number(await value(n.z,scope,n.line)),st=Number(await value(n.step,scope,n.line));if(!Number.isFinite(a+z+st)||st===0)throw err("Bornes ou pas POUR invalides.",n.line);for(scope[n.name]=a;st>0?scope[n.name]<=z:scope[n.name]>=z;scope[n.name]+=st){const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}}
-   else if(n.t==="repeat"){let g=0;do{if(++g>10000)throw err("Boucle REPETER trop longue.",n.line);const r=await runAdvanced(n.b,scope);if(r?.returned)return r;}while(!(await value(n.c,scope,n.line)));}
-   else if(n.t==="switch"){const v=await value(n.v,scope,n.line);let b=n.fallback;for(const c of n.cases)if(await value(c.v,scope,n.line)===v){b=c.b;break;}const r=await runAdvanced(b,scope);if(r?.returned)return r;}
-   else if(n.t==="return")return {returned:true,value:await value(n.v,scope,n.line)};
-   else if(n.t==="call")await invoke(n.name,await Promise.all(n.args.map(x=>value(x,scope,n.line))),n.line,true);
-  }return null;
- }
- // Route function body execution through the async evaluator too.
- const invokeOriginal=invoke;
- // Rebind function invocation so nested function bodies support every advanced instruction.
- invoke = async function(name,args,line,isProc=false){
-  const table=isProc?program.procedures:program.functions,fn=table[name.toUpperCase()];
-  if(!fn)throw err((isProc?"Procédure":"Fonction")+" inconnue : "+name,line);
-  if(args.length!==fn.params.length)throw err(name+" attend "+fn.params.length+" paramètre(s).",line);
-  if(++depth>100)throw err("Profondeur maximale de récursivité dépassée.",line);
-  const local=Object.assign({},env);fn.params.forEach((p,i)=>local[p]=args[i]);
-  try{const r=await runAdvanced(fn.body,local);if(!isProc&&!r?.returned)throw err("La fonction "+name+" doit retourner une valeur.",fn.line);return r?.value;}
-  finally{depth--;}
- };
- const result=await runAdvanced(program.ast,env);
- return {logs,env,steps,functions:Object.keys(program.functions).length,procedures:Object.keys(program.procedures).length};
-}
-function escape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function runProgram(){
- $("status").innerHTML="<strong>● Analyse en cours…</strong>";$("steps").textContent="Compilation";resultPanel.classList.remove("failed");diagnosticBox.hidden=true;showOutput(["Analyse syntaxique…","Préparation du moteur…"],"muted");$("resultHeading").textContent="Exécution du programme";openResult();
- await new Promise(r=>setTimeout(r,180));
- try{const r=await execute(editor.value);let lines=r.logs.slice();if(!lines.length)lines.push("Programme exécuté sans sortie console.");lines.push("","✓ Exécution terminée avec succès",`Instructions exécutées : ${r.steps}`,`Fonctions : ${r.functions}  ·  Procédures : ${r.procedures}`);showOutput(lines,"success");$("status").innerHTML="<strong>● Exécution réussie</strong>";$("steps").textContent=r.steps+" instructions";$("resultHeading").textContent="Exécution réussie";}
- catch(e){resultPanel.classList.add("failed");showOutput(["ÉCHEC DE COMPILATION / EXÉCUTION",e.message],"error");showDiagnostic(e);$("status").innerHTML="<strong style=\"color:#ff8f8f\">● Erreur détectée</strong>";$("steps").textContent="Diagnostic disponible";$("resultHeading").textContent="Erreur détectée — diagnostic";}
-}
-$("run").onclick=runProgram;$("rerun").onclick=runProgram;
-$("clear").onclick=()=>{editor.value="";syncGutter();$("status").innerHTML="<strong>● Éditeur vide</strong>";editor.focus();};
-$("reset").onclick=()=>{editor.value=samples.function;syncGutter();$("status").innerHTML="<strong>● Prêt</strong>";editor.focus();};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);$("status").innerHTML="<strong>● Code copié</strong>";}catch(e){$("status").innerHTML="<strong>● Copie indisponible</strong>";}};
-$("download").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([editor.value],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="mon-algorithme.algo";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-$("sampleSelect").onchange=e=>{if(e.target.value){editor.value=samples[e.target.value];syncGutter();$("status").innerHTML="<strong>● Exemple chargé</strong>";e.target.value="";editor.focus();}};
-editor.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");syncGutter();}});
-if(window.DJOLO){DJOLO.initDrawer?.();DJOLO.markActive?.("compiler");}
+function syncGutter(){let n=editor.value.split('\n').length;$('gutter').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('lineCount').textContent=n+' ligne'+(n>1?'s':'');$('gutter').scrollTop=editor.scrollTop;}
+editor.addEventListener('input',syncGutter);editor.addEventListener('scroll',()=> $('gutter').scrollTop=editor.scrollTop);syncGutter();
+function openResult(){resultLayer.classList.add('open');document.body.style.overflow='hidden'}function closeResult(){resultLayer.classList.remove('open');document.body.style.overflow=''}
+$('closeResult').onclick=$('closeResultBottom').onclick=closeResult;resultLayer.addEventListener('click',e=>{if(e.target===resultLayer)closeResult()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResult()});
+function escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showOutput(items,kind=''){output.innerHTML=items.map(x=>'<div class="line '+kind+'">'+escape(x)+'</div>').join('')||'<span class="muted">Aucune sortie.</span>'}
+const fail=(msg,line=0)=>{let e=new Error(msg);e.line=line;throw e};
+function tokenize(text,line){let t=[],i=0;const re=/\s+|(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?:\d+(?:\.\d+)?)|(?:[\p{L}_][\p{L}\p{N}_]*)|(?:<=|>=|<>|!=|==|<-|:=|\+|-|\*|\/|%|\^|=|<|>|\(|\)|\[|\]|,|:)/uy;
+ while(i<text.length){re.lastIndex=i;let m=re.exec(text);if(!m)fail('Caractère ou symbole non reconnu : « '+text[i]+' ».',line);i=re.lastIndex;if(/^\s+$/.test(m[0]))continue;t.push(m[0])}return t}
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+function expression(text,scope,line,callFn){let ts=tokenize(text,line),p=0;const peek=()=>ts[p]||'';const take=()=>ts[p++];const match=(...a)=>a.some(x=>norm(peek())===x);
+ const precedence={OU:1,'||':1,ET:2,'&&':2,'=':3,'==':3,'<>':3,'!=':3,'<':3,'>':3,'<=':3,'>=':3,'+':4,'-':4,'*':5,'/':5,'%':5,MOD:5,DIV:5,'^':6};
+ function primary(){let x=take();if(!x)fail('Expression incomplète.',line);let nx=norm(x);
+  if(x==='('){let v=expr(0);if(take()!==')')fail('Parenthèse fermante « ) » manquante.',line);return v}
+  if(x==='['){let a=[];if(peek()!==']'){do{a.push(expr(0));if(peek()!==',')break;take()}while(true)}if(take()!==']')fail('Crochet fermant « ] » manquant.',line);return a}
+  if(x[0]==='"'||x[0]==="'"){try{return JSON.parse(x[0]==='\''?'"'+x.slice(1,-1).replace(/\\'/g,"'").replace(/"/g,'\\"')+'"':x)}catch{return x.slice(1,-1)}}
+  if(/^\d/.test(x))return Number(x);if(['VRAI','TRUE'].includes(nx))return true;if(['FAUX','FALSE'].includes(nx))return false;
+  if(['NON'].includes(nx)||x==='!')return !truth(primary());if(x==='-')return -Number(primary());if(x==='+')return Number(primary());
+  if(/^[\p{L}_]/u.test(x)){let key=norm(x),v;if(peek()==='('){take();let args=[];if(peek()!==')'){do{args.push(expr(0));if(peek()!==',')break;take()}while(true)}if(take()!==')')fail('Parenthèse fermante manquante après '+x+'.',line);return builtin(key,args,line,callFn)}if(Object.prototype.hasOwnProperty.call(scope,x))v=scope[x];else if(Object.prototype.hasOwnProperty.call(scope,key))v=scope[key];else fail('Variable « '+x+' » inconnue ou non initialisée.',line);while(peek()==='['){take();let ix=expr(0);if(take()!==']')fail('Crochet fermant manquant.',line);if(!Array.isArray(v))fail('« '+x+' » n’est pas un tableau.',line);if(!Number.isInteger(Number(ix))||ix<0||ix>=v.length)fail('Indice de tableau hors limites : '+ix+'.',line);v=v[ix]}return v}
+  fail('Élément inattendu dans l’expression : '+x+'.',line)}
+ function expr(min){let left=primary();while(peek()){let op=norm(peek()),prec=precedence[op]??precedence[peek()];if(prec===undefined||prec<min)break;take();let right=expr(prec+(op==='^'?0:1));switch(op){case'OU':case'||':left=truth(left)||truth(right);break;case'ET':case'&&':left=truth(left)&&truth(right);break;case'=':case'==':left=left===right||left==right;break;case'<>':case'!=':left=left!==right&&left!=right;break;case'<':left=left<right;break;case'>':left=left>right;break;case'<=':left=left<=right;break;case'>=':left=left>=right;break;case'+':left=typeof left==='string'||typeof right==='string'?String(left)+String(right):Number(left)+Number(right);break;case'-':left=Number(left)-Number(right);break;case'*':left=Number(left)*Number(right);break;case'/':if(Number(right)===0)fail('Division par zéro impossible.',line);left=Number(left)/Number(right);break;case'%':case'MOD':if(Number(right)===0)fail('Modulo par zéro impossible.',line);left=Number(left)%Number(right);break;case'DIV':if(Number(right)===0)fail('Division entière par zéro impossible.',line);left=Math.trunc(Number(left)/Number(right));break;case'^':left=Number(left)**Number(right);break}}return left}
+ let v=expr(0);if(p<ts.length)fail('Opérateur ou élément inattendu : « '+ts[p]+' ».',line);return v}
+function truth(v){return !!v}
+function builtin(n,a,line,callFn){const one=a[0];switch(n){case'LONGUEUR':case'TAILLE':if(one==null)fail('LONGUEUR attend un tableau ou une chaîne.',line);return one.length??0;case'PUISSANCE':return Math.pow(Number(a[0]),Number(a[1]));case'RACINE':case'RACINECARREE':return Math.sqrt(Number(one));case'ABS':return Math.abs(Number(one));case'ARRONDIR':return Math.round(Number(one));case'PLANCHER':return Math.floor(Number(one));case'PLAFOND':return Math.ceil(Number(one));case'MIN':return Math.min(...a);case'MAX':return Math.max(...a);case'SOMME':return a.reduce((s,x)=>s+Number(x),0);case'MOYENNE':return a.reduce((s,x)=>s+Number(x),0)/a.length;case'MAJUSCULE':return String(one).toUpperCase();case'MINUSCULE':return String(one).toLowerCase();case'CARACTERE':return String.fromCharCode(Number(one));case'ORD':return String(one).charCodeAt(0);case'ESTVIDE':return one==null||one.length===0;default:if(callFn)return callFn(n,a,line);fail('Fonction « '+n+' » inconnue.',line)}}
+function parse(source){let clean=source.replace(/\r/g,'').replace(/[←⇐⟵➜]/g,'<-').replace(/[“”„]/g,'\"').replace(/[‘’]/g,"'");let inComment=false;let rows=clean.split('\n').map((raw,i)=>{let s=raw.trim().replace(/\s*\.\s*$/,'');if(inComment){let end=s.indexOf('*)');if(end<0)return {s:'',line:i+1};s=s.slice(end+2);inComment=false}while(s.includes('(*')){let start=s.indexOf('(*'),end=s.indexOf('*)',start+2);if(end<0){s=s.slice(0,start);inComment=true;break}s=s.slice(0,start)+s.slice(end+2)}return {s:s.trim(),line:i+1}}).filter(x=>x.s&&!x.s.startsWith('//')&&!x.s.startsWith('#')&&!x.s.startsWith('/*')&&!x.s.startsWith('*'));let p=0,funcs={},procs={};const peek=()=>rows[p]||{s:'',line:rows.length+1},take=()=>rows[p++];
+ function block(stops){let out=[];while(p<rows.length){let r=peek(),s=r.s,u=norm(s),first=norm(s.split(/\s+/)[0]);if(stops.includes(first)||stops.includes(u))break;let m;
+  if((m=s.match(/^FONCTION\s+([\p{L}_][\p{L}\p{N}_]*)\s*\((.*?)\)\s*(?::\s*[\p{L}_]+)?$/iu))||(m=s.match(/^FUNCTION\s+([\w]+)\s*\((.*?)\)/i))){take();let b=block(['FINFONCTION','FIN FUNCTION']);if(['FINFONCTION','FIN FUNCTION'].includes(norm(peek().s)))take();else fail('FINFONCTION manquant pour '+m[1]+'.',r.line);funcs[norm(m[1])]={params:params(m[2]),body:b,line:r.line};continue}
+  if((m=s.match(/^PROCEDURE\s+([\p{L}_][\p{L}\p{N}_]*)\s*\((.*?)\)/iu))){take();let b=block(['FINPROCEDURE']);if(norm(peek().s)!=='FINPROCEDURE')fail('FINPROCEDURE manquant pour '+m[1]+'.',r.line);take();procs[norm(m[1])]={params:params(m[2]),body:b,line:r.line};continue}
+  if(/^(ALGORITHME|PROGRAMME)\b/i.test(s)||['VARIABLE','VARIABLES','VAR','CONSTANTE','CONSTANTES','CONST','DEBUT','FIN','FINALGORITHME','FINPROGRAMME'].includes(norm(s))||/^(ENTIER|REEL|CHAINE|CARACTERE|BOOLEEN|TABLEAU)\b/i.test(norm(s))){take();continue}
+  // Déclarations compactes et mixtes : VARIABLES jour : ENTIER ;
+  // VARIABLES m : TABLEAU, i, j, total : ENTIER ; VARIABLES a, b : REEL.
+  // Les déclarations sont reconnues comme métadonnées : les valeurs sont créées
+  // lors de leur initialisation, comme dans les pseudocodes pédagogiques usuels.
+  if(/^(?:VARIABLES?|CONSTANTES?)\s+.+:\s*[\p{L}_][\p{L}\p{N}_]*(?:\s*\[[^\]]*\])?\s*$/iu.test(s)){take();continue}
+  if((m=s.match(/^SI\s+(.+?)\s+ALORS$/i))){take();let yes=block(['SINON','FINSI']);let no=[];if(norm(peek().s)==='SINON'){take();no=block(['FINSI'])}if(norm(peek().s)!=='FINSI')fail('FINSI manquant.',r.line);take();out.push({t:'if',c:m[1],yes,no,line:r.line});continue}
+  if((m=s.match(/^(?:TANTQUE|TANT\s+QUE)\s+(.+?)(?:\s+FAIRE)?$/i))){take();let b=block(['FINTANTQUE','FIN TANT QUE']);if(!['FINTANTQUE','FIN TANT QUE'].includes(norm(peek().s)))fail('FINTANTQUE manquant.',r.line);take();out.push({t:'while',c:m[1],b,line:r.line});continue}
+  if((m=s.match(/^POUR\s+([\p{L}_][\p{L}\p{N}_]*)\s+DE\s+(.+?)\s+A\s+(.+?)(?:\s+PAS\s+(.+?))?(?:\s+FAIRE)?$/iu))){take();let b=block(['FINPOUR']);if(norm(peek().s)!=='FINPOUR')fail('FINPOUR manquant.',r.line);take();out.push({t:'for',name:m[1],a:m[2],z:m[3],step:m[4]||'1',b,line:r.line});continue}
+  if(/^REPETER$/i.test(s)){take();let b=block(['JUSQUA','JUSQU’À']);if(!/^JUSQUA|^JUSQU’À/i.test(peek().s))fail('JUSQUA manquant.',r.line);let c=take().s.replace(/^JUSQU[AÀ]\s*/i,'');out.push({t:'repeat',b,c,line:r.line});continue}
+  if((m=s.match(/^SELON\s+(.+)$/i))){take();let cases=[],fallback=[];while(p<rows.length&&norm(peek().s)!=='FINSELON'){let cr=take(),cm=cr.s.match(/^CAS\s+(.+)$/i);if(/^AUTRECAS$|^AUTRE\s+CAS$/i.test(cr.s)){fallback=block(['FINSELON']);break}if(!cm)fail('Une branche CAS ou AUTRECAS était attendue.',cr.line);cases.push({v:cm[1],b:block(['CAS','AUTRECAS','FINSELON'])})}if(norm(peek().s)!=='FINSELON')fail('FINSELON manquant.',r.line);take();out.push({t:'switch',v:m[1],cases,fallback,line:r.line});continue}
+  if((m=s.match(/^(?:ECRIRE|ÉCRIRE|AFFICHER|ECRITURE)\s*(.*)$/i))){take();let args=m[1].trim();if(args.startsWith('(')&&args.endsWith(')'))args=args.slice(1,-1);out.push({t:'write',a:split(args),line:r.line});continue}
+  if((m=s.match(/^(?:LIRE|SAISIR)\s*\(?\s*([\p{L}_][\p{L}\p{N}_]*)\s*\)?\s*$/iu))){take();out.push({t:'read',name:m[1],line:r.line});continue}
+  if((m=s.match(/^RETOURNER\s+(.+)$/i))){take();out.push({t:'return',v:m[1],line:r.line});continue}
+  if((m=s.match(/^(?:APPELER\s+)?([\p{L}_][\p{L}\p{N}_]*)\s*\((.*)\)$/iu))){take();out.push({t:'call',name:m[1],args:split(m[2]),line:r.line});continue}
+  if((m=s.match(/^([\p{L}_][\p{L}\p{N}_]*(?:\s*\[[^\]]+\])*)\s*(<-|←|:=|=)\s*(.+)$/iu))){take();out.push({t:'assign',target:m[1].replace(/\s/g,''),v:m[3],line:r.line});continue}
+  // Déclarations typées : plusieurs groupes peuvent être écrits sur la même ligne.
+  // Exemple : PrixUnit, PrixTotal : réel qté : entier
+  if(/^[\p{L}_][\p{L}\p{N}_]*(?:\s*,\s*[\p{L}_][\p{L}\p{N}_]*)*\s*:\s*(?:ENTIER|REEL|RÉEL|CHAINE|CARACTERE|BOOLEEN|LOGIQUE|TABLEAU)(?:\s*\[[^\]]*\])?(?:\s+[\p{L}_][\p{L}\p{N}_]*(?:\s*,\s*[\p{L}_][\p{L}\p{N}_]*)*\s*:\s*(?:ENTIER|REEL|RÉEL|CHAINE|CARACTERE|BOOLEEN|LOGIQUE|TABLEAU)(?:\s*\[[^\]]*\])?)*$/iu.test(s)){take();continue}
+  fail('Instruction non reconnue : « '+s+' ».',r.line)
+ }return out}
+ function params(s){return s.trim()?split(s).map(x=>norm(x.split(':')[0].trim())):[]}
+ function split(s){let a=[],buf='',q='',d=0;for(let i=0;i<s.length;i++){let c=s[i];if(q){buf+=c;if(c===q&&s[i-1]!=='\\')q='';continue}if(c==='"'||c==="'"){q=c;buf+=c;continue}if('(['.includes(c))d++;if(')]'.includes(c))d--;if(c===','&&d===0){a.push(buf.trim());buf=''}else buf+=c}if(buf.trim())a.push(buf.trim());return a}
+ let ast=block([]);return {ast,funcs,procs}}
+function execute(src){let program=parse(src),logs=[],steps=0,depth=0;const global={};
+ function evalv(s,scope,line){return expression(s,scope,line,(n,a,l)=>invoke(n,a,l,false))}
+ function invoke(name,args,line,procedure){let table=procedure?program.procs:program.funcs,fn=table[norm(name)];if(!fn)fail((procedure?'Procédure':'Fonction')+' « '+name+' » inconnue.',line);if(args.length!==fn.params.length)fail(name+' attend '+fn.params.length+' paramètre(s), mais '+args.length+' reçu(s).',line);if(++depth>100)fail('Profondeur maximale de récursivité dépassée.',line);let local=Object.assign({},global);fn.params.forEach((p,i)=>local[p]=args[i]);try{let r=run(fn.body,local);if(!procedure&&!r.returned)fail('La fonction '+name+' doit retourner une valeur.',fn.line);return r.value}finally{depth--}}
+ function run(nodes,scope){for(let n of nodes){if(++steps>50000)fail('Limite de sécurité : 50 000 instructions dépassées.',n.line);switch(n.t){case'write':logs.push(n.a.map(x=>format(evalv(x,scope,n.line))).join(' '));break;case'read':{let a=prompt('DJOLO — Valeur pour '+n.name);if(a===null)fail('Saisie annulée par l’utilisateur.',n.line);scope[norm(n.name)]=a.trim()!==''&&!isNaN(Number(a))?Number(a):a;break}case'assign':{let v=evalv(n.v,scope,n.line),parts=[...n.target.matchAll(/\[([^\]]+)\]/g)],name=n.target.split('[')[0];name=norm(name);if(!parts.length)scope[name]=v;else{let ref=scope[name];if(!Array.isArray(ref))fail('« '+name+' » doit être un tableau.',n.line);for(let i=0;i<parts.length-1;i++){let ix=Number(evalv(parts[i][1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)fail('Indice de tableau hors limites.',n.line);ref=ref[ix]}let ix=Number(evalv(parts.at(-1)[1],scope,n.line));if(!Array.isArray(ref)||!Number.isInteger(ix)||ix<0||ix>=ref.length)fail('Indice de tableau hors limites.',n.line);ref[ix]=v}break}case'if':{let r=run(evalv(n.c,scope,n.line)?n.yes:n.no,scope);if(r.returned)return r;break}case'while':{let g=0;while(truth(evalv(n.c,scope,n.line))){if(++g>10000)fail('Boucle TANTQUE trop longue.',n.line);let r=run(n.b,scope);if(r.returned)return r}break}case'for':{let a=Number(evalv(n.a,scope,n.line)),z=Number(evalv(n.z,scope,n.line)),st=Number(evalv(n.step,scope,n.line));if(!Number.isFinite(a)||!Number.isFinite(z)||!Number.isFinite(st)||st===0)fail('Bornes ou pas de boucle POUR invalides.',n.line);for(scope[norm(n.name)]=a;st>0?scope[n.name]<=z:scope[n.name]>=z;scope[norm(n.name)]+=st){let r=run(n.b,scope);if(r.returned)return r;if(++steps>50000)fail('Limite d’instructions dépassée.',n.line)}break}case'repeat':{let g=0;do{if(++g>10000)fail('Boucle REPETER trop longue.',n.line);let r=run(n.b,scope);if(r.returned)return r}while(!truth(evalv(n.c,scope,n.line)));break}case'switch':{let v=evalv(n.v,scope,n.line),chosen=n.fallback;for(let c of n.cases)if(evalv(c.v,scope,n.line)===v){chosen=c.b;break}let r=run(chosen,scope);if(r.returned)return r;break}case'return':return{returned:true,value:evalv(n.v,scope,n.line)};case'call':invoke(n.name,n.args.map(x=>evalv(x,scope,n.line)),n.line,true);break}}return{returned:false,value:undefined}}
+ run(program.ast,global);return{logs,steps,functions:Object.keys(program.funcs).length,procedures:Object.keys(program.procs).length,variables:global}}
+function format(v){if(Array.isArray(v))return '['+v.map(format).join(', ')+']';if(v===true)return'VRAI';if(v===false)return'FAUX';if(v===null)return'NULL';return String(v)}
+function diagnose(e,source){let line=Number(e.line)||0,msg=e.message||String(e),category='Erreur d’exécution',suggestion='Vérifiez les valeurs utilisées et la logique de votre algorithme.',detail='Le moteur a rencontré un problème pendant l’exécution.';if(/Instruction non reconnue|manquant|attendue|inattendu|Parenthèse|Crochet|Caractère ou symbole/i.test(msg)){category='Syntaxe';detail='Une instruction ou une expression n’a pas été comprise.';suggestion='Vérifiez les mots-clés, les parenthèses, les crochets et les mots de fermeture.'}else if(/inconnue|initialisée|tableau|Indice|paramètre|retourner/i.test(msg)){category='Déclaration ou utilisation';detail='Un nom, un tableau ou un appel de fonction est utilisé de manière incorrecte.';suggestion='Vérifiez les noms des variables, les déclarations, les indices et les paramètres.'}else if(/Boucle|Limite|récursivité/i.test(msg)){category='Limite d’exécution';suggestion='Vérifiez la condition d’arrêt de la boucle ou de la fonction récursive.'}let rows=source.split('\n'),context=line?rows.slice(Math.max(0,line-3),Math.min(rows.length,line+2)).map((x,i)=>((Math.max(0,line-3)+i+1===line?'❯ ':'  ')+(Math.max(0,line-3)+i+1)+' | '+x)).join('\n'):'';return{line,msg,category,suggestion,detail,context}}
+function showDiagnostic(e){let d=diagnose(e,editor.value);diagnosticBox.hidden=false;diagnosticBox.innerHTML='<h3>Diagnostic détaillé</h3><div class="diag-meta"><span class="diag-chip">'+escape(d.category)+'</span>'+(d.line?'<span class="diag-chip">Ligne '+d.line+'</span>':'')+'</div><div class="diag-message">'+escape(d.msg)+'</div><div class="diag-detail">'+escape(d.detail)+'</div>'+(d.context?'<div class="code-context">'+escape(d.context)+'</div>':'')+'<div class="diag-suggestion"><strong>Correction suggérée</strong><br>'+escape(d.suggestion)+'</div>'}
+function updateSummary(state,steps,lines,routines){$('summaryState').textContent=state;$('summarySteps').textContent=steps;$('summaryLines').textContent=lines;$('summaryRoutines').textContent=routines;$('outputBadge').textContent=state}
+function variableReport(vars){return Object.entries(vars||{}).map(([k,v])=>k+' = '+format(v)).join('\n')}
+async function runProgram(){output.parentNode.querySelectorAll('.final-vars-section').forEach(x=>x.remove());$('status').innerHTML='<strong>● Analyse en cours…</strong>';$('steps').textContent='Compilation';resultPanel.classList.remove('failed');diagnosticBox.hidden=true;$('summaryState').style.color='';$('outputBadge').style.cssText='';$('resultNote').textContent='Le programme est analysé puis exécuté par le moteur DJOLO.';updateSummary('Analyse…','—','—','—');showOutput(['Analyse syntaxique…','Préparation du moteur…'],'muted');$('resultHeading').textContent='Exécution du programme';openResult();await new Promise(r=>setTimeout(r,120));try{let r=execute(editor.value),lines=r.logs.slice();if(!lines.length)lines.push('Programme exécuté sans sortie console.');showOutput(lines,'');updateSummary('Réussie',r.steps,r.logs.length,r.functions+' / '+r.procedures);$('summaryState').style.color='#8de6a9';$('outputBadge').style.background='#17452a';$('outputBadge').style.color='#a5efb9';$('resultNote').textContent='Exécution terminée sans erreur. Les valeurs affichées correspondent aux instructions ECRIRE rencontrées pendant le programme.';let vars=variableReport(r.variables);if(vars){let section=document.createElement('section');section.className='final-vars-section';section.innerHTML='<div class="result-section-title">Variables finales</div><pre class="result-output"></pre>';section.querySelector('pre').textContent=vars;output.parentNode.insertBefore(section,output.nextSibling)}$('status').innerHTML='<strong>● Exécution réussie</strong>';$('steps').textContent=r.steps+' instructions';$('resultHeading').textContent='Exécution réussie'}catch(e){resultPanel.classList.add('failed');showOutput(['ÉCHEC DE COMPILATION / EXÉCUTION',e.message],'error');showDiagnostic(e);updateSummary('Échec','—','0','—');$('summaryState').style.color='#ff9b9b';$('outputBadge').style.background='#512a29';$('outputBadge').style.color='#ffc4c4';$('resultNote').textContent='Le programme s’est arrêté. Consulte le diagnostic ci-dessous pour identifier la nature de l’erreur, la ligne concernée et la correction suggérée.';$('status').innerHTML='<strong style="color:#ff8f8f">● Erreur détectée</strong>';$('steps').textContent='Diagnostic disponible';$('resultHeading').textContent='Erreur détectée — diagnostic'}}
+$('run').onclick=runProgram;$('rerun').onclick=runProgram;$('clear').onclick=()=>{editor.value='';syncGutter();$('status').innerHTML='<strong>● Éditeur vide</strong>';editor.focus()};$('reset').onclick=()=>{editor.value=samples.function;syncGutter();$('status').innerHTML='<strong>● Prêt</strong>';editor.focus()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);$('status').innerHTML='<strong>● Code copié</strong>'}catch{$('status').innerHTML='<strong>● Copie indisponible</strong>'}};$('download').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='mon-algorithme.algo';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('sampleSelect').onchange=e=>{if(e.target.value){editor.value=samples[e.target.value];syncGutter();$('status').innerHTML='<strong>● Exemple chargé</strong>';e.target.value='';editor.focus()}};editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();editor.setRangeText('    ',editor.selectionStart,editor.selectionEnd,'end');syncGutter()}});if(window.DJOLO){DJOLO.initDrawer?.();DJOLO.markActive?.('compiler')}
 })();
+
 </script>
 </body>
 </html>
