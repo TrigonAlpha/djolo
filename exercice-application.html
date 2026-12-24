@@ -1728,6 +1728,75 @@ DEBUT
 FIN`
 }
 
+,
+{
+    title:"Somme des nombres pairs des 10 premiers entiers",
+    level:"Débutant", category:"Boucles",
+    question:"Écrire un algorithme qui calcule et affiche la somme des nombres pairs parmi les 10 premiers nombres entiers.",
+    code:`ALGORITHME SommeNombresPairs
+VAR
+    i, somme : ENTIER
+DEBUT
+    somme <- 0
+    POUR i DE 1 A 10
+        SI i MOD 2 = 0 ALORS
+            somme <- somme + i
+        FINSI
+    FINPOUR
+    ECRIRE("La somme des nombres pairs est : ", somme)
+FIN`
+},
+{
+    title:"Recherche du minimum et du maximum dans une série",
+    level:"Intermédiaire", category:"Boucles",
+    question:"Lire un nombre N strictement positif, saisir N valeurs entières, puis afficher la plus petite et la plus grande valeur de la série.",
+    code:`ALGORITHME RechercheMinMax
+VAR
+    N, i, valeur, minimum, maximum : ENTIER
+DEBUT
+    ECRIRE("Saisir le nombre de valeurs : ")
+    LIRE(N)
+    TANTQUE N <= 0 FAIRE
+        ECRIRE("Erreur : N doit etre positif. Ressaisir N : ")
+        LIRE(N)
+    FINTANTQUE
+    POUR i DE 1 A N
+        ECRIRE("Saisir la valeur numero ", i)
+        LIRE(valeur)
+        SI i = 1 ALORS
+            minimum <- valeur
+            maximum <- valeur
+        SINON
+            SI valeur < minimum ALORS
+                minimum <- valeur
+            FINSI
+            SI valeur > maximum ALORS
+                maximum <- valeur
+            FINSI
+        FINSI
+    FINPOUR
+    ECRIRE("Le minimum est : ", minimum)
+    ECRIRE("Le maximum est : ", maximum)
+FIN`
+},
+{
+    title:"Calcul du prix total d'une marchandise",
+    level:"Débutant", category:"Calculs",
+    question:"Saisir le prix unitaire d'une marchandise et sa quantité, calculer le prix total, puis afficher le résultat.",
+    code:`ALGORITHME CalculPrixTotal
+VAR
+    prixUnitaire, prixTotal : REEL
+    quantite : ENTIER
+DEBUT
+    ECRIRE("Saisir le prix unitaire : ")
+    LIRE(prixUnitaire)
+    ECRIRE("Saisir la quantite : ")
+    LIRE(quantite)
+    prixTotal <- prixUnitaire * quantite
+    ECRIRE("Le prix total est : ", prixTotal, " FCFA")
+FIN`
+}
+
 ];
 
 const grid = document.getElementById("exerciseGrid");
