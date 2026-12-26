@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Exercices MERISE | DJOLO</title>
+
+<style>
+:root {
+    --green: #198754;
+    --green-light: #eaf6ef;
+    --black: #171717;
+    --gray: #737373;
+    --border: #e8e8e8;
+    --background: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--black);
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 6%;
+}
+
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.back {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.search input, .filters select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search input:focus, .filters select:focus {
+    border-color: var(--green);
+}
+
+.filters {
+    width: 200px;
+}
+
+.section-title {
+    font-size: 20px;
+    margin: 25px 0 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #b5d9c2;
+    transform: translateY(-2px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.number {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.level {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f0f0f0;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #126b40;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+    background: #f0f0f0;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.question {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    padding: 17px;
+    border-radius: 7px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.solution-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+pre {
+    background: #171b22;
+    color: #e8edf3;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    tab-size: 4;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.copy {
+    background: #252525;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--gray);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 13px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    main {
+        margin-top: 30px;
+    }
+
+    .modal-content {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">DJOLO<span>.</span></div>
+        <a href="index.html" class="back">← Retour à la bibliothèque</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="badge">BIBLIOTHÈQUE PRATIQUE</span>
+        <h1>Exercices MERISE</h1>
+        <p>
+            Entraîne-toi à analyser et concevoir des systèmes d’information avec MERISE.
+            Découvre 70 exercices corrigés, du niveau débutant au niveau avancé.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="total">70</strong>
+            <span>Exercices MERISE disponibles</span>
+        </div>
+        <div class="stat">
+            <strong>3</strong>
+            <span>Niveaux de difficulté</span>
+        </div>
+        <div class="stat">
+            <strong>100%</strong>
+            <span>Corrections accessibles</span>
+        </div>
+    </section>
+
+    <section class="controls">
+        <div class="search">
+            <input type="text" id="search" placeholder="Rechercher un exercice...">
+        </div>
+
+        <div class="filters">
+            <select id="levelFilter">
+                <option value="tous">Tous les niveaux</option>
+                <option value="Débutant">Débutant</option>
+                <option value="Intermédiaire">Intermédiaire</option>
+                <option value="Avancé">Avancé</option>
+            </select>
+        </div>
+
+        <div class="filters">
+            <select id="categoryFilter">
+                <option value="tous">Toutes les catégories</option>
+                <option value="Méthode">Méthode MERISE</option>
+                <option value="Dictionnaire">Dictionnaire de données</option>
+                <option value="Entités">Entités et identifiants</option>
+                <option value="Cardinalités">Associations et cardinalités</option>
+                <option value="MCD">MCD</option>
+                <option value="Traitements">MCT, MOT et MOPT</option>
+                <option value="MLD">MLD</option>
+                <option value="MPD / SQL">MPD et SQL</option>
+                <option value="Normalisation">Normalisation</option>
+                <option value="Projet">Cas pratiques</option>
+            </select>
+        </div>
+    </section>
+
+    <h2 class="section-title">Les 70 exercices de MERISE</h2>
+
+    <section class="grid" id="exerciseGrid"></section>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <span class="badge" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <button class="close" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="question">
+            <strong>Énoncé :</strong>
+            <p id="modalQuestion"></p>
+        </div>
+
+        <h3 class="solution-title">Correction</h3>
+
+        <pre><code id="modalCode"></code></pre>
+
+        <div class="modal-actions">
+            <button class="btn copy" onclick="copyCode()">Copier la correction</button>
+            <button class="btn" onclick="closeModal()">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    DJOLO — Apprendre, pratiquer et progresser.
+</footer>
+
+<script>
+const exercises = [
+    {
+        "title": "Découvrir MERISE",
+        "level": "Débutant",
+        "category": "Méthode",
+        "question": "Définir MERISE, préciser son objectif et expliquer pourquoi on l’utilise avant de développer une application.",
+        "code": "MERISE est une méthode d’analyse et de conception des systèmes d’information. Elle aide à étudier les données et les traitements, à formaliser les besoins et à préparer la réalisation d’une solution informatique. Ce n’est ni un langage de programmation ni un SGBD."
+    },
+    {
+        "title": "Distinguer données et traitements",
+        "level": "Débutant",
+        "category": "Méthode",
+        "question": "Pour une école, classer les éléments suivants : nom d’étudiant, enregistrer une note, matricule, calculer une moyenne, date de naissance, éditer un bulletin.",
+        "code": "Données : nom d’étudiant, matricule, date de naissance.\\nTraitements : enregistrer une note, calculer une moyenne, éditer un bulletin.\\nLes données sont les informations manipulées ; les traitements sont les opérations effectuées sur elles."
+    },
+    {
+        "title": "Identifier les niveaux MERISE",
+        "level": "Débutant",
+        "category": "Méthode",
+        "question": "Associer MCD, MCT, MLD, MOT, MPD et MOPT à leur niveau de modélisation.",
+        "code": "Conceptuel : MCD et MCT.\\nOrganisationnel : MOT.\\nLogique : MLD.\\nPhysique : MPD.\\nLe MOPT décrit l’organisation opérationnelle des traitements selon le découpage retenu dans le cours."
+    },
+    {
+        "title": "Remettre les étapes en ordre",
+        "level": "Débutant",
+        "category": "Méthode",
+        "question": "Remettre dans un ordre cohérent : recueil des besoins, règles de gestion, dictionnaire de données, MCD, MLD, MPD.",
+        "code": "1. Recueillir et analyser les besoins.\\n2. Formaliser les règles de gestion et le dictionnaire de données.\\n3. Construire le MCD.\\n4. Déduire le MLD.\\n5. Définir le MPD adapté au SGBD."
+    },
+    {
+        "title": "Données d’un cabinet médical",
+        "level": "Débutant",
+        "category": "Méthode",
+        "question": "Un cabinet médical veut informatiser ses activités. Citer six données à conserver et quatre traitements à réaliser.",
+        "code": "Données possibles : patient, médecin, spécialité, consultation, date de consultation, diagnostic.\\nTraitements : enregistrer un patient, planifier une consultation, enregistrer un diagnostic, rechercher l’historique d’un patient."
+    },
+    {
+        "title": "Construire un dictionnaire simple",
+        "level": "Débutant",
+        "category": "Dictionnaire",
+        "question": "Pour une entité ETUDIANT, définir le nom, le type et la description des données : matricule, nom, prénom, date de naissance et email.",
+        "code": "| Donnée | Type indicatif | Description |\\n| matricule | Texte | Identifiant unique de l’étudiant |\\n| nom | Texte | Nom de famille |\\n| prenom | Texte | Prénom |\\n| date_naissance | Date | Date de naissance |\\n| email | Texte | Adresse électronique |"
+    },
+    {
+        "title": "Repérer les données composées",
+        "level": "Débutant",
+        "category": "Dictionnaire",
+        "question": "Une fiche client contient une seule donnée « adresse complète ». Proposer une décomposition pertinente.",
+        "code": "Décomposer l’adresse en numéro et rue, complément éventuel, ville, code postal et pays. Cette décomposition facilite les recherches et les tris par ville ou pays."
+    },
+    {
+        "title": "Repérer une donnée calculée",
+        "level": "Débutant",
+        "category": "Dictionnaire",
+        "question": "Une entreprise conserve la date de naissance et l’âge de chaque salarié. Quel attribut est calculable et quelle solution proposer ?",
+        "code": "L’âge est calculable à partir de la date de naissance et de la date courante. Il est préférable de conserver la date de naissance comme donnée de référence et de calculer l’âge au besoin."
+    },
+    {
+        "title": "Données multivaluées",
+        "level": "Intermédiaire",
+        "category": "Dictionnaire",
+        "question": "Un étudiant peut posséder plusieurs numéros de téléphone. Comment éviter de stocker plusieurs numéros dans une même cellule ?",
+        "code": "Créer ETUDIANT(id_etudiant, nom, prénom) et TELEPHONE(id_telephone, numero, id_etudiant). Chaque téléphone est enregistré sur une ligne et rattaché à un étudiant."
+    },
+    {
+        "title": "Établir des règles de gestion",
+        "level": "Débutant",
+        "category": "Dictionnaire",
+        "question": "Une bibliothèque gère des membres et des emprunts. Un membre peut effectuer plusieurs emprunts ; chaque emprunt est effectué par un seul membre. Rédiger les règles.",
+        "code": "RG1 : Un membre peut effectuer zéro à plusieurs emprunts.\\nRG2 : Chaque emprunt est effectué par un et un seul membre.\\nRG3 : Chaque emprunt possède une date d’emprunt.\\nRG4 : Un emprunt peut avoir une date de retour encore inconnue."
+    },
+    {
+        "title": "Distinguer entité et attribut",
+        "level": "Débutant",
+        "category": "Entités",
+        "question": "Dans la description d’un garage, identifier les entités parmi : client, nom du client, véhicule, immatriculation, réparation, date de réparation.",
+        "code": "Entités : CLIENT, VEHICULE et REPARATION.\\nAttributs : nom du client, immatriculation et date de réparation. Une entité représente un objet identifiable ; un attribut décrit cet objet."
+    },
+    {
+        "title": "Définir une entité CLIENT",
+        "level": "Débutant",
+        "category": "Entités",
+        "question": "Proposer les attributs utiles d’un client d’une boutique et désigner son identifiant.",
+        "code": "CLIENT(id_client, nom, prénom, téléphone, email, adresse).\\nid_client est l’identifiant : il distingue chaque client de manière unique."
+    },
+    {
+        "title": "Choisir les identifiants",
+        "level": "Débutant",
+        "category": "Entités",
+        "question": "Proposer un identifiant pour ETUDIANT, LIVRE, COMMANDE, VEHICULE et EMPLOYE.",
+        "code": "ETUDIANT : id_etudiant ou matricule unique.\\nLIVRE : id_livre ou ISBN si son unicité est garantie.\\nCOMMANDE : id_commande.\\nVEHICULE : id_vehicule ou immatriculation unique selon les règles.\\nEMPLOYE : id_employe ou matricule."
+    },
+    {
+        "title": "Identifier une clé composée",
+        "level": "Intermédiaire",
+        "category": "Entités",
+        "question": "Dans une inscription à un cours, un étudiant ne peut s’inscrire qu’une seule fois à ce cours pour une année donnée. Proposer une clé.",
+        "code": "Une clé composée possible est (id_etudiant, id_cours, annee_academique). Elle identifie l’inscription pour un étudiant, un cours et une année."
+    },
+    {
+        "title": "Modéliser les coordonnées",
+        "level": "Intermédiaire",
+        "category": "Entités",
+        "question": "Un fournisseur possède plusieurs adresses de livraison. Proposer une modélisation.",
+        "code": "FOURNISSEUR(id_fournisseur, raison_sociale) et ADRESSE_LIVRAISON(id_adresse, rue, ville, id_fournisseur). Un fournisseur peut avoir plusieurs adresses ; chaque adresse appartient à un fournisseur."
+    },
+    {
+        "title": "Identifier les attributs d’une commande",
+        "level": "Débutant",
+        "category": "Entités",
+        "question": "Une commande possède un numéro, une date, un statut et un montant total. Classer ces attributs et proposer l’entité.",
+        "code": "Entité COMMANDE : id_commande (identifiant), date_commande, statut, montant_total. Le montant_total peut être calculé à partir des lignes de commande si les règles de calcul le permettent."
+    },
+    {
+        "title": "Entité ou association ?",
+        "level": "Intermédiaire",
+        "category": "Entités",
+        "question": "Dans un système scolaire, ETUDIANT, COURS et SUIVRE sont-ils des entités ou une association ? Justifier.",
+        "code": "ETUDIANT et COURS sont des entités. SUIVRE est l’association qui relie les deux. Si le suivi possède des attributs propres comme date_inscription ou année, l’association porte ces attributs ou devient une entité associative selon la modélisation."
+    },
+    {
+        "title": "Cardinalité client-commande",
+        "level": "Débutant",
+        "category": "Cardinalités",
+        "question": "Un client peut passer plusieurs commandes. Une commande est passée par un seul client. Déterminer les cardinalités.",
+        "code": "CLIENT (0,n) — PASSER — COMMANDE (1,1). Un client peut n’avoir encore passé aucune commande ou en passer plusieurs ; une commande a exactement un client."
+    },
+    {
+        "title": "Cardinalité pays-ville",
+        "level": "Débutant",
+        "category": "Cardinalités",
+        "question": "Un pays contient plusieurs villes. Chaque ville appartient à un seul pays. Déterminer les cardinalités.",
+        "code": "PAYS (0,n) — CONTENIR — VILLE (1,1)."
+    },
+    {
+        "title": "Association plusieurs-à-plusieurs",
+        "level": "Débutant",
+        "category": "Cardinalités",
+        "question": "Un étudiant suit plusieurs cours et chaque cours peut être suivi par plusieurs étudiants. Donner l’association et les cardinalités.",
+        "code": "ETUDIANT (0,n) — SUIVRE — COURS (0,n). Il s’agit d’une association de type plusieurs-à-plusieurs."
+    },
+    {
+        "title": "Association un-à-un",
+        "level": "Intermédiaire",
+        "category": "Cardinalités",
+        "question": "Dans le système étudié, chaque badge est attribué à une seule personne et chaque personne possède au plus un badge. Donner les cardinalités.",
+        "code": "PERSONNE (0,1) — RECEVOIR — BADGE (1,1), si chaque badge doit obligatoirement être attribué. La cardinalité côté personne est (0,1) car une personne peut ne pas encore avoir de badge."
+    },
+    {
+        "title": "Association réflexive",
+        "level": "Intermédiaire",
+        "category": "Cardinalités",
+        "question": "Dans une entreprise, un employé peut superviser plusieurs employés ; chaque employé est supervisé par zéro ou un employé. Modéliser.",
+        "code": "Entité EMPLOYE reliée à elle-même par SUPERVISER. Rôle superviseur : (0,n). Rôle supervisé : (0,1)."
+    },
+    {
+        "title": "Association avec attribut",
+        "level": "Intermédiaire",
+        "category": "Cardinalités",
+        "question": "Un étudiant s’inscrit à un cours. L’inscription possède une date et un statut. Proposer le modèle.",
+        "code": "ETUDIANT (0,n) — INSCRIPTION — COURS (0,n). Attributs de l’association : date_inscription et statut. La combinaison étudiant-cours peut être complétée par l’année si plusieurs inscriptions sont possibles dans le temps."
+    },
+    {
+        "title": "Association ternaire",
+        "level": "Avancé",
+        "category": "Cardinalités",
+        "question": "Une livraison concerne un fournisseur, un produit et un magasin. Identifier les entités et l’association.",
+        "code": "Entités : FOURNISSEUR, PRODUIT, MAGASIN. Association ternaire : LIVRER. Elle représente une livraison mettant simultanément en relation les trois entités. Ajouter quantité et date si nécessaires."
+    },
+    {
+        "title": "Cardinalités d’une consultation",
+        "level": "Intermédiaire",
+        "category": "Cardinalités",
+        "question": "Un patient peut avoir plusieurs consultations. Chaque consultation concerne un patient et est réalisée par un seul médecin. Un médecin réalise plusieurs consultations. Donner le modèle.",
+        "code": "PATIENT (0,n) — AVOIR — CONSULTATION (1,1).\\nMEDECIN (0,n) — REALISER — CONSULTATION (1,1)."
+    },
+    {
+        "title": "MCD d’une bibliothèque",
+        "level": "Intermédiaire",
+        "category": "MCD",
+        "question": "Une bibliothèque gère des membres, des livres et des emprunts. Un emprunt concerne un membre et un livre. Construire le MCD textuel.",
+        "code": "MEMBRE(id_membre, nom, email). LIVRE(id_livre, titre, auteur). EMPRUNT(id_emprunt, date_emprunt, date_retour).\\nMEMBRE (0,n) — EFFECTUER — EMPRUNT (1,1).\\nLIVRE (0,n) — CONCERNER — EMPRUNT (1,1)."
+    },
+    {
+        "title": "MCD d’une pharmacie",
+        "level": "Intermédiaire",
+        "category": "MCD",
+        "question": "Une pharmacie enregistre les clients, les médicaments et les ventes. Une vente peut contenir plusieurs médicaments ; chaque médicament peut figurer dans plusieurs ventes. Construire le MCD.",
+        "code": "CLIENT(id_client, nom, téléphone). VENTE(id_vente, date_vente). MEDICAMENT(id_medicament, libellé, prix).\\nCLIENT (0,n) — EFFECTUER — VENTE (1,1).\\nVENTE (1,n) — CONTENIR — MEDICAMENT (0,n), avec quantité et prix_vente dans l’association CONTENIR."
+    },
+    {
+        "title": "MCD d’une agence immobilière",
+        "level": "Intermédiaire",
+        "category": "MCD",
+        "question": "Une agence gère propriétaires, logements, clients et locations. Un propriétaire possède plusieurs logements ; une location concerne un logement et un client.",
+        "code": "PROPRIETAIRE(id_proprietaire, nom). LOGEMENT(id_logement, adresse, type). CLIENT(id_client, nom). LOCATION(id_location, date_debut, date_fin).\\nPROPRIETAIRE (0,n) — POSSEDER — LOGEMENT (1,1).\\nCLIENT (0,n) — SIGNER — LOCATION (1,1).\\nLOGEMENT (0,n) — CONCERNER — LOCATION (1,1)."
+    },
+    {
+        "title": "MCD d’un hôpital",
+        "level": "Intermédiaire",
+        "category": "MCD",
+        "question": "Un hôpital gère les patients, médecins et consultations. Chaque consultation concerne un patient et un médecin. Proposer le MCD.",
+        "code": "PATIENT(id_patient, nom, date_naissance). MEDECIN(id_medecin, nom, spécialité). CONSULTATION(id_consultation, date_consultation, diagnostic).\\nPATIENT (0,n) — CONCERNER — CONSULTATION (1,1).\\nMEDECIN (0,n) — REALISER — CONSULTATION (1,1)."
+    },
+    {
+        "title": "MCD d’un établissement scolaire",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Une école gère étudiants, classes, professeurs et matières. Un étudiant appartient à une classe ; les professeurs enseignent des matières. Construire le MCD.",
+        "code": "ETUDIANT(id_etudiant, nom, prénom), CLASSE(id_classe, libellé), PROFESSEUR(id_professeur, nom), MATIERE(id_matiere, libellé).\\nCLASSE (0,n) — ACCUEILLIR — ETUDIANT (1,1).\\nPROFESSEUR (0,n) — ENSEIGNER — MATIERE (0,n)."
+    },
+    {
+        "title": "MCD d’un site e-commerce",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Un client passe des commandes. Une commande contient plusieurs produits et un produit peut apparaître dans plusieurs commandes. Modéliser en intégrant la quantité.",
+        "code": "CLIENT(id_client, nom, email). COMMANDE(id_commande, date_commande, statut). PRODUIT(id_produit, libellé, prix).\\nCLIENT (0,n) — PASSER — COMMANDE (1,1).\\nCOMMANDE (1,n) — CONTENIR — PRODUIT (0,n). L’association CONTENIR porte quantité et prix_unitaire_au_moment_de_la_vente."
+    },
+    {
+        "title": "MCD d’une banque",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Une banque gère clients, comptes et opérations. Un client peut posséder plusieurs comptes ; un compte peut avoir plusieurs cotitulaires. Un compte enregistre des opérations.",
+        "code": "CLIENT(id_client, nom). COMPTE(id_compte, numéro, solde). OPERATION(id_operation, date_operation, montant, type).\\nCLIENT (0,n) — DETENIR — COMPTE (1,n).\\nCOMPTE (0,n) — ENREGISTRER — OPERATION (1,1)."
+    },
+    {
+        "title": "Contrainte d’exclusion",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Dans un système, une personne peut être étudiant ou enseignant, mais jamais les deux simultanément. Quelle contrainte exprimer ?",
+        "code": "Une spécialisation exclusive (X) entre PERSONNE et les sous-types ETUDIANT et ENSEIGNANT. Une occurrence ne peut appartenir qu’à un seul sous-type."
+    },
+    {
+        "title": "Contrainte d’inclusion",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Tout responsable est obligatoirement un employé de l’entreprise. Expliquer la contrainte.",
+        "code": "RESPONSABLE est inclus dans EMPLOYE : chaque occurrence de RESPONSABLE correspond à une occurrence de EMPLOYE. La contrainte est une inclusion."
+    },
+    {
+        "title": "Héritage des attributs",
+        "level": "Intermédiaire",
+        "category": "MCD",
+        "question": "Les personnes ont un nom et une adresse. Les clients ont une date d’inscription et les fournisseurs une raison sociale. Proposer une spécialisation.",
+        "code": "PERSONNE(id_personne, nom, adresse) est l’entité mère. CLIENT(id_personne, date_inscription) et FOURNISSEUR(id_personne, raison_sociale) sont les sous-types et héritent de l’identifiant et des attributs communs."
+    },
+    {
+        "title": "Spécialisation totale et exclusive",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Chaque employé est soit permanent, soit temporaire, et ne peut appartenir aux deux catégories. Déterminer les contraintes.",
+        "code": "La spécialisation est totale car chaque employé appartient à une catégorie. Elle est exclusive car il ne peut appartenir qu’à une seule catégorie."
+    },
+    {
+        "title": "Règle d’unicité d’inscription",
+        "level": "Avancé",
+        "category": "MCD",
+        "question": "Un étudiant ne peut être inscrit qu’une seule fois dans une filière au cours d’une même année académique. Traduire cette règle.",
+        "code": "Imposer l’unicité sur (id_etudiant, annee_academique) dans INSCRIPTION si un seul parcours est autorisé par année. Si plusieurs filières sont possibles, adapter la règle et la clé."
+    },
+    {
+        "title": "Identifier les événements du MCT",
+        "level": "Débutant",
+        "category": "Traitements",
+        "question": "Pour une inscription scolaire, l’étudiant dépose un dossier. Identifier l’événement déclencheur, l’opération et les résultats possibles.",
+        "code": "Événement : dossier d’inscription reçu. Opération : contrôler les pièces et les informations. Résultats : dossier accepté pour validation ou dossier rejeté / incomplet."
+    },
+    {
+        "title": "MCT d’une commande",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Une commande est acceptée si le stock est disponible et le paiement confirmé. Décrire événement, synchronisation, opération et résultat.",
+        "code": "Événements : commande reçue, disponibilité confirmée, paiement confirmé. Synchronisation : ET entre stock disponible et paiement confirmé. Opération : valider et enregistrer la commande. Résultat : commande confirmée ; sinon commande refusée ou mise en attente."
+    },
+    {
+        "title": "MCT d’une vente",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Un vendeur saisit les articles. Le système vérifie les quantités, calcule le total et enregistre la vente. Décrire le MCT.",
+        "code": "Événement : demande de vente. Opérations : vérifier le stock, calculer le montant, enregistrer la vente et mettre à jour le stock. Résultats : vente validée avec reçu ou vente refusée si le stock est insuffisant."
+    },
+    {
+        "title": "Synchronisation ET / OU",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Une réservation est confirmée si le paiement est validé ET si une chambre est disponible. Identifier la synchronisation.",
+        "code": "Synchronisation ET : les deux événements/conditions doivent être satisfaits pour déclencher la confirmation. Si une condition manque, la réservation n’est pas confirmée."
+    },
+    {
+        "title": "MCT d’un examen",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Après la saisie d’une note, le système vérifie sa validité, l’enregistre et prépare le résultat de l’étudiant.",
+        "code": "Événement : note saisie. Opérations : contrôler que la note est dans l’intervalle autorisé, enregistrer la note, calculer les résultats. Résultat : note enregistrée ou saisie rejetée."
+    },
+    {
+        "title": "MOT d’une inscription",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Dans une école, l’étudiant dépose le dossier, le secrétariat le contrôle, la comptabilité vérifie le paiement et la direction valide. Présenter le MOT.",
+        "code": "| Opération | Acteur | Lieu/service |\\n| Dépôt du dossier | Étudiant | Secrétariat |\\n| Contrôle du dossier | Secrétaire | Secrétariat |\\n| Vérification du paiement | Comptable | Comptabilité |\\n| Validation | Directeur | Direction |"
+    },
+    {
+        "title": "Différencier MCT et MOT",
+        "level": "Débutant",
+        "category": "Traitements",
+        "question": "Expliquer la différence entre MCT et MOT à partir du traitement d’une demande de congé.",
+        "code": "MCT : décrit les événements, opérations et résultats sans préciser l’organisation concrète. MOT : indique quel service ou acteur traite la demande, où et selon quelles modalités organisationnelles."
+    },
+    {
+        "title": "Décrire un processus opérationnel",
+        "level": "Intermédiaire",
+        "category": "Traitements",
+        "question": "Dans une pharmacie, décrire les étapes opérationnelles d’une vente informatisée et les intervenants.",
+        "code": "1. Le client demande un produit. 2. Le vendeur recherche le produit. 3. Le logiciel contrôle le stock. 4. Le vendeur confirme la quantité. 5. Le paiement est enregistré. 6. Le stock est mis à jour. 7. Un reçu est remis au client."
+    },
+    {
+        "title": "Passage d’une entité au MLD",
+        "level": "Débutant",
+        "category": "MLD",
+        "question": "Transformer l’entité CLIENT(id_client, nom, téléphone, email) en relation.",
+        "code": "CLIENT( id_client PK, nom, téléphone, email ).\\nL’entité devient une table. Son identifiant devient la clé primaire ; ses attributs deviennent les colonnes."
+    },
+    {
+        "title": "Passage d’une association 1:N",
+        "level": "Intermédiaire",
+        "category": "MLD",
+        "question": "Un département possède plusieurs employés et chaque employé appartient à un département. Transformer en MLD.",
+        "code": "DEPARTEMENT(id_departement PK, nom_departement).\\nEMPLOYE(id_employe PK, nom, id_departement FK).\\nLa clé étrangère du côté N référence la clé primaire du côté 1."
+    },
+    {
+        "title": "Passage d’une association N:N",
+        "level": "Intermédiaire",
+        "category": "MLD",
+        "question": "Un étudiant suit plusieurs cours et un cours est suivi par plusieurs étudiants. Transformer en MLD.",
+        "code": "ETUDIANT(id_etudiant PK, nom).\\nCOURS(id_cours PK, libellé).\\nSUIVRE(id_etudiant PK/FK, id_cours PK/FK).\\nL’association N:N devient une table associative contenant les clés des deux entités."
+    },
+    {
+        "title": "Passage d’une association 1:1",
+        "level": "Intermédiaire",
+        "category": "MLD",
+        "question": "Chaque personne possède au plus un badge et chaque badge appartient à une personne. Proposer un MLD.",
+        "code": "PERSONNE(id_personne PK, nom).\\nBADGE(id_badge PK, numéro, id_personne FK UNIQUE).\\nLa clé étrangère est placée dans l’une des tables et rendue unique. La contrainte NOT NULL dépend de l’obligation d’attribution."
+    },
+    {
+        "title": "Passage d’une association réflexive",
+        "level": "Avancé",
+        "category": "MLD",
+        "question": "Un employé peut superviser plusieurs employés ; chaque employé a au plus un superviseur. Transformer en MLD.",
+        "code": "EMPLOYE(id_employe PK, nom, id_superviseur FK nullable).\\nid_superviseur référence EMPLOYE(id_employe). C’est une clé étrangère réflexive."
+    },
+    {
+        "title": "MLD d’une bibliothèque",
+        "level": "Intermédiaire",
+        "category": "MLD",
+        "question": "Construire le MLD d’une bibliothèque avec MEMBRE, LIVRE et EMPRUNT. Chaque emprunt concerne un membre et un livre.",
+        "code": "MEMBRE(id_membre PK, nom, email).\\nLIVRE(id_livre PK, titre, auteur).\\nEMPRUNT(id_emprunt PK, date_emprunt, date_retour, id_membre FK, id_livre FK)."
+    },
+    {
+        "title": "MLD d’une école",
+        "level": "Avancé",
+        "category": "MLD",
+        "question": "Une classe accueille plusieurs étudiants. Des professeurs enseignent plusieurs matières et inversement. Construire les relations.",
+        "code": "CLASSE(id_classe PK, libellé).\\nETUDIANT(id_etudiant PK, nom, id_classe FK).\\nPROFESSEUR(id_professeur PK, nom).\\nMATIERE(id_matiere PK, libellé).\\nENSEIGNER(id_professeur PK/FK, id_matiere PK/FK)."
+    },
+    {
+        "title": "MLD d’une vente",
+        "level": "Avancé",
+        "category": "MLD",
+        "question": "Une vente appartient à un client et contient des produits avec une quantité et un prix unitaire. Construire le MLD.",
+        "code": "CLIENT(id_client PK, nom).\\nPRODUIT(id_produit PK, libellé, prix).\\nVENTE(id_vente PK, date_vente, id_client FK).\\nLIGNE_VENTE(id_vente PK/FK, id_produit PK/FK, quantité, prix_unitaire)."
+    },
+    {
+        "title": "Définir le MPD",
+        "level": "Débutant",
+        "category": "MPD / SQL",
+        "question": "Expliquer ce que précise le MPD et donner trois éléments techniques qu’il peut contenir.",
+        "code": "Le MPD décrit l’implémentation physique des données dans un SGBD. Il précise notamment les types SQL, les clés primaires et étrangères, les contraintes, les index et les détails propres au SGBD."
+    },
+    {
+        "title": "Créer une table SQL",
+        "level": "Débutant",
+        "category": "MPD / SQL",
+        "question": "Écrire le SQL MySQL pour créer une table ETUDIANT avec identifiant auto-incrémenté, nom obligatoire et email unique.",
+        "code": "CREATE TABLE etudiant (\\n  id_etudiant INT AUTO_INCREMENT PRIMARY KEY,\\n  nom VARCHAR(100) NOT NULL,\\n  email VARCHAR(150) UNIQUE\\n);"
+    },
+    {
+        "title": "Créer une clé étrangère SQL",
+        "level": "Intermédiaire",
+        "category": "MPD / SQL",
+        "question": "Créer DEPARTEMENT et EMPLOYE. Chaque employé est rattaché à un département.",
+        "code": "CREATE TABLE departement (\\n  id_departement INT AUTO_INCREMENT PRIMARY KEY,\\n  nom VARCHAR(100) NOT NULL\\n);\\n\\nCREATE TABLE employe (\\n  id_employe INT AUTO_INCREMENT PRIMARY KEY,\\n  nom VARCHAR(100) NOT NULL,\\n  id_departement INT NOT NULL,\\n  FOREIGN KEY (id_departement) REFERENCES departement(id_departement)\\n);"
+    },
+    {
+        "title": "Créer une table associative SQL",
+        "level": "Avancé",
+        "category": "MPD / SQL",
+        "question": "Écrire la table INSCRIPTION reliant ETUDIANT et COURS avec une date d’inscription.",
+        "code": "CREATE TABLE inscription (\\n  id_etudiant INT NOT NULL,\\n  id_cours INT NOT NULL,\\n  date_inscription DATE NOT NULL,\\n  PRIMARY KEY (id_etudiant, id_cours),\\n  FOREIGN KEY (id_etudiant) REFERENCES etudiant(id_etudiant),\\n  FOREIGN KEY (id_cours) REFERENCES cours(id_cours)\\n);"
+    },
+    {
+        "title": "Appliquer la 1FN",
+        "level": "Intermédiaire",
+        "category": "Normalisation",
+        "question": "La table CLIENT contient une colonne téléphones avec « 01020304, 05060708 ». Expliquer le problème et corriger.",
+        "code": "La colonne contient plusieurs valeurs dans une cellule : elle ne respecte pas la 1FN.\\nCLIENT(id_client PK, nom).\\nTELEPHONE(id_telephone PK, numero, id_client FK).\\nChaque numéro est stocké sur une ligne distincte."
+    },
+    {
+        "title": "Appliquer la 2FN",
+        "level": "Avancé",
+        "category": "Normalisation",
+        "question": "INSCRIPTION(id_etudiant, id_cours, nom_etudiant, libelle_cours, date_inscription) a pour clé (id_etudiant, id_cours). Identifier les dépendances partielles et décomposer.",
+        "code": "nom_etudiant dépend seulement de id_etudiant ; libelle_cours dépend seulement de id_cours. Ces dépendances partielles empêchent la 2FN.\\nETUDIANT(id_etudiant PK, nom_etudiant).\\nCOURS(id_cours PK, libelle_cours).\\nINSCRIPTION(id_etudiant PK/FK, id_cours PK/FK, date_inscription)."
+    },
+    {
+        "title": "Appliquer la 3FN",
+        "level": "Avancé",
+        "category": "Normalisation",
+        "question": "EMPLOYE(id_employe, nom, id_departement, nom_departement). Expliquer la dépendance transitive et décomposer.",
+        "code": "id_employe détermine id_departement et id_departement détermine nom_departement. Le nom du département dépend transitivement de l’identifiant employé.\\nEMPLOYE(id_employe PK, nom, id_departement FK).\\nDEPARTEMENT(id_departement PK, nom_departement)."
+    },
+    {
+        "title": "Lire une dépendance fonctionnelle",
+        "level": "Intermédiaire",
+        "category": "Normalisation",
+        "question": "Interpréter id_client → nom_client. Identifier le déterminant et le déterminé.",
+        "code": "id_client est le déterminant ; nom_client est le déterminé. Pour une valeur donnée de id_client, il existe une seule valeur de nom_client."
+    },
+    {
+        "title": "Dépendance fonctionnelle complète",
+        "level": "Avancé",
+        "category": "Normalisation",
+        "question": "Dans NOTE(id_etudiant, id_matiere, valeur), la clé est (id_etudiant, id_matiere). Sous quelle condition valeur dépend-elle complètement de la clé ?",
+        "code": "Si un étudiant ne possède qu’une seule note par matière dans le contexte étudié, valeur dépend de la combinaison complète (id_etudiant, id_matiere), et non d’une partie seulement."
+    },
+    {
+        "title": "Vérifier la FNBC",
+        "level": "Avancé",
+        "category": "Normalisation",
+        "question": "Dans ENSEIGNEMENT(etudiant, professeur, matière), un professeur enseigne une seule matière. Quelle dépendance existe et quelle vérification faut-il effectuer pour la FNBC ?",
+        "code": "Dépendance : professeur → matière. Pour conclure sur la FNBC, il faut vérifier si professeur est une superclé de la relation. Si ce n’est pas le cas, la dépendance viole la FNBC et une décomposition peut être nécessaire."
+    },
+    {
+        "title": "Projet final : bibliothèque",
+        "level": "Avancé",
+        "category": "Projet",
+        "question": "Une bibliothèque gère membres, livres, auteurs et emprunts. Un livre peut avoir plusieurs auteurs ; un membre effectue plusieurs emprunts ; chaque emprunt concerne un seul livre. Proposer les entités, associations et MLD.",
+        "code": "Entités : MEMBRE(id_membre, nom), LIVRE(id_livre, titre), AUTEUR(id_auteur, nom), EMPRUNT(id_emprunt, date_emprunt, date_retour).\\nAssociations : MEMBRE (0,n)-EMPRUNT (1,1) ; LIVRE (0,n)-EMPRUNT (1,1) ; AUTEUR (0,n)-ECRIRE-LIVRE (1,n).\\nMLD : MEMBRE(id_membre PK, nom) ; LIVRE(id_livre PK, titre) ; AUTEUR(id_auteur PK, nom) ; EMPRUNT(id_emprunt PK, date_emprunt, date_retour, id_membre FK, id_livre FK) ; ECRIRE(id_auteur PK/FK, id_livre PK/FK)."
+    },
+    {
+        "title": "Projet final : établissement scolaire",
+        "level": "Avancé",
+        "category": "Projet",
+        "question": "Un établissement gère étudiants, classes, enseignants, matières et notes. Un étudiant est inscrit dans une classe par année ; les enseignants dispensent des matières ; une note concerne un étudiant et une matière. Proposer un MLD.",
+        "code": "ETUDIANT(id_etudiant PK, nom). CLASSE(id_classe PK, libellé). ANNEE(id_annee PK, libellé). INSCRIPTION(id_etudiant PK/FK, id_annee PK/FK, id_classe FK). ENSEIGNANT(id_enseignant PK, nom). MATIERE(id_matiere PK, libellé). DISPENSER(id_enseignant PK/FK, id_matiere PK/FK). NOTE(id_note PK, valeur, date_note, id_etudiant FK, id_matiere FK). Préciser les règles supplémentaires sur l’année et les évaluations si plusieurs notes sont possibles."
+    },
+    {
+        "title": "Projet final : commerce",
+        "level": "Avancé",
+        "category": "Projet",
+        "question": "Un commerce gère clients, fournisseurs, produits, achats fournisseurs et ventes. Une vente contient plusieurs produits avec quantité. Proposer les principales tables et le MCT d’une vente.",
+        "code": "Tables : CLIENT(id_client PK, nom), FOURNISSEUR(id_fournisseur PK, nom), PRODUIT(id_produit PK, libellé, prix, stock), VENTE(id_vente PK, date_vente, id_client FK), LIGNE_VENTE(id_vente PK/FK, id_produit PK/FK, quantité, prix_unitaire), FOURNIR(id_fournisseur PK/FK, id_produit PK/FK).\\nMCT : demande de vente → contrôle du stock → calcul du total → enregistrement de la vente → mise à jour du stock → reçu ou refus."
+    },
+    {
+        "title": "Projet final : université",
+        "level": "Avancé",
+        "category": "Projet",
+        "question": "Une université gère étudiants, filières, départements, enseignants, cours, inscriptions, examens et notes. Proposer les principales entités, associations et contraintes.",
+        "code": "Entités : ETUDIANT, FILIERE, DEPARTEMENT, ENSEIGNANT, COURS, ANNEE_ACADEMIQUE, INSCRIPTION, EXAMEN, NOTE. Associations : une filière accueille des étudiants via INSCRIPTION ; un département regroupe des enseignants ; enseignants et cours sont liés par DISPENSER ; étudiants et cours par SUIVRE ; un examen concerne un cours ; NOTE relie un étudiant à un examen. Contraintes : note entre 0 et 20 ; unicité de l’inscription selon étudiant et année ; clés étrangères pour toutes les références. Le MCD doit être finalisé à partir des règles précises de l’établissement."
+    },
+    {
+        "title": "Analyser une règle ambiguë",
+        "level": "Intermédiaire",
+        "category": "Cardinalités",
+        "question": "La règle dit : « un client peut avoir plusieurs adresses ». Quelles précisions faut-il demander avant de fixer les cardinalités ?",
+        "code": "Il faut savoir si une adresse peut être partagée par plusieurs clients, si chaque client doit obligatoirement avoir une adresse et si une adresse doit obligatoirement être rattachée à un client. Sans ces précisions, les cardinalités ne peuvent pas être fixées avec certitude."
+    },
+    {
+        "title": "Corriger un MLD incomplet",
+        "level": "Avancé",
+        "category": "MLD",
+        "question": "On propose COMMANDE(id_commande, date_commande) et PRODUIT(id_produit, libellé), alors qu’une commande contient plusieurs produits et qu’un produit peut être dans plusieurs commandes. Corriger.",
+        "code": "Ajouter une table associative LIGNE_COMMANDE(id_commande PK/FK, id_produit PK/FK, quantité, prix_unitaire). Elle matérialise l’association N:N et porte les attributs propres à chaque ligne."
+    },
+    {
+        "title": "Contrôler l’intégrité des données",
+        "level": "Avancé",
+        "category": "MPD / SQL",
+        "question": "Pour une table NOTE, proposer trois contraintes empêchant les données incohérentes.",
+        "code": "1. NOT NULL sur id_etudiant, id_matiere et valeur si ces données sont obligatoires.\\n2. FOREIGN KEY sur id_etudiant et id_matiere pour garantir l’existence des références.\\n3. CHECK (valeur BETWEEN 0 AND 20) pour limiter la note à l’intervalle autorisé."
+    }
+];
+
+const grid = document.getElementById("exerciseGrid");
+const search = document.getElementById("search");
+const levelFilter = document.getElementById("levelFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+
+function renderExercises() {
+    const query = search.value.toLowerCase().trim();
+    const level = levelFilter.value;
+    const category = categoryFilter.value;
+
+    const filtered = exercises.filter(ex => {
+        const matchText =
+            ex.title.toLowerCase().includes(query) ||
+            ex.question.toLowerCase().includes(query) ||
+            ex.category.toLowerCase().includes(query);
+
+        const matchLevel = level === "tous" || ex.level === level;
+        const matchCategory = category === "tous" || ex.category === category;
+        return matchText && matchLevel && matchCategory;
+    });
+
+    document.getElementById("total").textContent = filtered.length;
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">Aucun exercice trouvé.</div>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(ex => {
+        const index = exercises.indexOf(ex);
+        return `
+        <article class="card">
+            <div class="card-top">
+                <span class="number">EXERCICE ${String(index + 1).padStart(2, "0")}</span>
+                <span class="level">${escapeHTML(ex.level)}</span>
+            </div>
+            <h3>${escapeHTML(ex.title)}</h3>
+            <p>${escapeHTML(ex.question)}</p>
+            <div class="card-footer">
+                <span class="category">${escapeHTML(ex.category)}</span>
+                <button class="btn" onclick="openExercise(${index})">Voir la correction →</button>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[char]);
+}
+
+function openExercise(index) {
+    const ex = exercises[index];
+    document.getElementById("modalTitle").textContent = ex.title;
+    document.getElementById("modalCategory").textContent = ex.category + " · " + ex.level;
+    document.getElementById("modalQuestion").textContent = ex.question;
+    document.getElementById("modalCode").textContent = ex.code;
+    document.querySelector(".solution-title").textContent = "Correction";
+    document.querySelector(".copy").textContent = "Copier la correction";
+    document.getElementById("modal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function copyCode() {
+    const code = document.getElementById("modalCode").textContent;
+    const button = document.querySelector(".copy");
+    const fallback = () => {
+        const area = document.createElement("textarea");
+        area.value = code;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        button.textContent = "Correction copiée !";
+        setTimeout(() => button.textContent = "Copier la correction", 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(() => {
+            button.textContent = "Correction copiée !";
+            setTimeout(() => button.textContent = "Copier la correction", 1800);
+        }).catch(fallback);
+    } else fallback();
+}
+
+search.addEventListener("input", renderExercises);
+levelFilter.addEventListener("change", renderExercises);
+categoryFilter.addEventListener("change", renderExercises);
+document.getElementById("modal").addEventListener("click", event => {
+    if (event.target.id === "modal") closeModal();
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+renderExercises();
+</script>
+
+</body>
+</html>
